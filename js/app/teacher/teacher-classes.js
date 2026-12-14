@@ -1,2518 +1,1807 @@
 window.App = window.App || {};
 
+/**
+ * teacher-classes.js — вкладка «Класи» (версія 4)
+ *
+ * Структура:
+ *   Рівень 1 — список класів (прогрес, учні, борги, фокус)
+ *   Рівень 2 — клас: фокус уроку · що не виходить · учні
+ *   Панель   — профіль учня збоку, без втрати контексту
+ *
+ * Що прибрано порівняно зі старою версією:
+ *   • окремий Дашборд (дублював цей екран)
+ *   • доступи на рівні окремих задач
+ *   • дерево доступів у профілі учня
+ *   • «Середній XP» і «Лідер класу» — гейміфікація, не потрібна на уроці
+ */
 window.App.teacherClasses = (function () {
   "use strict";
 
-function create(deps) {
-  const {
-    $,
-    state,
-    save,
-    toast = () => {},
-    supa = null,
-    modules = [],
-    tasksByModule = {},
-    onOpenAssignmentsForClass,
-    onOpenAssignmentsForStudent
-  } = deps;
+  const CORE_FALLBACK = 5;
 
-  const assignmentStore = window.App.teacherAssignmentStore.create({
-    state,
-    save,
-    toast,
-    supa
-  });
-  const store = window.App.teacherClassesStore.create({
-  supa
-});
-const {
-  fetchTeacherClasses,
-  createClassRecord,
-  updateClassRecord,
-  deleteClassRecord,
-  fetchStudents,
-  removeStudentFromClass,
-  saveStudentProgress
-} = store;
-const renderLib = window.App.teacherClassesRender.create({
-  state,
-  modules,
-  tasksByModule,
-
-  getActiveClass: () => getActiveClass(),
-  getActiveStudent: () => getActiveStudent(),
-  getStudentProgress: (student) => getStudentProgress(student),
-  getStudentXP: (student) => getStudentXP(student),
-  getStudentAttempts: (student) => getStudentAttempts(student),
-  getStudentCompletedCount: (student) => getStudentCompletedCount(student),
-  getStudentAssignmentsMarkup: () => renderStudentAssignmentsBlock(),
-  getStudentAssignmentCount: () => getStudentAssignmentCount(),
-  getActiveStudents: () => activeStudents,
-  getActiveClassCode: () => activeClassCode,
-  getActiveStudentId: () => activeStudentId,
-  getCurrentView: () => viewMode,
-
-  getCourseAccessTree: () => getCourseAccessTree(),
-  getModuleAccessState: (...args) => getModuleAccessState(...args),
-  getTaskAccessState: (...args) => getTaskAccessState(...args),
-  countStudentChangedTasks: (...args) => countStudentChangedTasks(...args),
-  isStudentTaskDone: (...args) => isStudentTaskDone(...args),
-  getStudentModuleProgress: (...args) => getStudentModuleProgress(...args),
-
-  getClassModuleAccessState: (...args) => getClassModuleAccessState(...args),
-  getClassTaskAccessState: (...args) => getClassTaskAccessState(...args),
-  countClassChangedTasks: (...args) => countClassChangedTasks(...args),
-  
- isAccessCourseOpen: (courseId) => isAccessCourseOpen(courseId),
-isAccessModuleOpen: (courseId, moduleId) => isAccessModuleOpen(courseId, moduleId),
-isClassFullyUnlocked: (classRow) => isClassFullyUnlocked(classRow)
-});
-
-const {
-  escapeHtml,
-  formatDate,
-  renderAccessSelect,
-  getAccessStateLabel,
-  calcClassStats,
-  renderStudentModuleAccessGroup,
-  renderClassModuleAccessGroup,
-  renderClassAccessBlock,
-  renderNeedHelpBlock
-} = renderLib;
-
-let teacherClasses = [];
-let activeClassCode = null;
-let activeStudents = [];
-let activeStudentId = null;
-let activeStudentAssignments = [];
-let activeStudentSubmissions = [];
-let viewMode = "list"; // list | details | student
-
-function resetTransientTeacherClassesUi() {
-  const ui = state.teacherClassesUI || {};
-
-  ui.showClassSettingsModal = false;
-  ui.showCreateModal = false;
-  ui.openAccessCourses = {};
-  ui.openAccessModules = {};
-
-  state.teacherClassesUI = ui;
-
-  viewMode = "list";
-  activeClassCode = null;
-  activeStudentId = null;
-  activeStudentAssignments = [];
-}
-
-
-
-
-
-    function getStudentXP(student) {
-      return Number(student?.progress?.user?.xp || 0);
-    }
-
-    function getStudentAttempts(student) {
-      const attempts = student?.progress?.user?.attempts || {};
-      return Object.values(attempts).reduce((sum, val) => sum + Number(val || 0), 0);
-    }
-
-function getStudentCompletedCount(student) {
-  const progress = getStudentProgress(student);
-  const completedIds = Object.keys(progress?.user?.completed || {});
-  const solutionIds = Object.keys(progress?.user?.solutions || {});
-  return new Set([...completedIds, ...solutionIds]).size;
-}
-    function getStudentLastActiveDays(student) {
-  if (!student?.updated_at) return null;
-
-  const d = new Date(student.updated_at);
-  if (Number.isNaN(d.getTime())) return null;
-
-  return Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
-}
-
-function getStudentRibbonState(student) {
-  const xp = getStudentXP(student);
-  const attempts = getStudentAttempts(student);
-  const completed = getStudentCompletedCount(student);
-  const inactiveDays = getStudentLastActiveDays(student);
-  const submissionCount = activeStudentSubmissions.length;
-
-  if (
-    attempts >= 10 ||
-    (inactiveDays !== null && inactiveDays >= 10) ||
-    (xp < 100 && completed === 0)
-  ) {
-    return {
-      tone: "danger",
-      label: "Потрібна увага",
-      text: "Мало прогресу або давно немає активності. Варто переглянути завдання і підтримати учня."
-    };
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  if (
-    completed >= 8 ||
-    xp >= 300 ||
-    submissionCount >= 3
-  ) {
-    return {
-      tone: "success",
-      label: "Добрий прогрес",
-      text: "Учень стабільно рухається вперед і має помітний результат у курсах або завданнях."
-    };
-  }
+  function create(deps) {
+    const {
+      $,
+      state,
+      save,
+      toast,
+      supa,
+      onOpenAssignmentsForClass,
+      onOpenAssignmentsForStudent
+    } = deps;
 
-  return {
-    tone: "info",
-    label: "Активний",
-    text: "Є активність і поступ. Можна продовжувати в поточному темпі."
-  };
-}
+    const store = window.App.teacherClassesStore.create({ supa });
 
+    // ---------- локальний стан ----------
+    let classes = [];
+    let allStudents = [];      // учні всіх класів (для списку)
+    let activeCode = null;     // відкритий клас
+    let activeStudents = [];
+    let openStudentId = null;  // бічна панель
+    let alerts = [];           // помітки про підозрілий прогрес
+    let search = "";
+    let loading = false;
+    let modal = null;          // { type, ... } — активний діалог
 
-function isStudentTaskDone(student, courseId, moduleId, taskIndex) {
-  const completed = getStudentProgress(student)?.user?.completed || {};
-  return !!completed[getTaskCompletionKey(courseId, moduleId, taskIndex)];
-}
+    // =====================================================
+    // ДОПОМІЖНІ: КОНТЕНТ
+    // =====================================================
 
-function getModuleTaskList(courseId, moduleId) {
-  const course = (window.DB || []).find((item) => item.id === courseId);
-  const module = course?.modules?.find((item) => item.id === moduleId);
-  return Array.isArray(module?.tasks) ? module.tasks : [];
-}
-
-function getStudentModuleProgress(student, courseId, moduleId) {
-  const tasks = getModuleTaskList(courseId, moduleId);
-  const total = tasks.length;
-
-  const done = tasks.reduce((sum, _, index) => {
-    return sum + (isStudentTaskDone(student, courseId, moduleId, index) ? 1 : 0);
-  }, 0);
-
-  return {
-    total,
-    done,
-    completed: total > 0 && done >= total
-  };
-}
-
-function getStudentAssignmentStatusLabel(status) {
-  if (status === "active") return "Активне";
-  if (status === "submitted") return "Здано";
-  if (status === "review") return "На перевірці";
-  if (status === "reviewed") return "Перевірено";
-  if (status === "returned") return "На доопрацюванні";
-  if (status === "closed") return "Закрито";
-  return "Активне";
-}
-
-function renderStudentAssignmentStatusBadge(status) {
-  const safeStatus = String(status || "active");
-
-  let extraClass = "";
-  if (safeStatus === "submitted") extraClass = " teacher-pill--warn";
-  if (safeStatus === "review") extraClass = " teacher-pill--accent";
-  if (safeStatus === "reviewed") extraClass = " teacher-pill--success";
-  if (safeStatus === "returned") extraClass = " teacher-pill--danger";
-  if (safeStatus === "closed") extraClass = " teacher-pill--ghost";
-
-  return `<span class="teacher-pill${extraClass}">${escapeHtml(getStudentAssignmentStatusLabel(safeStatus))}</span>`;
-}
-
-function getStudentSubmissionStatusLabel(status) {
-  if (status === "submitted") return "Здано";
-  if (status === "review") return "На перевірці";
-  if (status === "reviewed") return "Перевірено";
-  if (status === "returned") return "На доопрацюванні";
-  return "Здано";
-}
-
-function renderStudentSubmissionStatusBadge(status) {
-  const safeStatus = String(status || "submitted");
-
-  let extraClass = "";
-  if (safeStatus === "submitted") extraClass = " teacher-pill--warn";
-  if (safeStatus === "review") extraClass = " teacher-pill--accent";
-  if (safeStatus === "reviewed") extraClass = " teacher-pill--success";
-  if (safeStatus === "returned") extraClass = " teacher-pill--danger";
-
-  return `<span class="teacher-pill${extraClass}">${escapeHtml(getStudentSubmissionStatusLabel(safeStatus))}</span>`;
-}
-
-function renderStudentMissingSubmissionBadge(assignmentStatus) {
-  const safeStatus = String(assignmentStatus || "active");
-
-  if (safeStatus === "closed") {
-    return `<span class="teacher-pill teacher-pill--ghost">Закрито без здачі</span>`;
-  }
-
-  return `<span class="teacher-pill teacher-pill--ghost">Не здано</span>`;
-}
-
-function getStudentSubmissionForAssignment(assignmentId) {
-  return activeStudentSubmissions.find(
-    (item) => String(item.assignment_id || "") === String(assignmentId || "")
-  ) || null;
-}
-function getStudentProgress(student) {
-  return student?.progress || { user: {} };
-}
-
-function getModuleAccessState(student, courseId, moduleId) {
-  const progress = getStudentProgress(student);
-
-  const nestedValue = progress?.user?.moduleAccess?.[courseId]?.[moduleId];
-  if (nestedValue) return nestedValue;
-
-  const legacyKey = `${courseId}::${moduleId}`;
-  return progress?.user?.moduleAccess?.[legacyKey] || "auto";
-}
-
-function getTaskAccessState(student, courseId, moduleId, taskIndex) {
-  const progress = getStudentProgress(student);
-
-  const nestedValue = progress?.user?.taskAccess?.[courseId]?.[moduleId]?.[taskIndex];
-  if (nestedValue) return nestedValue;
-
-  const legacyKey = `${courseId}::${moduleId}::${taskIndex}`;
-  return progress?.user?.taskAccess?.[legacyKey] || "auto";
-}
-
-function getCourseAccessTree() {
-  return (window.DB || [])
-    .map(course => {
-      const modules = (course.modules || []).map(mod => {
-const tasks = (mod.tasks || []).map((task, index) => {
-  const rawDifficulty = String(task?.difficulty || task?.taskDifficulty || "Junior").trim().toLowerCase();
-
-  const normalizedDifficulty =
-    rawDifficulty === "middle" ? "Middle" :
-    rawDifficulty === "senior" ? "Senior" :
-    "Junior";
-
-  return {
-    courseId: course.id,
-    moduleId: mod.id,
-    taskIndex: index,
-    taskTitle: task?.title || `Завдання ${index + 1}`,
-    taskDifficulty: normalizedDifficulty
-  };
-});
-
-        return {
-          courseId: course.id,
-          courseTitle: course.title || course.id,
-          moduleId: mod.id,
-          moduleTitle: mod.title || mod.id,
-          tasks
-        };
+    function allModules() {
+      const out = [];
+      (window.DB || []).forEach((course) => {
+        if (course.status === "draft") return;
+        (course.modules || []).forEach((m) => {
+          out.push({ ...m, courseId: course.id, courseTitle: course.title });
+        });
       });
-
-      return {
-        courseId: course.id,
-        courseTitle: course.title || course.id,
-        modules
-      };
-    })
-    .filter(course => course.modules.length);
-}
-
-function getTaskCompletionKey(courseId, moduleId, taskIndex) {
-  return `${courseId}_${moduleId}_${taskIndex}`;
-}
-
-function getStudentCompletionState(student, taskId) {
-  const progress = getStudentProgress(student);
-  const direct = progress?.user?.completed?.[taskId] || null;
-  if (direct) return direct;
-
-  const hasSavedSolution =
-    progress?.user?.solutions &&
-    Object.prototype.hasOwnProperty.call(progress.user.solutions, taskId);
-
-  if (!hasSavedSolution) return null;
-
-  if (progress?.user?.spoiled?.[taskId]) return "no_xp";
-  return "xp";
-}
-
-function isStudentTaskDone(student, courseId, moduleId, taskIndex) {
-  const taskId = getTaskCompletionKey(courseId, moduleId, taskIndex);
-  return !!getStudentCompletionState(student, taskId);
-}
-
-function getStudentCourseSummary(student, course) {
-  const modules = course?.modules || [];
-
-  let totalModules = modules.length;
-  let completedModules = 0;
-  let totalTasks = 0;
-  let completedTasks = 0;
-  let customRules = 0;
-
-  modules.forEach((module) => {
-    const moduleState = getModuleAccessState(student, course.courseId, module.moduleId);
-    if (moduleState !== "auto") {
-      customRules += 1;
-    }
-
-    const tasks = module.tasks || [];
-    let moduleDoneTasks = 0;
-
-    tasks.forEach((task) => {
-      totalTasks += 1;
-
-      const taskState = getTaskAccessState(
-        student,
-        task.courseId,
-        task.moduleId,
-        task.taskIndex
+      return out.sort((a, b) =>
+        (a.circle || 1) - (b.circle || 1) || (a.order || 999) - (b.order || 999)
       );
-
-      if (taskState !== "auto") {
-        customRules += 1;
-      }
-
-      if (isStudentTaskDone(student, task.courseId, task.moduleId, task.taskIndex)) {
-        completedTasks += 1;
-        moduleDoneTasks += 1;
-      }
-    });
-
-    if (tasks.length > 0 && moduleDoneTasks === tasks.length) {
-      completedModules += 1;
-    }
-  });
-
-  const percent = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
-
-  return {
-    totalModules,
-    completedModules,
-    totalTasks,
-    completedTasks,
-    customRules,
-    percent
-  };
-}
-
-function renderStudentLearningStateBlock(student) {
-  const courses = getCourseAccessTree();
-  if (!courses.length) return "";
-
-  return `
-    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05);">
-      <h5 style="margin: 0 0 12px 0; font-size: 11px; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.05em;">
-        Стан навчання (Прогрес за курсами)
-      </h5>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-        ${courses.map((course) => {
-          const summary = getStudentCourseSummary(student, course);
-          
-          return `
-            <div style="flex: 1; min-width: 260px; background: rgba(0,0,0,0.2); padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.02);">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <div style="font-weight: 700; font-size: 13px; color: var(--text);">${escapeHtml(course.courseTitle)}</div>
-                <div style="font-size: 11px; color: var(--text-dim);">${summary.completedTasks} / ${summary.totalTasks} завдань</div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;">
-                  <div style="height: 100%; width: ${summary.percent}%; background: var(--primary); border-radius: 3px; transition: width 0.5s ease;"></div>
-                </div>
-                <div style="font-size: 12px; font-weight: 800; color: var(--primary);">${summary.percent}%</div>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      </div>
-    </div>
-  `;
-}
-async function setStudentModuleAccess(studentId, courseId, moduleId, value) {
-  const student = activeStudents.find(s => s.id === studentId);
-  if (!student) throw new Error("Student not found");
-
-  const progress = structuredClone(getStudentProgress(student));
-  progress.user = progress.user || {};
-  progress.user.moduleAccess = progress.user.moduleAccess || {};
-  progress.user.moduleAccess[courseId] = progress.user.moduleAccess[courseId] || {};
-
-  if (!value || value === "auto") {
-    delete progress.user.moduleAccess[courseId][moduleId];
-    if (!Object.keys(progress.user.moduleAccess[courseId]).length) {
-      delete progress.user.moduleAccess[courseId];
-    }
-  } else {
-    progress.user.moduleAccess[courseId][moduleId] = value;
-  }
-
-  await store.saveStudentProgress(studentId, progress);
-  student.progress = progress;
-}
-
-async function setStudentTaskAccess(studentId, courseId, moduleId, taskIndex, value) {
-  const student = activeStudents.find(s => s.id === studentId);
-  if (!student) throw new Error("Student not found");
-
-  const progress = structuredClone(getStudentProgress(student));
-  progress.user = progress.user || {};
-
-  progress.user.moduleAccess = progress.user.moduleAccess || {};
-  progress.user.moduleAccess[courseId] = progress.user.moduleAccess[courseId] || {};
-
-  progress.user.taskAccess = progress.user.taskAccess || {};
-  progress.user.taskAccess[courseId] = progress.user.taskAccess[courseId] || {};
-  progress.user.taskAccess[courseId][moduleId] = progress.user.taskAccess[courseId][moduleId] || {};
-
-  if (!value || value === "auto") {
-    delete progress.user.taskAccess[courseId][moduleId][taskIndex];
-
-    if (!Object.keys(progress.user.taskAccess[courseId][moduleId]).length) {
-      delete progress.user.taskAccess[courseId][moduleId];
-    }
-    if (!Object.keys(progress.user.taskAccess[courseId]).length) {
-      delete progress.user.taskAccess[courseId];
-    }
-  } else {
-    progress.user.taskAccess[courseId][moduleId][taskIndex] = value;
-  }
-
-  // якщо відкрили конкретне завдання — відкриваємо і модуль
-  if (value === "unlocked") {
-    progress.user.moduleAccess[courseId][moduleId] = "unlocked";
-  }
-
-  await store.saveStudentProgress(studentId, progress);
-  student.progress = progress;
-}
-
-
-
-function countStudentChangedTasks(student, module) {
-  return (module.tasks || []).filter(task =>
-    getTaskAccessState(student, module.courseId, module.moduleId, task.taskIndex) !== "auto"
-  ).length;
-}
-
-function countClassChangedTasks(classRow, module) {
-  return (module.tasks || []).filter(task =>
-    getClassTaskAccessState(classRow, module.courseId, module.moduleId, task.taskIndex) !== "auto"
-  ).length;
-}
-function isClassFullyUnlocked(classRow) {
-  if (!classRow) return false;
-
-  const courses = getCourseAccessTree();
-  if (!courses.length) return false;
-
-  return courses.every((course) =>
-    (course.modules || []).every((module) =>
-      getClassModuleAccessState(classRow, course.courseId, module.moduleId) === "unlocked"
-    )
-  );
-}
-
-async function setClassOpenAllAccess(classCode, enabled) {
-  const cls = teacherClasses.find((c) => c.code === classCode);
-  if (!cls) throw new Error("Class not found");
-
-  const courses = getCourseAccessTree();
-
-  if (!enabled) {
-    await updateClassRecord(classCode, {
-      module_access: {},
-      task_access: {}
-    });
-
-    cls.module_access = {};
-    cls.task_access = {};
-    return;
-  }
-
-  const nextModuleAccess = {};
-  courses.forEach((course) => {
-    nextModuleAccess[course.courseId] = {};
-    (course.modules || []).forEach((module) => {
-      nextModuleAccess[course.courseId][module.moduleId] = "unlocked";
-    });
-  });
-
-  await updateClassRecord(classCode, {
-    module_access: nextModuleAccess,
-    task_access: {}
-  });
-
-  cls.module_access = nextModuleAccess;
-  cls.task_access = {};
-}
-
-function getAccessCourseKey(courseId) {
-  return String(courseId || "");
-}
-
-function getAccessModuleKey(courseId, moduleId) {
-  return `${courseId}::${moduleId}`;
-}
-
-function isAccessCourseOpen(courseId) {
-  return !!getClassesUi().openAccessCourses[getAccessCourseKey(courseId)];
-}
-
-function isAccessModuleOpen(courseId, moduleId) {
-  return !!getClassesUi().openAccessModules[getAccessModuleKey(courseId, moduleId)];
-}
-
-function setAccessCourseOpen(courseId, isOpen) {
-  const ui = getClassesUi();
-  ui.openAccessCourses[getAccessCourseKey(courseId)] = !!isOpen;
-  save?.();
-}
-
-function setAccessModuleOpen(courseId, moduleId, isOpen) {
-  const ui = getClassesUi();
-  ui.openAccessModules[getAccessModuleKey(courseId, moduleId)] = !!isOpen;
-  save?.();
-}
-
-
-function renderStudentAccessBlock(student) {
-  const courses = getCourseAccessTree();
-  if (!courses.length) return "";
-
-  return `
-    <style>
-      .access-course-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin: 20px 0 10px 0; font-weight: 800; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
-      .module-accordion { background: rgba(30,41,59,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s; }
-      .module-accordion[open] { border-color: rgba(14, 165, 233, 0.3); background: rgba(30,41,59,0.5); }
-      .module-summary { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; cursor: pointer; list-style: none; gap: 16px; }
-      .module-summary::-webkit-details-marker { display: none; }
-      .module-summary:hover { background: rgba(255,255,255,0.03); }
-      .module-summary-left { display: flex; align-items: center; gap: 14px; }
-      .module-icon { background: rgba(14, 165, 233, 0.1); color: var(--primary); width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-      .module-summary-right { display: flex; align-items: center; gap: 12px; }
-      .module-summary-right i { transition: transform 0.3s ease; }
-      .module-accordion[open] .module-summary-right i { transform: rotate(180deg); color: var(--primary); }
-      .custom-select { appearance: none; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: var(--text); padding: 8px 32px 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: var(--font); cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 15l-5-5h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 18px; transition: 0.2s; }
-      .custom-select:hover { border-color: rgba(255,255,255,0.3); }
-      .custom-select:focus { border-color: var(--primary); outline: none; }
-      .custom-select--unlocked { color: #4ade80; background-color: rgba(34, 197, 94, 0.05); border-color: rgba(34, 197, 94, 0.3); }
-      .custom-select--locked { color: #fb7185; background-color: rgba(244, 63, 94, 0.05); border-color: rgba(244, 63, 94, 0.3); }
-      .custom-select--small { padding: 4px 28px 4px 10px; font-size: 12px; border-radius: 6px; }
-      .module-body { background: rgba(0,0,0,0.15); border-top: 1px solid rgba(255,255,255,0.05); padding: 8px 16px; }
-      .task-access-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); }
-      .task-access-row:last-child { border-bottom: none; }
-      .task-name { font-size: 13px; color: var(--text-dim); display: flex; align-items: center; gap: 10px; }
-      .task-num { color: var(--text); font-family: var(--mono); font-size: 11px; background: rgba(255,255,255,0.1); width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
-    </style>
-
-    <div style="background: rgba(14, 165, 233, 0.03); border: 1px solid rgba(14, 165, 233, 0.2); border-radius: 14px; padding: 20px; margin-bottom: 20px;">
-      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-        <i class="ri-user-settings-fill" style="color: var(--primary); font-size: 20px;"></i>
-        <h4 style="margin: 0; color: var(--text); font-size: 16px;">Індивідуальні доступи учня</h4>
-      </div>
-      <p class="teacher-muted" style="margin: 0 0 16px 0; font-size: 13px;">
-        Ці налаштування <b>ігнорують правила класу</b>. Використовуй їх, щоб персонально відкрити чи закрити завдання.<br>
-        <i class="ri-checkbox-circle-fill" style="color: var(--success); font-size: 14px; vertical-align: text-bottom;"></i> — учень вже виконав це завдання.
-      </p>
-
-      <div style="display: flex; flex-direction: column;">
-        ${courses.map(course => `
-          <div class="access-course-title">${escapeHtml(course.courseTitle)}</div>
-          <div>
-            ${course.modules.map(module => renderStudentModuleAccessGroup(student, course, module)).join("")}
-          </div>
-        `).join("")}
-      </div>
-    </div>
-  `;
-}
-
-
-
-
-
-
-    function getActiveClass() {
-      return teacherClasses.find(c => c.code === activeClassCode) || null;
-    }
-function getClassesUi() {
-  state.teacherClassesUI = state.teacherClassesUI || {
-    classSearch: "",
-    studentSearch: "",
-    classSort: "updated",
-    showOnlyRisky: false,
-    showClassSettingsModal: false,
-    showCreateModal: false,
-    openAccessCourses: {},
-    openAccessModules: {}
-  };
-
-  if (typeof state.teacherClassesUI.showClassSettingsModal !== "boolean") {
-    state.teacherClassesUI.showClassSettingsModal = false;
-  }
-
-  if (typeof state.teacherClassesUI.showCreateModal !== "boolean") {
-    state.teacherClassesUI.showCreateModal = false;
-  }
-
-  if (!state.teacherClassesUI.openAccessCourses || typeof state.teacherClassesUI.openAccessCourses !== "object") {
-    state.teacherClassesUI.openAccessCourses = {};
-  }
-
-  if (!state.teacherClassesUI.openAccessModules || typeof state.teacherClassesUI.openAccessModules !== "object") {
-    state.teacherClassesUI.openAccessModules = {};
-  }
-
-  return state.teacherClassesUI;
-}
-function getStudentCountForClass(classCode) {
-  if (!classCode) return 0;
-  if (classCode === activeClassCode) return activeStudents.length;
-
-  const cls = teacherClasses.find(item => item.code === classCode);
-  if (!cls || !Array.isArray(state.user?.teacherClasses)) return 0;
-
-  return Number(cls.student_count || 0);
-}
-function getFilteredClasses() {
-  const ui = getClassesUi();
-  const q = String(ui.classSearch || "").trim().toLowerCase();
-
-  let list = [...teacherClasses];
-
-  if (q) {
-    list = list.filter(cls =>
-      String(cls.name || "").toLowerCase().includes(q) ||
-      String(cls.code || "").toLowerCase().includes(q) ||
-      String(cls.school_name || "").toLowerCase().includes(q)
-    );
-  }
-
-if (ui.classSort === "name") {
-  list.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "uk"));
-} else {
-  list.sort((a, b) => {
-    const aTime = new Date(a.updated_at || 0).getTime();
-    const bTime = new Date(b.updated_at || 0).getTime();
-    return bTime - aTime;
-  });
-}
-
-  return list;
-}
-
-function getFilteredStudents() {
-  const ui = getClassesUi();
-  const q = String(ui.studentSearch || "").trim().toLowerCase();
-
-  let list = [...activeStudents];
-
-  if (q) {
-    list = list.filter(student =>
-      String(student.full_name || "").toLowerCase().includes(q)
-    );
-  }
-
-  if (ui.showOnlyRisky) {
-    list = list.filter(student => getStudentAttempts(student) >= 5 || getStudentXP(student) < 100);
-  }
-
-  return list;
-}
-    function getClassModuleAccessState(classRow, courseId, moduleId) {
-  return classRow?.module_access?.[courseId]?.[moduleId] || "auto";
-}
-
-function getClassTaskAccessState(classRow, courseId, moduleId, taskIndex) {
-  return classRow?.task_access?.[courseId]?.[moduleId]?.[taskIndex] || "auto";
-}
-function getNextAccessState(value) {
-  if (value === "auto") return "unlocked";
-  if (value === "unlocked") return "locked";
-  return "auto";
-}
-async function setClassModuleAccess(classCode, courseId, moduleId, value) {
-  const cls = teacherClasses.find(c => c.code === classCode);
-  if (!cls) throw new Error("Class not found");
-
-  const nextAccess = structuredClone(cls.module_access || {});
-  nextAccess[courseId] = nextAccess[courseId] || {};
-
-  if (!value || value === "auto") {
-    delete nextAccess[courseId][moduleId];
-    if (!Object.keys(nextAccess[courseId]).length) delete nextAccess[courseId];
-  } else {
-    nextAccess[courseId][moduleId] = value;
-  }
-
-  await updateClassRecord(classCode, { module_access: nextAccess });
-  cls.module_access = nextAccess;
-}
-
-async function setClassTaskAccess(classCode, courseId, moduleId, taskIndex, value) {
-  const cls = teacherClasses.find(c => c.code === classCode);
-  if (!cls) throw new Error("Class not found");
-
-  const nextAccess = structuredClone(cls.task_access || {});
-  const nextModuleAccess = structuredClone(cls.module_access || {});
-
-  nextAccess[courseId] = nextAccess[courseId] || {};
-  nextAccess[courseId][moduleId] = nextAccess[courseId][moduleId] || {};
-
-  if (!value || value === "auto") {
-    delete nextAccess[courseId][moduleId][taskIndex];
-    if (!Object.keys(nextAccess[courseId][moduleId]).length) delete nextAccess[courseId][moduleId];
-    if (!Object.keys(nextAccess[courseId]).length) delete nextAccess[courseId];
-  } else {
-    nextAccess[courseId][moduleId][taskIndex] = value;
-  }
-
-  // якщо конкретне завдання відкрили — модуль теж відкриваємо
-  if (value === "unlocked") {
-    nextModuleAccess[courseId] = nextModuleAccess[courseId] || {};
-    nextModuleAccess[courseId][moduleId] = "unlocked";
-  }
-
-  await updateClassRecord(classCode, {
-    task_access: nextAccess,
-    module_access: nextModuleAccess
-  });
-
-  cls.task_access = nextAccess;
-  cls.module_access = nextModuleAccess;
-}
-
-
-    function getActiveStudent() {
-      return activeStudents.find(s => s.id === activeStudentId) || null;
-    }
-async function loadActiveStudentAssignments() {
-  const student = getActiveStudent();
-  const classCode = student?.class_code || activeClassCode || "";
-
-  activeStudentAssignments = [];
-  activeStudentSubmissions = [];
-
-  if (!student?.id || !classCode) {
-    return;
-  }
-
-  try {
-    const assignments = await assignmentStore.fetchAssignmentsForStudent(student.id, classCode);
-    activeStudentAssignments = assignments;
-
-    if (!assignments.length) {
-      return;
     }
 
-    const submissions = await assignmentStore.fetchSubmissionsByAssignmentIds(
-      assignments.map((item) => item.id)
-    );
-
-    activeStudentSubmissions = submissions.filter(
-      (item) => String(item.student_id || "") === String(student.id)
-    );
-  } catch (err) {
-    console.error(err);
-    activeStudentAssignments = [];
-    activeStudentSubmissions = [];
-    toast("❌ Не вдалося завантажити завдання та здачі учня");
-  }
-}
-
-function renderStudentAssignmentsBlock() {
-  const student = getActiveStudent();
-
-  if (!student) {
-    return `
-      <section class="teacher-card">
-        <div class="teacher-empty">Учня не знайдено.</div>
-      </section>
-    `;
-  }
-
-  if (!activeStudentAssignments.length) {
-    return `
-      <section class="teacher-card">
-        <div class="teacher-card__head">
-          <div>
-            <h4>Видані завдання</h4>
-            <p class="teacher-muted">Окремі завдання для цього учня або завдання, видані всьому класу.</p>
-          </div>
-          <div class="teacher-class-item__actions">
-            <button type="button" id="teacherRefreshStudentAssignmentsBtn" class="teacher-btn teacher-btn--ghost teacher-btn--small">Оновити</button>
-            <button type="button" class="teacher-btn teacher-btn--ghost teacher-btn--small" data-open-assignments-student="${escapeHtml(student.id)}" data-open-assignments-classcode="${escapeHtml(student.class_code || activeClassCode || "")}">До вкладки завдань</button>
-          </div>
-        </div>
-        <div class="teacher-empty" style="padding: 40px; text-align: center; background: rgba(255,255,255,0.02); border-radius: 16px; border: 1px dashed rgba(255,255,255,0.1);">
-          <i class="ri-cup-line" style="font-size: 48px; color: var(--text-dim); margin-bottom: 16px; display: inline-block;"></i>
-          <div style="font-size: 16px; font-weight: 700; color: var(--text);">Для цього учня поки немає виданих завдань</div>
-        </div>
-      </section>
-    `;
-  }
-
-  const styles = `
-    <style>
-      .student-task-accordion > summary::-webkit-details-marker { display: none; } 
-      .student-task-accordion[open] > summary { background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.05); } 
-      .student-task-accordion[open] .task-chevron { transform: rotate(180deg); color: var(--primary) !important; } 
-      .student-task-summary:hover { background: rgba(255,255,255,0.04); }
-    </style>
-  `;
-
-  return `
-    ${styles}
-    <section class="teacher-card">
-      <div class="teacher-card__head">
-        <div>
-          <h4>Видані завдання</h4>
-          <p class="teacher-muted">Тут видно, що саме видано, що вже здано і який результат перевірки.</p>
-        </div>
-        <div class="teacher-class-item__actions">
-          <button type="button" id="teacherRefreshStudentAssignmentsBtn" class="teacher-btn teacher-btn--ghost teacher-btn--small">Оновити</button>
-          <button type="button" class="teacher-btn teacher-btn--ghost teacher-btn--small" data-open-assignments-student="${escapeHtml(student.id)}" data-open-assignments-classcode="${escapeHtml(student.class_code || activeClassCode || "")}">До вкладки завдань</button>
-        </div>
-      </div>
-
-      <div class="teacher-student-assignments-wrapper" style="display: flex; flex-direction: column; gap: 4px;">
-        ${activeStudentAssignments.map((item) => {
-          const submission = getStudentSubmissionForAssignment(item.id);
-          const subStatus = submission?.status || null;
-          
-          const starterStr = String(item.starter_code_snapshot || "").trim();
-          const isAutoAssignment = starterStr.startsWith("auto|") || starterStr.startsWith("auto_module|");
-          const displayMaxScore = isAutoAssignment ? 12 : (item.max_score_snapshot || 12);
-
-          let statusColor = "var(--text-dim)"; 
-          let statusBg = "rgba(255, 255, 255, 0.05)"; 
-          let statusLabel = "Видано"; 
-          let icon = "ri-send-plane-line";
-          let isOpen = false;
-
-          if (isAutoAssignment && !subStatus) { 
-              statusColor = "var(--primary)"; statusBg = "rgba(14, 165, 233, 0.1)"; statusLabel = "Авто-задача"; icon = "ri-terminal-box-fill"; 
-          } else if (subStatus === "submitted") { 
-              statusColor = "var(--warn)"; statusBg = "rgba(251, 191, 36, 0.1)"; statusLabel = "Очікує перевірки"; icon = "ri-time-line"; isOpen = true; 
-          } else if (subStatus === "review") { 
-              statusColor = "var(--warn)"; statusBg = "rgba(251, 191, 36, 0.1)"; statusLabel = "Перевіряється"; icon = "ri-eye-line"; isOpen = true; 
-          } else if (subStatus === "reviewed") { 
-              statusColor = "var(--success)"; statusBg = "rgba(34, 197, 94, 0.1)"; statusLabel = "Оцінено"; icon = "ri-check-double-line"; 
-          } else if (subStatus === "returned") { 
-              statusColor = "var(--danger)"; statusBg = "rgba(244, 63, 94, 0.1)"; statusLabel = "Повернуто"; icon = "ri-error-warning-line"; isOpen = true;
-          } else if (item.status === "closed") { 
-              statusColor = "var(--text-dim)"; statusBg = "rgba(255, 255, 255, 0.05)"; statusLabel = "Закрито"; icon = "ri-lock-line"; 
-          }
-
-          const scoreBadge = (subStatus === "reviewed" && submission?.points != null)
-            ? `<div style="background: rgba(34,197,94,0.14); color: var(--success); padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 13px; border: 1px solid rgba(34,197,94,0.18); white-space: nowrap;">${submission.points} / ${displayMaxScore} балів</div>`
-            : "";
-
-          return `
-            <details class="student-task-accordion" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; margin-bottom: 12px; overflow: hidden; border-left: 4px solid ${statusColor}; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: background 0.2s;" ${isOpen ? "open" : ""}>
-              <summary class="student-task-summary" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; gap: 16px; flex-wrap: wrap;">
-                
-                <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 250px;">
-                  <div style="display: flex; align-items: center; gap: 10px;">
-                    <span style="background: ${statusBg}; color: ${statusColor}; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 4px;"><i class="${icon}"></i> ${statusLabel}</span>
-                    <span style="font-size: 12px; color: var(--text-dim); display: flex; align-items: center; gap: 4px;"><i class="ri-pushpin-line"></i> Видано: ${formatDate(item.created_at)}</span>
-                    ${item.target_type === "class" ? `<span style="font-size: 11px; color: var(--primary); background: rgba(14,165,233,0.1); padding: 2px 6px; border-radius: 4px;"><i class="ri-group-line"></i> На весь клас</span>` : ''}
-                  </div>
-                  <h4 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--text);">${isAutoAssignment ? "🤖 " : ""}${escapeHtml(item.title_snapshot || "Без назви")}</h4>
-                </div>
-                
-                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
-                  ${scoreBadge}
-                  <div style="font-size: 12px; color: var(--text); display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.04);">
-                    <i class="ri-calendar-event-line" style="color: ${item.due_at ? 'var(--primary)' : 'var(--text-dim)'};"></i>
-                    Дедлайн: ${item.due_at ? formatDate(item.due_at) : "Без дедлайну"}
-                  </div>
-                  <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center;">
-                    <i class="ri-arrow-down-s-line task-chevron" style="font-size: 20px; color: var(--text-dim); transition: transform 0.3s;"></i>
-                  </div>
-                </div>
-              </summary>
-              
-              <div style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.15);">
-                
-                ${item.note_for_student ? `<div style="font-size: 14px; color: var(--text); background: rgba(139, 92, 246, 0.1); border-left: 3px solid var(--accent); padding: 12px; border-radius: 0 8px 8px 0; margin-bottom: 16px;"><b><i class="ri-message-3-line"></i> Примітка для учня:</b> ${escapeHtml(item.note_for_student)}</div>` : ""}
-                
-                ${submission ? `
-                  <div style="margin-top: 10px; padding: 16px; border: 1px solid rgba(14,165,233,0.15); border-radius: 14px; background: rgba(14,165,233,0.05); margin-bottom: 16px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                      <div style="font-size: 12px; text-transform: uppercase; color: var(--primary); font-weight: 800; letter-spacing: 0.05em;"><i class="ri-user-smile-line"></i> Відповідь учня:</div>
-                      <div style="font-size: 12px; color: var(--text-dim);"><i class="ri-time-line"></i> Здано: ${formatDate(submission.submitted_at)}</div>
-                    </div>
-                    ${submission.submission_text 
-                        ? `<div style="font-family: var(--mono); font-size: 14px; color: var(--text); white-space: pre-wrap; background: rgba(2,6,23,0.6); padding: 16px; border-radius: 10px; max-height: 350px; overflow-y: auto; border: 1px solid rgba(14,165,233,0.1);">${escapeHtml(submission.submission_text)}</div>`
-                        : `<div style="font-size: 14px; color: var(--text-dim); font-style: italic;">Учень не додав текстову відповідь.</div>`
-                    }
-                  </div>
-                ` : `
-                  <div style="margin-top: 20px; margin-bottom: 16px; text-align: center; padding: 16px; font-size: 14px; color: var(--text-dim); background: rgba(255,255,255,0.02); border-radius: 14px; font-weight: 600; border: 1px dashed rgba(255,255,255,0.1);"><i class="ri-hourglass-2-fill" style="font-size: 18px; vertical-align: middle; margin-right: 6px;"></i> Учень ще не надіслав відповідь.</div>
-                `}
-
-                ${submission && submission.teacher_comment ? `
-                    <div style="background: rgba(34, 197, 94, 0.05); border-left: 3px solid var(--success); padding: 12px; border-radius: 0 8px 8px 0; margin-bottom: 16px;">
-                        <div style="font-size: 12px; color: var(--success); font-weight: 800; text-transform: uppercase; margin-bottom: 4px;">Твій коментар:</div>
-                        <div style="font-size: 14px; color: var(--text);">${escapeHtml(submission.teacher_comment)}</div>
-                    </div>
-                ` : ""}
-
-<div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.05);">
-  <button
-    type="button"
-    class="teacher-btn teacher-btn--ghost teacher-btn--small teacher-btn--danger"
-    data-remove-student-assignment="${escapeHtml(item.id)}"
-    data-remove-student-id="${escapeHtml(student.id)}"
-    data-remove-student-title="${escapeHtml(item.title_snapshot || "")}"
-    style="display: flex; align-items: center; gap: 8px; border-radius: 8px;"
-  >
-    <i class="ri-user-unfollow-line"></i> Прибрати для учня
-  </button>
-
-  <button
-    type="button"
-    class="teacher-btn teacher-btn--primary teacher-btn--small"
-    data-open-assignment-edit="${escapeHtml(item.id)}"
-    data-open-assignment-title="${escapeHtml(item.title_snapshot || "")}"
-    data-open-assignment-classcode="${escapeHtml(item.class_code || student.class_code || activeClassCode || "")}"
-    data-open-assignment-studentid="${escapeHtml(student.id)}"
-    style="display: flex; align-items: center; gap: 8px; border-radius: 8px;"
-  >
-    <i class="ri-external-link-line"></i> ${(subStatus === 'submitted' || subStatus === 'review') ? 'Перевірити завдання' : 'Переглянути / Редагувати'}
-  </button>
-</div>
-                
-              </div>
-            </details>
-          `;
-        }).join("")}
-      </div>
-    </section>
-  `;
-}
-
-function renderClassesList() {
-  const ui = getClassesUi();
-  const classesToRender = getFilteredClasses();
-
-  return `
-    <style>
-      .premium-class-card {
-        background: linear-gradient(145deg, rgba(30,41,59,0.4), rgba(15,23,42,0.8));
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 18px;
-        padding: 20px;
-        transition: all 0.3s ease;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        cursor: pointer;
-        position: relative;
-        overflow: hidden;
-      }
-      .premium-class-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 35px -10px rgba(14, 165, 233, 0.25);
-        border-color: rgba(14, 165, 233, 0.3);
-      }
-      .premium-class-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0; height: 4px;
-        background: var(--primary);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-      .premium-class-card:hover::before {
-        opacity: 1;
-      }
-      .class-icon-bg {
-        background: rgba(255,255,255,0.05);
-        padding: 10px;
-        border-radius: 12px;
-        color: var(--primary);
-        transition: all 0.3s ease;
-      }
-      .premium-class-card:hover .class-icon-bg {
-        background: var(--primary);
-        color: #fff;
-        transform: scale(1.1);
-      }
-      .class-code-badge {
-        font-family: var(--mono);
-        font-size: 13px;
-        background: rgba(0,0,0,0.3);
-        padding: 6px 12px;
-        border-radius: 8px;
-        border: 1px solid rgba(255,255,255,0.05);
-        letter-spacing: 0.05em;
-      }
-    </style>
-
-    <div class="teacher-toolbar teacher-toolbar--classes">
-      <input
-        type="text"
-        id="teacherClassSearchInput"
-        class="teacher-input"
-        placeholder="Пошук класу, коду або школи"
-        value="${escapeHtml(ui.classSearch || "")}"
-      />
-
-      <select id="teacherClassSortSelect" class="teacher-input">
-        <option value="updated" ${ui.classSort === "updated" ? "selected" : ""}>Сортувати: за активністю</option>
-        <option value="name" ${ui.classSort === "name" ? "selected" : ""}>Сортувати: за назвою (А-Я)</option>
-      </select>
-    </div>
-
-    ${
-      !classesToRender.length
-        ? `<div class="teacher-empty">Нічого не знайдено. Спробуй змінити пошук або додати новий клас.</div>`
-        : `
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 10px;">
-            ${classesToRender.map(cls => `
-              <article
-                class="premium-class-card"
-                data-class-open="${escapeHtml(cls.code)}"
-                tabindex="0"
-                role="button"
-              >
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                  <div>
-                    <div style="font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">Клас</div>
-                    <h3 style="margin: 0; font-size: 20px; line-height: 1.2;">${escapeHtml(cls.name)}</h3>
-                  </div>
-                  <div class="class-icon-bg">
-                    <i class="ri-group-line" style="font-size: 20px;"></i>
-                  </div>
-                </div>
-
-                <div style="font-size: 13px; color: var(--text-dim); display: flex; flex-direction: column; gap: 8px;">
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <i class="ri-user-smile-line" style="font-size: 16px;"></i> 
-                    <span>Учнів: <b style="color: var(--text); font-size: 14px;">${getStudentCountForClass(cls.code)}</b></span>
-                  </div>
-                  ${cls.school_name ? `
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <i class="ri-building-4-line" style="font-size: 16px;"></i> 
-                    <span>Школа: <b style="color: var(--text);">${escapeHtml(cls.school_name)}</b></span>
-                  </div>` : ""}
-                </div>
-
-                <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
-                  
-                  <div class="class-code-badge" title="Унікальний код класу">
-                    ${escapeHtml(cls.code)}
-                  </div>
-
-                  <div style="display: flex; gap: 6px;" class="teacher-class-card__actions">
-                    <button
-                      type="button"
-                      class="teacher-btn teacher-btn--ghost teacher-btn--small"
-                      data-class-copy="${escapeHtml(cls.code)}"
-                      title="Копіювати код"
-                    >
-                      <i class="ri-file-copy-line"></i>
-                    </button>
-
-                    <button
-                      type="button"
-                      class="teacher-btn teacher-btn--ghost teacher-btn--small teacher-btn--danger"
-                      data-class-delete="${escapeHtml(cls.code)}"
-                      title="Видалити клас"
-                    >
-                      <i class="ri-delete-bin-line"></i>
-                    </button>
-                  </div>
-
-                </div>
-              </article>
-            `).join("")}
-          </div>
-        `
-    }
-  `;
-}
-
-function renderStudentsTable() {
-  const ui = getClassesUi();
-  const studentsToRender = getFilteredStudents();
-
-  if (!activeStudents.length) {
-    return `<div class="teacher-empty">У цьому класі ще немає учнів.</div>`;
-  }
-
-  return `
-    <style>
-      .compact-student-row {
-        display: grid; 
-        grid-template-columns: minmax(150px, 3fr) 70px 120px 100px 130px 40px; 
-        gap: 12px; align-items: center; padding: 10px 16px; 
-        background: rgba(30,41,59,0.3); border: 1px solid rgba(255,255,255,0.03); 
-        border-radius: 10px; transition: all 0.2s ease; cursor: pointer;
-      }
-      .compact-student-row:hover {
-        background: rgba(30,41,59,0.8); border-color: rgba(14, 165, 233, 0.4); transform: translateX(4px);
-      }
-    </style>
-
-    <div class="teacher-toolbar" style="margin-bottom: 16px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
-      <input
-        type="text"
-        id="teacherStudentSearchInput"
-        class="teacher-input teacher-input--small"
-        placeholder="Пошук учня..."
-        value="${escapeHtml(ui.studentSearch || "")}"
-        style="max-width: 220px; margin: 0;"
-      />
-      
-      <label class="teacher-check" style="margin: 0; white-space: nowrap; font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
-        <input type="checkbox" id="teacherOnlyRiskyInput" ${ui.showOnlyRisky ? "checked" : ""} style="margin: 0;">
-        <span style="color: var(--text-dim);">Тільки ті, хто відстає</span>
-      </label>
-    </div>
-
-    ${!studentsToRender.length
-        ? `<div class="teacher-empty" style="padding: 20px;">Нікого не знайдено.</div>`
-        : `
-          <div style="display: grid; grid-template-columns: minmax(150px, 3fr) 70px 120px 100px 130px 40px; gap: 12px; padding: 0 16px 8px 16px; border-bottom: 1px solid rgba(255,255,255,0.05);">
-            <div class="student-col-header">Учень</div>
-            <div class="student-col-header">Рівень</div>
-            <div class="student-col-header">Прогрес</div>
-            <div class="student-col-header">Спроби</div>
-            <div class="student-col-header">Останній візит</div>
-            <div class="student-col-header"></div>
-          </div>
-
-          <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
-            ${studentsToRender.map((student) => {
-              const xp = getStudentXP(student);
-              const attempts = getStudentAttempts(student);
-              const risky = attempts >= 5 || xp < 100;
-              const lvl = (window.App?.helpers?.levelFromXp) ? window.App.helpers.levelFromXp(xp).level : Math.floor(xp/200) + 1;
-
-              return `
-                <article class="compact-student-row" data-open-student="${escapeHtml(student.id)}" tabindex="0" role="button">
-                  <div style="display: flex; align-items: center; gap: 10px; overflow: hidden;">
-                    <div style="min-width: 32px; height: 32px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff;">
-                      ${(student.full_name || "Б")[0].toUpperCase()}
-                    </div>
-                    <div style="font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                      ${escapeHtml(student.full_name || "Без імені")}
-                    </div>
-                  </div>
-                  <div style="font-size: 13px; font-weight: 800; color: var(--accent);">LVL ${lvl}</div>
-                  <div style="font-size: 13px;"><b style="color: var(--primary);">${xp}</b> <span style="color: var(--text-dim); font-size: 11px;">XP</span></div>
-                  <div><span class="teacher-pill ${attempts >= 5 ? "teacher-pill--danger" : "teacher-pill--ghost"}" style="padding: 2px 6px; font-size: 11px;">${attempts} спроб</span></div>
-                  <div style="font-size: 12px; color: var(--text-dim);">${escapeHtml(formatDate(student.updated_at)).replace(" ", "<br>")}</div>
-                  <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px;">
-  ${risky ? `<i class="ri-alarm-warning-fill" style="color: var(--warn); font-size: 18px;"></i>` : `<i class="ri-arrow-right-s-line" style="color: var(--text-dim); font-size: 20px;"></i>`}
-
-  <button
-    type="button"
-    class="teacher-btn teacher-btn--ghost teacher-btn--small teacher-btn--danger"
-    data-student-remove="${escapeHtml(student.id)}"
-    title="Видалити учня з класу"
-    style="padding: 4px 8px;"
-  >
-    <i class="ri-user-unfollow-line"></i>
-  </button>
-</div>
-                </article>
-              `;
-            }).join("")}
-          </div>
-        `
-    }
-  `;
-}
-function openCreateClassModal() {
-  const ui = getClassesUi();
-  ui.showCreateModal = true;
-  save?.();
-}
-
-function closeCreateClassModal() {
-  const ui = getClassesUi();
-  ui.showCreateModal = false;
-  save?.();
-}
-
-function renderCreateClassModal() {
-  const ui = getClassesUi();
-
-  if (!ui.showCreateModal) return "";
-
-  return `
-    <div
-      id="teacherCreateClassOverlay"
-      class="overlay active teacher-overlay"
-      data-close-create-class-overlay="1"
-    >
-      <div
-        class="modal teacher-create-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="teacherCreateClassModalTitle"
-      >
-        <div class="teacher-create-modal__head">
-          <div>
-            <div class="teacher-create-modal__eyebrow">НОВИЙ КЛАС</div>
-            <h3 id="teacherCreateClassModalTitle" class="teacher-create-modal__title">
-              Створити клас
-            </h3>
-          </div>
-
-          <button
-            type="button"
-            id="teacherCloseCreateClassBtn"
-            class="teacher-btn teacher-btn--ghost teacher-btn--small"
-          >
-            ✕
-          </button>
-        </div>
-
-        <form id="teacherCreateClassForm" class="teacher-class-create-form">
-          <input
-            type="text"
-            id="teacherClassNameInput"
-            class="teacher-input"
-            placeholder="Назва класу, наприклад 10-А"
-          />
-
-          <input
-            type="text"
-            id="teacherSchoolNameInput"
-            class="teacher-input"
-            placeholder="Назва школи"
-            value="${escapeHtml(state.user.teacherSchoolName || "")}"
-          />
-
-          <details class="teacher-class-advanced">
-            <summary>Додаткові налаштування</summary>
-
-            <div class="teacher-class-advanced__body">
-              <label class="teacher-check">
-                <input type="checkbox" id="teacherShowClassGlobalInput" checked />
-                <span>Показувати клас у глобальному рейтингу</span>
-              </label>
-
-              <label class="teacher-check">
-                <input type="checkbox" id="teacherShowSchoolGlobalInput" checked />
-                <span>Показувати школу в глобальному рейтингу</span>
-              </label>
-
-              <label class="teacher-check">
-                <input type="checkbox" id="teacherShowSchoolClassInput" checked />
-                <span>Показувати школу в рейтингу класу</span>
-              </label>
-            </div>
-          </details>
-
-          <div class="teacher-create-modal__actions">
-            <button
-              type="button"
-              id="teacherCancelCreateClassBtn"
-              class="teacher-btn teacher-btn--ghost"
-            >
-              Скасувати
-            </button>
-
-            <button
-              id="teacherCreateClassBtn"
-              type="submit"
-              class="teacher-btn teacher-btn--primary"
-            >
-              Створити клас
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-function renderListView() {
-  const classesCount = teacherClasses.length;
-
-  return `
-    <section class="teacher-panel">
-      <section class="teacher-card teacher-classes-hero">
-        <div class="teacher-classes-hero__main">
-         <div class="teacher-classes-hero__eyebrow">КЛАСИ</div>
-<h3 class="teacher-classes-hero__title">Керування класами</h3>
-<p class="teacher-classes-hero__sub">
-  Створи новий клас або відкрий існуючий, щоб працювати з учнями.
-</p>
-        </div>
-
-        <div class="teacher-classes-hero__actions">
-          <div class="teacher-classes-hero__stat">
-            <span>Класів</span>
-            <b>${classesCount}</b>
-          </div>
-
-          <button
-            type="button"
-            id="teacherOpenCreateClassBtn"
-            class="teacher-btn teacher-btn--primary"
-          >
-            <i class="ri-add-line"></i>
-            Створити новий клас
-          </button>
-        </div>
-      </section>
-
-      <section class="teacher-card">
-        <div class="teacher-card__head">
-          <div>
-            <h4>Список класів</h4>
-            <p class="teacher-muted">Натисни на клас, щоб відкрити його сторінку</p>
-          </div>
-        </div>
-
-        ${renderClassesList()}
-      </section>
-
-    </section>
-  `;
-}
-
-function openClassSettingsModal() {
-  getClassesUi().showClassSettingsModal = true;
-  save?.();
-}
-
-function closeClassSettingsModal() {
-  getClassesUi().showClassSettingsModal = false;
-  save?.();
-}
-
-function scrollToClassAccessBlock() {
-  setTimeout(() => {
-    document.getElementById("teacherClassAccessBlock")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 30);
-}
-
-function renderClassSettingsModal(cls) {
-  const ui = getClassesUi();
-
-  if (!ui.showClassSettingsModal || !cls) return "";
-
-  return `
-    <div
-      id="teacherClassSettingsOverlay"
-      class="overlay active teacher-overlay"
-      data-close-class-settings-overlay="1"
-    >
-      <div
-        class="modal teacher-create-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="teacherClassSettingsTitle"
-      >
-        <div class="teacher-create-modal__head">
-          <div>
-            <div class="teacher-create-modal__eyebrow">НАЛАШТУВАННЯ КЛАСУ</div>
-            <h3 id="teacherClassSettingsTitle" class="teacher-create-modal__title">
-              ${escapeHtml(cls.name || cls.code)}
-            </h3>
-          </div>
-
-          <button
-            type="button"
-            id="teacherCloseClassSettingsBtn"
-            class="teacher-btn teacher-btn--ghost teacher-btn--small"
-          >
-            ✕
-          </button>
-        </div>
-
-        <form id="teacherEditClassForm" class="teacher-class-settings-form">
-          <div class="teacher-form-grid teacher-form-grid--2">
-            <input
-              type="text"
-              id="teacherEditClassNameInput"
-              class="teacher-input"
-              placeholder="Назва класу"
-              value="${escapeHtml(cls.name || "")}"
-            />
-
-            <input
-              type="text"
-              id="teacherEditSchoolNameInput"
-              class="teacher-input"
-              placeholder="Назва школи"
-              value="${escapeHtml(cls.school_name || "")}"
-            />
-          </div>
-
-          <details class="teacher-class-advanced" open>
-            <summary>Налаштування відображення в рейтингу</summary>
-
-            <div class="teacher-class-advanced__body">
-              <label class="teacher-check">
-                <input
-                  type="checkbox"
-                  id="teacherEditShowClassGlobalInput"
-                  ${cls.show_class_in_global ? "checked" : ""}
-                />
-                <span>Показувати клас у глобальному рейтингу</span>
-              </label>
-
-              <label class="teacher-check">
-                <input
-                  type="checkbox"
-                  id="teacherEditShowSchoolGlobalInput"
-                  ${cls.show_school_in_global ? "checked" : ""}
-                />
-                <span>Показувати школу в глобальному рейтингу</span>
-              </label>
-
-              <label class="teacher-check">
-                <input
-                  type="checkbox"
-                  id="teacherEditShowSchoolClassInput"
-                  ${cls.show_school_in_class ? "checked" : ""}
-                />
-                <span>Показувати школу в рейтингу класу</span>
-              </label>
-            </div>
-          </details>
-
-          <div class="teacher-create-modal__actions">
-            <button
-              type="button"
-              id="teacherCancelClassSettingsBtn"
-              class="teacher-btn teacher-btn--ghost"
-            >
-              Скасувати
-            </button>
-
-            <button
-              id="teacherSaveClassSettingsBtn"
-              type="button"
-              class="teacher-btn teacher-btn--primary"
-            >
-              Зберегти налаштування
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-function renderDetailsView() {
-  const cls = getActiveClass();
-  const stats = calcClassStats(activeStudents);
-
-  if (!cls) {
-    return `
-      <section class="teacher-panel">
-        <section class="teacher-card">
-          <div class="teacher-empty">Клас не знайдено.</div>
-        </section>
-      </section>
-    `;
-  }
-
-  // Перевіряємо, чи є учні, яким потрібна допомога
-  const hasRiskyStudents = stats.needHelp > 0;
-
-  return `
-  <div class="teacher-shell">
-    
-    <div class="teacher-dashboard-hero" style="margin-bottom: 20px;">
-      <div class="teacher-dashboard-hero__main">
-        <button class="teacher-btn teacher-btn--ghost teacher-btn--small" id="teacherBackToClassesBtn" style="margin-bottom: 16px; padding-left: 0; color: var(--text-dim);">
-          <i class="ri-arrow-left-line"></i> Назад до списку
-        </button>
-        
-        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
-          <div class="class-icon-bg" style="background: rgba(14, 165, 233, 0.15); color: var(--primary); padding: 14px; border-radius: 14px;">
-            <i class="ri-group-fill" style="font-size: 28px;"></i>
-          </div>
-          <div>
-            <div class="teacher-shell__eyebrow">КЕРУВАННЯ КЛАСОМ</div>
-            <h2 class="teacher-dashboard-hero__title" style="margin: 0;">${escapeHtml(cls.name)}</h2>
-          </div>
-        </div>
-        
-        <div class="teacher-dashboard-hero__actions">
-          <button class="teacher-btn teacher-btn--primary" data-open-assignments-class="${escapeHtml(cls.code)}">
-            <i class="ri-add-line"></i> Видати завдання
-          </button>
-          <button type="button" id="teacherOpenClassSettingsBtn" class="teacher-btn teacher-btn--ghost">
-            <i class="ri-settings-3-line"></i> Налаштування
-          </button>
-        </div>
-      </div>
-
-      <div class="teacher-dashboard-hero__side" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: center;">
-        <div class="teacher-dashboard-mini-stat">
-          <div class="teacher-dashboard-mini-stat__label" style="font-size: 11px;">Учнів</div>
-          <div class="teacher-dashboard-mini-stat__value" style="font-size: 20px;">${stats.count}</div>
-        </div>
-        <div class="teacher-dashboard-mini-stat">
-          <div class="teacher-dashboard-mini-stat__label" style="font-size: 11px;">Середній XP</div>
-          <div class="teacher-dashboard-mini-stat__value" style="font-size: 20px;">${stats.avgXp}</div>
-        </div>
-        <div class="teacher-dashboard-mini-stat" style="border-left-color: var(--accent);">
-          <div class="teacher-dashboard-mini-stat__label" style="font-size: 11px;">Лідер класу</div>
-          <div class="teacher-dashboard-mini-stat__value" style="font-size: 14px; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(stats.topName)}">
-            ${escapeHtml(stats.topName) || "—"}
-          </div>
-        </div>
-        <div class="teacher-dashboard-mini-stat ${stats.needHelp > 0 ? 'teacher-dashboard-mini-stat--warn' : ''}">
-          <div class="teacher-dashboard-mini-stat__label" style="font-size: 11px;">Відстають</div>
-          <div class="teacher-dashboard-mini-stat__value" style="font-size: 20px;">${stats.needHelp}</div>
-        </div>
-      </div>
-    </div>
-
-    <details class="premium-access-details" style="margin-bottom: 20px; border: 1px solid rgba(139, 92, 246, 0.2); background: rgba(139, 92, 246, 0.05); border-radius: 14px;">
-      <summary style="padding: 12px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; font-weight: 600; color: var(--accent);">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <i class="ri-lock-unlock-line"></i>
-          <span>Швидке керування доступами (для всього класу)</span>
-        </div>
-        <i class="ri-arrow-down-s-line chevron"></i>
-      </summary>
-      <div id="teacherClassAccessBlock" style="padding: 0 20px 20px;">
-        ${renderClassAccessBlock(cls)}
-      </div>
-    </details>
-
-    ${hasRiskyStudents ? `
-      <section class="teacher-card" style="margin-bottom: 20px; border-color: rgba(245, 158, 11, 0.3);">
-        <div class="teacher-card__head" style="margin-bottom: 12px;">
-          <h4 style="margin: 0; color: var(--warn); display: flex; align-items: center; gap: 8px;">
-            <i class="ri-alarm-warning-line"></i> Потребують уваги
-          </h4>
-          <p class="teacher-muted" style="margin-top: 4px;">Учні, що відстають або мають багато невдалих спроб</p>
-        </div>
-        
-        <style>
-          #horizontalHelpList .teacher-help-compact-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 12px;
-          }
-        </style>
-        
-        <div id="horizontalHelpList">
-          ${renderNeedHelpBlock({ compact: true, limit: 6 })}
-        </div>
-      </section>
-    ` : ""}
-
-    <section class="teacher-card" style="width: 100%;">
-      <div class="teacher-card__head" style="margin-bottom: 10px;">
-        <h4 style="margin: 0; display: flex; align-items: center; gap: 8px;">
-          <i class="ri-group-line" style="color: var(--primary);"></i> Всі учні класу
-        </h4>
-      </div>
-      ${renderStudentsTable()}
-    </section>
-
-  </div>
-  `;
-}
-
-function renderStudentView() {
-  const student = getActiveStudent();
-  const cls = getActiveClass();
-
-  if (!student) {
-    return `<section class="teacher-panel"><div class="teacher-empty">Учня не знайдено.</div></section>`;
-  }
-
-  const xp = getStudentXP(student);
-  const attempts = getStudentAttempts(student);
-  const completed = getStudentCompletedCount(student);
-  const lvl = (window.App?.helpers?.levelFromXp) ? window.App.helpers.levelFromXp(xp).level : Math.floor(xp/200) + 1;
-  const lastActive = student.updated_at ? escapeHtml(formatDate(student.updated_at)) : "Немає даних";
-  
-  const ribbon = getStudentRibbonState(student);
-  let ribbonColor = "var(--primary)";
-  let ribbonBg = "rgba(14, 165, 233, 0.1)";
-  if (ribbon.tone === "danger") { ribbonColor = "var(--danger)"; ribbonBg = "rgba(244, 63, 94, 0.1)"; }
-  if (ribbon.tone === "success") { ribbonColor = "var(--success)"; ribbonBg = "rgba(34, 197, 94, 0.1)"; }
-  if (ribbon.tone === "warn") { ribbonColor = "var(--warn)"; ribbonBg = "rgba(251, 191, 36, 0.1)"; }
-
-  return `
-  <div class="teacher-shell">
-    
-    <div class="teacher-dashboard-hero" style="margin-bottom: 20px;">
-      <div class="teacher-dashboard-hero__main">
-        <button class="teacher-btn teacher-btn--ghost teacher-btn--small" data-back-to-class="${escapeHtml(student.class_code || activeClassCode || "")}" style="margin-bottom: 16px; padding-left: 0; color: var(--text-dim);">
-          <i class="ri-arrow-left-line"></i> Назад до класу
-        </button>
-        
-        <div style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 12px;">
-          <div class="class-icon-bg" style="background: var(--primary); color: #fff; padding: 14px; border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; box-shadow: 0 4px 15px rgba(14,165,233,0.3);">
-            ${(student.full_name || "Б")[0].toUpperCase()}
-          </div>
-          <div>
-            <div class="teacher-shell__eyebrow">ПРОФІЛЬ УЧНЯ</div>
-            <h2 class="teacher-dashboard-hero__title" style="margin: 0;">
-              ${escapeHtml(student.full_name || "Без імені")}
-            </h2>
-            
-            <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
-              <span class="class-code-badge" style="border-color: transparent; background: rgba(255,255,255,0.05); font-family: var(--font);">
-                <i class="ri-group-line"></i> Клас: <b style="color: var(--primary);">${escapeHtml(cls?.name || student.class_code || activeClassCode || "—")}</b>
-              </span>
-              <span class="class-code-badge" style="border-color: transparent; background: rgba(255,255,255,0.05); font-family: var(--font);">
-                <i class="ri-time-line"></i> Був(ла): <b style="color: var(--text);">${lastActive}</b>
-              </span>
-              <span class="class-code-badge" style="border-color: ${ribbonColor}; background: ${ribbonBg}; color: ${ribbonColor}; font-family: var(--font);">
-                ${escapeHtml(ribbon.label)}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="teacher-dashboard-hero__actions" style="margin-top: 20px;">
-          <button class="teacher-btn teacher-btn--primary" data-open-assignments-student="${escapeHtml(student.id)}" data-open-assignments-classcode="${escapeHtml(student.class_code || activeClassCode || "")}">
-            <i class="ri-add-line"></i> Видати завдання
-          </button>
-          <button type="button" id="teacherRefreshStudentAssignmentsBtn" class="teacher-btn teacher-btn--ghost">
-            <i class="ri-refresh-line"></i> Оновити дані
-          </button>
-        </div>
-      </div>
-
-      <div class="teacher-dashboard-hero__side" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: center;">
-        <div class="teacher-dashboard-mini-stat">
-          <div class="teacher-dashboard-mini-stat__label" style="font-size: 11px;">Рівень учня</div>
-          <div class="teacher-dashboard-mini-stat__value" style="font-size: 20px; color: var(--accent);">LVL ${lvl}</div>
-        </div>
-        <div class="teacher-dashboard-mini-stat">
-          <div class="teacher-dashboard-mini-stat__label" style="font-size: 11px;">Поточний XP</div>
-          <div class="teacher-dashboard-mini-stat__value" style="font-size: 20px;">${xp}</div>
-        </div>
-        <div class="teacher-dashboard-mini-stat">
-          <div class="teacher-dashboard-mini-stat__label" style="font-size: 11px;">Виконано завдань</div>
-          <div class="teacher-dashboard-mini-stat__value" style="font-size: 20px;">${completed}</div>
-        </div>
-        <div class="teacher-dashboard-mini-stat ${attempts >= 5 ? 'teacher-dashboard-mini-stat--warn' : ''}">
-          <div class="teacher-dashboard-mini-stat__label" style="font-size: 11px;">Невдалі спроби</div>
-          <div class="teacher-dashboard-mini-stat__value" style="font-size: 20px;">${attempts}</div>
-        </div>
-      </div>
-
-      ${renderStudentLearningStateBlock(student)}
-
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 20px; width: 100%;">
-      ${renderStudentAccessBlock(student)}
-      ${renderStudentAssignmentsBlock()}
-    </div>
-
-  </div>
-  `;
-}
-
-    function render() {
-      if (viewMode === "student") return renderStudentView();
-      if (viewMode === "details") return renderDetailsView();
-      return renderListView();
+    function findModule(moduleId) {
+      return allModules().find((m) => String(m.id) === String(moduleId)) || null;
     }
 
-    async function loadStudents(classCode) {
-      activeClassCode = classCode;
-      try {
-  activeStudents = await store.fetchStudents(classCode);
-} catch (err) {
-  console.error("Помилка завантаження учнів:", err);
-  activeStudents = [];
-  toast("❌ Не вдалося завантажити учнів");
-}
-      activeStudents.sort((a, b) => getStudentXP(b) - getStudentXP(a));
+    function findTask(moduleId, taskId) {
+      const mod = findModule(moduleId);
+      return (mod?.tasks || []).find((t) => String(t.id) === String(taskId)) || null;
     }
 
-    async function openClassByCode(classCode) {
-      activeClassCode = classCode;
-      activeStudentId = null;
-      viewMode = "details";
-      await loadStudents(classCode);
-      await refreshAndRender();
+    function coreIdsFor(moduleId, classRow) {
+      const mod = findModule(moduleId);
+      if (!mod) return [];
+
+      const override = classRow?.core_override?.[moduleId];
+      if (Array.isArray(override) && override.length) return override;
+
+      const authored = (mod.tasks || []).filter((t) => t.core).map((t) => t.id);
+      if (authored.length) return authored;
+
+      return (mod.tasks || []).slice(0, CORE_FALLBACK).map((t) => t.id);
     }
 
-    async function openStudentById(studentId, classCode) {
-  if (classCode) {
-    activeClassCode = classCode;
-  }
+    // =====================================================
+    // ДОПОМІЖНІ: ПРОГРЕС УЧНЯ
+    // =====================================================
 
-  if (!activeClassCode) return;
-
-  await loadStudents(activeClassCode);
-
-  activeStudentId = studentId;
-  viewMode = "student";
-
-  await refreshAndRender();
-}
-
-    async function refreshAndRender() {
-      const root = $("teacherInnerView");
-      if (!root) return;
-
-      try {
-  teacherClasses = await store.fetchTeacherClasses(teacherClasses);
-  state.user.teacherClasses = teacherClasses;
-  save?.();
-
-  if (!activeClassCode && teacherClasses.length) {
-    activeClassCode = teacherClasses[0].code;
-  }
-} catch (err) {
-  console.error("CREATE CLASS ERROR:", err);
-  toast(`❌ ${err?.message || "Не вдалося створити клас"}`);
-}
-
-      if ((viewMode === "details" || viewMode === "student") && activeClassCode) {
-        await loadStudents(activeClassCode);
-      }
-if (viewMode === "student" && activeStudentId) {
-  await loadActiveStudentAssignments();
-} else {
-  activeStudentAssignments = [];
-}
-      root.innerHTML = render();
-
-const modalHost = document.getElementById("teacherModalHost");
-if (modalHost) {
-  modalHost.innerHTML = "";
-
-  const cls = getActiveClass();
-  const ui = getClassesUi();
-
-  if (viewMode === "details" && cls && ui.showClassSettingsModal) {
-    modalHost.innerHTML = renderClassSettingsModal(cls);
-  }
-
-  if (viewMode === "list" && ui.showCreateModal) {
-    modalHost.innerHTML = renderCreateClassModal();
-  }
-}
-
-bindEvents();
+    function progressOf(student) {
+      return student?.progress?.user || {};
     }
 
-function bindEvents() {
-  const root = $("teacherInnerView");
-  if (!root) return;
-
-const createForm = document.getElementById("teacherCreateClassForm");
-
-if (createForm) {
-  createForm.onsubmit = async (e) => {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    if (!(form instanceof HTMLFormElement)) return;
-
-    const nameInput = form.querySelector("#teacherClassNameInput");
-    const schoolInput = form.querySelector("#teacherSchoolNameInput");
-    const showClassGlobalInput = form.querySelector("#teacherShowClassGlobalInput");
-    const showSchoolGlobalInput = form.querySelector("#teacherShowSchoolGlobalInput");
-    const showSchoolClassInput = form.querySelector("#teacherShowSchoolClassInput");
-    const createBtn = form.querySelector("#teacherCreateClassBtn");
-
-    const name = nameInput?.value?.trim();
-    const schoolName = schoolInput?.value?.trim() || "";
-    const showClassGlobal = !!showClassGlobalInput?.checked;
-    const showSchoolGlobal = !!showSchoolGlobalInput?.checked;
-    const showSchoolClass = !!showSchoolClassInput?.checked;
-
-    if (!name) {
-      toast("⚠️ Введи назву класу");
-      return;
+    function xpOf(student) {
+      const xp = progressOf(student).xp;
+      if (typeof xp === "number") return xp;
+      return Number(xp?.total || 0);
     }
 
-    if (form.dataset.busy === "1") return;
-    form.dataset.busy = "1";
-
-    if (createBtn) {
-      createBtn.disabled = true;
-      createBtn.textContent = "Створення...";
+    function completedCount(student) {
+      return Object.keys(progressOf(student).completed || {}).length;
     }
 
-    try {
-      const created = await store.createClassRecord({
-        name,
-        schoolName,
-        showClassInGlobal: showClassGlobal,
-        showSchoolInGlobal: showSchoolGlobal,
-        showSchoolInClass: showSchoolClass
-      }, teacherClasses);
-
-      teacherClasses = [
-        { ...created, student_count: 0 },
-        ...teacherClasses.filter((cls) => cls.code !== created.code)
-      ];
-
-      state.user = state.user || {};
-      state.user.teacherClasses = teacherClasses;
-      state.user.teacherSchoolName = schoolName;
-
-      getClassesUi().showCreateModal = false;
-      activeClassCode = created.code;
-      save?.();
-
-      toast(`✅ Клас ${created.name || name} створено`);
-      await refreshAndRender();
-    } catch (err) {
-      console.error(err);
-      toast(`❌ ${err?.message || "Не вдалося створити клас"}`);
-    } finally {
-      form.dataset.busy = "0";
-
-      if (createBtn) {
-        createBtn.disabled = false;
-        createBtn.textContent = "Створити клас";
-      }
+    function activeDebtsOf(student) {
+      const debts = progressOf(student).debts || {};
+      return Object.keys(debts)
+        .filter((key) => !debts[key].resolvedAt)
+        .map((key) => ({ key, ...debts[key] }));
     }
-  };
-}
 
-document.querySelectorAll("[data-class-open]").forEach((item) => {
-  item.addEventListener("click", async () => {
-    const classCode = item.getAttribute("data-class-open");
-    if (!classCode) return;
-
-    viewMode = "details";
-    activeClassCode = classCode;
-    activeStudentId = null;
-    await loadStudents(classCode);
-    await refreshAndRender();
-  });
-
-  item.addEventListener("keydown", async (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    e.preventDefault();
-
-    const classCode = item.getAttribute("data-class-open");
-    if (!classCode) return;
-
-    viewMode = "details";
-    activeClassCode = classCode;
-    activeStudentId = null;
-    await loadStudents(classCode);
-    await refreshAndRender();
-  });
-});
-
-      document.querySelectorAll("[data-student-open]").forEach(btn => {
-        document.querySelectorAll("[data-student-remove]").forEach((btn) => {
-  btn.addEventListener("click", async (e) => {
-    e.stopPropagation();
-
-    const studentId = btn.getAttribute("data-student-remove");
-    const student = activeStudents.find((item) => item.id === studentId);
-    if (!student) return;
-
-    if (!confirm(`Видалити учня "${student.full_name || "Без імені"}" з класу?`)) return;
-
-    btn.disabled = true;
-
-    try {
-      await removeStudentFromClass(studentId);
-
-      activeStudents = activeStudents.filter((item) => item.id !== studentId);
-
-      if (activeStudentId === studentId) {
-        activeStudentId = null;
-        viewMode = "details";
-      }
-
-      const cls = teacherClasses.find((item) => item.code === activeClassCode);
-      if (cls) {
-        cls.student_count = Math.max(0, Number(cls.student_count || 0) - 1);
-      }
-
-      state.user = state.user || {};
-      state.user.teacherClasses = teacherClasses;
-      save?.();
-
-      toast("🗑️ Учня прибрано з класу");
-      await refreshAndRender();
-    } catch (err) {
-      console.error(err);
-      toast("❌ Не вдалося прибрати учня з класу");
-    } finally {
-      btn.disabled = false;
+    function lastSeenDays(student) {
+      if (!student.updated_at) return null;
+      const diff = Date.now() - new Date(student.updated_at).getTime();
+      return Math.floor(diff / 86400000);
     }
-  });
-});
-        btn.addEventListener("click", async () => {
-          activeStudentId = btn.getAttribute("data-student-open");
-          viewMode = "student";
-          await refreshAndRender();
+
+    /** Скільки обовʼязкових задач курсу закрито */
+    function coreProgressOf(student, classRow) {
+      const completed = progressOf(student).completed || {};
+      let done = 0;
+      let total = 0;
+
+      allModules().forEach((mod) => {
+        const ids = coreIdsFor(mod.id, classRow);
+        total += ids.length;
+        ids.forEach((taskId) => {
+          const key = `${mod.courseId}__${mod.id}__${taskId}`;
+          if (completed[key]) done++;
         });
       });
 
-      document.querySelectorAll("[data-class-copy]").forEach(btn => {
-        btn.addEventListener("click", async (e) => {
-          e.stopPropagation();
-          const code = btn.getAttribute("data-class-copy");
-          try {
-            await navigator.clipboard.writeText(code);
-            toast("📋 Код класу скопійовано");
-          } catch {
-            toast("❌ Не вдалося скопіювати код");
-          }
-        });
-      });
-
-      document.querySelectorAll("[data-class-delete]").forEach(btn => {
-        btn.addEventListener("click", async (e) => {
-          e.stopPropagation();
-          const code = btn.getAttribute("data-class-delete");
-          const cls = teacherClasses.find(c => c.code === code);
-
-          if (!confirm(`Видалити клас ${cls?.name || code}?`)) return;
-
-          try {
-            await store.deleteClassRecord(code);
-            teacherClasses = teacherClasses.filter(c => c.code !== code);
-            state.user.teacherClasses = teacherClasses;
-            save();
-
-            if (activeClassCode === code) {
-              activeClassCode = teacherClasses[0]?.code || null;
-              activeStudents = [];
-              activeStudentId = null;
-              viewMode = "list";
-            }
-
-            toast("🗑️ Клас видалено");
-            await refreshAndRender();
-          } catch (err) {
-            console.error(err);
-            toast("❌ Не вдалося видалити клас");
-          }
-        });
-      });
-      root.querySelectorAll("[data-open-assignment-edit]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const studentId = btn.getAttribute("data-open-assignment-studentid") || "";
-    const classCode = btn.getAttribute("data-open-assignment-classcode") || "";
-    const assignmentTitle = btn.getAttribute("data-open-assignment-title") || "";
-
-    if (!studentId || !classCode) return;
-
-    await onOpenAssignmentsForStudent?.({
-      classCode,
-      studentId,
-      assignmentTitle
-    });
-  });
-});
-
-      const classSearchInput = $("teacherClassSearchInput");
-if (classSearchInput) {
-  classSearchInput.oninput = async () => {
-    getClassesUi().classSearch = classSearchInput.value;
-    save?.();
-    await refreshAndRender();
-  };
-}
-
-const classSortSelect = $("teacherClassSortSelect");
-if (classSortSelect) {
-  classSortSelect.onchange = async () => {
-    getClassesUi().classSort = classSortSelect.value;
-    save?.();
-    await refreshAndRender();
-  };
-}
-
-const studentSearchInput = $("teacherStudentSearchInput");
-if (studentSearchInput) {
-  studentSearchInput.oninput = async () => {
-    getClassesUi().studentSearch = studentSearchInput.value;
-    save?.();
-    await refreshAndRender();
-  };
-}
-
-const onlyRiskyInput = $("teacherOnlyRiskyInput");
-if (onlyRiskyInput) {
-  onlyRiskyInput.onchange = async () => {
-    getClassesUi().showOnlyRisky = !!onlyRiskyInput.checked;
-    save?.();
-    await refreshAndRender();
-  };
-}
-
-const classOpenAllInput = document.querySelector("[data-class-open-all]");
-if (classOpenAllInput) {
-  classOpenAllInput.onchange = async () => {
-    const cls = getActiveClass();
-    if (!cls) return;
-
-    classOpenAllInput.disabled = true;
-
-    try {
-      await setClassOpenAllAccess(cls.code, !!classOpenAllInput.checked);
-      toast(classOpenAllInput.checked ? "✅ Для класу відкрито все" : "✅ Повернуто звичайний режим доступу");
-      await refreshAndRender();
-    } catch (err) {
-      console.error(err);
-      toast("❌ Не вдалося оновити загальний доступ класу");
-    } finally {
-      classOpenAllInput.disabled = false;
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
     }
-  };
-}
 
-root.querySelectorAll("[data-remove-student-assignment]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const assignmentId = btn.getAttribute("data-remove-student-assignment") || "";
-    const studentId = btn.getAttribute("data-remove-student-id") || "";
-    const assignmentTitle = btn.getAttribute("data-remove-student-title") || "завдання";
-
-    if (!assignmentId || !studentId) return;
-    if (!confirm(`Прибрати завдання "${assignmentTitle}" лише для цього учня?`)) return;
-
-    btn.disabled = true;
-    try {
-      await assignmentStore.removeAssignmentForStudent(assignmentId, studentId);
-      await loadActiveStudentAssignments();
-      await refreshAndRender();
-      toast("✅ Завдання прибрано лише для цього учня");
-    } catch (err) {
-      console.error(err);
-      toast(`❌ ${err.message || "Не вдалося прибрати завдання"}`);
-    } finally {
-      btn.disabled = false;
+    /** Розбір ключа "courseId__moduleId__taskId" */
+    function parseKey(key) {
+      const parts = String(key).split("__");
+      if (parts.length < 3) return null;
+      return {
+        courseId: parts[0],
+        moduleId: parts[1],
+        taskId: parts.slice(2).join("__")
+      };
     }
-  });
-});
 
-const refreshStudentAssignmentsBtn = $("teacherRefreshStudentAssignmentsBtn");
-if (refreshStudentAssignmentsBtn) {
-  refreshStudentAssignmentsBtn.onclick = async () => {
-    refreshStudentAssignmentsBtn.disabled = true;
+    /**
+     * Агрегація боргів: не «Оля відстає», а
+     * «на цій задачі застрягло 7 із 22».
+     */
+    function aggregateDebts(students) {
+      const map = new Map();
 
-    try {
-      await loadActiveStudentAssignments();
-      await refreshAndRender();
-      toast("✅ Список завдань учня оновлено");
-    } catch (err) {
-      console.error(err);
-      toast("❌ Не вдалося оновити список завдань учня");
-    } finally {
-      refreshStudentAssignmentsBtn.disabled = false;
-    }
-  };
-}
+      students.forEach((student) => {
+        activeDebtsOf(student).forEach((debt) => {
+          const parsed = parseKey(debt.key);
+          if (!parsed) return;
 
-      const backToClassesBtn = $("teacherBackToClassesBtn");
-      if (backToClassesBtn) {
-        backToClassesBtn.onclick = async () => {
-          viewMode = "list";
-          activeStudentId = null;
-          await refreshAndRender();
-        };
-      }
-
-      const backToClassBtn = $("teacherBackToClassBtn");
-      if (backToClassBtn) {
-        backToClassBtn.onclick = async () => {
-          viewMode = "details";
-          await refreshAndRender();
-        };
-      }
-
-const openClassSettingsBtn = $("teacherOpenClassSettingsBtn");
-if (openClassSettingsBtn) {
-  openClassSettingsBtn.onclick = async () => {
-    openClassSettingsModal();
-    await refreshAndRender();
-  };
-}
-
-const closeClassSettingsBtn = $("teacherCloseClassSettingsBtn");
-if (closeClassSettingsBtn) {
-  closeClassSettingsBtn.onclick = async () => {
-    closeClassSettingsModal();
-    await refreshAndRender();
-  };
-}
-
-const cancelClassSettingsBtn = $("teacherCancelClassSettingsBtn");
-if (cancelClassSettingsBtn) {
-  cancelClassSettingsBtn.onclick = async () => {
-    closeClassSettingsModal();
-    await refreshAndRender();
-  };
-}
-
-const classSettingsOverlay = $("teacherClassSettingsOverlay");
-if (classSettingsOverlay) {
-  classSettingsOverlay.addEventListener("click", async (e) => {
-    if (e.target !== classSettingsOverlay) return;
-    closeClassSettingsModal();
-    await refreshAndRender();
-  });
-}
-
-const scrollToClassAccessBtn = $("teacherScrollToClassAccessBtn");
-if (scrollToClassAccessBtn) {
-  scrollToClassAccessBtn.onclick = () => {
-    scrollToClassAccessBlock();
-  };
-}
-
-root.querySelectorAll("[data-open-student]").forEach((item) => {
-  item.addEventListener("click", async () => {
-    const studentId = item.getAttribute("data-open-student") || "";
-    if (!studentId) return;
-
-    activeStudentId = studentId;
-    viewMode = "student";
-    await refreshAndRender();
-  });
-
-  item.addEventListener("keydown", async (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    e.preventDefault();
-
-    const studentId = item.getAttribute("data-open-student") || "";
-    if (!studentId) return;
-
-    activeStudentId = studentId;
-    viewMode = "student";
-    await refreshAndRender();
-  });
-});
-
-      root.querySelectorAll("[data-open-assignments-student]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const studentId = btn.getAttribute("data-open-assignments-student") || "";
-    const classCode = btn.getAttribute("data-open-assignments-classcode") || "";
-    if (!studentId || !classCode) return;
-
-    await onOpenAssignmentsForStudent?.({
-      classCode,
-      studentId
-    });
-  });
-});
-
-root.querySelectorAll("[data-open-student]").forEach((item) => {
-  item.addEventListener("click", async () => {
-    const studentId = item.getAttribute("data-open-student") || "";
-    if (!studentId) return;
-
-    activeStudentId = studentId;
-    viewMode = "student";
-    await refreshAndRender();
-  });
-
-  item.addEventListener("keydown", async (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    e.preventDefault();
-
-    const studentId = item.getAttribute("data-open-student") || "";
-    if (!studentId) return;
-
-    activeStudentId = studentId;
-    viewMode = "student";
-    await refreshAndRender();
-  });
-});
-
-root.querySelectorAll("[data-back-to-class]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const classCode = btn.getAttribute("data-back-to-class") || "";
-    if (!classCode) return;
-
-    activeStudentId = null;
-    viewMode = "details";
-    activeClassCode = classCode;
-    await refreshAndRender();
-  });
-});
-
-const openCreateBtn = $("teacherOpenCreateClassBtn");
-if (openCreateBtn) {
-  openCreateBtn.onclick = () => {
-    openCreateClassModal();
-    refreshAndRender();
-  };
-}
-
-const closeCreateBtn = $("teacherCloseCreateClassBtn");
-if (closeCreateBtn) {
-  closeCreateBtn.onclick = () => {
-    closeCreateClassModal();
-    refreshAndRender();
-  };
-}
-
-const cancelCreateBtn = $("teacherCancelCreateClassBtn");
-if (cancelCreateBtn) {
-  cancelCreateBtn.onclick = () => {
-    closeCreateClassModal();
-    refreshAndRender();
-  };
-}
-
-const createOverlay = $("teacherCreateClassOverlay");
-if (createOverlay) {
-  createOverlay.addEventListener("click", (e) => {
-    if (e.target !== createOverlay) return;
-    closeCreateClassModal();
-    refreshAndRender();
-  });
-}
-      const saveClassSettingsBtn = $("teacherSaveClassSettingsBtn");
-      const editClassNameInput = $("teacherEditClassNameInput");
-      const editSchoolNameInput = $("teacherEditSchoolNameInput");
-      const editShowClassGlobalInput = $("teacherEditShowClassGlobalInput");
-      const editShowSchoolGlobalInput = $("teacherEditShowSchoolGlobalInput");
-      const editShowSchoolClassInput = $("teacherEditShowSchoolClassInput");
-
-      if (
-        saveClassSettingsBtn &&
-        editClassNameInput &&
-        editSchoolNameInput &&
-        editShowClassGlobalInput &&
-        editShowSchoolGlobalInput &&
-        editShowSchoolClassInput
-      ) {
-        saveClassSettingsBtn.onclick = async () => {
-          const cls = getActiveClass();
-          if (!cls) return;
-
-          const nextName = editClassNameInput.value.trim();
-          const nextSchoolName = editSchoolNameInput.value.trim();
-
-          if (!nextName) {
-            toast("⚠️ Введи назву класу");
-            return;
-          }
-
-          const patch = {
-            name: nextName,
-            school_name: nextSchoolName || null,
-            show_class_in_global: editShowClassGlobalInput.checked,
-            show_school_in_global: editShowSchoolGlobalInput.checked,
-            show_school_in_class: editShowSchoolClassInput.checked
+          const entry = map.get(debt.key) || {
+            key: debt.key,
+            ...parsed,
+            students: [],
+            manual: 0,
+            attempts: 0
           };
 
-          saveClassSettingsBtn.disabled = true;
-          saveClassSettingsBtn.textContent = "Збереження...";
+          entry.students.push(student);
+          if (debt.reason === "manual") entry.manual++;
+          entry.attempts += Number(debt.attempts || 0);
+
+          map.set(debt.key, entry);
+        });
+      });
+
+      return [...map.values()]
+        .map((e) => {
+          const task = findTask(e.moduleId, e.taskId);
+          const mod = findModule(e.moduleId);
+          return {
+            ...e,
+            taskTitle: task?.title || e.taskId,
+            moduleTitle: mod?.title || e.moduleId,
+            count: e.students.length
+          };
+        })
+        .sort((a, b) => b.count - a.count);
+    }
+
+    // =====================================================
+    // СТИЛІ
+    // =====================================================
+
+    function ensureStyles() {
+      if (document.getElementById("teacherV4Styles")) return;
+
+      const el = document.createElement("style");
+      el.id = "teacherV4Styles";
+      el.textContent = `
+        .tc-banner {
+          display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+          margin:0 0 16px; padding:12px 16px; border-radius:14px;
+          border:1px solid rgba(251,191,36,.35); background:rgba(251,191,36,.08);
+          color:#fcd34d; font-weight:700; font-size:14px;
+        }
+        .tc-banner__item {
+          display:inline-flex; align-items:center; gap:8px;
+          padding:4px 10px; border-radius:999px; background:rgba(0,0,0,.2);
+        }
+        .tc-banner__drop {
+          background:none; border:none; color:#fca5a5; cursor:pointer;
+          font-weight:800; font-size:12px; padding:0 2px;
+        }
+
+        .tc-toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+        .tc-search {
+          flex:1; min-width:200px; display:flex; align-items:center; gap:8px;
+          padding:10px 14px; border-radius:12px;
+          border:1px solid var(--border); background:rgba(255,255,255,.03); color:var(--text);
+        }
+        .tc-search input {
+          flex:1; background:none; border:none; outline:none;
+          color:var(--text); font-family:inherit; font-size:14px;
+        }
+
+        .tc-list { display:flex; flex-direction:column; gap:10px; }
+        .tc-row {
+          display:grid; grid-template-columns:1fr 120px 90px 90px 120px;
+          gap:14px; align-items:center; padding:14px 16px;
+          border-radius:14px; border:1px solid var(--border);
+          background:rgba(255,255,255,.02); cursor:pointer;
+          transition:border-color .15s ease, background .15s ease;
+        }
+        .tc-row:hover { border-color:var(--primary); background:rgba(14,165,233,.06); }
+        .tc-row__name { font-weight:800; font-size:15px; color:var(--text); }
+        .tc-row__code { font-size:11px; color:var(--text-dim); font-weight:600; margin-top:2px; }
+        .tc-row__num { font-weight:800; font-size:15px; text-align:center; }
+        .tc-bar { height:6px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+        .tc-bar > div { height:100%; background:var(--primary); }
+
+        .tc-chip {
+          display:inline-flex; align-items:center; gap:5px; padding:3px 9px;
+          border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap;
+        }
+        .tc-chip--focus { background:rgba(251,191,36,.15); color:#fcd34d; }
+        .tc-chip--debt  { background:rgba(248,113,113,.15); color:#fca5a5; }
+        .tc-chip--ok    { background:rgba(34,197,94,.15); color:#86efac; }
+
+        .tc-block {
+          border:1px solid var(--border); border-radius:16px;
+          background:rgba(255,255,255,.02); padding:18px; margin-bottom:16px;
+        }
+        .tc-block__head {
+          display:flex; justify-content:space-between; align-items:center;
+          gap:10px; flex-wrap:wrap; margin-bottom:12px;
+        }
+        .tc-block__title { margin:0; font-size:16px; font-weight:900; color:var(--text); }
+        .tc-block__sub { margin:2px 0 0; font-size:12px; color:var(--text-dim); font-weight:600; }
+
+        .tc-debt {
+          display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center;
+          padding:11px 14px; border-radius:12px; margin-bottom:8px;
+          background:rgba(248,113,113,.06); border:1px solid rgba(248,113,113,.18);
+        }
+        .tc-debt__title { font-weight:800; font-size:14px; color:var(--text); }
+        .tc-debt__mod { font-size:11px; color:var(--text-dim); font-weight:600; margin-top:2px; }
+        .tc-debt__who { font-size:11px; color:var(--text-dim); max-width:280px; }
+
+        .tc-students { width:100%; border-collapse:collapse; }
+        .tc-students th {
+          text-align:left; font-size:11px; font-weight:800; color:var(--text-dim);
+          padding:8px 10px; border-bottom:1px solid var(--border); text-transform:uppercase;
+        }
+        .tc-students td { padding:11px 10px; border-bottom:1px solid rgba(255,255,255,.05); font-size:14px; }
+        .tc-students tr { cursor:pointer; }
+        .tc-students tr:hover td { background:rgba(14,165,233,.05); }
+
+        /* --- шапка класу --- */
+        .tc-class-head {
+          display:flex; justify-content:space-between; align-items:flex-start;
+          gap:14px; flex-wrap:wrap; margin-bottom:18px;
+        }
+        .tc-class-title { margin:0; font-size:26px; font-weight:900; color:var(--text); line-height:1.15; }
+        .tc-class-code {
+          display:inline-block; margin-top:6px; padding:3px 10px; border-radius:8px;
+          background:rgba(255,255,255,.05); border:1px solid var(--border);
+          font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--text-dim);
+        }
+
+        /* --- зведення --- */
+        .tc-summary {
+          display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:14px;
+        }
+        .tc-sum {
+          padding:14px 16px; border-radius:14px; text-align:center;
+          border:1px solid var(--border); background:rgba(255,255,255,.02);
+        }
+        .tc-sum__v { font-size:26px; font-weight:900; color:var(--text); line-height:1.1; }
+        .tc-sum__l {
+          font-size:11px; font-weight:700; color:var(--text-dim);
+          margin-top:5px; text-transform:uppercase; letter-spacing:.04em;
+        }
+        .tc-sum--warn { border-color:rgba(248,113,113,.35); background:rgba(248,113,113,.07); }
+        .tc-sum--warn .tc-sum__v { color:#fca5a5; }
+        .tc-sum--focus { border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.07); }
+        .tc-sum--focus .tc-sum__v { color:#fcd34d; }
+
+        /* --- смуга інструментів --- */
+        .tc-strip {
+          display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+          padding:10px 14px; border-radius:14px; margin-bottom:20px;
+          border:1px solid var(--border); background:rgba(255,255,255,.02);
+        }
+        .tc-strip__select {
+          flex:1; min-width:200px; padding:8px 11px; border-radius:10px;
+          border:1px solid var(--border); background:rgba(255,255,255,.03);
+          color:var(--text); font-family:inherit; font-size:13px; outline:none;
+        }
+        .tc-strip__sep {
+          width:1px; height:22px; background:rgba(255,255,255,.1); margin:0 2px;
+        }
+        .tc-dot-warn {
+          display:inline-block; width:7px; height:7px; border-radius:50%;
+          background:#fcd34d; margin-left:5px; vertical-align:middle;
+        }
+
+        /* --- акцентний блок --- */
+        .tc-block--alert {
+          border-left:3px solid #f87171;
+          background:linear-gradient(90deg, rgba(248,113,113,.05), rgba(255,255,255,.02) 40%);
+        }
+        .tc-block--alert .tc-block__title { font-size:17px; }
+        .tc-count-badge {
+          display:inline-block; margin-left:8px; padding:1px 9px; border-radius:999px;
+          background:rgba(248,113,113,.18); color:#fca5a5; font-size:12px; font-weight:900;
+        }
+        .tc-empty-line {
+          color:var(--text-dim); font-size:13px; padding:12px 2px; line-height:1.5;
+        }
+        .tc-debt__count { font-weight:900; color:#fca5a5; white-space:nowrap; font-size:16px; }
+        .tc-debt__count span { font-size:12px; font-weight:700; opacity:.6; }
+
+        /* --- учні --- */
+        .tc-ava {
+          width:32px; height:32px; border-radius:50%; flex-shrink:0;
+          display:inline-flex; align-items:center; justify-content:center;
+          font-size:12px; font-weight:900; color:#fff;
+        }
+        .tc-ava--ok     { background:rgba(34,197,94,.25);  color:#86efac; }
+        .tc-ava--warn   { background:rgba(251,191,36,.25); color:#fcd34d; }
+        .tc-ava--danger { background:rgba(248,113,113,.25); color:#fca5a5; }
+        .tc-name {
+          display:block; font-weight:700; color:var(--text);
+          white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        }
+        .tc-mini-tag {
+          display:inline-block; margin-top:2px; font-size:10px; font-weight:800;
+          color:#fcd34d; background:rgba(251,191,36,.12);
+          padding:1px 7px; border-radius:999px;
+        }
+        .tc-sub-num { font-size:11px; color:var(--text-dim); margin-top:4px; }
+
+        @media (max-width: 720px) {
+          .tc-summary { grid-template-columns:repeat(2, 1fr); }
+        }
+
+        .tc-back {
+          display:inline-flex !important; width:auto !important;
+          align-items:center; gap:6px; margin-bottom:14px;
+          background:none; border:none; color:var(--text-dim);
+          font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; padding:0;
+        }
+        .tc-back:hover { color:var(--text); }
+
+        .tc-modal-back {
+          position:fixed; inset:0; background:rgba(0,0,0,.6);
+          z-index:950; display:flex; align-items:center; justify-content:center; padding:20px;
+        }
+        .tc-modal {
+          width:min(560px, 100%); max-height:86vh; overflow-y:auto;
+          background:var(--bg-soft, #0f172a); border:1px solid var(--border);
+          border-radius:18px; padding:24px;
+        }
+        .tc-modal__head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+        .tc-modal__title { margin:0; font-size:19px; font-weight:900; color:var(--text); }
+        .tc-modal__sub { margin:4px 0 0; font-size:13px; color:var(--text-dim); }
+        .tc-modal__close {
+          background:none; border:none; color:var(--text-dim);
+          font-size:24px; line-height:1; cursor:pointer;
+        }
+        .tc-modal__foot {
+          display:flex; gap:10px; justify-content:flex-end;
+          margin-top:22px; flex-wrap:wrap;
+        }
+
+        .tc-field { margin-top:16px; }
+        .tc-field__label {
+          display:block; font-size:12px; font-weight:800;
+          color:var(--text-dim); margin-bottom:6px;
+        }
+        .tc-input, .tc-select {
+          width:100%; padding:11px 13px; border-radius:12px;
+          border:1px solid var(--border); background:rgba(255,255,255,.03);
+          color:var(--text); font-family:inherit; font-size:14px; outline:none;
+        }
+        .tc-input:focus, .tc-select:focus { border-color:var(--primary); }
+
+        .tc-toggle {
+          display:flex; align-items:flex-start; gap:10px; padding:11px 0;
+          border-bottom:1px solid rgba(255,255,255,.05); cursor:pointer;
+        }
+        .tc-toggle:last-child { border-bottom:none; }
+        .tc-toggle input { margin-top:3px; width:17px; height:17px; accent-color:var(--primary); flex-shrink:0; }
+        .tc-toggle__t { font-size:14px; font-weight:700; color:var(--text); }
+        .tc-toggle__d { font-size:12px; color:var(--text-dim); margin-top:2px; }
+
+        .tc-core-task {
+          display:flex; align-items:center; gap:10px; padding:9px 11px;
+          border-radius:10px; margin-bottom:5px; cursor:pointer;
+          border:1px solid transparent; background:rgba(255,255,255,.02);
+        }
+        .tc-core-task:hover { background:rgba(14,165,233,.07); }
+        .tc-core-task.on { border-color:rgba(14,165,233,.4); background:rgba(14,165,233,.09); }
+        .tc-core-task input { width:17px; height:17px; accent-color:var(--primary); flex-shrink:0; }
+        .tc-core-task__t { flex:1; font-size:13px; font-weight:600; color:var(--text); }
+        .tc-core-hint {
+          font-size:10px; font-weight:800; color:#86efac;
+          background:rgba(34,197,94,.14); padding:2px 7px; border-radius:999px; white-space:nowrap;
+        }
+
+        .tc-drawer-back {
+          position:fixed; inset:0; background:rgba(0,0,0,.55);
+          z-index:900; opacity:0; pointer-events:none; transition:opacity .2s ease;
+        }
+        .tc-drawer-back.open { opacity:1; pointer-events:auto; }
+        .tc-drawer {
+          position:fixed; top:0; right:0; bottom:0; width:min(440px, 92vw);
+          background:var(--bg-soft, #0f172a); border-left:1px solid var(--border);
+          z-index:901; transform:translateX(100%); transition:transform .22s ease;
+          overflow-y:auto; padding:22px;
+        }
+        .tc-drawer.open { transform:translateX(0); }
+        .tc-drawer__close {
+          background:none; border:none; color:var(--text-dim);
+          font-size:22px; cursor:pointer; float:right; line-height:1;
+        }
+        .tc-stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0; }
+        .tc-stat {
+          padding:12px; border-radius:12px; border:1px solid var(--border);
+          background:rgba(255,255,255,.03);
+        }
+        .tc-stat__l { font-size:11px; color:var(--text-dim); font-weight:700; }
+        .tc-stat__v { font-size:20px; font-weight:900; color:var(--text); margin-top:3px; }
+
+        @media (max-width: 720px) {
+          .tc-row { grid-template-columns:1fr auto; }
+          .tc-row__hide { display:none; }
+        }
+      `;
+      document.head.appendChild(el);
+    }
+
+    // =====================================================
+    // РЕНДЕР: БАНЕР ФОКУСІВ
+    // =====================================================
+
+    function renderFocusBanner() {
+      const active = classes.filter((c) => c.focus_module);
+      if (!active.length) return "";
+
+      const items = active.map((c) => {
+        const mod = findModule(c.focus_module);
+        return `
+          <span class="tc-banner__item">
+            ${escapeHtml(c.name)} — ${escapeHtml(mod?.title || c.focus_module)}
+            <button type="button" class="tc-banner__drop" data-drop-focus="${escapeHtml(c.code)}">зняти</button>
+          </span>
+        `;
+      }).join("");
+
+      return `
+        <div class="tc-banner">
+          <span>🎯 Активний фокус уроку:</span>
+          ${items}
+        </div>
+      `;
+    }
+
+    // =====================================================
+    // РЕНДЕР: СПИСОК КЛАСІВ
+    // =====================================================
+
+    function renderClassList() {
+      const q = search.trim().toLowerCase();
+      const rows = classes.filter((c) =>
+        !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
+      );
+
+      if (!classes.length) {
+        return `
+          <div class="tc-block" style="text-align:center; padding:40px 20px;">
+            <div style="font-size:40px; margin-bottom:10px;">🏫</div>
+            <h3 style="margin:0 0 6px;">Ще немає жодного класу</h3>
+            <p class="tc-block__sub" style="margin-bottom:16px;">
+              Створи клас і дай учням його код — вони приєднаються самі.
+            </p>
+            <button class="teacher-btn teacher-btn--primary" id="tcCreateClass">
+              <i class="ri-add-line"></i> Створити клас
+            </button>
+          </div>
+        `;
+      }
+
+      const list = rows.map((cls) => {
+        const students = allStudents.filter((s) => s.class_code === cls.code);
+        const debts = students.reduce((sum, s) => sum + activeDebtsOf(s).length, 0);
+        const prog = students.length
+          ? Math.round(students.reduce((sum, s) => sum + coreProgressOf(s, cls).pct, 0) / students.length)
+          : 0;
+
+        const focusMod = cls.focus_module ? findModule(cls.focus_module) : null;
+        const ahead = students.filter(isStudentAhead).length;
+
+        return `
+          <div class="tc-row" data-open-class="${escapeHtml(cls.code)}">
+            <div>
+              <div class="tc-row__name">${escapeHtml(cls.name)}</div>
+              <div class="tc-row__code">${escapeHtml(cls.code)}</div>
+            </div>
+
+            <div class="tc-row__hide">
+              <div class="tc-bar"><div style="width:${prog}%"></div></div>
+              <div style="font-size:11px; color:var(--text-dim); margin-top:5px; text-align:center;">
+                ${prog}% ядра
+              </div>
+            </div>
+
+            <div class="tc-row__num tc-row__hide">${students.length}</div>
+
+            <div class="tc-row__hide" style="text-align:center;">
+              ${debts
+                ? `<span class="tc-chip tc-chip--debt">📌 ${debts}</span>`
+                : `<span class="tc-chip tc-chip--ok">✓</span>`}
+            </div>
+
+            <div style="text-align:right; display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap;">
+              ${ahead ? `<span class="tc-chip tc-chip--focus" title="Звичайний порядок вимкнено">🔓 ${ahead}</span>` : ""}
+              ${focusMod
+                ? `<span class="tc-chip tc-chip--focus">🎯 ${escapeHtml(focusMod.title)}</span>`
+                : (ahead ? "" : `<span style="color:var(--text-dim); font-size:12px;">—</span>`)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="tc-toolbar">
+          <label class="tc-search">
+            <i class="ri-search-line"></i>
+            <input id="tcSearch" type="text" value="${escapeHtml(search)}" placeholder="Знайти клас…">
+          </label>
+          <button class="teacher-btn teacher-btn--ghost" id="tcFocusMulti">
+            <i class="ri-focus-3-line"></i> Фокус для кількох класів
+          </button>
+          <button class="teacher-btn teacher-btn--primary" id="tcCreateClass">
+            <i class="ri-add-line"></i> Новий клас
+          </button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 120px 90px 90px 120px; gap:14px;
+                    padding:0 16px 8px; font-size:11px; font-weight:800; color:var(--text-dim);
+                    text-transform:uppercase;">
+          <div>Клас</div>
+          <div class="tc-row__hide" style="text-align:center;">Прогрес</div>
+          <div class="tc-row__hide" style="text-align:center;">Учнів</div>
+          <div class="tc-row__hide" style="text-align:center;">Борги</div>
+          <div style="text-align:right;">Стан</div>
+        </div>
+
+        <div class="tc-list">${list || `<div class="tc-block">Нічого не знайдено.</div>`}</div>
+      `;
+    }
+
+    // =====================================================
+    // РЕНДЕР: ОДИН КЛАС
+    // =====================================================
+
+    function renderClassView() {
+      const cls = classes.find((c) => c.code === activeCode);
+      if (!cls) return `<div class="tc-block">Клас не знайдено.</div>`;
+
+      const focusMod = cls.focus_module ? findModule(cls.focus_module) : null;
+      const debts = aggregateDebts(activeStudents);
+      const aheadCount = activeStudents.filter(isStudentAhead).length;
+
+      // середній прогрес ядра по класу
+      const avgPct = activeStudents.length
+        ? Math.round(
+            activeStudents.reduce((sum, s) => sum + coreProgressOf(s, cls).pct, 0) /
+            activeStudents.length
+          )
+        : 0;
+
+      const totalDebts = activeStudents.reduce((sum, s) => sum + activeDebtsOf(s).length, 0);
+
+      const moduleOptions = allModules().map((m) =>
+        `<option value="${escapeHtml(m.id)}" ${cls.focus_module === m.id ? "selected" : ""}>
+           ${escapeHtml(m.title)}
+         </option>`
+      ).join("");
+
+      // =========== ШАПКА ЗІ ЗВЕДЕННЯМ ===========
+
+      const summary = `
+        <div class="tc-summary">
+          <div class="tc-sum">
+            <div class="tc-sum__v">${activeStudents.length}</div>
+            <div class="tc-sum__l">учнів</div>
+          </div>
+          <div class="tc-sum">
+            <div class="tc-sum__v">${avgPct}<span style="font-size:16px">%</span></div>
+            <div class="tc-sum__l">ядра пройдено</div>
+          </div>
+          <div class="tc-sum ${totalDebts ? "tc-sum--warn" : ""}">
+            <div class="tc-sum__v">${totalDebts}</div>
+            <div class="tc-sum__l">боргів</div>
+          </div>
+          <div class="tc-sum ${focusMod ? "tc-sum--focus" : ""}">
+            <div class="tc-sum__v" style="font-size:15px; line-height:1.3; padding-top:6px;">
+              ${focusMod ? escapeHtml(focusMod.title) : "—"}
+            </div>
+            <div class="tc-sum__l">фокус уроку</div>
+          </div>
+        </div>
+      `;
+
+      // =========== СМУГА ІНСТРУМЕНТІВ ===========
+
+      const toolbar = `
+        <div class="tc-strip">
+          <i class="ri-focus-3-line" style="color:#fcd34d; font-size:17px;"></i>
+
+          <select id="tcFocusSelect" class="tc-strip__select">
+            <option value="">Без фокуса — доступні всі модулі</option>
+            ${moduleOptions}
+          </select>
+
+          <button class="teacher-btn teacher-btn--primary teacher-btn--small" id="tcApplyFocus">
+            Застосувати
+          </button>
+
+          ${focusMod
+            ? `<button class="teacher-btn teacher-btn--ghost teacher-btn--small" id="tcDropFocus">Зняти</button>`
+            : ""}
+
+          <span class="tc-strip__sep"></span>
+
+          <button class="teacher-btn teacher-btn--ghost teacher-btn--small" id="tcOpenOrder">
+            <i class="ri-lock-unlock-line"></i>
+            Порядок модулів
+            ${aheadCount ? `<span class="tc-dot-warn"></span>` : ""}
+          </button>
+        </div>
+      `;
+
+      // =========== ДІАГНОСТИКА ===========
+
+      const debtsHtml = debts.length
+        ? debts.slice(0, 10).map((d) => `
+            <div class="tc-debt">
+              <div style="min-width:0;">
+                <div class="tc-debt__title">${escapeHtml(d.taskTitle)}</div>
+                <div class="tc-debt__mod">${escapeHtml(d.moduleTitle)}</div>
+              </div>
+              <div class="tc-debt__who">
+                ${escapeHtml(d.students.slice(0, 3).map((s) => shortName(s.full_name)).join(", "))}${d.count > 3 ? ` +${d.count - 3}` : ""}
+              </div>
+              <div class="tc-debt__count">${d.count}<span>/${activeStudents.length}</span></div>
+            </div>
+          `).join("")
+        : `<div class="tc-empty-line">
+             Поки ніхто не застряг. Задачі зʼявляться тут, коли учень не впорається з обовʼязковою.
+           </div>`;
+
+      const diagnostics = `
+        <section class="tc-block tc-block--alert">
+          <div class="tc-block__head">
+            <div>
+              <h3 class="tc-block__title">
+                Потребують допомоги
+                ${debts.length ? `<span class="tc-count-badge">${debts.length}</span>` : ""}
+              </h3>
+              <p class="tc-block__sub">Задачі, на яких застрягли учні — з цього варто почати урок</p>
+            </div>
+          </div>
+          ${debtsHtml}
+        </section>
+      `;
+
+      // =========== УЧНІ ===========
+
+      const studentsHtml = activeStudents.length
+        ? activeStudents
+            .slice()
+            .sort((a, b) => activeDebtsOf(b).length - activeDebtsOf(a).length)
+            .map((s) => {
+              const p = coreProgressOf(s, cls);
+              const d = activeDebtsOf(s).length;
+              const days = lastSeenDays(s);
+              const ahead = isStudentAhead(s);
+
+              const tone = d >= 3 ? "danger" : d > 0 ? "warn" : "ok";
+
+              return `
+                <tr data-open-student="${escapeHtml(s.id)}">
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                      <span class="tc-ava tc-ava--${tone}">${initials(s.full_name)}</span>
+                      <span style="min-width:0;">
+                        <span class="tc-name">${escapeHtml(s.full_name || "Без імені")}</span>
+                        ${ahead ? `<span class="tc-mini-tag">🔓 без черги</span>` : ""}
+                        ${alertsOf(s.id).length
+                          ? `<span class="tc-mini-tag" style="color:#fca5a5; background:rgba(248,113,113,.12);"
+                                   title="Прогрес виглядає дивно — варто перевірити">⚠️ перевір прогрес</span>`
+                          : ""}
+                      </span>
+                    </div>
+                  </td>
+                  <td style="width:170px;">
+                    <div class="tc-bar"><div style="width:${p.pct}%"></div></div>
+                    <div class="tc-sub-num">${p.done}/${p.total}</div>
+                  </td>
+                  <td style="text-align:center;">
+                    ${d
+                      ? `<span class="tc-chip tc-chip--debt">${d}</span>`
+                      : `<span style="color:var(--text-dim)">—</span>`}
+                  </td>
+                  <td style="text-align:right; color:var(--text-dim); font-size:12px;">
+                    ${days === null ? "—" : days === 0 ? "сьогодні" : `${days} дн.`}
+                  </td>
+                </tr>
+              `;
+            }).join("")
+        : `<tr><td colspan="4">
+             <div class="tc-empty-line">
+               У класі ще немає учнів. Дай їм код <b>${escapeHtml(cls.code)}</b>.
+             </div>
+           </td></tr>`;
+
+      const studentsBlock = `
+        <section class="tc-block">
+          <div class="tc-block__head">
+            <div>
+              <h3 class="tc-block__title">Учні</h3>
+              <p class="tc-block__sub">Спочатку ті, кому потрібна допомога</p>
+            </div>
+            <button class="teacher-btn teacher-btn--ghost teacher-btn--small" id="tcRefresh">
+              <i class="ri-refresh-line"></i> Оновити
+            </button>
+          </div>
+
+          <table class="tc-students">
+            <thead>
+              <tr>
+                <th>Учень</th>
+                <th>Ядро курсу</th>
+                <th style="text-align:center;">Борги</th>
+                <th style="text-align:right;">Активність</th>
+              </tr>
+            </thead>
+            <tbody>${studentsHtml}</tbody>
+          </table>
+        </section>
+      `;
+
+      return `
+        <button class="tc-back" id="tcBackToList">
+          <i class="ri-arrow-left-line"></i> Усі класи
+        </button>
+
+        <div class="tc-class-head">
+          <div>
+            <h2 class="tc-class-title">${escapeHtml(cls.name)}</h2>
+            <div class="tc-class-code">${escapeHtml(cls.code)}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="teacher-btn teacher-btn--primary" id="tcGiveTask">
+              <i class="ri-add-line"></i> Видати завдання
+            </button>
+            <button class="teacher-btn teacher-btn--ghost" id="tcClassSettings" title="Налаштування класу">
+              <i class="ri-settings-3-line"></i>
+            </button>
+          </div>
+        </div>
+
+        ${summary}
+        ${toolbar}
+        ${diagnostics}
+        ${studentsBlock}
+      `;
+    }
+
+    function initials(name) {
+      const parts = String(name || "?").trim().split(/\s+/);
+      const a = parts[0]?.[0] || "?";
+      const b = parts[1]?.[0] || "";
+      return escapeHtml((a + b).toUpperCase());
+    }
+
+    function shortName(name) {
+      const parts = String(name || "").trim().split(/\s+/);
+      if (parts.length < 2) return parts[0] || "?";
+      return `${parts[0]} ${parts[1][0]}.`;
+    }
+
+    // =====================================================
+    // РЕНДЕР: ДІАЛОГИ
+    // =====================================================
+
+    function renderModal() {
+      if (!modal) return "";
+
+      if (modal.type === "create") return renderCreateModal();
+      if (modal.type === "settings") return renderSettingsModal();
+      if (modal.type === "core") return renderCoreModal();
+      if (modal.type === "focus") return renderFocusModal();
+      if (modal.type === "order") return renderOrderModal();
+
+      return "";
+    }
+
+    function renderOrderModal() {
+      const cls = classes.find((c) => c.code === activeCode);
+      const ahead = activeStudents.filter(isStudentAhead);
+      const total = activeStudents.length;
+
+      const stateLine = ahead.length === 0
+        ? `<div style="padding:12px 14px; border-radius:12px; background:rgba(34,197,94,.08);
+                      border:1px solid rgba(34,197,94,.25); color:#86efac; font-weight:700; font-size:13px;">
+             ✓ Звичайний порядок: наступний модуль відкривається після закриття ядра попереднього
+           </div>`
+        : `<div style="padding:12px 14px; border-radius:12px; background:rgba(251,191,36,.1);
+                      border:1px solid rgba(251,191,36,.35); color:#fcd34d; font-weight:800; font-size:13px;">
+             🔓 Усі модулі відкриті ${ahead.length === total
+               ? `всім учням (${total})`
+               : `${ahead.length} з ${total} учнів`}
+             ${ahead.length < total
+               ? `<div style="font-weight:600; margin-top:6px; opacity:.85;">
+                    ${escapeHtml(ahead.map((s) => shortName(s.full_name)).join(", "))}
+                  </div>`
+               : ""}
+           </div>`;
+
+      return modalWrap(
+        "Порядок модулів",
+        "Керує тим, чи мусять учні проходити модулі послідовно.",
+        `
+          <div class="tc-field">${stateLine}</div>
+
+          <div class="tc-field">
+            <p class="tc-toggle__d" style="margin:0 0 10px;">
+              Окремому учневі можна змінити порядок у його картці — тоді решта класу
+              лишиться у звичайному режимі.
+            </p>
+          </div>
+        `,
+        `
+          <button class="teacher-btn teacher-btn--ghost" id="tcModalCancel">Закрити</button>
+          ${ahead.length ? `<button class="teacher-btn teacher-btn--ghost" id="tcOrderLock">
+              <i class="ri-lock-line"></i> Повернути порядок
+            </button>` : ""}
+          <button class="teacher-btn teacher-btn--primary" id="tcOrderOpen"
+                  ${total ? "" : "disabled style='opacity:.5'"}>
+            <i class="ri-lock-unlock-line"></i> Відкрити все класу
+          </button>
+        `
+      );
+    }
+
+    function modalWrap(title, sub, body, foot) {
+      return `
+        <div class="tc-modal-back" id="tcModalBack">
+          <div class="tc-modal" id="tcModal">
+            <div class="tc-modal__head">
+              <div>
+                <h3 class="tc-modal__title">${title}</h3>
+                ${sub ? `<p class="tc-modal__sub">${sub}</p>` : ""}
+              </div>
+              <button class="tc-modal__close" id="tcModalClose">&times;</button>
+            </div>
+            ${body}
+            <div class="tc-modal__foot">${foot}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCreateModal() {
+      return modalWrap(
+        "Новий клас",
+        "Код згенерується автоматично — даси його учням для приєднання.",
+        `
+          <div class="tc-field">
+            <label class="tc-field__label">Назва класу</label>
+            <input class="tc-input" id="tcNewName" type="text"
+                   placeholder="Наприклад: 7-А" value="${escapeHtml(modal.name || "")}">
+          </div>
+
+          <div class="tc-field">
+            <label class="tc-field__label">Школа (необовʼязково)</label>
+            <input class="tc-input" id="tcNewSchool" type="text"
+                   placeholder="Назва закладу"
+                   value="${escapeHtml(modal.school ?? state.user?.teacherSchoolName ?? "")}">
+          </div>
+        `,
+        `
+          <button class="teacher-btn teacher-btn--ghost" id="tcModalCancel">Скасувати</button>
+          <button class="teacher-btn teacher-btn--primary" id="tcCreateSubmit">Створити</button>
+        `
+      );
+    }
+
+    function renderSettingsModal() {
+      const cls = classes.find((c) => c.code === modal.code);
+      if (!cls) return "";
+
+      const t = (id, checked, title, desc) => `
+        <label class="tc-toggle">
+          <input type="checkbox" id="${id}" ${checked ? "checked" : ""}>
+          <span>
+            <span class="tc-toggle__t">${title}</span>
+            <span class="tc-toggle__d">${desc}</span>
+          </span>
+        </label>
+      `;
+
+      return modalWrap(
+        "Налаштування класу",
+        `Код: <b>${escapeHtml(cls.code)}</b>`,
+        `
+          <div class="tc-field">
+            <label class="tc-field__label">Назва класу</label>
+            <input class="tc-input" id="tcSetName" type="text" value="${escapeHtml(cls.name)}">
+          </div>
+
+          <div class="tc-field">
+            <label class="tc-field__label">Школа</label>
+            <input class="tc-input" id="tcSetSchool" type="text" value="${escapeHtml(cls.school_name || "")}">
+          </div>
+
+          <div class="tc-field">
+            <label class="tc-field__label">Що показувати в рейтингу</label>
+            ${t("tcSetShowClass", cls.show_class_in_global,
+                "Назву класу в загальному рейтингу",
+                "Інші школи бачитимуть, з якого класу учень")}
+            ${t("tcSetShowSchoolGlobal", cls.show_school_in_global,
+                "Назву школи в загальному рейтингу",
+                "Показує заклад поруч з іменем учня")}
+            ${t("tcSetShowSchoolClass", cls.show_school_in_class,
+                "Назву школи в рейтингу класу",
+                "Корисно, якщо клас збірний з кількох шкіл")}
+          </div>
+
+          <div class="tc-field">
+            <label class="tc-field__label">Ядро модулів</label>
+            <button class="teacher-btn teacher-btn--ghost" id="tcOpenCore" style="width:100%;">
+              <i class="ri-focus-2-line"></i> Обрати обовʼязкові завдання
+            </button>
+            <p class="tc-toggle__d" style="margin-top:6px;">
+              За замовчуванням діють обовʼязкові задачі, позначені автором курсу.
+            </p>
+          </div>
+
+          <div class="tc-field" style="border-top:1px solid rgba(255,255,255,.07); padding-top:14px;">
+            <button class="teacher-btn teacher-btn--ghost" id="tcDeleteClass"
+                    style="color:#fca5a5; width:100%;">
+              <i class="ri-delete-bin-line"></i> Видалити клас
+            </button>
+          </div>
+        `,
+        `
+          <button class="teacher-btn teacher-btn--ghost" id="tcModalCancel">Скасувати</button>
+          <button class="teacher-btn teacher-btn--primary" id="tcSettingsSubmit">Зберегти</button>
+        `
+      );
+    }
+
+    function renderCoreModal() {
+      const cls = classes.find((c) => c.code === modal.code);
+      if (!cls) return "";
+
+      const mods = allModules();
+      const currentId = modal.moduleId || mods[0]?.id;
+      const mod = findModule(currentId);
+
+      const options = mods.map((m) => {
+        const has = Array.isArray(cls.core_override?.[m.id]) && cls.core_override[m.id].length;
+        return `<option value="${escapeHtml(m.id)}" ${m.id === currentId ? "selected" : ""}>
+                  ${has ? "● " : ""}${escapeHtml(m.title)}
+                </option>`;
+      }).join("");
+
+      const selected = modal.selected || coreIdsFor(currentId, cls);
+
+      const tasks = (mod?.tasks || []).map((task) => {
+        const on = selected.includes(task.id);
+        return `
+          <label class="tc-core-task ${on ? "on" : ""}">
+            <input type="checkbox" data-core-task="${escapeHtml(task.id)}" ${on ? "checked" : ""}>
+            <span class="tc-core-task__t">${escapeHtml(task.title)}</span>
+            ${task.core ? `<span class="tc-core-hint">рекомендовано</span>` : ""}
+          </label>
+        `;
+      }).join("");
+
+      const isCustom = Array.isArray(cls.core_override?.[currentId]) && cls.core_override[currentId].length;
+
+      return modalWrap(
+        "Обовʼязкові завдання",
+        "Модуль вважається пройденим, коли учень закриє ці задачі. Решта — за бажанням.",
+        `
+          <div class="tc-field">
+            <label class="tc-field__label">Модуль</label>
+            <select class="tc-select" id="tcCoreModule">${options}</select>
+          </div>
+
+          <div class="tc-field">
+            <label class="tc-field__label">
+              Обрано: ${selected.length} ${isCustom ? "· свій набір" : "· від автора"}
+            </label>
+            <div style="max-height:320px; overflow-y:auto; padding-right:4px;">
+              ${tasks || `<div style="color:var(--text-dim)">У модулі немає задач.</div>`}
+            </div>
+          </div>
+        `,
+        `
+          ${isCustom ? `<button class="teacher-btn teacher-btn--ghost" id="tcCoreReset">Повернути авторське</button>` : ""}
+          <button class="teacher-btn teacher-btn--ghost" id="tcModalCancel">Скасувати</button>
+          <button class="teacher-btn teacher-btn--primary" id="tcCoreSubmit">Зберегти</button>
+        `
+      );
+    }
+
+    function renderFocusModal() {
+      const mods = allModules();
+      const picked = modal.moduleId || "";
+      const codes = modal.codes || [];
+
+      const options = mods.map((m) =>
+        `<option value="${escapeHtml(m.id)}" ${m.id === picked ? "selected" : ""}>
+           ${escapeHtml(m.title)}
+         </option>`
+      ).join("");
+
+      const classList = classes.map((c) => `
+        <label class="tc-toggle">
+          <input type="checkbox" data-focus-class="${escapeHtml(c.code)}" ${codes.includes(c.code) ? "checked" : ""}>
+          <span>
+            <span class="tc-toggle__t">${escapeHtml(c.name)}</span>
+            <span class="tc-toggle__d">
+              ${c.focus_module ? `зараз: ${escapeHtml(findModule(c.focus_module)?.title || c.focus_module)}` : "без фокуса"}
+            </span>
+          </span>
+        </label>
+      `).join("");
+
+      return modalWrap(
+        "Фокус уроку",
+        "Учні бачитимуть тільки обраний модуль, доки не знімеш фокус.",
+        `
+          <div class="tc-field">
+            <label class="tc-field__label">Модуль</label>
+            <select class="tc-select" id="tcFocusModalSelect">
+              <option value="">— зняти фокус —</option>
+              ${options}
+            </select>
+          </div>
+
+          <div class="tc-field">
+            <label class="tc-field__label">Застосувати до класів</label>
+            ${classList}
+          </div>
+        `,
+        `
+          <button class="teacher-btn teacher-btn--ghost" id="tcModalCancel">Скасувати</button>
+          <button class="teacher-btn teacher-btn--primary" id="tcFocusSubmit">Застосувати</button>
+        `
+      );
+    }
+
+    function renderDrawer() {
+      const student = activeStudents.find((s) => s.id === openStudentId);
+      const cls = classes.find((c) => c.code === activeCode);
+      if (!student) return "";
+
+      const p = coreProgressOf(student, cls);
+      const debts = activeDebtsOf(student);
+      const days = lastSeenDays(student);
+      const isAhead = isStudentAhead(student);
+
+      const debtsHtml = debts.length
+        ? debts.map((d) => {
+            const parsed = parseKey(d.key);
+            const task = parsed ? findTask(parsed.moduleId, parsed.taskId) : null;
+            return `
+              <div style="padding:10px 12px; border-radius:10px; margin-bottom:6px;
+                          background:rgba(248,113,113,.07); border:1px solid rgba(248,113,113,.18);">
+                <div style="font-weight:700; font-size:13px;">${escapeHtml(task?.title || d.key)}</div>
+                <div style="font-size:11px; color:var(--text-dim); margin-top:3px;">
+                  ${d.reason === "manual" ? "попросив(ла) допомоги" : `${d.attempts} спроб`}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div style="color:var(--text-dim); font-size:13px;">Боргів немає 👍</div>`;
+
+      return `
+        <div class="tc-drawer-back open" id="tcDrawerBack"></div>
+        <aside class="tc-drawer open">
+          <button class="tc-drawer__close" id="tcDrawerClose">&times;</button>
+
+          <div style="font-size:11px; color:var(--text-dim); font-weight:800;">ПРОФІЛЬ УЧНЯ</div>
+          <h3 style="margin:4px 0 0; font-size:20px;">${escapeHtml(student.full_name || "Без імені")}</h3>
+          <p style="color:var(--text-dim); font-size:12px; margin:4px 0 0;">
+            ${days === null ? "Немає даних" : days === 0 ? "Був сьогодні" : `Був ${days} дн. тому`}
+          </p>
+
+          ${isAhead ? `
+            <div style="margin-top:10px; padding:8px 12px; border-radius:10px;
+                        background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.3);
+                        color:#fcd34d; font-size:12px; font-weight:700;">
+              🔓 Усі модулі відкриті — звичайний порядок вимкнено
+            </div>
+          ` : ""}
+
+          <div class="tc-stat-grid">
+            <div class="tc-stat">
+              <div class="tc-stat__l">Ядро курсу</div>
+              <div class="tc-stat__v">${p.done}/${p.total}</div>
+            </div>
+            <div class="tc-stat">
+              <div class="tc-stat__l">Усього виконано</div>
+              <div class="tc-stat__v">${completedCount(student)}</div>
+            </div>
+            <div class="tc-stat">
+              <div class="tc-stat__l">XP</div>
+              <div class="tc-stat__v">${xpOf(student)}</div>
+            </div>
+            <div class="tc-stat" ${debts.length ? 'style="border-color:rgba(248,113,113,.4)"' : ""}>
+              <div class="tc-stat__l">Борги</div>
+              <div class="tc-stat__v">${debts.length}</div>
+            </div>
+          </div>
+
+          ${(() => {
+            const flags = alertsOf(student.id);
+            if (!flags.length) return "";
+
+            return `
+              <div style="margin-top:16px; padding:13px 15px; border-radius:12px;
+                          background:rgba(248,113,113,.08); border:1px solid rgba(248,113,113,.32);">
+                <div style="font-weight:800; font-size:13px; color:#fca5a5; margin-bottom:6px;">
+                  ⚠️ Прогрес виглядає дивно
+                </div>
+                ${flags.slice(0, 3).map((f) => `
+                  <div style="font-size:12px; color:var(--text-dim); margin-bottom:5px; line-height:1.45;">
+                    ${escapeHtml(f.reason)}
+                    ${f.details ? `<span style="opacity:.75;">
+                        (${escapeHtml(JSON.stringify(f.details).replace(/[{}"]/g, "").replace(/,/g, ", "))})
+                      </span>` : ""}
+                  </div>
+                `).join("")}
+                <div style="font-size:11px; color:var(--text-dim); margin-top:8px; line-height:1.45;">
+                  Портал рахує прогрес у браузері, тому його можна змінити ззовні.
+                  Це лише сигнал — рішення за тобою.
+                </div>
+                <button class="teacher-btn teacher-btn--ghost teacher-btn--small"
+                        id="tcDismissAlerts" style="margin-top:10px; width:100%;">
+                  Зрозуміло, прибрати позначку
+                </button>
+              </div>
+            `;
+          })()}
+
+          <h4 style="margin:18px 0 8px; font-size:14px;">📌 Де застряг</h4>
+          ${debtsHtml}
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:22px;">
+            <button class="teacher-btn teacher-btn--primary" id="tcStudentAssign">
+              <i class="ri-add-line"></i> Видати завдання
+            </button>
+            <button class="teacher-btn teacher-btn--ghost" id="tcStudentAhead"
+                    ${isAhead ? 'style="color:#fcd34d; border-color:rgba(251,191,36,.4);"' : ""}>
+              <i class="${isAhead ? "ri-lock-line" : "ri-lock-unlock-line"}"></i>
+              ${isAhead ? "Повернути звичайний порядок" : "Дозволити йти вперед"}
+            </button>
+            <button class="teacher-btn teacher-btn--ghost" id="tcStudentRemove"
+                    style="color:#fca5a5;">
+              <i class="ri-user-unfollow-line"></i> Видалити з класу
+            </button>
+          </div>
+        </aside>
+      `;
+    }
+
+    // =====================================================
+    // РЕНДЕР
+    // =====================================================
+
+    function render() {
+      const host = $("teacherInnerView");
+      if (!host) return;
+
+      if (loading) {
+        host.innerHTML = `<div class="tc-block" style="text-align:center; padding:40px;">Завантаження…</div>`;
+        return;
+      }
+
+      host.innerHTML =
+        (activeCode ? renderClassView() : renderClassList()) +
+        renderDrawer() +
+        renderModal();
+
+      bind();
+    }
+
+    function renderLoading() {
+      return `<div class="tc-block" style="text-align:center; padding:40px;">Завантаження…</div>`;
+    }
+
+    // =====================================================
+    // ПОДІЇ
+    // =====================================================
+
+    function bind() {
+      const host = $("teacherInnerView");
+      if (!host) return;
+
+      // --- список ---
+      host.querySelectorAll("[data-open-class]").forEach((el) => {
+        el.onclick = () => openClassByCode(el.getAttribute("data-open-class"));
+      });
+
+      const searchInput = $("tcSearch");
+      if (searchInput) {
+        searchInput.oninput = () => {
+          search = searchInput.value;
+          const pos = searchInput.selectionStart;
+          render();
+          const again = $("tcSearch");
+          if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+        };
+      }
+
+      const btnCreate = $("tcCreateClass");
+      if (btnCreate) btnCreate.onclick = createClass;
+
+      const btnFocusMulti = $("tcFocusMulti");
+      if (btnFocusMulti) btnFocusMulti.onclick = focusForManyClasses;
+
+      // --- клас ---
+      const back = $("tcBackToList");
+      if (back) back.onclick = () => { activeCode = null; openStudentId = null; render(); };
+
+      const applyFocus = $("tcApplyFocus");
+      if (applyFocus) {
+        applyFocus.onclick = async () => {
+          const value = $("tcFocusSelect")?.value || "";
+          await applyFocusTo([activeCode], value || null);
+        };
+      }
+
+      const dropFocus = $("tcDropFocus");
+      if (dropFocus) dropFocus.onclick = () => applyFocusTo([activeCode], null);
+
+      const openOrder = $("tcOpenOrder");
+      if (openOrder) openOrder.onclick = () => { modal = { type: "order" }; render(); };
+
+      const refresh = $("tcRefresh");
+      if (refresh) refresh.onclick = () => loadStudents(activeCode).then(render);
+
+      const give = $("tcGiveTask");
+      if (give && typeof onOpenAssignmentsForClass === "function") {
+        give.onclick = () => onOpenAssignmentsForClass(activeCode);
+      }
+
+      const settings = $("tcClassSettings");
+      if (settings) settings.onclick = openSettings;
+
+      host.querySelectorAll("[data-open-student]").forEach((row) => {
+        row.onclick = () => {
+          openStudentId = row.getAttribute("data-open-student");
+          render();
+        };
+      });
+
+      // --- банер ---
+      document.querySelectorAll("[data-drop-focus]").forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          applyFocusTo([btn.getAttribute("data-drop-focus")], null);
+        };
+      });
+
+      // --- панель учня ---
+      const closeDrawer = () => { openStudentId = null; render(); };
+      const dClose = $("tcDrawerClose");
+      const dBack = $("tcDrawerBack");
+      if (dClose) dClose.onclick = closeDrawer;
+      if (dBack) dBack.onclick = closeDrawer;
+
+      const assign = $("tcStudentAssign");
+      if (assign && typeof onOpenAssignmentsForStudent === "function") {
+        assign.onclick = () => onOpenAssignmentsForStudent({
+          classCode: activeCode,
+          studentId: openStudentId
+        });
+      }
+
+      const ahead = $("tcStudentAhead");
+      if (ahead) ahead.onclick = allowStudentAhead;
+
+      const remove = $("tcStudentRemove");
+      if (remove) remove.onclick = removeStudent;
+
+      const dismiss = $("tcDismissAlerts");
+      if (dismiss) {
+        dismiss.onclick = async () => {
+          const flags = alertsOf(openStudentId);
+          try {
+            await Promise.all(flags.map((f) => store.markAlertSeen(f.id)));
+            flags.forEach((f) => { f.seen = true; });
+            toast("Позначку прибрано");
+            render();
+          } catch (e) {
+            console.error(e);
+            toast("❌ Не вдалося прибрати позначку");
+          }
+        };
+      }
+
+      bindModal();
+    }
+
+    // =====================================================
+    // ПОДІЇ ДІАЛОГІВ
+    // =====================================================
+
+    function closeModal() { modal = null; render(); }
+
+    function bindModal() {
+      if (!modal) return;
+
+      const close = $("tcModalClose");
+      const cancel = $("tcModalCancel");
+      const back = $("tcModalBack");
+
+      if (close) close.onclick = closeModal;
+      if (cancel) cancel.onclick = closeModal;
+      if (back) back.onclick = (e) => { if (e.target === back) closeModal(); };
+
+      // --- створення класу ---
+      const createSubmit = $("tcCreateSubmit");
+      if (createSubmit) {
+        createSubmit.onclick = async () => {
+          const name = $("tcNewName")?.value.trim();
+          const school = $("tcNewSchool")?.value.trim();
+
+          if (!name) return toast("⚠️ Введи назву класу");
+
+          try {
+            const cls = await store.createClassRecord({ name, schoolName: school }, classes);
+            classes.push(cls);
+            modal = null;
+            toast(`✅ Клас створено. Код: ${cls.code}`);
+            render();
+          } catch (e) {
+            console.error(e);
+            toast("❌ Не вдалося створити клас");
+          }
+        };
+      }
+
+      // --- налаштування класу ---
+      const setSubmit = $("tcSettingsSubmit");
+      if (setSubmit) {
+        setSubmit.onclick = async () => {
+          const cls = classes.find((c) => c.code === modal.code);
+          if (!cls) return;
+
+          const patch = {
+            name: $("tcSetName")?.value.trim() || cls.name,
+            school_name: $("tcSetSchool")?.value.trim() || null,
+            show_class_in_global: !!$("tcSetShowClass")?.checked,
+            show_school_in_global: !!$("tcSetShowSchoolGlobal")?.checked,
+            show_school_in_class: !!$("tcSetShowSchoolClass")?.checked
+          };
 
           try {
             await store.updateClassRecord(cls.code, patch);
-
-            cls.name = patch.name;
-            cls.school_name = patch.school_name || "";
-            cls.show_class_in_global = patch.show_class_in_global;
-            cls.show_school_in_global = patch.show_school_in_global;
-            cls.show_school_in_class = patch.show_school_in_class;
-
-            state.user.teacherSchoolName = nextSchoolName || state.user.teacherSchoolName || "";
-            save();
-
-            closeClassSettingsModal();
-
-            toast("✅ Налаштування класу збережено");
-            await refreshAndRender();
-          } catch (err) {
-            console.error(err);
-            toast("❌ Не вдалося зберегти налаштування класу");
-          } finally {
-            saveClassSettingsBtn.disabled = false;
-            saveClassSettingsBtn.textContent = "Зберегти налаштування";
+            Object.assign(cls, patch, { school_name: patch.school_name || "" });
+            modal = null;
+            toast("✅ Збережено");
+            render();
+          } catch (e) {
+            console.error(e);
+            toast("❌ Не вдалося зберегти");
           }
         };
       }
 
-document.querySelectorAll("[data-access-course-details]").forEach((el) => {
-  el.addEventListener("toggle", () => {
-    const courseId = el.getAttribute("data-course-id");
-    if (!courseId) return;
-    setAccessCourseOpen(courseId, el.open);
-  });
-});
+      const openCore = $("tcOpenCore");
+      if (openCore) {
+        openCore.onclick = () => {
+          modal = { type: "core", code: modal.code, moduleId: null, selected: null };
+          render();
+        };
+      }
 
-document.querySelectorAll("[data-access-module-details]").forEach((el) => {
-  el.addEventListener("toggle", () => {
-    const courseId = el.getAttribute("data-course-id");
-    const moduleId = el.getAttribute("data-module-id");
-    if (!courseId || !moduleId) return;
-    setAccessModuleOpen(courseId, moduleId, el.open);
-  });
-});
-
-
-      root.querySelectorAll("[data-open-assignments-class]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const classCode = btn.getAttribute("data-open-assignments-class") || "";
-    if (!classCode) return;
-    await onOpenAssignmentsForClass?.(classCode);
-  });
-});
-
-      Array.from(document.querySelectorAll(".teacher-access-select:not([data-class-access-type])")).forEach(select => {
-        select.addEventListener("change", async () => {
-          const student = getActiveStudent();
-          if (!student) return;
-
-          const type = select.getAttribute("data-access-type");
-          const courseId = select.getAttribute("data-course-id");
-          const moduleId = select.getAttribute("data-module-id");
-          const taskIndex = select.getAttribute("data-task-index");
-          const value = select.value;
-
-          select.disabled = true;
-
-          try {
-            if (type === "module") {
-              await setStudentModuleAccess(student.id, courseId, moduleId, value);
-              toast("✅ Доступ до модуля оновлено");
-            }
-
-            if (type === "task") {
-              await setStudentTaskAccess(student.id, courseId, moduleId, taskIndex, value);
-              toast("✅ Доступ до завдання оновлено");
-            }
-
-            await refreshAndRender();
-          } catch (err) {
-            console.error(err);
-            toast("❌ Не вдалося оновити доступ");
-          } finally {
-            select.disabled = false;
-          }
-        });
-      });
-
-      Array.from(document.querySelectorAll(".teacher-access-select[data-class-access-type]")).forEach(select => {
-        select.addEventListener("change", async () => {
-          const cls = getActiveClass();
+      const del = $("tcDeleteClass");
+      if (del) {
+        del.onclick = async () => {
+          const cls = classes.find((c) => c.code === modal.code);
           if (!cls) return;
 
-          const type = select.getAttribute("data-class-access-type");
-          const courseId = select.getAttribute("data-course-id");
-          const moduleId = select.getAttribute("data-module-id");
-          const taskIndex = select.getAttribute("data-task-index");
-          const value = select.value;
-
-          select.disabled = true;
+          if (!confirm(`Видалити клас «${cls.name}»?\n\nУчні залишаться в системі, але втратять привʼязку до класу. Дію не можна скасувати.`)) return;
 
           try {
-            if (type === "module") {
-              await setClassModuleAccess(cls.code, courseId, moduleId, value);
-              toast("✅ Доступ до модуля для класу оновлено");
-            }
-
-            if (type === "task") {
-              await setClassTaskAccess(cls.code, courseId, moduleId, taskIndex, value);
-              toast("✅ Доступ до завдання для класу оновлено");
-            }
-
-            await refreshAndRender();
-          } catch (err) {
-            console.error(err);
-            toast("❌ Не вдалося оновити доступ класу");
-          } finally {
-            select.disabled = false;
+            await store.deleteClassRecord(cls.code);
+            classes = classes.filter((c) => c.code !== cls.code);
+            activeCode = null;
+            modal = null;
+            toast("Клас видалено");
+            render();
+          } catch (e) {
+            console.error(e);
+            toast("❌ Не вдалося видалити клас");
           }
-        });
+        };
+      }
+
+      // --- вибір ядра ---
+      const coreModule = $("tcCoreModule");
+      if (coreModule) {
+        coreModule.onchange = () => {
+          modal.moduleId = coreModule.value;
+          modal.selected = null;   // перечитати для нового модуля
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-core-task]").forEach((box) => {
+        box.onchange = () => {
+          const cls = classes.find((c) => c.code === modal.code);
+          const moduleId = modal.moduleId || allModules()[0]?.id;
+          const current = modal.selected || coreIdsFor(moduleId, cls);
+          const id = box.getAttribute("data-core-task");
+
+          modal.moduleId = moduleId;
+          modal.selected = box.checked
+            ? [...new Set([...current, id])]
+            : current.filter((x) => x !== id);
+
+          render();
+        };
       });
-      Array.from(document.querySelectorAll("[data-class-task-chip]")).forEach((chip) => {
-  chip.addEventListener("click", async () => {
-    const cls = getActiveClass();
-    if (!cls) return;
 
-    const courseId = chip.getAttribute("data-course-id");
-    const moduleId = chip.getAttribute("data-module-id");
-    const taskIndex = chip.getAttribute("data-task-index");
-    const currentState = chip.getAttribute("data-current-state") || "auto";
-    const nextState = getNextAccessState(currentState);
+      const coreSubmit = $("tcCoreSubmit");
+      if (coreSubmit) {
+        coreSubmit.onclick = async () => {
+          const cls = classes.find((c) => c.code === modal.code);
+          const moduleId = modal.moduleId || allModules()[0]?.id;
+          const selected = modal.selected || coreIdsFor(moduleId, cls);
 
-    chip.disabled = true;
+          if (!selected.length) return toast("⚠️ Обери хоча б одну задачу");
 
-    try {
-      await setClassTaskAccess(cls.code, courseId, moduleId, taskIndex, nextState);
+          try {
+            const map = await store.setCoreOverride(cls.code, moduleId, selected);
+            cls.core_override = map;
+            modal = { type: "settings", code: cls.code };
+            toast("✅ Ядро модуля оновлено");
+            render();
+          } catch (e) {
+            console.error(e);
+            toast("❌ Не вдалося зберегти ядро");
+          }
+        };
+      }
 
-      const taskNo = Number(taskIndex) + 1;
-      const stateLabel =
-        nextState === "unlocked" ? "Відкрито" :
-        nextState === "locked" ? "Закрито" :
-        "Авто";
+      const coreReset = $("tcCoreReset");
+      if (coreReset) {
+        coreReset.onclick = async () => {
+          const cls = classes.find((c) => c.code === modal.code);
+          const moduleId = modal.moduleId || allModules()[0]?.id;
 
-      toast(`✅ Завдання ${taskNo}: ${stateLabel}`);
-      await refreshAndRender();
-    } catch (err) {
-      console.error(err);
-      toast("❌ Не вдалося оновити доступ завдання");
-    } finally {
-      chip.disabled = false;
+          try {
+            const map = await store.setCoreOverride(cls.code, moduleId, null);
+            cls.core_override = map;
+            modal.selected = null;
+            toast("Повернуто авторське ядро");
+            render();
+          } catch (e) {
+            console.error(e);
+            toast("❌ Не вдалося скинути");
+          }
+        };
+      }
+
+      // --- порядок модулів ---
+      const orderOpen = $("tcOrderOpen");
+      if (orderOpen) {
+        orderOpen.onclick = async () => { modal = null; await setClassAhead(true); };
+      }
+
+      const orderLock = $("tcOrderLock");
+      if (orderLock) {
+        orderLock.onclick = async () => { modal = null; await setClassAhead(false); };
+      }
+
+      // --- фокус для кількох класів ---
+      document.querySelectorAll("[data-focus-class]").forEach((box) => {
+        box.onchange = () => {
+          const code = box.getAttribute("data-focus-class");
+          const codes = new Set(modal.codes || []);
+          if (box.checked) codes.add(code); else codes.delete(code);
+          modal.codes = [...codes];
+        };
+      });
+
+      const focusSelect = $("tcFocusModalSelect");
+      if (focusSelect) focusSelect.onchange = () => { modal.moduleId = focusSelect.value; };
+
+      const focusSubmit = $("tcFocusSubmit");
+      if (focusSubmit) {
+        focusSubmit.onclick = async () => {
+          const codes = modal.codes || [];
+          if (!codes.length) return toast("⚠️ Обери хоча б один клас");
+
+          const moduleId = modal.moduleId || null;
+          modal = null;
+          await applyFocusTo(codes, moduleId);
+        };
+      }
     }
-  });
-});
-Array.from(document.querySelectorAll("[data-student-task-chip]")).forEach((chip) => {
-  chip.addEventListener("click", async () => {
-    const student = getActiveStudent();
-    if (!student) return;
 
-    const courseId = chip.getAttribute("data-course-id");
-    const moduleId = chip.getAttribute("data-module-id");
-    const taskIndex = chip.getAttribute("data-task-index");
-    const currentState = chip.getAttribute("data-current-state") || "auto";
-    const nextState = getNextAccessState(currentState);
+    // =====================================================
+    // ДІЇ
+    // =====================================================
 
-    chip.disabled = true;
+    async function applyFocusTo(codes, moduleId) {
+      try {
+        await store.setFocusModule(codes, moduleId);
+        classes = classes.map((c) =>
+          codes.includes(c.code) ? { ...c, focus_module: moduleId } : c
+        );
 
-    try {
-      await setStudentTaskAccess(student.id, courseId, moduleId, taskIndex, nextState);
+        const mod = moduleId ? findModule(moduleId) : null;
+        toast(mod ? `🎯 Фокус: ${mod.title}` : "Фокус знято");
 
-      const taskNo = Number(taskIndex) + 1;
-      const stateLabel =
-        nextState === "unlocked" ? "Відкрито" :
-        nextState === "locked" ? "Закрито" :
-        "Авто";
-
-      toast(`✅ Завдання ${taskNo}: ${stateLabel}`);
-      await refreshAndRender();
-    } catch (err) {
-      console.error(err);
-      toast("❌ Не вдалося оновити доступ завдання");
-    } finally {
-      chip.disabled = false;
+        renderShellBanner();
+        render();
+      } catch (e) {
+        console.error(e);
+        toast("❌ Не вдалося змінити фокус");
+      }
     }
-  });
-});
+
+    function createClass() {
+      modal = { type: "create", name: "", school: state.user?.teacherSchoolName || "" };
+      render();
+    }
+
+    function openSettings() {
+      if (!activeCode) return;
+      modal = { type: "settings", code: activeCode };
+      render();
+    }
+
+    function focusForManyClasses() {
+      modal = {
+        type: "focus",
+        moduleId: "",
+        codes: classes.filter(c => c.focus_module).map(c => c.code)
+      };
+      render();
+    }
+
+    /**
+     * Відкриває або закриває всі модулі одразу всьому класу.
+     * Прогрес учнів не змінюється — тільки примусові дозволи.
+     */
+    async function setClassAhead(open) {
+      if (!activeStudents.length) return;
+
+      const question = open
+        ? `Відкрити всі модулі всім ${activeStudents.length} учням класу?\n\nВони зможуть заходити в будь-який модуль, не чекаючи проходження попередніх.`
+        : `Повернути звичайний порядок усьому класу?\n\nМодулі знову відкриватимуться після закриття ядра попереднього. Виконані завдання збережуться.`;
+
+      if (!confirm(question)) return;
+
+      const mods = allModules();
+      let done = 0;
+      let failed = 0;
+
+      toast("⏳ Оновлюю доступи…");
+
+      for (const student of activeStudents) {
+        try {
+          const progress = student.progress || {};
+          progress.user = progress.user || {};
+
+          if (open) {
+            progress.user.moduleAccess = {};
+            mods.forEach((m) => {
+              progress.user.moduleAccess[m.courseId] = progress.user.moduleAccess[m.courseId] || {};
+              progress.user.moduleAccess[m.courseId][m.id] = "unlocked";
+            });
+          } else {
+            progress.user.moduleAccess = {};
+          }
+
+          await store.saveStudentProgress(student.id, progress);
+          student.progress = progress;
+          done++;
+        } catch (e) {
+          console.error(`Не вдалося оновити ${student.full_name}:`, e);
+          failed++;
+        }
+      }
+
+      toast(
+        failed
+          ? `⚠️ Оновлено ${done}, не вдалося ${failed}`
+          : open
+            ? `🔓 Усі модулі відкрито (${done} учнів)`
+            : `🔒 Порядок повернуто (${done} учнів)`
+      );
+
+      render();
+    }
+
+    /**
+     * Чи відкриті учневі всі модулі наперед.
+     * Вважаємо, що так, якщо є хоч один примусово розблокований модуль.
+     */
+    function isStudentAhead(student) {
+      const access = progressOf(student).moduleAccess || {};
+      return Object.values(access).some((course) =>
+        Object.values(course || {}).some((v) => v === "unlocked")
+      );
+    }
+
+    /**
+     * Перемикає режим: «усі модулі відкриті» ↔ «звичайний порядок».
+     * Прогрес учня при цьому не змінюється — знімаються лише
+     * примусові дозволи, і повертається звичайна логіка ядра.
+     */
+    async function allowStudentAhead() {
+      const student = activeStudents.find((s) => s.id === openStudentId);
+      if (!student) return;
+
+      const ahead = isStudentAhead(student);
+      const name = student.full_name || "учня";
+
+      const question = ahead
+        ? `Повернути ${name} звичайний порядок?\n\nМодулі знову відкриватимуться лише після того, як буде закрите ядро попереднього. Виконані завдання збережуться.`
+        : `Відкрити ${name} всі модулі, не чекаючи проходження попередніх?\n\nЦе можна буде скасувати цією ж кнопкою.`;
+
+      if (!confirm(question)) return;
+
+      try {
+        const progress = student.progress || {};
+        progress.user = progress.user || {};
+
+        if (ahead) {
+          // повертаємо звичайний режим — прибираємо примусові дозволи
+          progress.user.moduleAccess = {};
+        } else {
+          progress.user.moduleAccess = progress.user.moduleAccess || {};
+          allModules().forEach((m) => {
+            progress.user.moduleAccess[m.courseId] = progress.user.moduleAccess[m.courseId] || {};
+            progress.user.moduleAccess[m.courseId][m.id] = "unlocked";
+          });
+        }
+
+        await store.saveStudentProgress(student.id, progress);
+        student.progress = progress;
+
+        toast(ahead ? "🔒 Повернуто звичайний порядок" : "🔓 Учень може йти вперед");
+        render();
+      } catch (e) {
+        console.error(e);
+        toast("❌ Не вдалося змінити доступ");
+      }
+    }
+
+    async function removeStudent() {
+      const student = activeStudents.find((s) => s.id === openStudentId);
+      if (!student) return;
+
+      if (!confirm(`Видалити ${student.full_name} з класу? Прогрес учня збережеться.`)) return;
+
+      try {
+        await store.removeStudentFromClass(student.id);
+        activeStudents = activeStudents.filter((s) => s.id !== student.id);
+        allStudents = allStudents.filter((s) => s.id !== student.id);
+        openStudentId = null;
+        toast("Учня видалено з класу");
+        render();
+      } catch (e) {
+        console.error(e);
+        toast("❌ Не вдалося видалити");
+      }
+    }
+
+    // =====================================================
+    // ЗАВАНТАЖЕННЯ
+    // =====================================================
+
+    async function loadStudents(classCode) {
+      if (!classCode) return;
+      try {
+        const [list, flags] = await Promise.all([
+          store.fetchStudents(classCode),
+          store.fetchProgressAlerts(classCode)
+        ]);
+
+        activeStudents = list;
+        alerts = flags || [];
+      } catch (e) {
+        console.error(e);
+        toast("❌ Не вдалося завантажити учнів");
+        activeStudents = [];
+        alerts = [];
+      }
+    }
+
+    /** Непереглянуті помітки конкретного учня */
+    function alertsOf(studentId) {
+      return alerts.filter((a) => a.student_id === studentId && !a.seen);
+    }
+
+    async function openClassByCode(classCode) {
+      activeCode = classCode;
+      openStudentId = null;
+      loading = true;
+      render();
+
+      await loadStudents(classCode);
+      loading = false;
+      render();
+    }
+
+    async function openStudentById(studentId, classCode) {
+      if (classCode && classCode !== activeCode) {
+        await openClassByCode(classCode);
+      }
+      openStudentId = studentId;
+      render();
+    }
+
+    /** Оновлює банер фокусів у шапці кабінету */
+    let bannerHook = null;
+    function onBanner(fn) { bannerHook = fn; }
+    function renderShellBanner() {
+      if (typeof bannerHook === "function") bannerHook(renderFocusBanner());
     }
 
     async function mount() {
-  resetTransientTeacherClassesUi();
-  await refreshAndRender();
-}
+      ensureStyles();
+      loading = true;
+      render();
 
-return {
-  render,
-  mount,
-  refreshAndRender,
-  loadStudents,
-  updateClassRecord,
-  openClassByCode,
-  openStudentById
-};
+      try {
+        classes = await store.fetchTeacherClasses();
+        const codes = classes.map((c) => c.code);
+        allStudents = codes.length ? await store.fetchStudentsForClasses(codes) : [];
+      } catch (e) {
+        console.error(e);
+        toast("❌ Не вдалося завантажити класи");
+        classes = [];
+        allStudents = [];
+      }
+
+      loading = false;
+
+      if (activeCode) await loadStudents(activeCode);
+
+      renderShellBanner();
+      render();
+    }
+
+    return {
+      mount,
+      render,
+      renderLoading,
+      renderFocusBanner,
+      onBanner,
+      openClassByCode,
+      openStudentById
+    };
   }
 
   return { create };

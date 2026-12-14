@@ -1,0 +1,678 @@
+{
+  "id": "c1_print",
+  "circle": 1,
+  "order": 10,
+  "unit": "Вивід і ввід",
+  "title": "Команда print()",
+  "icon": "ri-terminal-box-line",
+  "color": "#0ea5e9",
+  "desc": "Вивід у консоль: sep, end, математика, escape-символи та форматування.",
+  "tasks": [
+    {
+      "id": "print_1_01",
+      "core": true,
+      "title": "🚀 Старт: Привіт, світ!",
+      "xp": 35,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Що таке Python?</h2>\n          <p>Python — це потужна мова програмування. Мова програмування — це спосіб \"пояснити компʼютеру\", що він має зробити. Компʼютер сам нічого не вирішує — він просто виконує команди, які ми йому пишемо.</p>\n          \n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px; margin-top: 15px;\">Що таке print()?</h2>\n          <p><b style=\"color: #3b82f6;\">print()</b> — це головна команда (функція), яка показує текст або число внизу екрана (у консолі / терміналі). Це голос твоєї програми!</p>\n          <p>Все, що ти покладеш всередину круглих дужок <code>()</code>, Python надрукує на екрані.</p>\n          \n          <h3 style=\"margin-top: 15px;\">Текст у Python</h3>\n          <p>Будь-який текст у програмуванні називається <b style=\"color: #10b981;\">рядком (string)</b>. Щоб комп'ютер зрозумів, що це просто текст, а не якась секретна команда, його потрібно писати в лапках (одинарні <code>' '</code> або подвійні <code>\" \"</code>).</p>\n\n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Привіт, світ!\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Привіт, світ!</div>\n          \n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b style=\"color: #ef4444;\">ВАЖЛИВО:</b><br>\n            ✔ Лапки навколо тексту — <b style=\"color: #ef4444;\">обовʼязкові</b>!<br>\n            ✔ Великі та малі букви мають значення (<code>print</code> завжди пишеться тільки з маленької літери).\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти налаштовуєш новий комп'ютер. Твоя мета — відправити перше тестове повідомлення на екран, щоб перевірити зв'язок.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай команду <code style=\"color: #0ea5e9;\">print()</code>, щоб вивести текст <code style=\"color: #0ea5e9;\">\"Привіт, світ!\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не забудь обгорнути текст у лапки всередині дужок. Текст має збігатися до літери (включно з комою та знаком оклику)!\n          </div>\n        ",
+      "hint": "Спочатку напиши print(, а всередині дужок помісти текст у лапках: \"Привіт, світ!\"",
+      "expected": "Привіт, світ!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Привіт, світ!",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є print()",
+          "value": "print("
+        }
+      ]
+    },
+    {
+      "id": "print_1_02",
+      "core": true,
+      "title": "📝 Моє повідомлення",
+      "xp": 45,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Текст у лапках — це святе</h2>\n          <p>Ще раз закріпимо: усе, що знаходиться всередині лапок, друкується <b style=\"color: #10b981;\">точно так само</b>, як ти це написав. Усі пробіли, коми та тире будуть збережені з ідеальною точністю.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Мені подобається Python\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Мені подобається Python</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти створюєш свій профіль розробника. Розкажи системі, хто ти такий.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> За допомогою команди виводу надрукуй текст <code style=\"color: #0ea5e9;\">\"Я — програміст\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни особливу увагу на тире та пробіли навколо нього. Система перевіряє кожен символ, тому пиши уважно.\n          </div>\n        ",
+      "hint": "Використай функцію print() і передай їй текст у лапках: \"Я — програміст\"",
+      "expected": "Я — програміст",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Точний текст",
+          "value": "Я — програміст",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є print()",
+          "value": "print("
+        }
+      ]
+    },
+    {
+      "id": "print_1_03",
+      "core": true,
+      "title": "🥞 Два рядки (2 print)",
+      "xp": 65,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Кожен print() — з нового рядка</h2>\n          <p>Програма виконує команди по черзі, згори донизу. За замовчуванням функція <code>print()</code> після того, як виведе свій текст, <b style=\"color: #3b82f6;\">автоматично переводить курсор на новий рядок</b> (ніби ти натиснув клавішу Enter).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Перший\")<br>print(\"Другий\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Перший<br>Другий</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має вивести інструкцію з двох кроків. Кожен крок повинен бути на новому рядку, щоб користувачу було зручно читати.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи слово <code style=\"color: #0ea5e9;\">\"Спочатку\"</code>, а під ним слово <code style=\"color: #0ea5e9;\">\"Потім\"</code>. Зроби це за допомогою <b>ДВОХ</b> окремих команд <code style=\"color: #0ea5e9;\">print()</code> на різних рядках.\n          </div>\n        ",
+      "hint": "Тобі знадобляться дві команди виводу. Перша надрукує \"Спочатку\", а друга (на наступному рядку) — \"Потім\".",
+      "expected": "Спочатку\nПотім",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "2 рядки виводу",
+          "value": "Спочатку\nПотім",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є два print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "id": "print_1_04",
+      "core": true,
+      "title": "🔢 Числа без лапок",
+      "xp": 70,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Числа — це не текст!</h2>\n          <p>У програмуванні числа та текст — це абсолютно різні речі. Комп'ютер чудово розуміє математику, тому числа <b style=\"color: #10b981;\">пишуться БЕЗ лапок</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(2026)<br>print(100)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">2026<br>100</div>\n\n          <div class=\"theory-alert theory-alert-warn\">\n            💡 <b>Чому це важливо?</b> Якщо ти напишеш <code>\"7\"</code> у лапках, Python сприйматиме це просто як <b>текст</b> (малюнок цифри 7). Виконувати математичні дії з таким \"текстовим\" числом не вийде!\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система реєстрації має вивести на екран поточний рік, щоб підтвердити, що її внутрішній годинник працює правильно.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи число <code style=\"color: #0ea5e9;\">2026</code> за допомогою команди <code style=\"color: #0ea5e9;\">print()</code>. Передай його саме як математичне число, тобто <b>без лапок</b>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Якщо ти використаєш лапки (наприклад, <code>\"2026\"</code>), візуально на екрані нічого не зміниться, але тест не зарахується, адже комп'ютер сприйме це як звичайний текст.\n          </div>\n        ",
+      "hint": "Просто напиши: print(2026). Головне — жодних лапок!",
+      "expected": "2026",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід 2026",
+          "value": "2026",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Число записане без лапок",
+          "pattern": "print\\s*\\(\\s*2026\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Лапок немає",
+          "pattern": "['\"]2026['\"]",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "print_1_05",
+      "core": true,
+      "title": "➕ Математика: додавання",
+      "xp": 85,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Математичні дії в Python</h2>\n          <p>Python — це дуже потужний калькулятор. Якщо всередині команди <code>print()</code> написати математичний приклад (головне — без лапок!), Python спочатку <b style=\"color: #3b82f6;\">самостійно обчислить результат</b>, а вже потім виведе готову відповідь на екран.</p>\n          <p>Для додавання використовується класичний знак <b style=\"color: #ef4444; font-size: 1.2em;\">+</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(3 + 4)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">7</div>\n\n          <div class=\"theory-alert theory-alert-warn\">\n            💡 <b>Зверни увагу:</b> Комп'ютер чудово розуміє пробіли навколо плюса (<code>3 + 4</code>). Програмісти ставлять їх спеціально, щоб код легше читався!\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Корабельний комп'ютер має обчислити нові координати польоту. Для цього йому потрібно скласти два числа: 7 та 5. Доручи системі виконати цю математичну дію і вивести готову відповідь.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши математичний приклад <code style=\"color: #0ea5e9;\">7 + 5</code> прямо всередині круглих дужок команди виводу. Змусь Python порахувати суму.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Якщо ти напишеш приклад у лапках (наприклад, <code>\"7 + 5\"</code>), на екран виведеться просто текст, а не обчислений результат! Лапки використовувати заборонено.\n          </div>\n        ",
+      "hint": "Напиши приклад прямо всередині print(), без лапок.",
+      "expected": "12",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Правильна відповідь",
+          "value": "12",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є вираз 7 + 5",
+          "pattern": "7\\s*\\+\\s*5"
+        }
+      ]
+    },
+    {
+      "id": "print_1_06",
+      "title": "➖ Математика: віднімання",
+      "xp": 85,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Віднімання в Python</h2>\n          <p>Так само як і додавання, Python уміє виконувати віднімання. Для цього використовується класичний знак дефісу <b style=\"color: #ef4444; font-size: 1.2em;\">-</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(15 - 4)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">11</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>У тебе було 20 стріл, і ти вистрілив 8 разів. Тобі потрібно терміново дізнатися, скільки стріл залишилося. Доручи програмі порахувати залишок.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Змусь Python обчислити математичний приклад <code style=\"color: #0ea5e9;\">20 - 8</code> прямо всередині функції <code style=\"color: #0ea5e9;\">print()</code>.\n          </div>\n        ",
+      "hint": "Передай вираз 20 - 8 всередину круглих дужок команди виводу. Без лапок!",
+      "expected": "12",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Правильна відповідь",
+          "value": "12",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є вираз 20 - 8",
+          "pattern": "20\\s*-\\s*8"
+        }
+      ]
+    },
+    {
+      "id": "print_1_07",
+      "title": "✖️ Математика: множення",
+      "xp": 90,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Множення в Python</h2>\n          <p>На клавіатурі комп'ютера немає класичного знака множення (хрестика чи крапки). Тому в усіх мовах програмування для множення використовується <b style=\"color: #ef4444;\">зірочка <code>*</code></b> (Shift + 8 на клавіатурі).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(5 * 2)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">10</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Тобі потрібно швидко розрахувати площу кімнати розміром 6 на 7 метрів. Доручи цю математику комп'ютеру.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай команду <code style=\"color: #0ea5e9;\">print()</code> для множення чисел <code style=\"color: #0ea5e9;\">6</code> та <code style=\"color: #0ea5e9;\">7</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Згадай, який саме спецсимвол використовується для множення в програмуванні. Не пиши відповідь вручну!\n          </div>\n        ",
+      "hint": "Використай зірочку для множення двох чисел прямо в print().",
+      "expected": "42",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Правильна відповідь",
+          "value": "42",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є вираз 6 * 7",
+          "pattern": "6\\s*\\*\\s*7"
+        }
+      ]
+    },
+    {
+      "id": "print_1_08",
+      "title": "⚖️ Математика: порядок дій",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Порядок дій у Python</h2>\n          <p>Python чудово знає шкільну математику! Спочатку виконуються множення <code>*</code> і ділення <code>/</code>, а вже потім додавання <code>+</code> і віднімання <code>-</code>.</p>\n          \n          <div class=\"theory-alert theory-alert-info\">\n            💡 Якщо ти хочеш змінити цей порядок (наприклад, спочатку додати, а потім помножити), використовуй <b>круглі дужки</b>!<br>\n            <code>(3 + 2) * 5</code> 👉 Спочатку обчислиться 3+2, а потім результат помножиться на 5.\n          </div>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print((3 + 2) * 5)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">25</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Алгоритм гри вимагає спочатку скласти числа 2 і 3, а потім помножити їхню суму на 4. Якщо написати це без дужок, результат буде неправильним (14 замість 20)!</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши вираз <code style=\"color: #0ea5e9;\">(2 + 3) * 4</code> всередині <code style=\"color: #0ea5e9;\">print()</code>, щоб змінити порядок дій.\n          </div>\n        ",
+      "hint": "Спочатку склади 2 і 3 в круглих дужках, а потім помнож їх на 4.",
+      "expected": "20",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Правильна відповідь",
+          "value": "20",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є вираз (2 + 3) * 4",
+          "pattern": "\\(\\s*2\\s*\\+\\s*3\\s*\\)\\s*\\*\\s*4"
+        }
+      ]
+    },
+    {
+      "id": "print_1_09",
+      "title": "🎒 Кілька аргументів у print()",
+      "xp": 80,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Друкуємо кілька частин разом</h2>\n          <p>У команду <code>print()</code> можна передати не одне, а кілька значень (їх ще називають <b style=\"color: #3b82f6;\">аргументами</b>) одразу. Для цього їх треба просто розділити <b style=\"color: #ef4444;\">комою</b>.</p>\n          <p>Коли Python бачить коми, він друкує всі ці частини, автоматично ставлячи між ними <b style=\"color: #10b981;\">пробіли</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Один\", \"Два\", \"Три\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Один Два Три</div>\n       \n          <div class=\"theory-alert theory-alert-info\">\n            💡 <b>Запам’ятай:</b> ми не пишемо весь текст в одних довгих лапках. Ми передаємо кожне слово у своїх власних лапках як окрему сутність, а Python сам їх склеює пробілами.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має вивести речення з трьох слів: \"Я\", \"люблю\" та \"Python\". Ти маєш зібрати його з окремих частин.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Передай ці три слова як <b>окремі аргументи</b> в одному <code style=\"color: #0ea5e9;\">print()</code>. Кожне слово має бути у власних лапках, а між ними треба поставити коми.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не пиши весь текст в одних лапках (наприклад, <code>\"Я люблю Python\"</code>)! Програма має сама розставити пробіли замість ком.\n          </div>\n        ",
+      "hint": "Передай три слова окремо в один print(), розділивши їх комами: print(\"Я\", \"люблю\", \"Python\")",
+      "expected": "Я люблю Python",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Я люблю Python",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є коми (кілька аргументів)",
+          "value": ","
+        }
+      ]
+    },
+    {
+      "id": "print_1_10",
+      "title": "🤝 Текст та числа разом",
+      "xp": 80,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Навіщо нам ті коми?</h2>\n          <p>Може виникнути питання: навіщо ділити слова комами, якщо можна просто написати весь текст в одних лапках: <code>print(\"Один Два Три\")</code>?</p>\n          <p>Справжня суперсила ком розкривається, коли нам треба поєднати <b style=\"color: #10b981;\">текст</b> і <b style=\"color: #ef4444;\">математику</b>. Пам'ятай: усередині лапок математика не рахується, бо це просто текст!</p>\n          \n          <p><b style=\"color: #ef4444;\">Неправильно (всередині лапок текст не рахується):</b></p>\n          <div class=\"code-box\">print(\"Мені 10 + 5 років\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Мені 10 + 5 років</div>\n          \n          <p><b style=\"color: #10b981;\">Правильно (виносимо математику за лапки через кому):</b></p>\n          <div class=\"code-box\">print(\"Мені\", 10 + 5, \"років\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Мені 15 років</div>\n          \n          <div class=\"theory-alert theory-alert-warn\">\n            💡 <b>Як це працює:</b> Python спочатку рахує математику (10 + 5), а потім склеює все разом, автоматично додаючи пробіли на місці ком.\n          </div>          \n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти зібрав 8 червоних і 4 зелених яблука. Програма має скласти їх і вивести гарний звіт: \"У мене 12 яблук\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Передай у <code style=\"color: #0ea5e9;\">print()</code> ТРИ аргументи через кому: текст <code style=\"color: #0ea5e9;\">\"У мене\"</code>, математичний вираз <code style=\"color: #0ea5e9;\">8 + 4</code> (без лапок!) і текст <code style=\"color: #0ea5e9;\">\"яблук\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Число 12 має бути результатом роботи Python, не пиши його вручну!\n          </div>\n        ",
+      "hint": "Тобі потрібен один print(), у якому йдуть: \"У мене\", потім кома, потім 8 + 4, потім кома, потім \"яблук\".",
+      "expected": "У мене 12 яблук",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "У мене 12 яблук",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано коми",
+          "value": ","
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є додавання (+)",
+          "value": "+"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Не схитрував (немає числа 12 в тексті)",
+          "pattern": "12",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "print_1_11",
+      "title": "🔗 Розділювач (sep)",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Замінюємо пробіли: sep</h2>\n          <p>Ти вже знаєш, що коли ми передаємо кілька значень через кому, функція <code style=\"color: #10b981;\">print()</code> автоматично ставить між ними звичайні пробіли.</p>\n          <p>Але що, якщо ми хочемо об'єднати слова дефісом, крапкою чи іншим символом? Для цього існує спеціальний параметр <code style=\"color: #0ea5e9;\">sep</code> (від англ. <i>separator</i> — розділювач).</p>\n          <p>Він завжди пишеться <b>в самому кінці</b> дужок, і в його лапках ми вказуємо, що саме хочемо поставити між нашими значеннями замість пробілів (наприклад: <code style=\"color: #0ea5e9;\">sep=\"-\"</code>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\"><span style=\"color:#6b7280;\"># Замість пробілів ставимо дефіси:</span><br><b style=\"color: #10b981;\">print</b>(<code style=\"color: #0ea5e9;\">\"A\"</code>, <code style=\"color: #0ea5e9;\">\"B\"</code>, <code style=\"color: #0ea5e9;\">\"C\"</code>, sep=<code style=\"color: #0ea5e9;\">\"-\"</code>)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">A-B-C</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Зворотний відлік до старту має бути надрукований в один рядок, але числа повинні розділятися дефісами: 5-4-3-2-1.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Передай числа від 5 до 1 як окремі аргументи (через кому). Щоб змінити стандартний пробіл на дефіс, додай в кінці параметр <code style=\"color: #0ea5e9;\">sep=\"-\"</code>.\n          </div>\n        ",
+      "hint": "Спробуй так: print(перше_число, друге_число, ..., sep=\"твій_розділювач\")",
+      "expected": "5-4-3-2-1",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "5-4-3-2-1",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep",
+          "pattern": "sep\\s*="
+        }
+      ]
+    },
+    {
+      "id": "print_1_12",
+      "title": "📅 Практика: sep для дати",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Для чого ще потрібен sep?</h2>\n          <p>Параметр <code>sep</code> дуже зручний для “форматування”, коли треба об'єднати шматочки тексту певним символом. Це ідеально підходить для виводу дат (через слеш) або часу (через двокрапку).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(12, 30, sep=\":\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">12:30</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система має сформувати дату майбутнього релізу: 2030/1/2.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи числа <code>2030</code>, <code>1</code> та <code>2</code> як окремі аргументи (без лапок!). Як розділювач застосуй <code style=\"color: #0ea5e9;\">sep=\"/\"</code>.\n          </div>\n        ",
+      "hint": "Не забудь, що числа пишуться без лапок, а сам розділювач у параметрі sep — обов'язково в лапках!",
+      "expected": "2030/1/2",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Дата правильна",
+          "value": "2030/1/2",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep",
+          "pattern": "sep\\s*="
+        }
+      ]
+    },
+    {
+      "id": "print_1_13",
+      "title": "🛑 Кінець рядка (end)",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">end — що буде в кінці рядка</h2>\n          <p>Ти пам'ятаєш, що <code>print()</code> після виводу автоматично робить <b style=\"color: #10b981;\">новий рядок</b>? Але ми можемо скасувати це правило за допомогою параметра <b style=\"color: #3b82f6;\">end</b>!</p>\n          <p>Якщо в кінці написати <code style=\"color: #0ea5e9;\">end=\"\"</code> (дві порожні лапки), то переносу не буде, і наступний <code>print()</code> надрукує текст впритул до попереднього.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Hi\", end=\"\")<br>print(\"!\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Hi!</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Світлофор подає команду \"GO!\". Сигнал складається з двох частин (саме слово та знак оклику), але має вивестися в один суцільний рядок.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай <b>ДВІ окремі команди</b> <code style=\"color: #0ea5e9;\">print()</code>. Перша друкує <code style=\"color: #0ea5e9;\">\"GO\"</code> і містить параметр <code style=\"color: #0ea5e9;\">end=\"\"</code> (щоб скасувати перенос). Друга (на новому рядку) просто друкує знак оклику <code style=\"color: #0ea5e9;\">\"!\"</code>.\n          </div>\n        ",
+      "hint": "У першій команді виводу після тексту \"GO\" додай кому і параметр end з порожніми лапками.",
+      "expected": "GO!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід GO!",
+          "value": "GO!",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Два print",
+          "pattern": "print\\s*\\(.*print\\s*\\(",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано end",
+          "pattern": "end\\s*="
+        }
+      ]
+    },
+    {
+      "id": "print_1_14",
+      "title": "⏳ Збираємо по шматочках",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Склеювання фрази через кілька print()</h2>\n          <p>Використовуючи <code style=\"color: #0ea5e9;\">end=\"\"</code>, можна збирати довгу фразу по шматочках з різних команд друку. Це дуже часто використовується для створення ефектів завантаження!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Початок\", end=\"\")<br>print(\"...\", end=\"\")<br>print(\"Кінець\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Початок...Кінець</div>\n          \n          <div class=\"theory-alert theory-alert-info\">\n            💡 <b>Увага:</b> Остання команда <code style=\"color: #0ea5e9;\">print(\"Кінець\")</code> написана без <code style=\"color: #0ea5e9;\">end=\"\"</code>. Це означає, що після слова \"Кінець\" комп'ютер вже натисне Enter і завершить рядок.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма імітує процес завантаження, збираючи рядок \"Loading...Done\" з трьох різних команд виводу.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Зроби це використовуючи <b>ТРИ</b> окремі команди <code style=\"color: #0ea5e9;\">print()</code>. Перша має надрукувати <code style=\"color: #0ea5e9;\">\"Loading\"</code>, друга — <code style=\"color: #0ea5e9;\">\"...\"</code>, а третя — <code style=\"color: #0ea5e9;\">\"Done\"</code>.<br>\n            Щоб текст не стрибав униз, у перших двох командах використати параметр <code style=\"color: #0ea5e9;\">end=\"\"</code>.\n          </div>\n        ",
+      "hint": "У перших двох командах виводу (для 'Loading' та '...') обов'язково додай параметр end з порожніми лапками: end=\"\", щоб текст не стрибав униз.",
+      "expected": "Loading...Done",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід Loading...Done",
+          "value": "Loading...Done",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є кілька print()",
+          "pattern": "print\\s*\\(.*print\\s*\\(.*print\\s*\\(",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано end",
+          "pattern": "end\\s*="
+        }
+      ]
+    },
+    {
+      "id": "print_1_15",
+      "title": "🪄 Невидимий Enter (\\n)",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">\\n — новий рядок всередині тексту</h2>\n          <p>Що робити, якщо ми хочемо надрукувати кілька рядків, але маємо право використати лише ОДИН <code style=\"color: #0ea5e9;\">print()</code>?</p>\n          <p>Для цього існують <b style=\"color: #ef4444;\">спецсимволи (escape-послідовності)</b>. Символ <b style=\"color: #3b82f6;\">\\n</b> (від англійського <i>new line</i>) означає “перейти на новий рядок” прямо всередині тексту. Коли Python бачить <code style=\"color: #0ea5e9;\">\\n</code>, він робить так, ніби ти натиснув клавішу <b>Enter</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"один\\nдва\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">один<br>два</div>\n        \n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b style=\"color: #ef4444;\">ВАЖЛИВО:</b><br>\n            <code style=\"color: #0ea5e9;\">\\n</code> треба писати <b>всередині лапок</b>, бо це частина тексту. Без лапок Python видасть помилку.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Тобі треба вивести список з трьох тварин (котик, песик, хомʼяк). Кожна тварина має бути на новому рядку, але ти маєш право використати лише одну команду друку!</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай лише <b>ОДИН</b> <code style=\"color: #0ea5e9;\">print()</code> та спецсимвол <code style=\"color: #0ea5e9;\">\\n</code> замість пробілів між словами.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не став пробіли біля <code>\\n</code>, інакше наступні слова з'їдуть праворуч!\n          </div>\n        ",
+      "hint": "Напиши весь текст в одному рядку коду, а між словами встав \\n там, де має бути перехід на новий рядок.",
+      "expected": "котик\nпесик\nхомʼяк",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "3 рядки правильні",
+          "value": "котик\nпесик\nхомʼяк",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Рівно один print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є \\n",
+          "value": "\\n",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Два переноси рядка",
+          "pattern": "\\\\n",
+          "flags": "g",
+          "min": 2,
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_1_16",
+      "title": "📏 Великий стрибок (\\t)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Створення колонок</h2>\n    <p>Ще один корисний спецсимвол — це <code style=\"color: #f59e0b;\">\\t</code> (від англ. <i>tab</i>). Він робить великий відступ-стрибок, ніби ти натиснув клавішу Tab на клавіатурі.</p>\n    <p>Це швидкий спосіб розсунути слова на широку відстань і зробити рівні колонки.</p>\n    \n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\"><b style=\"color: #10b981;\">print</b>(<code style=\"color: #0ea5e9;\">\"Ім'я\\tВік\"</code>)</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">Ім'я&nbsp;&nbsp;&nbsp;Вік</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Тобі потрібно створити заголовок для таблиці лідерів з двох слів: \"Гравець\" та \"Бал\".</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Напиши їх в одній команді виводу. Замість пробілу між словами використай спецсимвол табуляції <code style=\"color: #0ea5e9;\">\\t</code>.\n    </div>\n  ",
+      "hint": "Обидва слова мають бути в одному рядку тексту, а між ними треба поставити спеціальний символ табуляції, а не звичайний пробіл.",
+      "expected": "Гравець\t Бал",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Табуляція працює",
+          "value": "Гравець\tБал",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано \\t",
+          "value": "\\t",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_1_17",
+      "title": "📋 Міні-таблиця (\\t та \\n)",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Суперкомбо спецсимволів</h2>\n    <p>Що буде, якщо використати і перенос, і табуляцію в одному тексті? Ми отримаємо справжню табличку!</p>\n    \n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">print(\"А\\t1\\nБ\\t2\")</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">А&nbsp;&nbsp;&nbsp;1<br>Б&nbsp;&nbsp;&nbsp;2</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Створи меню магазину з двох товарів. Перший рядок — Меч (ціна 100). Другий рядок — Лук (ціна 50).</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Використай <b>ОДИН</b> <code style=\"color: #0ea5e9;\">print()</code>. Між назвою та ціною в одному рядку має бути табуляція <code style=\"color: #0ea5e9;\">\\t</code>, а між самими товарами — перенос <code style=\"color: #0ea5e9;\">\\n</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> Не вставляй звичайні пробіли всередині тексту. Потрібно використати саме спецсимволи <code style=\"color: #0ea5e9;\">\\t</code> і <code style=\"color: #0ea5e9;\">\\n</code>.\n    </div>\n  ",
+      "hint": "Подумай, як записати обидва товари в одному тексті: між назвою і ціною потрібна табуляція, а між першим і другим товаром — перехід на новий рядок.",
+      "expected": "Меч\t100\nЛук\t50",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Таблиця намальована",
+          "value": "Меч\t100\nЛук\t50",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Рівно один print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є \\t",
+          "value": "\\t",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є \\n",
+          "value": "\\n",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_1_18",
+      "title": "🗣️ Лапки в тексті",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Як вивести лапки всередині рядка?</h2>\n    <p>Якщо ти хочеш надрукувати текст у лапках, Python може заплутатися, де початок тексту, а де його кінець.</p>\n    \n    <p>Є два зручних способи це обійти:</p>\n    \n    <p><b>1. Екранування (захист)</b><br>\n    Постав зворотний слеш <b style=\"color: #ef4444;\"><code>\\</code></b> прямо перед внутрішньою лапкою. Це скаже комп'ютеру: \"Це просто символ тексту, не закривай рядок!\"</p>\n    <div class=\"code-box\">print(\"Він сказав: \\\"Привіт!\\\"\")</div>\n    \n    <p style=\"margin-top: 15px;\"><b>2. Різні лапки (найпростіше)</b><br>\n    Візьми весь текст зовні в <b style=\"color: #3b82f6;\">одинарні</b> лапки <code>' '</code>, тоді всередині можна спокійно писати <b style=\"color: #10b981;\">подвійні</b> <code>\" \"</code> (або навпаки).</p>\n    <div class=\"code-box\">print('Він сказав: \"Привіт!\"')</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Письменник хоче процитувати персонажа на екрані. Текст має містити подвійні лапки: <code>Вона сказала: \"Так!\"</code>.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Виведи цей рядок. Використай будь-який із двох способів (екранування <code style=\"color: #0ea5e9;\">\\</code> або одинарні лапки <code style=\"color: #0ea5e9;\">''</code> зовні), щоб комп'ютер не видав помилку, а успішно надрукував подвійні лапки.\n    </div>\n  ",
+      "hint": "Подумай, як зробити так, щоб лапки всередині тексту не завершували рядок завчасно. Для цього можна або \"захистити\" внутрішні лапки, або використати різні типи лапок зовні та всередині.",
+      "expected": "Вона сказала: \"Так!\"",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Лапки є у виводі",
+          "value": "Вона сказала: \"Так!\"",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано правильний спосіб запису лапок",
+          "pattern": "print\\s*\\(\\s*'(?:[^'\\\\]|\\\\.)*\"(?:[^'\\\\]|\\\\.)*\"(?:[^'\\\\]|\\\\.)*'\\s*\\)|print\\s*\\(\\s*\"(?:[^\"\\\\]|\\\\.)*\\\\\"(?:[^\"\\\\]|\\\\.)*\\\\\"(?:[^\"\\\\]|\\\\.)*\"\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_1_19",
+      "title": "📁 Шлях на Windows (\\\\)",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">\\\\ — щоб надрукувати \\</h2>\n    <p>Ти вже знаєш, що символ <code>\\</code> (бекслеш) у Python запускає магію (наприклад, <code>\\n</code> або <code>\\t</code>).</p>\n    <p>Тому, якщо ти просто хочеш надрукувати звичайний бекслеш на екрані (наприклад, для шляху до файлу), тобі потрібно написати його <b style=\"color: #ef4444;\">двічі</b>: <code>\\\\</code>. Перший слеш захищає другий!</p>\n    <div class=\"code-box\">print(\"C:\\\\Temp\\\\file.txt\")</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">C:\\Temp\\file.txt</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма має вивести системний шлях до гри на Windows: <code>D:\\Games\\Minecraft</code>.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Пам'ятай, що кожен одинарний зворотний слеш у фінальному результаті вимагає написати подвійний зворотний слеш <code style=\"color: #0ea5e9;\">\\\\</code> у твоєму коді.\n    </div>\n  ",
+      "hint": "Подумай, як записати шлях у лапках так, щоб Python не сприймав зворотний слеш як початок спецсимволу. Кожен бекслеш у результаті треба “захистити” ще одним.",
+      "expected": "D:\\Games\\Minecraft",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Шлях виведено",
+          "value": "D:\\Games\\Minecraft",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Шлях записано з подвійними слешами в коді",
+          "pattern": "D:\\\\\\\\Games\\\\\\\\Minecraft",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_1_20",
+      "title": "🎯 Підсумкова 1: sep без пробілів",
+      "xp": 220,
+      "kind": "quiz",
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Підсумкова №1</h2>\n    <p>Твоя задача — зробити вивід із специфічним розділювачем. Для цього потрібен параметр <b style=\"color: #3b82f6;\">sep</b>.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Система безпеки генерує ключ з 4 цифр: 1, 2, 3, 4. Вони мають бути склеєні через вертикальну риску (|).</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Передай ці 4 числа як окремі аргументи (через кому), а для об'єднання використай параметр <code style=\"color: #0ea5e9;\">sep=\"|\"</code>.\n    </div>\n  ",
+      "hint": "Числа потрібно передати окремо, а символ вертикальної риски задати як розділювач через спеціальний параметр print().",
+      "expected": "1|2|3|4",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "1|2|3|4",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep='|'",
+          "pattern": "sep\\s*=\\s*['\\\"]\\|['\\\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Чотири числа передано окремими аргументами",
+          "pattern": "print\\s*\\(\\s*1\\s*,\\s*2\\s*,\\s*3\\s*,\\s*4\\s*,",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "print_1_21",
+      "title": "🎯 Підсумкова 2: end + один рядок",
+      "xp": 240,
+      "kind": "quiz",
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Підсумкова №2</h2>\n    <p>Треба зробити один рядок з двох <code>print()</code>. Для цього в першому потрібно <b style=\"color: #10b981;\">скасувати перенос рядка</b> за допомогою <b style=\"color: #3b82f6;\">end</b>.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Два сенсори надсилають дані по черзі, але вони мають скластися в одне суцільне повідомлення: START--FINISH.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Використай ДВА <code style=\"color: #0ea5e9;\">print()</code>. Перший друкує <code style=\"color: #0ea5e9;\">\"START--\"</code> без нового рядка (завдяки <code style=\"color: #0ea5e9;\">end</code>); другий додає <code style=\"color: #0ea5e9;\">\"FINISH\"</code>.\n    </div>\n  ",
+      "hint": "Подумай, як змусити першу команду print() не переходити на новий рядок, щоб друга команда дописала текст одразу поруч.",
+      "expected": "START--FINISH",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "START--FINISH",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Рівно два print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "codeRegex",
+          "name": "У першому print використано end",
+          "pattern": "print\\s*\\(\\s*['\\\"]START--['\\\"]\\s*,\\s*end\\s*=\\s*['\\\"]['\\\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Другий print друкує FINISH",
+          "pattern": "print\\s*\\(\\s*['\\\"]FINISH['\\\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_1_22",
+      "title": "🎯 Підсумкова 3: Статистика героя",
+      "xp": 300,
+      "kind": "quiz",
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Підсумкова №3: Абсолютне комбо</h2>\n    <p>Тут ти поєднаєш одразу кілька важливих речей:</p>\n    <ul style=\"padding-left: 20px;\">\n      <li>математику без лапок</li>\n      <li><code>sep=\"\"</code>, щоб прибрати пробіли між частинами</li>\n      <li><code>end=\"\"</code>, щоб другий print не починався з нового рядка</li>\n    </ul>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Система має вивести життєві показники героя в один суцільний рядок: <code>Герой:100HP</code> (без жодного пробілу!).</p>\n    </div>\n  \n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1) Використай ДВА <code style=\"color: #0ea5e9;\">print()</code>.<br>\n      2) Перший print друкує текст <code style=\"color: #0ea5e9;\">\"Герой:\"</code> та число 100, отримане обчисленням <code style=\"color: #0ea5e9;\">50 + 50</code>.<br>\n      3) У першому print обов'язково використай <code style=\"color: #0ea5e9;\">sep=\"\"</code> (щоб прибрати пробіл) та <code style=\"color: #0ea5e9;\">end=\"\"</code> (щоб не було переносу).<br>\n      4) Другий print просто додруковує текст <code style=\"color: #0ea5e9;\">\"HP\"</code>.\n    </div>\n  ",
+      "hint": "Подумай, як у першому print() прибрати і пробіл, і перехід на новий рядок, а другий використати лише для дописування кінця.",
+      "expected": "Герой:100HP",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Точний вивід без пробілів",
+          "value": "Герой:100HP",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Рівно два print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перший print друкує Герой: і 50 + 50",
+          "pattern": "print\\s*\\(\\s*['\\\"]Герой:['\\\"]\\s*,\\s*50\\s*\\+\\s*50\\s*,\\s*sep\\s*=\\s*['\\\"]['\\\"]\\s*,\\s*end\\s*=\\s*['\\\"]['\\\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Другий print друкує HP",
+          "pattern": "print\\s*\\(\\s*['\\\"]HP['\\\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_1_23",
+      "title": "🐉 БОС (Junior): Профіль гравця",
+      "xp": 500,
+      "kind": "boss",
+      "theory": "\n    <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит рівня Junior</h2>\n    <p>Ти вже знаєш усі базові інструменти для виводу тексту. Час поєднати їх в одному складному завданні <b style=\"color: #ef4444;\">без жодних готових підказок</b>!</p>\n    <p>Тут тобі знадобляться:</p>\n    <ul style=\"padding-left: 20px;\">\n      <li>Перенос рядка <code style=\"color: #0ea5e9;\">\\n</code></li>\n      <li>Табуляція <code style=\"color: #0ea5e9;\">\\t</code> (для рівних стовпчиків)</li>\n      <li>Лапки всередині тексту (екранування <code style=\"color: #0ea5e9;\">\\\"</code> або різні лапки)</li>\n      <li>Математика (числа без лапок)</li>\n      <li>Злиття без зайвих пробілів <code style=\"color: #0ea5e9;\">sep=\"\"</code></li>\n    </ul>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>База даних має вивести профіль адміністратора. Слово Admin має бути в лапках, а між словом Rank: і числом 99 стоїть величезний пробіл (табуляція).</p>\n    </div>\n  \n    <div class=\"task-condition\">\n      <b>Умови місії:</b><br>\n      1) Використай рівно <b>ОДИН</b> <code style=\"color: #0ea5e9;\">print()</code>.<br>\n      2) Слово <code style=\"color: #0ea5e9;\">Admin</code> обов'язково має бути в подвійних лапках.<br>\n      3) Зроби перехід на другий рядок за допомогою <code style=\"color: #0ea5e9;\">\\n</code>.<br>\n      4) Зроби відступ після Rank: за допомогою <code style=\"color: #0ea5e9;\">\\t</code>.<br>\n      5) Число 99 ти маєш отримати як результат додавання <code style=\"color: #0ea5e9;\">90 + 9</code>.<br>\n      6) Використай параметр <code style=\"color: #0ea5e9;\">sep=\"\"</code>, щоб числа і текст склеїлися ідеально рівно.\n    </div>\n  ",
+      "hint": "Тут потрібно в одному print() поєднати текст, спецсимволи і результат обчислення так, щоб вивід повністю збігся із зразком.",
+      "expected": "User: \"Admin\"\nRank:\t99",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Профіль ідеальний",
+          "value": "User: \"Admin\"\nRank:\t99",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Рівно один print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є \\n",
+          "value": "\\n",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є \\t",
+          "value": "\\t",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є саме вираз 90 + 9",
+          "pattern": "90\\s*\\+\\s*9",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep=\"\"",
+          "pattern": "sep\\s*=\\s*['\"]['\"]",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

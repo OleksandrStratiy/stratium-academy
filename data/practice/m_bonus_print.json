@@ -1,0 +1,653 @@
+{
+  "id": "m_bonus_print",
+  "title": "Додаткові випробування: print()",
+  "icon": "ri-terminal-window-fill",
+  "color": "#f43f5e",
+  "desc": "24 задачі на ідеальний вивід: sep, end, спецсимволи, f-рядки та складне форматування.",
+  "source": "practice",
+  "tasks": [
+    {
+      "id": "bprint_01",
+      "circle": 1,
+      "title": "🌟 Точність до літери",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Просто текст</h2>\n          <p>Все, що написано в лапках, виводиться абсолютно точно: з усіма пробілами та знаками.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір свою увагу до деталей. Надрукуй точну копію повідомлення системи безпеки.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи рядок: <code style=\"color: #0ea5e9;\">\"УВАГА: Збій системи!\"</code> (з подвійними лапками зовні).\n          </div>\n        ",
+      "hint": "print(\"УВАГА: Збій системи!\")",
+      "expected": "УВАГА: Збій системи!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Точний вивід",
+          "value": "УВАГА: Збій системи!",
+          "normalize": "strict"
+        }
+      ]
+    },
+    {
+      "id": "bprint_02",
+      "circle": 1,
+      "title": "🌟 Математика чи Текст?",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Лапки міняють все</h2>\n          <p>Без лапок Python рахує. В лапках — просто малює.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Покажи різницю між прикладом і результатом.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай два <code>print()</code>.<br>\n            У першому виведи приклад як текст (у лапках): <code style=\"color: #0ea5e9;\">\"10 + 15\"</code>.<br>\n            У другому виведи результат (без лапок): <code style=\"color: #0ea5e9;\">10 + 15</code>.\n          </div>\n        ",
+      "hint": "print(\"10 + 15\")\nprint(10 + 15)",
+      "expected": "10 + 15\n25",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід",
+          "value": "10 + 15\n25",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Без лапок для математики",
+          "pattern": "print\\s*\\(\\s*10\\s*\\+\\s*15\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "bprint_03",
+      "circle": 1,
+      "title": "🌟 Багато аргументів",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Коми ставлять пробіли</h2>\n          <p>Кома між аргументами в <code>print()</code> автоматично додає один пробіл під час виводу.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Збери звіт про гравця, передавши кілька частин через кому.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> В одному <code>print()</code> через кому передай: слово <code>\"Рівень\"</code>, число <code>5</code>, слово <code>\"Досвід\"</code>, математику <code>100 + 50</code>.\n          </div>\n        ",
+      "hint": "print(\"Рівень\", 5, \"Досвід\", 100 + 50)",
+      "expected": "Рівень 5 Досвід 150",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід",
+          "value": "Рівень 5 Досвід 150",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано коми",
+          "value": ","
+        }
+      ]
+    },
+    {
+      "id": "bprint_04",
+      "circle": 1,
+      "title": "🌟 Розділювач sep",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Заміна пробілу</h2>\n          <p>Параметр <code>sep</code> дозволяє вказати, що саме ставити замість пробілів між аргументами.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Сформуй MAC-адресу пристрою, розділивши числа двокрапками.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Передай у <code>print()</code> шість аргументів: <code>12</code>, <code>34</code>, <code>56</code>, <code>78</code>, <code>90</code>, <code>\"AB\"</code>.<br>\n            В кінці додай: <code style=\"color: #0ea5e9;\">sep=\":\"</code>.\n          </div>\n        ",
+      "hint": "print(12, 34, 56, 78, 90, \"AB\", sep=\":\")",
+      "expected": "12:34:56:78:90:AB",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Точний вивід",
+          "value": "12:34:56:78:90:AB",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep",
+          "pattern": "sep\\s*=\\s*['\"]\\:['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_05",
+      "circle": 1,
+      "title": "🌟 Суцільне злиття",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Порожній sep</h2>\n          <p>Якщо зробити <code>sep=\"\"</code>, аргументи злипнуться в одне слово без жодних пробілів.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Сформуй тег гравця, зліпивши його нік і номер разом.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Передай у <code>print()</code> рядок <code>\"Ninja\"</code> та число <code>99</code>.<br>\n            В кінці додай порожній розділювач: <code style=\"color: #0ea5e9;\">sep=\"\"</code>.\n          </div>\n        ",
+      "hint": "print(\"Ninja\", 99, sep=\"\")",
+      "expected": "Ninja99",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід",
+          "value": "Ninja99",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Порожній sep",
+          "pattern": "sep\\s*=\\s*['\"]['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_06",
+      "circle": 1,
+      "title": "🌟 Скасування Enter",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Кінець рядка</h2>\n          <p>Параметр <code>end=\"\"</code> забороняє функції <code>print</code> переходити на новий рядок після виводу.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Надрукуй два слова так, щоб вони опинилися на одному рядку, хоча ти використовуєш два <code>print()</code>.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> У першому <code>print()</code> виведи <code>\"Супер\"</code> і додай <code style=\"color: #0ea5e9;\">end=\"\"</code>.<br>\n            На наступному рядку коду у другому <code>print()</code> виведи <code>\"мен\"</code>.\n          </div>\n        ",
+      "hint": "print(\"Супер\", end=\"\")\nprint(\"мен\")",
+      "expected": "Супермен",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Слова злиплися",
+          "value": "Супермен",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано end",
+          "pattern": "end\\s*=\\s*['\"]['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Два принти",
+          "pattern": "print.*print",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "bprint_07",
+      "circle": 1,
+      "title": "🌟 Власний кінець",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Замість переносу</h2>\n          <p>В <code>end=\"...\"</code> можна вписати будь-який символ. Він з'явиться в самому кінці виводу замість звичного нового рядка.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи ефект завантаження з крапками.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши три команди <code>print()</code> підряд.<br>\n            У першому виведи <code>\"Завантаження\"</code> з параметром <code style=\"color: #0ea5e9;\">end=\".\"</code>.<br>\n            У другому виведи <code>\"пошук\"</code> з параметром <code style=\"color: #0ea5e9;\">end=\".\"</code>.<br>\n            У третьому виведи <code>\"готово\"</code>.\n          </div>\n        ",
+      "hint": "print(\"Завантаження\", end=\".\")\nprint(\"пошук\", end=\".\")\nprint(\"готово\")",
+      "expected": "Завантаження.пошук.готово",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Правильний ланцюг",
+          "value": "Завантаження.пошук.готово",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "end з крапкою",
+          "pattern": "end\\s*=\\s*['\"]\\.['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_08",
+      "circle": 1,
+      "title": "🐉 БОС (Junior): Комбо форматування",
+      "xp": 300,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Junior</h2>\n          <p>Поєднай <code>sep</code> та <code>end</code> в одному завданні!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Сформуй рядок <code>1-2-3 -> СТАРТ</code>, використовуючи математику і параметри виводу.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            Використай ДВА <code>print()</code>.<br>\n            1. У першому передай числа <code>1, 2, 3</code>. Зроби розділювачем дефіс (<code style=\"color: #0ea5e9;\">sep=\"-\"</code>) і заміни кінець рядка на стрілочку з пробілами (<code style=\"color: #0ea5e9;\">end=\" -> \"</code>).<br>\n            2. У другому просто виведи слово <code>\"СТАРТ\"</code>.\n          </div>\n        ",
+      "hint": "print(1, 2, 3, sep=\"-\", end=\" -> \")\nprint(\"СТАРТ\")",
+      "expected": "1-2-3 -> СТАРТ",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Ідеальний вивід",
+          "value": "1-2-3 -> СТАРТ",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep",
+          "pattern": "sep\\s*=\\s*['\"]-['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано end",
+          "pattern": "end\\s*=\\s*['\"] -> ['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_09",
+      "circle": 2,
+      "title": "🌟 Перенос рядка (\\n)",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Невидимий Enter</h2>\n          <p>Спецсимвол <code>\\n</code> працює як натискання клавіші Enter прямо всередині тексту.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Виведи два слова на різних рядках, використовуючи лише один <code>print</code>.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши один <code>print()</code>. Всередині лапок напиши <code>\"Світло\"</code>, потім <code style=\"color: #0ea5e9;\">\\n</code> без пробілів, і потім <code>\"Тінь\"</code>.\n          </div>\n        ",
+      "hint": "print(\"Світло\\nТінь\")",
+      "expected": "Світло\nТінь",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід у два рядки",
+          "value": "Світло\nТінь",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є \\n",
+          "value": "\\n",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_10",
+      "circle": 2,
+      "title": "🌟 Табуляція (\\t)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Великий стрибок</h2>\n          <p>Спецсимвол <code>\\t</code> робить великий відступ, дозволяючи створювати рівні колонки.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи заголовок таблиці.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> В одному принті виведи рядок: <code>\"Ім'я\\tВік\\tКлас\"</code>.\n          </div>\n        ",
+      "hint": "print(\"Ім'я\\tВік\\tКлас\")",
+      "expected": "Ім'я\tВік\tКлас",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Стовпчики з \\t",
+          "value": "Ім'я\tВік\tКлас",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є \\t",
+          "value": "\\t",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_11",
+      "circle": 2,
+      "title": "🌟 Захист лапок (\\)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Екранування</h2>\n          <p>Щоб надрукувати лапки всередині таких самих лапок, перед ними треба поставити бекслеш <code>\\</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Надрукуй фразу з подвійними лапками всередині тексту, який теж обгорнутий у подвійні лапки.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи: <code style=\"color: #0ea5e9;\">\"Слово \\\"Python\\\" круте\"</code>.\n          </div>\n        ",
+      "hint": "print(\"Слово \\\"Python\\\" круте\")",
+      "expected": "Слово \"Python\" круте",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Лапки на місці",
+          "value": "Слово \"Python\" круте",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано екранування",
+          "value": "\\\"",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_12",
+      "circle": 2,
+      "title": "🌟 Множення тексту",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Лінії та рамки</h2>\n          <p>У <code>print()</code> дуже зручно множити рядок на число, щоб малювати розділювачі.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Намалюй лінію з 30 зірочок.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи <code style=\"color: #0ea5e9;\">\"*\" * 30</code>.\n          </div>\n        ",
+      "hint": "print(\"*\" * 30)",
+      "expected": "******************************",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Виведено 30 зірочок",
+          "value": "******************************",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано множення",
+          "pattern": "['\"]\\*['\"]\\s*\\*\\s*30",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_13",
+      "circle": 2,
+      "title": "🌟 Базовий f-рядок",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Форматування тексту</h2>\n          <p>Літера <code>f</code> перед лапками дозволяє вставляти код прямо всередину тексту через <code>{}</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Встав число в речення без використання ком.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай f-рядок. Напиши <code>f\"Мені {18} років\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"Мені {18} років\")",
+      "expected": "Мені 18 років",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід f-рядка",
+          "value": "Мені 18 років",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано f та {}",
+          "pattern": "f['\"]Мені \\{\\s*18\\s*\\} років['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_14",
+      "circle": 2,
+      "title": "🌟 Математика в f-рядку",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вбудований калькулятор</h2>\n          <p>У фігурних дужках f-рядка можна писати цілі математичні вирази.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Обчисли площу прямокутника прямо всередині тексту.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи f-рядок: <code style=\"color: #0ea5e9;\">f\"Площа: {5 * 4} кв.м\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"Площа: {5 * 4} кв.м\")",
+      "expected": "Площа: 20 кв.м",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Виведено з результатом",
+          "value": "Площа: 20 кв.м",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Обчислення у {}",
+          "pattern": "\\{\\s*5\\s*\\*\\s*4\\s*\\}",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_15",
+      "circle": 2,
+      "title": "🌟 Багаторядковий текст",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Потрійні лапки</h2>\n          <p>Щоб не писати купу <code>\\n</code>, використовуй <code>\"\"\"</code>. Вони зберігають усі переноси рядків так, як ти натиснеш Enter у коді.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Надрукуй стовпчик з трьох цифр.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Відкрий потрійні лапки: <code>print(\"\"\"</code>.<br>\n            Натисни Enter і напиши <code>1</code>. Знову Enter — <code>2</code>. Знову Enter — <code>3</code>.<br>\n            Закрий лапки <code>\"\"\")</code>.\n          </div>\n        ",
+      "hint": "print(\"\"\"1\n2\n3\"\"\")",
+      "expected": "1\n2\n3",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід у стовпчик",
+          "value": "1\n2\n3",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано потрійні лапки",
+          "value": "\"\"\"",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_16",
+      "circle": 2,
+      "title": "🐉 БОС (Middle): Таблиця лідерів",
+      "xp": 400,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Middle</h2>\n          <p>Поєднай f-рядки, табуляцію та математику в одному ідеальному звіті.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Намалюй красиву таблицю для двох гравців.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> В ОДНОМУ <code>print()</code> з використанням ОДНОГО <b>f-рядка</b> (з <code>\\n</code> всередині) виведи:<br>\n            Перший рядок: <code>Player\\tScore</code><br>\n            Другий рядок: <code>Max\\t{50 * 2}</code><br>\n            Третій рядок: <code>Leo\\t{30 + 10}</code>\n          </div>\n        ",
+      "hint": "print(f\"Player\\tScore\\nMax\\t{50 * 2}\\nLeo\\t{30 + 10}\")",
+      "expected": "Player\tScore\nMax\t100\nLeo\t40",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Ідеальна таблиця",
+          "value": "Player\tScore\nMax\t100\nLeo\t40",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Один print",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "max": 1
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано \\n",
+          "value": "\\n",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано \\t",
+          "value": "\\t",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Математика в f-рядку",
+          "pattern": "\\{\\s*50\\s*\\*\\s*2\\s*\\}.*\\{\\s*30\\s*\\+\\s*10\\s*\\}",
+          "flags": "s",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_17",
+      "circle": 3,
+      "title": "🌟 Центрування тексту",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Магія :^</h2>\n          <p>В f-рядках можна центрувати текст, задавши йому загальну ширину. Синтаксис: <code>{значення:^ширина}</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Відцентруй заголовок на ширину 10 символів.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи f-рядок: <code style=\"color: #0ea5e9;\">f\"|{'Menu':^10}|\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"|{'Menu':^10}|\")",
+      "expected": "|   Menu   |",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Відцентровано",
+          "value": "|   Menu   |",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано :^10",
+          "pattern": ":\\^10",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_18",
+      "circle": 3,
+      "title": "🌟 Заповнювач простору",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Замість пробілів</h2>\n          <p>Перед стрілочкою вирівнювання можна вказати символ, яким заповнити порожнечу (наприклад <code>:=^10</code>).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Зроби рамку для заголовка за допомогою знака рівності.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи f-рядок: <code style=\"color: #0ea5e9;\">f\"{'START':=^11}\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"{'START':=^11}\")",
+      "expected": "===START===",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Рамка намальована",
+          "value": "===START===",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано :=^11",
+          "pattern": ":=\\^11",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_19",
+      "circle": 3,
+      "title": "🌟 Вирівнювання (Ліво / Право)",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Стовпчики</h2>\n          <p><code>:&lt;</code> притискає текст ліворуч, а <code>:&gt;</code> притискає праворуч.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи рядок з двох колонок: ім'я ліворуч (ширина 10), бал праворуч (ширина 5).</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи f-рядок: <code style=\"color: #0ea5e9;\">f\"{'Neo':&lt;10}|{99:&gt;5}\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"{'Neo':<10}|{99:>5}\")",
+      "expected": "Neo       |   99",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Колонки вирівняні",
+          "value": "Neo       |   99",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ліве вирівнювання",
+          "pattern": ":<10",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Праве вирівнювання",
+          "pattern": ":>5",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_20",
+      "circle": 3,
+      "title": "🌟 Фінансовий формат (.2f)",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Копійки</h2>\n          <p>Формат <code>:.2f</code> змушує число завжди показувати 2 знаки після крапки (округлюючи за потреби).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Виведи суму як гроші (навіть якщо це кругле число 15, воно має стати 15.00).</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи f-рядок: <code style=\"color: #0ea5e9;\">f\"Ціна: {15:.2f} $\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"Ціна: {15:.2f} $\")",
+      "expected": "Ціна: 15.00 $",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Копійки виведено",
+          "value": "Ціна: 15.00 $",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано .2f",
+          "pattern": ":\\.2f",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_21",
+      "circle": 3,
+      "title": "🌟 Тисячі (Кома)",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Великі числа</h2>\n          <p>Формат <code>:,</code> автоматично розставляє коми між тисячами (1,000,000).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Зроби так, щоб мільйон було легко читати.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи f-рядок: <code style=\"color: #0ea5e9;\">f\"Бюджет: {1500000:,}\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"Бюджет: {1500000:,}\")",
+      "expected": "Бюджет: 1,500,000",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Коми розставлено",
+          "value": "Бюджет: 1,500,000",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано :,",
+          "pattern": ":,",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_22",
+      "circle": 3,
+      "title": "🌟 Сирі рядки (r-strings)",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вимкнення магії</h2>\n          <p>Літера <code>r</code> перед лапками (Raw string) змушує Python ігнорувати всі спецсимволи (такі як <code>\\n</code>) і друкувати текст \"як є\".</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Надрукуй шлях до файлу на Windows, не зламавши його слешами.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи сирий рядок (з префіксом r): <code style=\"color: #0ea5e9;\">r\"C:\\new\\folder\"</code>.\n          </div>\n        ",
+      "hint": "print(r\"C:\\new\\folder\")",
+      "expected": "C:\\new\\folder",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Текст без змін",
+          "value": "C:\\new\\folder",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано r-рядок",
+          "pattern": "r['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_23",
+      "circle": 3,
+      "title": "🌟 Повернення каретки (\\r)",
+      "xp": 260,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перезапис рядка</h2>\n          <p>Символ <code>\\r</code> повертає курсор на початок поточного рядка. Те, що ти надрукуєш після нього, перезапише старий текст на екрані!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Імітація таймера завантаження: слово \"Wait\" перекривається словом \"Done\".</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> У першому <code>print</code> виведи <code>\"Wait...\"</code> з параметром <code>end=\"\"</code>.<br>\n            У другому <code>print</code> виведи: <code style=\"color: #0ea5e9;\">\"\\rDone!   \"</code>.\n          </div>\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу на пробіли в кінці \"Done!   \" — вони потрібні, щоб затерти залишки довгого слова \"Wait...\".\n          </div>\n        ",
+      "hint": "print(\"Wait...\", end=\"\")\nprint(\"\\rDone!   \")",
+      "expected": "Wait...\rDone!   ",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Перезапис",
+          "value": "Wait...\rDone!   ",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є \\r",
+          "value": "\\r",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "bprint_24",
+      "circle": 3,
+      "title": "👑 БОС (Senior): Банківський Чек",
+      "xp": 600,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Senior</h2>\n          <p>Поєднай усі найскладніші формати в одному виводі.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Намалюй чек із центруванням, розділювачами тисяч і копійками.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> В ОДНОМУ <code>print()</code> з використанням ОДНОГО багаторядкового f-рядка (через потрійні лапки <code>f\"\"\"...\"\"\"</code>) виведи:<br>\n            1. Слово <code>\"ЧЕК\"</code> по центру на 15 символів із заповнювачем <code>-</code> (результат: <code>------ЧЕК------</code>).<br>\n            2. З нового рядка текст: <code>\"Сума: \"</code> і число <code>25000</code>, відформатоване з комами (тисячі) та двома знаками після крапки.\n          </div>\n        ",
+      "hint": "print(f\"\"\"{'{'}\"ЧЕК\":-^15{'}'}\\nСума: {'{'}{25000}:,.2f{'}'}\"\"\")",
+      "expected": "------ЧЕК------\nСума: 25,000.00",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Ідеальний чек",
+          "value": "------ЧЕК------\nСума: 25,000.00",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Один print",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "max": 1
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат :=^15",
+          "pattern": ":-\\^15",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат :,.2f",
+          "pattern": ":,\\.2f",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

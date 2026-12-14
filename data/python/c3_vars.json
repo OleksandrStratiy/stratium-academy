@@ -1,0 +1,293 @@
+{
+  "id": "c3_vars",
+  "circle": 3,
+  "order": 30,
+  "unit": "Змінні та типи",
+  "title": "Змінні та Коментарі · рівень 3",
+  "icon": "ri-box-3-line",
+  "color": "#8b5cf6",
+  "desc": "Створюємо коробки для даних, вчимося їх змінювати та керувати кодом за допомогою коментарів.",
+  "tasks": [
+    {
+      "id": "vars_3_01",
+      "core": true,
+      "title": "📦 Множинне присвоєння",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Все в один рядок</h2>\n          <p>Професіонали не люблять розтягувати код на багато рядків, якщо змінні пов'язані між собою логічно (наприклад, координати X та Y).</p>\n          <p>У Python можна створити кілька змінних одночасно, просто перерахувавши їхні імена та значення через <b style=\"color: #3b82f6;\">кому</b>!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">name, age = \"Alex\", 20<br>print(name, age)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Alex 20</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Движок гри має встановити стартові координати гравця на карті (X та Y). Зроби це максимально компактно.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> В <b>ОДНОМУ</b> рядку створи змінні <code style=\"color: #0ea5e9;\">x</code> та <code style=\"color: #0ea5e9;\">y</code>, і надай їм значення <code style=\"color: #0ea5e9;\">10</code> та <code style=\"color: #0ea5e9;\">50</code> відповідно. На другому рядку роздрукуй їх через кому.\n          </div>\n        ",
+      "hint": "Твій перший рядок має виглядати так: x, y = 10, 50",
+      "expected": "10 50",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Координати виведено",
+          "value": "10 50",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множинне присвоєння",
+          "pattern": "x\\s*,\\s*y\\s*=\\s*10\\s*,\\s*50"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід x та y",
+          "pattern": "print\\s*\\(\\s*x\\s*,\\s*y\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_02",
+      "core": true,
+      "title": "⛓️ Ланцюгове присвоєння",
+      "xp": 260,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Масове скидання</h2>\n          <p>Що, якщо нам треба створити одразу 5 змінних, і всі вони мають дорівнювати нулю? Замість того, щоб писати їх через кому, ми можемо створити <b style=\"color: #10b981;\">ланцюжок із дорівнює</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">a = b = c = 100<br>print(a, b, c)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">100 100 100</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Почався новий турнір. Бали трьох гравців потрібно одночасно скинути до нуля.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використовуючи ланцюгове присвоєння, задай змінним <code style=\"color: #0ea5e9;\">p1</code>, <code style=\"color: #0ea5e9;\">p2</code> та <code style=\"color: #0ea5e9;\">p3</code> значення <code style=\"color: #0ea5e9;\">0</code> в одному рядку. На наступному рядку виведи їх усі через кому.\n          </div>\n        ",
+      "hint": "p1 = p2 = p3 = 0",
+      "expected": "0 0 0",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Усі нулі",
+          "value": "0 0 0",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ланцюгове присвоєння",
+          "pattern": "p1\\s*=\\s*p2\\s*=\\s*p3\\s*=\\s*0"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_03",
+      "core": true,
+      "title": "🔀 Магічний обмін (Swapping)",
+      "xp": 280,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Трюк без третьої коробки</h2>\n          <p>В інших мовах програмування, щоб поміняти вміст двох змінних місцями, треба створювати третю \"тимчасову\" змінну (як запасну склянку, щоб перелити воду). Але Python робить це магічно в один рядок!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">a = 1<br>b = 2<br><b style=\"color: #3b82f6;\">a, b = b, a</b>  <span style=\"color:gray;\"># Магія обміну!</span><br>print(a, b)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">2 1</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Герой тримає в лівій руці Щит, а в правій Меч. Він хоче миттєво поміняти їх місцями.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінні <code style=\"color: #0ea5e9;\">left = \"Щит\"</code> та <code style=\"color: #0ea5e9;\">right = \"Меч\"</code> (на окремих рядках).<br>\n            На третьому рядку здійсни магічний обмін їхніми значеннями. Виведи <code style=\"color: #0ea5e9;\">left</code> та <code style=\"color: #0ea5e9;\">right</code>.\n          </div>\n        ",
+      "hint": "Для обміну напиши: left, right = right, left",
+      "expected": "Меч Щит",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Зброю змінено",
+          "value": "Меч Щит",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Магічний обмін",
+          "pattern": "left\\s*,\\s*right\\s*=\\s*right\\s*,\\s*left"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_04",
+      "core": true,
+      "title": "🗿 Константи",
+      "xp": 290,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Коробки, які не можна чіпати</h2>\n          <p>Іноді в програмі є дані, які ніколи не повинні змінюватися (наприклад, максимальна кількість гравців на сервері або число Пі). Такі змінні називають <b style=\"color: #f59e0b;\">константами</b>.</p>\n          <p>У Python немає технічної заборони на їх зміну, але є <b>залізне правило програмістів</b>: імена констант завжди пишуться <b style=\"color: #ef4444;\">ВЕЛИКИМИ ЛІТЕРАМИ</b>. Якщо ти бачиш таку змінну, перезаписувати її не можна!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\"><span style=\"color:gray;\"># Це константа, не змінюй її!</span><br>MAX_SPEED = 300</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти розробляєш конфігурацію сервера. Тобі потрібно задати ліміт підключень, який інші розробники не повинні випадково змінити.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи константу для максимальної кількості гравців. Назви її <code style=\"color: #0ea5e9;\">MAX_PLAYERS</code> і задай їй значення <code style=\"color: #0ea5e9;\">64</code>. Виведи її на екран.\n          </div>\n        ",
+      "hint": "Ім'я має бути ВЕЛИКИМИ літерами. MAX_PLAYERS = 64",
+      "expected": "64",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід константи",
+          "value": "64",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Створено константу (ALL CAPS)",
+          "pattern": "MAX_PLAYERS\\s*=\\s*64"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_05",
+      "core": true,
+      "title": "🏷️ Анотації типів (Type Hints)",
+      "xp": 300,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Пояснення для розумних</h2>\n          <p>Оскільки в змінну Python можна покласти що завгодно, у великому коді іноді важко згадати, що саме лежить у коробці <code>data</code> (число чи текст?).</p>\n          <p>Senior-розробники використовують <b style=\"color: #10b981;\">анотації типів</b>. Вони ставлять двокрапку після імені змінної і пишуть очікуваний тип (<code>int</code>, <code>str</code>, <code>float</code>). Це не впливає на роботу коду, але допомагає програмісту!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">health: int = 100<br>name: str = \"Max\"</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Професійний код вимагає чіткості. Створи змінну з явною вказівкою, що вона має зберігати лише текст (string).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">role</code>, вкажи для неї тип <code style=\"color: #0ea5e9;\">str</code> і надай їй значення <code style=\"color: #0ea5e9;\">\"Адмін\"</code>. Виведи її.\n          </div>\n        ",
+      "hint": "role: str = \"Адмін\"",
+      "expected": "Адмін",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Адмін",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано анотацію типу",
+          "pattern": "role\\s*:\\s*str\\s*=\\s*['\"]Адмін['\"]"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_06",
+      "title": "🧲 Адреса в пам'яті (id)",
+      "xp": 310,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">За лаштунками матриці</h2>\n          <p>Насправді змінні не зберігають самі дані. Змінна — це просто \"бірка\" (посилання), яка вказує на комірку в оперативній пам'яті комп'ютера, де лежить число.</p>\n          <p>Щоб дізнатися унікальний номер цієї комірки пам'яті, існує функція <b style=\"color: #3b82f6;\"><code>id()</code></b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">x = 5<br>print(id(x))  <span style=\"color:gray;\"># Виведе щось типу 140734260388776</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Досліди, як працює пам'ять. Якщо дві змінні вказують на одне й те саме число, чи будуть у них однакові адреси пам'яті?</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">a = 10</code>. Створи <code style=\"color: #0ea5e9;\">b = a</code>.<br>\n            Виведи результат порівняння їхніх адрес у пам'яті: <code style=\"color: #0ea5e9;\">id(a) == id(b)</code>. Ти побачиш True, бо вони дивляться на один і той самий об'єкт!\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Ми друкуємо саме порівняння адрес, а не самі адреси (бо вони завжди різні на різних комп'ютерах).\n          </div>\n        ",
+      "hint": "print(id(a) == id(b))",
+      "expected": "True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Адреси збігаються",
+          "value": "True",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано функцію id()",
+          "pattern": "print\\s*\\(\\s*id\\s*\\(\\s*a\\s*\\)\\s*==\\s*id\\s*\\(\\s*b\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_07",
+      "title": "🗑️ Видалення з пам'яті (del)",
+      "xp": 320,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Замітаємо сліди</h2>\n          <p>Іноді змінна більше не потрібна (наприклад, вона займає багато оперативної пам'яті, або це тимчасовий пароль, який треба негайно знищити з міркувань безпеки).</p>\n          <p>Для повного видалення змінної існує жорстка команда <b style=\"color: #ef4444;\"><code>del</code></b> (від <i>delete</i>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">secret = \"1234\"<br><b style=\"color: #ef4444;\">del</b> secret<br>print(secret)  <span style=\"color:gray;\"># Викличе помилку NameError: name 'secret' is not defined</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти згенерував тимчасовий токен доступу. Після його використання змінну потрібно знищити, щоб хакери не знайшли її в пам'яті.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">token = \"x9z8\"</code>. На наступному рядку знищ цю змінну за допомогою команди <code style=\"color: #0ea5e9;\">del</code>. Потім виведи текст <code style=\"color: #0ea5e9;\">\"Знищено\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> НЕ намагайся друкувати змінну <code>token</code> після видалення, інакше програма крашнеться! Друкуй просто текст \"Знищено\".\n          </div>\n        ",
+      "hint": "del token",
+      "expected": "Знищено",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Програма працює",
+          "value": "Знищено",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Команда del",
+          "pattern": "del\\s+token"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Не друкуємо віддалену змінну",
+          "pattern": "print\\s*\\(\\s*token\\s*\\)",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "vars_3_08",
+      "title": "🎯 Підсумкова 1: Ротація змінних",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Вищий пілотаж обміну</h2>\n          <p>Магічний обмін працює не лише для двох змінних, а й для трьох і більше одночасно!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>У тебе є три слоти інвентарю. Тобі треба зсунути їхні предмети по колу.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. В один рядок створи: <code style=\"color: #0ea5e9;\">a, b, c = 1, 2, 3</code>.<br>\n            2. В один рядок зроби ротацію: <code style=\"color: #0ea5e9;\">a</code> має отримати значення <code style=\"color: #0ea5e9;\">c</code>, <code style=\"color: #0ea5e9;\">b</code> має отримати значення <code style=\"color: #0ea5e9;\">a</code>, а <code style=\"color: #0ea5e9;\">c</code> має отримати значення <code style=\"color: #0ea5e9;\">b</code>.<br>\n            3. Роздрукуй їх через кому.\n          </div>\n        ",
+      "hint": "Для ротації напиши: a, b, c = c, a, b",
+      "expected": "3 1 2",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Ротація успішна",
+          "value": "3 1 2",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множинний обмін",
+          "pattern": "a\\s*,\\s*b\\s*,\\s*c\\s*=\\s*c\\s*,\\s*a\\s*,\\s*b"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_09",
+      "title": "🎯 Підсумкова 2: Оператор IS",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Чи це один і той самий об'єкт?</h2>\n          <p>Замість того, щоб порівнювати <code>id(x) == id(y)</code>, у Python є елегантний оператор <b style=\"color: #10b981;\"><code>is</code></b>. Він повертає True, якщо змінні дивляться на одну й ту саму комірку пам'яті.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір, чи оператор <code>is</code> працює так само, як порівняння <code>id</code>.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">x = 100</code> та <code style=\"color: #0ea5e9;\">y = x</code>. Виведи результат порівняння: <code style=\"color: #0ea5e9;\">x is y</code>.\n          </div>\n        ",
+      "hint": "print(x is y)",
+      "expected": "True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Об'єкт ідентичний",
+          "value": "True",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано оператор is",
+          "pattern": "print\\s*\\(\\s*x\\s+is\\s+y\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_10",
+      "title": "🎯 Підсумкова 3: Складне створення",
+      "xp": 450,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Все разом</h2>\n          <p>Ти можеш комбінувати анотації типів та множинне присвоєння в одному рядку.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи профіль гравця за найвищими стандартами написання коду.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> В одному рядку створи змінні <code style=\"color: #0ea5e9;\">nick</code> та <code style=\"color: #0ea5e9;\">level</code>. Використай анотації типів (<code style=\"color: #0ea5e9;\">str</code> та <code style=\"color: #0ea5e9;\">int</code>). Надай їм значення <code style=\"color: #0ea5e9;\">\"Neo\"</code> та <code style=\"color: #0ea5e9;\">99</code>. Виведи їх.\n          </div>\n        ",
+      "hint": "Твій перший рядок: nick: str, level: int = \"Neo\", 99",
+      "expected": "Neo 99",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Профіль створено",
+          "value": "Neo 99",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множинне присвоєння з типами",
+          "pattern": "nick\\s*:\\s*str\\s*,\\s*level\\s*:\\s*int\\s*=\\s*['\"]Neo['\"]\\s*,\\s*99"
+        }
+      ]
+    },
+    {
+      "id": "vars_3_11",
+      "title": "🧙‍♂️ БОС (Senior): Алхімік",
+      "xp": 1000,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Магія Python</h2>\n          <p>Поєднай множинне присвоєння, анотації типів, магічний обмін та f-рядки в одному елегантному алгоритмі!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Алхімік переплутав етикетки на колбах (Flask). У першій колбі лежить отрута, а в другій — ліки. Тобі треба поміняти їхній вміст місцями і вивести фінальний звіт.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1) В ОДНОМУ рядку створи змінні <code style=\"color: #0ea5e9;\">f1</code> та <code style=\"color: #0ea5e9;\">f2</code> зі значеннями <code style=\"color: #0ea5e9;\">\"Poison\"</code> та <code style=\"color: #0ea5e9;\">\"Heal\"</code>. Використай анотацію типів: <code style=\"color: #0ea5e9;\">str</code> для обох.<br>\n            2) Зроби магічний обмін їхніх значень.<br>\n            3) ОДНИМ <b>f-рядком</b> виведи фінальний текст із результатами: <code>Flask 1: Heal, Flask 2: Poison</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Якщо ти зробиш усе правильно, код складатиметься всього з трьох рядків!\n          </div>\n        ",
+      "hint": "Крок 1: f1: str, f2: str = \"Poison\", \"Heal\". Крок 2: f1, f2 = f2, f1. Крок 3: print(f\"Flask 1: {f1}, Flask 2: {f2}\").",
+      "expected": "Flask 1: Heal, Flask 2: Poison",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Обмін та друк успішні",
+          "value": "Flask 1: Heal, Flask 2: Poison",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множинне присвоєння з типами",
+          "pattern": "f1\\s*:\\s*str\\s*,\\s*f2\\s*:\\s*str\\s*=\\s*['\"]Poison['\"]\\s*,\\s*['\"]Heal['\"]"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Магічний обмін",
+          "pattern": "f1\\s*,\\s*f2\\s*=\\s*f2\\s*,\\s*f1"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано f-рядок",
+          "pattern": "print\\s*\\(\\s*f['\"]Flask 1:\\s*\\{\\s*f1\\s*\\},\\s*Flask 2:\\s*\\{\\s*f2\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

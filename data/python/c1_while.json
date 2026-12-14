@@ -1,0 +1,539 @@
+{
+  "id": "c1_while",
+  "circle": 1,
+  "order": 60,
+  "unit": "Цикли",
+  "title": "Цикли: while",
+  "icon": "ri-repeat-2-line",
+  "color": "#8b5cf6",
+  "desc": "Змушуємо код повторюватися! Створення лічильників, ігрових циклів (Game Loop) та акумуляторів.",
+  "tasks": [
+    {
+      "id": "while_1_01",
+      "core": true,
+      "title": "🔄 Повторюваний IF (while)",
+      "xp": 40,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Що таке цикл?</h2>\n          <p>Ти вже знаєш команду <code>if</code>. Вона перевіряє умову, виконує код <b style=\"color: #10b981;\">один раз</b> і йде далі.</p>\n          <p>Але що, якщо нам треба виконувати код знову і знову, поки умова залишається істинною (правильною)? Для цього існує команда <b style=\"color: #8b5cf6;\"><code>while</code></b> (з англ. <i>поки</i>).</p>\n          \n             <div class=\"theory-alert theory-alert-info\">\n      💡 <b>Ідея:</b> <code>while</code> можна уявити як <code>if</code>, який повертається назад і перевіряє умову ще раз.\n    </div>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">timer = 3<br><b style=\"color: #8b5cf6;\">while</b> timer &gt; 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(timer)<br>&nbsp;&nbsp;&nbsp;&nbsp;timer = timer - 1&nbsp;&nbsp;<span style=\"color:#9ca3af;\"># Зменшуємо таймер на 1</span><br>print(\"Старт!\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">3<br>2<br>1<br>Старт!</div>\n          \n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b style=\"color: #ef4444;\">ОБЕРЕЖНО — НЕСКІНЧЕННИЙ ЦИКЛ:</b><br>\n            Всередині циклу <b>обов'язково</b> має бути команда, яка змінює змінну з умови (у нашому випадку це <code>timer = timer - 1</code>). Якщо цього не зробити, умова ніколи не стане хибною, цикл ніколи не зупиниться, і програма \"зависне\"!\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма веде зворотний відлік для запуску ракети. Вона має надрукувати 3, потім 2, потім 1, після чого цикл має успішно зупинитися.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Створи змінну <code style=\"color: #0ea5e9;\">sec = 3</code>.<br>\n            2. Напиши цикл: <code style=\"color: #0ea5e9;\">while sec &gt; 0:</code><br>\n            3. Всередині (з відступом) виведи змінну на екран: <code style=\"color: #0ea5e9;\">print(sec)</code>.<br>\n            4. На наступному рядку (теж з відступом) зменш змінну: <code style=\"color: #0ea5e9;\">sec = sec - 1</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не забувай про двокрапку після умови та обов'язкові відступи всередині циклу!\n          </div>\n        ",
+      "hint": "Побудуй цикл за цим шаблоном:\nwhile [твоя_умова]:\n    print(...)\n    sec = ...",
+      "expected": "3\n2\n1",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Відлік правильний",
+          "value": "3\n2\n1",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано while",
+          "pattern": "while\\s+sec\\s*>\\s*0\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Зменшення sec (sec = sec - 1)",
+          "pattern": "sec\\s*=\\s*sec\\s*-\\s*1"
+        }
+      ]
+    },
+    {
+      "id": "while_1_02",
+      "core": true,
+      "title": "📈 Лічильник вгору",
+      "xp": 45,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рахуємо кроки</h2>\n          <p>Цикли можуть не тільки зменшуватись, а й збільшуватись. Це найпопулярніший спосіб використання <b style=\"color: #8b5cf6;\"><code>while</code></b> — створення <b style=\"color: #10b981;\">лічильника</b>.</p>\n          <p>Логіка проста: ми починаємо з одиниці і щоразу додаємо до неї ще одну одиницю, поки не дійдемо до потрібної межі.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">count = 1<br><b style=\"color: #8b5cf6;\">while</b> count &lt;= 3:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Крок\", count)<br>&nbsp;&nbsp;&nbsp;&nbsp;count = count + 1&nbsp;&nbsp;<span style=\"color:#9ca3af;\"># Збільшуємо лічильник на 1</span></div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Крок 1<br>Крок 2<br>Крок 3</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Персонаж робить кроки. Програма має послідовно порахувати їх від 1 до 5 включно і вивести на екран.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Створи змінну <code style=\"color: #0ea5e9;\">step = 1</code>.<br>\n            2. Напиши цикл з умовою: <code style=\"color: #0ea5e9;\">while step &lt;= 5:</code><br>\n            3. Всередині циклу (з відступом) виведи змінну на екран: <code style=\"color: #0ea5e9;\">step</code>.<br>\n            4. На наступному рядку обов'язково збільш її на одиницю: <code style=\"color: #0ea5e9;\">step = step + 1</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу на знак <code>&lt;=</code> (менше або дорівнює). Якби ми написали просто <code>&lt; 5</code>, цикл зупинився б на четвірці, і п'ятий крок не надрукувався б!\n          </div>\n        ",
+      "hint": "Почни з 1, повторюй цикл, поки число не стало більшим за 5, і кожного разу збільшуй лічильник.",
+      "expected": "1\n2\n3\n4\n5",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Лічильник працює",
+          "value": "1\n2\n3\n4\n5",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова <= 5",
+          "pattern": "while\\s+step\\s*<=\\s*5\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Збільшення step (step = step + 1)",
+          "pattern": "step\\s*=\\s*step\\s*\\+\\s*1|step\\s*\\+\\s*=\\s*1"
+        }
+      ]
+    },
+    {
+      "id": "while_1_03",
+      "core": true,
+      "title": "💥 Пастка: Нескінченний цикл",
+      "xp": 50,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Що зламало комп'ютер?</h2>\n          <p>Якщо ти забудеш додати команду, яка змінює змінну (наприклад, <code>lvl = lvl + 1</code>), умова <code>while</code> завжди буде залишатися <code>True</code> (істинною).</p>\n          <p>Програма застрягне в цьому блоці назавжди і буде друкувати одне й те саме, поки комп'ютер або вкладка браузера не \"зависне\"!</p>\n          \n       \n            <p><b style=\"color: #ef4444;\">Приклад помилки:</b></p>\n    <div class=\"code-box\">x = 1<br><b style=\"color: #8b5cf6;\">while</b> x &lt; 3:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Зависло!\")&nbsp;&nbsp;<span style=\"color:#9ca3af;\"># Забули збільшити x!</span></div>\n\n    <div class=\"theory-alert theory-alert-danger\">\n      🚨 <b>Правило безпеки:</b> у циклі має бути дія, яка наближає програму до завершення циклу.\n    </div>\n          ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Хтось написав код для отримання рівнів від 1 до 3, але забув збільшити лічильник. Програма зламалась. Твоє завдання — відтворити код і виправити його!</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Створи лічильник: <code style=\"color: #0ea5e9;\">lvl = 1</code>.<br>\n            2. Напиши цикл: <code style=\"color: #0ea5e9;\">while lvl &lt;= 3:</code><br>\n            3. Всередині циклу виведи <code style=\"color: #0ea5e9;\">lvl</code>.<br>\n      4. Після виводу збільш <code style=\"color: #0ea5e9;\">lvl</code> на 1.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> рядок зі збільшенням має бути всередині циклу, з таким самим відступом, як і <code>print(lvl)</code>.\n    </div>\n        ",
+      "hint": "Після друку рівня треба змінити лічильник, щоб цикл поступово дійшов до завершення.",
+      "expected": "1\n2\n3",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Цикл завершився успішно",
+          "value": "1\n2\n3",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Лічильник збільшується",
+          "pattern": "lvl\\s*\\+\\s*=\\s*1|lvl\\s*=\\s*lvl\\s*\\+\\s*1"
+        }
+      ]
+    },
+    {
+      "id": "while_1_04",
+      "core": true,
+      "title": "💬 Текстова умова",
+      "xp": 55,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Цикл із текстом</h2>\n    <p>Умова циклу може перевіряти не тільки числа, а й текст.</p>\n    <p>Наприклад, <code>while word != \"стоп\":</code> означає: “повторюй код, поки слово не дорівнює <b style=\"color: #10b981;\">стоп</b>”.</p>\n\n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">ans = \"\"<br><b style=\"color: #8b5cf6;\">while</b> ans != \"так\":<br>&nbsp;&nbsp;&nbsp;&nbsp;ans = input(\"Ти згоден? \")</div>\n\n    <div class=\"theory-alert theory-alert-info\">\n      💡 Перед циклом ми створюємо порожню змінну, щоб Python мав що перевіряти в умові.\n    </div>\n          ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гравець має ввести правильне слово \"секрет\", щоб пройти далі. Система буде просити слово знову і знову, поки він не вгадає.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Створи порожню змінну: <code style=\"color: #0ea5e9;\">pwd = \"\"</code>.<br>\n            2. Напиши цикл: <code style=\"color: #0ea5e9;\">while pwd != \"секрет\":</code><br>\n            3. Всередині циклу (з відступом!) перезаписуй змінну: <code style=\"color: #0ea5e9;\">pwd = input(\"Пароль: \")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Ми створили порожню <code>pwd = \"\"</code> перед циклом спеціально для того, щоб програма не зламалась при першій перевірці умови. Під час тесту система сама введе кілька неправильних слів, а потім \"секрет\".\n          </div>\n        ",
+      "hint": "Порожня змінна має бути перед циклом, а введення нового пароля — всередині циклу.",
+      "expected": "Пароль: секрет",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Правильний while",
+          "pattern": "while\\s+pwd\\s*!=\\s*['\"]секрет['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Input всередині циклу",
+          "pattern": "pwd\\s*=\\s*input\\s*\\(\\s*['\"]Пароль:\\s*['\"]\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "while_1_05",
+      "core": true,
+      "title": "🔋 Акумулятор (Збираємо дані)",
+      "xp": 60,
+      "kind": "practice",
+      "theory": "\n  <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Скарбничка</h2>\n  <p>Ми можемо використовувати цикл, щоб накопичувати значення: наприклад, збирати монети в грі, рахувати бали або отриману шкоду.</p>\n  <p>Для цього ми створюємо змінну-акумулятор <b>перед циклом</b> (наприклад, <code>score = 0</code>), а <b>всередині циклу</b> додаємо до неї нове значення.</p>\n\n  <div class=\"theory-alert theory-alert-info\">\n    💡 <b>Скорочений запис:</b><br>\n    Замість <code>score = score + 10</code> можна писати коротше: <code>score += 10</code>.<br>\n    Обидва записи означають одне й те саме: “збільшити <code>score</code> на 10”.\n  </div>\n  \n  <p><b>Приклад коду:</b></p>\n  <div class=\"code-box\">score = 0<br><b style=\"color: #8b5cf6;\">while</b> score &lt; 20:<br>&nbsp;&nbsp;&nbsp;&nbsp;score += 10&nbsp;&nbsp;<span style=\"color:#9ca3af;\"># Те саме, що score = score + 10</span><br>&nbsp;&nbsp;&nbsp;&nbsp;print(score)</div>\n\n  <p><b>Результат у терміналі:</b></p>\n  <div class=\"output-box\">10<br>20</div>\n",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гравець заробляє по 5 золотих монет за кожен крок. Цикл має працювати, поки гравець не збере 20 золотих.</p>\n          </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи змінну <code style=\"color: #0ea5e9;\">gold = 0</code>.<br>\n      2. Напиши цикл <code style=\"color: #0ea5e9;\">while gold &lt; 20:</code>.<br>\n      3. Всередині циклу збільшуй <code style=\"color: #0ea5e9;\">gold</code> на 5.<br>\n      4. Після збільшення виводь <code style=\"color: #0ea5e9;\">gold</code> на екран.\n    </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> спочатку додай монети, а вже потім друкуй результат. \n            Зверни увагу, як значення змінної <code>gold</code> зростає з кожним кроком циклу, поки не досягне ліміту.\n          </div>\n        ",
+      "hint": "Створи скарбничку з нулем, повторюй цикл до 20 і кожного разу додавай 5 монет.",
+      "expected": "5\n10\n15\n20",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Золото зібрано",
+          "value": "5\n10\n15\n20",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Збільшення акумулятора",
+          "pattern": "gold\\s*\\+\\s*=\\s*5|gold\\s*=\\s*gold\\s*\\+\\s*5"
+        }
+      ]
+    },
+    {
+      "id": "while_1_06",
+      "title": "🩸 Битва з босом",
+      "xp": 65,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Зменшуємо значення в циклі</h2>\n    <p>Цикл можна використовувати не тільки для збільшення, а й для зменшення значення. Це зручно для задач із запасом здоров’я, енергією або таймером.</p>\n\n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">hp = 20<br><b style=\"color: #8b5cf6;\">while</b> hp &gt; 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;hp -= 10<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Залишок:\", hp)</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">Залишок: 10<br>Залишок: 0</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Гравець атакує боса. Кожен удар знімає 15 HP. Бій триває, поки здоров’я боса більше нуля.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи змінну <code style=\"color: #0ea5e9;\">boss_hp = 50</code>.<br>\n      2. Напиши цикл <code style=\"color: #0ea5e9;\">while boss_hp &gt; 0:</code>.<br>\n      3. Всередині циклу віднімай 15 HP.<br>\n      4. Після удару виводь поточне значення <code style=\"color: #0ea5e9;\">boss_hp</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> після останнього удару здоров’я може стати від’ємним. Для цієї задачі це нормально.\n    </div>\n  ",
+      "hint": "Потрібно повторювати удари, поки HP більше нуля: у циклі спочатку зменшуй HP, а потім друкуй його.",
+      "expected": "35\n20\n5\n-10",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Боса подолано",
+          "value": "35\n20\n5\n-10",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Стартове boss_hp = 50",
+          "pattern": "boss_hp\\s*=\\s*50"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл boss_hp > 0",
+          "pattern": "while\\s+boss_hp\\s*>\\s*0\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Віднімання урону",
+          "pattern": "boss_hp\\s*-\\s*=\\s*15|boss_hp\\s*=\\s*boss_hp\\s*-\\s*15"
+        }
+      ]
+    },
+    {
+      "id": "while_1_07",
+      "title": "🏁 Зона видимості: зовні циклу",
+      "xp": 70,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Де закінчується цикл?</h2>\n    <p>У Python відступи дуже важливі. Усе, що має відступ після <code>while</code>, належить до циклу.</p>\n    <p>Код без відступу виконається вже <b style=\"color: #10b981;\">після завершення циклу</b>.</p>\n\n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">n = 1<br><b style=\"color: #8b5cf6;\">while</b> n &lt;= 3:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(n)<br>&nbsp;&nbsp;&nbsp;&nbsp;n += 1<br>print(\"Фініш\")</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">1<br>2<br>3<br>Фініш</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Машина завантажує дані: 1, 2, 3. Коли завантаження завершено, вона має один раз вивести \"Готово!\".</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи <code style=\"color: #0ea5e9;\">x = 1</code>.<br>\n      2. Напиши цикл <code style=\"color: #0ea5e9;\">while x &lt;= 3:</code>.<br>\n      3. Всередині циклу виводь <code style=\"color: #0ea5e9;\">x</code> і збільшуй <code style=\"color: #0ea5e9;\">x</code> на 1.<br>\n      4. Після циклу, без відступу, виведи <code style=\"color: #0ea5e9;\">\"Готово!\"</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> якщо поставити відступ перед фінальним <code>print(\"Готово!\")</code>, він стане частиною циклу.\n    </div>\n  ",
+      "hint": "Фінальне повідомлення має стояти без відступу, бо воно повинно виконатися тільки після завершення циклу.",
+      "expected": "1\n2\n3\nГотово!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "1\n2\n3\nГотово!",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл x <= 3",
+          "pattern": "while\\s+x\\s*<=\\s*3\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є збільшення x",
+          "pattern": "x\\s*\\+\\s*=\\s*1|x\\s*=\\s*x\\s*\\+\\s*1"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Фінальний print без відступу",
+          "pattern": "\\nprint\\s*\\(\\s*['\"]Готово!['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_1_08",
+      "title": "🔢 Рахуємо спроби",
+      "xp": 80,
+      "kind": "practice",
+      "theory": "\n  <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Лічильник спроб</h2>\n  <p>Цикл можна поєднати з <code>input()</code> і лічильником. Так програма може рахувати, скільки разів користувач щось вводив.</p>\n\n  <p><b>Приклад коду:</b></p>\n  <div class=\"code-box\">ans = \"\"<br>count = 0<br><b style=\"color: #8b5cf6;\">while</b> ans != \"ок\":<br>&nbsp;&nbsp;&nbsp;&nbsp;ans = input(\"Введи ок: \")<br>&nbsp;&nbsp;&nbsp;&nbsp;count += 1<br>print(\"Кількість спроб:\", count)</div>\n\n  <p><b>Результат у терміналі:</b></p>\n  <div class=\"output-box\">\n    Введи ок: ні<br>\n    Введи ок: ще ні<br>\n    Введи ок: ок<br>\n    Кількість спроб: 3\n  </div>\n\n  <div class=\"theory-alert theory-alert-info\">\n    💡 <b>Ідея:</b> кожне введення збільшує лічильник, навіть якщо відповідь неправильна.\n  </div>\n",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма просить пін-код і рахує, скільки спроб витратив користувач. Після правильного коду вона виводить кількість спроб.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи <code style=\"color: #0ea5e9;\">pin = \"\"</code> і <code style=\"color: #0ea5e9;\">tries = 0</code>.<br>\n      2. Повторюй цикл, поки <code style=\"color: #0ea5e9;\">pin != \"123\"</code>.<br>\n      3. Всередині циклу запитуй <code style=\"color: #0ea5e9;\">pin = input(\"Пін: \")</code> і збільшуй <code style=\"color: #0ea5e9;\">tries</code> на 1.<br>\n      4. Після циклу виведи <code style=\"color: #0ea5e9;\">\"Спроб:\"</code> і значення <code style=\"color: #0ea5e9;\">tries</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> лічильник спроб має збільшуватися всередині циклу після кожного введення.\n    </div>\n  ",
+      "hint": "Тобі потрібні дві змінні: одна для пін-коду, друга для кількості спроб. Фінальний друк має бути поза циклом.",
+      "expected": "Пін: 123\nСпроб: 1",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Створено pin",
+          "pattern": "pin\\s*=\\s*['\"]['\"]"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Створено tries = 0",
+          "pattern": "tries\\s*=\\s*0"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Правильний цикл",
+          "pattern": "while\\s+pin\\s*!=\\s*['\"]123['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Лічильник росте",
+          "pattern": "tries\\s*\\+\\s*=\\s*1|tries\\s*=\\s*tries\\s*\\+\\s*1"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк спроб зовні",
+          "pattern": "\\nprint\\s*\\(\\s*['\"]Спроб:['\"]\\s*,\\s*tries\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_1_09",
+      "title": "🧮 Математика в умові циклу",
+      "xp": 90,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Формула в умові</h2>\n    <p>Умова циклу може містити не тільки одну змінну, а й математичний вираз.</p>\n    <p>Python буде перераховувати цей вираз перед кожним новим колом циклу.</p>\n\n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">wallet = 10<br>price = 50<br><b style=\"color: #8b5cf6;\">while</b> wallet - price &lt; 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Заробляю...\")<br>&nbsp;&nbsp;&nbsp;&nbsp;wallet += 20</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>У тебе є 10 яблук і 20 груш. Кожного кроку ти додаєш 5 яблук. Цикл працює, поки загальна кількість фруктів менша за 50.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи <code style=\"color: #0ea5e9;\">a = 10</code> та <code style=\"color: #0ea5e9;\">b = 20</code>.<br>\n      2. Напиши цикл з умовою <code style=\"color: #0ea5e9;\">while a + b &lt; 50:</code>.<br>\n      3. Всередині циклу збільшуй тільки <code style=\"color: #0ea5e9;\">a</code> на 5.<br>\n      4. Після завершення циклу виведи суму <code style=\"color: #0ea5e9;\">a + b</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> змінна <code>b</code> не змінюється, але сума росте завдяки змінній <code>a</code>.\n    </div>\n  ",
+      "hint": "Умова має перевіряти суму двох змінних, а всередині циклу змінюється лише одна з них.",
+      "expected": "50",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Сума вірна",
+          "value": "50",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Створено a = 10",
+          "pattern": "a\\s*=\\s*10"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Створено b = 20",
+          "pattern": "b\\s*=\\s*20"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Математика в умові",
+          "pattern": "while\\s+a\\s*\\+\\s*b\\s*<\\s*50\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Збільшення a",
+          "pattern": "a\\s*\\+\\s*=\\s*5|a\\s*=\\s*a\\s*\\+\\s*5"
+        }
+      ]
+    },
+    {
+      "id": "while_1_10",
+      "title": "🩸 Регенерація здоров'я",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Відновлення значення</h2>\n    <p>Цикл можна використати для поступового відновлення здоров’я, енергії або мани.</p>\n    <p>Ми повторюємо дію, поки значення не дійде до потрібної межі.</p>\n\n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">mana = 0<br><b style=\"color: #8b5cf6;\">while</b> mana &lt; 50:<br>&nbsp;&nbsp;&nbsp;&nbsp;mana += 10<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Мана:\", mana)</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">Мана: 10<br>Мана: 20<br>Мана: 30<br>Мана: 40<br>Мана: 50</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Герой має 60 HP. Максимум — 100 HP. Зілля відновлює по 20 HP за крок.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи <code style=\"color: #0ea5e9;\">hp = 60</code>.<br>\n      2. Повторюй цикл, поки <code style=\"color: #0ea5e9;\">hp &lt; 100</code>.<br>\n      3. Всередині циклу збільшуй <code style=\"color: #0ea5e9;\">hp</code> на 20 і друкуй його.<br>\n      4. Після циклу виведи <code style=\"color: #0ea5e9;\">\"Фулл HP!\"</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> спочатку збільшуй HP, а вже потім друкуй нове значення.\n    </div>\n  ",
+      "hint": "Цикл має працювати, поки HP менше максимуму. Фінальне повідомлення має бути поза циклом.",
+      "expected": "80\n100\nФулл HP!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Здоров'я відновлено",
+          "value": "80\n100\nФулл HP!",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Стартове hp = 60",
+          "pattern": "hp\\s*=\\s*60"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова hp < 100",
+          "pattern": "while\\s+hp\\s*<\\s*100\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Лікування",
+          "pattern": "hp\\s*\\+\\s*=\\s*20|hp\\s*=\\s*hp\\s*\\+\\s*20"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Фінальний print зовні",
+          "pattern": "\\nprint\\s*\\(\\s*['\"]Фулл HP!['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_1_11",
+      "title": "📥 Інтерактивний акумулятор",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n  <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Скарбничка (акумулятор)</h2>\n  \n  <p><b>Акумулятор</b> — це змінна, яка накопичує значення. Її можна уявити як скарбничку, куди ми постійно щось додаємо.</p>\n\n  <div class=\"theory-alert theory-alert-info\">\n    💡 <b>Ідея:</b> на кожному кроці циклу ми додаємо нове значення до вже існуючого.\n  </div>\n\n  <p>Ми можемо зробити так, щоб користувач сам вводив число, яке додається до скарбнички.</p>\n  <p>Щоразу, коли цикл повторюється, програма:</p>\n  <ul style=\"padding-left: 20px;\">\n    <li>чекає число від користувача</li>\n    <li>додає його до загальної суми</li>\n  </ul>\n  \n  <p><b>Приклад коду:</b></p>\n  <div class=\"code-box\">score = 0<br>while score &lt; 100:<br>&nbsp;&nbsp;&nbsp;&nbsp;score += int(input(\"Додай бали: \"))</div>\n\n  <p><b>Результат у терміналі:</b></p>\n  <div class=\"output-box\">\n    Додай бали: 20<br>\n    Додай бали: 30<br>\n    Додай бали: 50\n  </div>\n\n  <div class=\"theory-alert theory-alert-warn\">\n    ⚠️ <b>Важливо:</b> <code>input()</code> повертає текст, тому ми використовуємо <code>int()</code>, щоб перетворити його на число.\n  </div>\n",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма збирає пожертви. Цикл зупиниться, тільки коли загальна сума досягне 100 або більше.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">total = 0</code>.<br>\n            Поки <code style=\"color: #0ea5e9;\">total &lt; 100:</code><br>\n            Додавай до суми ввід користувача: <code style=\"color: #0ea5e9;\">total += int(input(\"Дай гроші: \"))</code>.<br>\n            Зовні циклу виведи <code style=\"color: #0ea5e9;\">print(\"Мети досягнуто!\")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не забудь <code>int()</code> навколо <code>input()</code>, інакше ти спробуєш додати текст до числа. Під час тесту введи 50, а потім ще 50.\n          </div>\n        ",
+      "hint": "while total < 100:\n    total += int(input(\"Дай гроші: \"))\nprint(\"Мети досягнуто!\")",
+      "expected": "Дай гроші: 100\nМети досягнуто!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Інтерактивний акумулятор",
+          "pattern": "total\\s*\\+\\s*=\\s*int\\s*\\(\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова менше 100",
+          "pattern": "while\\s+total\\s*<\\s*100\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "while_1_12",
+      "title": "🕹️ Ігровий цикл (Game Loop)",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Серце гри</h2>\n    <p>У багатьох іграх є головний цикл, який працює, поки гра активна. Такий цикл часто називають <b style=\"color: #10b981;\">Game Loop</b>.</p>\n    <p>Для цього зручно використовувати змінну-прапорець: <code style=\"color: #0ea5e9;\">is_running=True</code>.</p>\n\n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">is_running = True<br><b style=\"color: #8b5cf6;\">while</b> is_running:<br>&nbsp;&nbsp;&nbsp;&nbsp;cmd = input(\"Дія: \")<br>&nbsp;&nbsp;&nbsp;&nbsp;if cmd == \"стоп\":<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is_running = False</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Створи простий чат-бот. Він працює, доки гравець не введе команду \"стоп\".</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи прапорець <code style=\"color: #0ea5e9;\">game = True</code>.<br>\n      2. Напиши цикл <code style=\"color: #0ea5e9;\">while game:</code>.<br>\n      3. Всередині циклу запитуй команду через <code style=\"color: #0ea5e9;\">input(\"Команда: \")</code>.<br>\n      4. Якщо команда дорівнює <code style=\"color: #0ea5e9;\">if cmd == \"стоп\"</code>, зміни прапорець на <code style=\"color: #0ea5e9;\">game = False</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> тут є вкладений <code>if</code>. Рядок <code>game = False</code> має бути всередині цього <code>if</code>.\n    </div>\n  ",
+      "hint": "Подумай про прапорець: цикл працює, поки він True, а команда \"стоп\" має перемкнути його на False.",
+      "expected": "Команда: стоп",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Створено game = True",
+          "pattern": "game\\s*=\\s*True"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл з прапорцем",
+          "pattern": "while\\s+game\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вкладений if",
+          "pattern": "if\\s+cmd\\s*==\\s*['\"]стоп['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Зміна прапорця",
+          "pattern": "\\n\\s{4,}game\\s*=\\s*False",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_1_13",
+      "title": "🦜 Ехо-бот",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Цикл, який відповідає</h2>\n    <p>Цикл може не тільки запитувати дані, а й реагувати на них. Наприклад, бот може повторювати все, що вводить користувач.</p>\n    <p>Але якщо користувач вводить стоп-слово, бот має завершити роботу.</p>\n\n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">txt = \"\"<br><b style=\"color: #8b5cf6;\">while</b> txt != \"вихід\":<br>&nbsp;&nbsp;&nbsp;&nbsp;txt = input(\"Скажи: \")<br>&nbsp;&nbsp;&nbsp;&nbsp;if txt != \"вихід\":<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(\"Ти сказав:\", txt)</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Бот повторює все, що ти пишеш. Але якщо ти напишеш \"тиша\", він не повторює це слово і завершує роботу.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи змінну <code style=\"color: #0ea5e9;\">word = \"\"</code>.<br>\n      2. Повторюй цикл, поки <code style=\"color: #0ea5e9;\">word != \"тиша\"</code>.<br>\n      3. Всередині циклу запитуй слово через <code style=\"color: #0ea5e9;\">input(\"Ти: \")</code>.<br>\n      4. Якщо слово не дорівнює <code style=\"color: #0ea5e9;\">\"тиша\"</code>, надрукуй його.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> внутрішній <code>if</code> потрібен, щоб бот не друкував стоп-слово перед завершенням.\n    </div>\n  ",
+      "hint": "Після input() треба перевірити слово ще раз: друкувати його можна лише тоді, коли це не стоп-слово.",
+      "expected": "Ти: тиша",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Створено word",
+          "pattern": "word\\s*=\\s*['\"]['\"]"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова while",
+          "pattern": "while\\s+word\\s*!=\\s*['\"]тиша['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Внутрішній if",
+          "pattern": "if\\s+word\\s*!=\\s*['\"]тиша['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк слова",
+          "pattern": "\\n\\s{4,}print\\s*\\(\\s*word\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_1_14",
+      "title": "🎯 Підсумкова 1: Скарбничка",
+      "xp": 300,
+      "kind": "quiz",
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Підсумкова №1: акумулятор + input()</h2>\n    <p>Тут треба використати змінну-акумулятор, цикл <code>while</code>, <code>input()</code> і перетворення тексту в число через <code>int()</code>.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Ти збираєш 1000 гривень на нову гру. Програма додає введені суми до скарбнички, поки потрібна сума не буде зібрана.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи <code style=\"color: #0ea5e9;\">money = 0</code>.<br>\n      2. Повторюй цикл, поки <code style=\"color: #0ea5e9;\">money &lt; 1000</code>.<br>\n      3. Всередині циклу запитуй суму через <code style=\"color: #0ea5e9;\">input(\"Кинь гроші: \")</code>, перетворюй введення на число через <code style=\"color: #0ea5e9;\">int()</code> і додавай до <code style=\"color: #0ea5e9;\">money</code>.<br>\n      4. Після циклу виведи <code style=\"color: #0ea5e9;\">\"Зібрано!\"</code>.\n    </div>\n  ",
+      "hint": "У цій задачі треба згадати три речі: акумулятор, int(input(...)) і фінальний print поза циклом.",
+      "expected": "Кинь гроші: 1000\nЗібрано!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Створено money = 0",
+          "pattern": "money\\s*=\\s*0"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл money < 1000",
+          "pattern": "while\\s+money\\s*<\\s*1000\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання вводу",
+          "pattern": "money\\s*\\+\\s*=\\s*int\\s*\\(\\s*input\\s*\\(\\s*['\"]Кинь гроші:\\s*['\"]\\s*\\)\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк зовні",
+          "pattern": "(^|\\n)\\s*print\\s*\\(\\s*['\"]Зібрано!['\"]\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "while_1_15",
+      "title": "🎯 Підсумкова 2: Меню гри",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Підсумкова №2: Game Loop</h2>\n    <p>Тут треба створити цикл, який працює за прапорцем, і зупинити його через вкладений <code>if</code>.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Головне меню гри чекає на команди. Якщо користувач вводить \"вихід\", програма змінює прапорець і зупиняє цикл.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи прапорець <code style=\"color: #0ea5e9;\">is_playing = True</code>.<br>\n      2. Напиши цикл <code style=\"color: #0ea5e9;\">while is_playing:</code>.<br>\n      3. Всередині циклу створи змінну <code style=\"color: #0ea5e9;\">cmd</code> і запиши в неї команду користувача: <code style=\"color: #0ea5e9;\">cmd = input(\"Дія: \")</code>.<br>\n      4. Якщо <code style=\"color: #0ea5e9;\">cmd</code> дорівнює <code style=\"color: #0ea5e9;\">\"вихід\"</code>, зміни прапорець <code style=\"color: #0ea5e9;\">is_playing</code> на <code style=\"color: #0ea5e9;\">False</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> У цьому завданні використовуй саме назву змінної <code>cmd</code>, бо перевірка очікує цю змінну.\n    </div>\n  ",
+      "hint": "Згадай логіку прапорця: цикл працює, поки прапорець True, а команда \"вихід\" має перемкнути його на False.",
+      "expected": "Дія: вихід",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Створено is_playing",
+          "pattern": "is_playing\\s*=\\s*True"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл по прапорцю",
+          "pattern": "while\\s+is_playing\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Команда зберігається у cmd",
+          "pattern": "cmd\\s*=\\s*input\\s*\\(\\s*['\"]Дія:\\s*['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова виходу",
+          "pattern": "if\\s+cmd\\s*==\\s*['\"]вихід['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Зміна прапорця",
+          "pattern": "\\n\\s{4,}is_playing\\s*=\\s*False",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_1_16",
+      "title": "🐉 БОС (Junior): Заправка ракети",
+      "xp": 800,
+      "kind": "boss",
+      "theory": "\n    <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: симуляція процесу</h2>\n    <p>Тут треба об'єднати головні інструменти модуля: цикл <code>while</code>, акумулятор, <code>input()</code>, <code>int()</code>, лічильник, прапорець і вкладений <code>if</code>.</p>\n\n    <div class=\"theory-alert theory-alert-info\">\n      💡 <b>Ідея:</b> <code>fuel</code> накопичує пальне, <code>steps</code> рахує кількість доливань, а прапорець <code>is_ready</code> керує роботою циклу.\n    </div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Ракета потребує 100 одиниць пального для зльоту. Користувач заливає пальне частинами. Програма має накопичувати пальне, рахувати кількість доливань і зупинити цикл, коли бак повний.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови місії:</b><br>\n      1. Створи змінні <code style=\"color: #0ea5e9;\">fuel = 0</code>, <code style=\"color: #0ea5e9;\">steps = 0</code> та прапорець <code style=\"color: #0ea5e9;\">is_ready = True</code>.<br>\n      2. Зроби цикл <code style=\"color: #0ea5e9;\">while is_ready:</code>.<br>\n      3. Всередині циклу додавай до <code style=\"color: #0ea5e9;\">fuel</code> число, яке користувач вводить через <code style=\"color: #0ea5e9;\">input(\"Залито: \")</code>. Не забудь перетворити введення через <code style=\"color: #0ea5e9;\">int()</code>.<br>\n      4. Після кожного введення збільшуй <code style=\"color: #0ea5e9;\">steps</code> на 1.<br>\n      5. Якщо <code style=\"color: #0ea5e9;\">fuel &gt;= 100</code>, зміни прапорець <code style=\"color: #0ea5e9;\">is_ready</code> на <code style=\"color: #0ea5e9;\">False</code>.<br>\n      6. Після циклу виведи повідомлення <code style=\"color: #0ea5e9;\">\"Повний бак! Кроків:\"</code> і значення <code style=\"color: #0ea5e9;\">steps</code> через кому.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> фінальний <code>print()</code> має бути без відступу, тобто після завершення циклу. Рядок <code>is_ready = False</code> має бути всередині вкладеного <code>if</code>.\n    </div>\n  ",
+      "hint": "Це фінальна задача: поєднай акумулятор пального, лічильник кроків, int(input(...)), прапорець і перевірку через if.",
+      "expected": "Залито: 100\nПовний бак! Кроків: 1",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Створено fuel = 0",
+          "pattern": "fuel\\s*=\\s*0"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Створено steps = 0",
+          "pattern": "steps\\s*=\\s*0"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Створено прапорець is_ready = True",
+          "pattern": "is_ready\\s*=\\s*True"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл працює за прапорцем",
+          "pattern": "while\\s+is_ready\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Акумулятор пального",
+          "pattern": "fuel\\s*\\+\\s*=\\s*int\\s*\\(\\s*input\\s*\\(\\s*['\"]Залито:\\s*['\"]\\s*\\)\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Лічильник кроків",
+          "pattern": "steps\\s*\\+\\s*=\\s*1|steps\\s*=\\s*steps\\s*\\+\\s*1"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка повного бака",
+          "pattern": "if\\s+fuel\\s*>=\\s*100\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Прапорець вимикається",
+          "pattern": "is_ready\\s*=\\s*False"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Фінальний print після циклу",
+          "pattern": "(^|\\n)\\s*print\\s*\\(\\s*['\"]Повний бак! Кроків:['\"]\\s*,\\s*steps\\s*\\)"
+        }
+      ]
+    }
+  ]
+}

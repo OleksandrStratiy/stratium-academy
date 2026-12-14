@@ -541,7 +541,134 @@ async function removeAssignmentForStudent(assignmentId, studentId) {
       return normalizeSubmissionRow(data, studentMap);
     }
 
+// =====================================================
+    // НОВЕ: завдання на модуль і спрощена робота з базою
+    // =====================================================
+
+    /**
+     * Завдання «закрий ядро модуля».
+     * Не дублює курс окремою задачею — посилається на модуль.
+     */
+    async function createModuleAssignment(payload) {
+      if (!supa) throw new Error("Supabase не підключено");
+      const userId = await getCurrentUserId();
+      if (!userId) throw new Error("Користувача не знайдено");
+
+      const classCode = String(payload.classCode || "").trim();
+      if (!classCode) throw new Error("Спочатку вибери клас");
+
+      const targetType = payload.targetType || "class";
+      const studentId = targetType === "student"
+        ? String(payload.studentId || "").trim()
+        : null;
+
+      if (targetType === "student" && !studentId) {
+        throw new Error("Спочатку вибери учня");
+      }
+
+      const coreTotal = Math.max(0, Number(payload.coreTotal || 0));
+
+      const row = {
+        task_bank_id: null,
+        teacher_id: userId,
+        target_type: targetType,
+        class_code: classCode,
+        student_id: studentId,
+
+        title_snapshot: payload.moduleTitle || "Модуль курсу",
+        description_snapshot:
+          `Закрий обовʼязкові завдання модуля «${payload.moduleTitle || ""}» ` +
+          `(${coreTotal} ${coreTotal === 1 ? "задача" : "задач"}).`,
+
+        check_mode_snapshot: "auto",
+        solution_format_snapshot: "auto_module",
+        starter_code_snapshot: `auto|${payload.courseId}|${payload.moduleId}|*`,
+        max_score_snapshot: 12,
+
+        auto_mode: "module",
+        auto_course_id: payload.courseId,
+        auto_module_id: payload.moduleId,
+        auto_task_id: null,
+        auto_core_total: coreTotal,
+
+        note_for_student: String(payload.note || "").trim(),
+        due_at: payload.dueAt || null,
+        status: "active",
+        allow_late_submission: payload.allowLateSubmission !== false,
+        updated_at: new Date().toISOString(),
+        hidden_for_students: []
+      };
+
+      const { data, error } = await supa
+        .from("assignments")
+        .insert(row)
+        .select("*")
+        .single();
+
+      if (error) throw error;
+      return normalizeAssignmentRow(data);
+    }
+
+    /** Ручне завдання: з готової бази або з власної */
+    async function createManualAssignment(payload) {
+      if (!supa) throw new Error("Supabase не підключено");
+      const userId = await getCurrentUserId();
+      if (!userId) throw new Error("Користувача не знайдено");
+
+      const classCode = String(payload.classCode || "").trim();
+      if (!classCode) throw new Error("Спочатку вибери клас");
+
+      const targetType = payload.targetType || "class";
+      const studentId = targetType === "student"
+        ? String(payload.studentId || "").trim()
+        : null;
+
+      if (targetType === "student" && !studentId) {
+        throw new Error("Спочатку вибери учня");
+      }
+
+      const row = {
+        task_bank_id: payload.taskBankId || null,
+        teacher_id: userId,
+        target_type: targetType,
+        class_code: classCode,
+        student_id: studentId,
+        title_snapshot: payload.title || "Без назви",
+        description_snapshot: payload.description || "",
+        check_mode_snapshot: "manual",
+        solution_format_snapshot: payload.solutionFormat || "text",
+        starter_code_snapshot: "",
+        max_score_snapshot: Math.max(1, Number(payload.maxScore || 12)),
+        auto_mode: null,
+        note_for_student: String(payload.note || "").trim(),
+        due_at: payload.dueAt || null,
+        status: "active",
+        allow_late_submission: payload.allowLateSubmission !== false,
+        updated_at: new Date().toISOString(),
+        hidden_for_students: []
+      };
+
+      const { data, error } = await supa
+        .from("assignments")
+        .insert(row)
+        .select("*")
+        .single();
+
+      if (error) throw error;
+      return normalizeAssignmentRow(data);
+    }
+
+    // Короткі назви для роботи з власною базою
+    const createTask = (payload) => createTaskBankItem(payload);
+    const updateTask = (id, payload) => updateTaskBankItem(id, payload);
+    const deleteTask = (id) => archiveTaskBankItem(id);
+
 return {
+  createModuleAssignment,
+  createManualAssignment,
+  createTask,
+  updateTask,
+  deleteTask,
   getCurrentUserId,
   fetchTeacherClasses,
   fetchStudentsByClass,

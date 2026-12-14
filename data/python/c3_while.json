@@ -1,0 +1,471 @@
+{
+  "id": "c3_while",
+  "circle": 3,
+  "order": 60,
+  "unit": "Цикли",
+  "title": "Цикли: while · рівень 3",
+  "icon": "ri-repeat-2-line",
+  "color": "#8b5cf6",
+  "desc": "Змушуємо код повторюватися! Створення лічильників, ігрових циклів (Game Loop) та акумуляторів.",
+  "tasks": [
+    {
+      "id": "while_3_01",
+      "core": true,
+      "title": "⚡ Тернарний оператор (Один рядок)",
+      "xp": 280,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Код для лінивих профі</h2>\n          <p>Писати 4 рядки коду для простого <code>if/else</code> — це занадто довго. У Python є <b>тернарний оператор</b>, який дозволяє записати умову в один рядок!</p>\n          \n          <div class=\"theory-alert theory-alert-info\">\n            💡 <b style=\"color: #0ea5e9;\">Синтаксис:</b><br>\n            <code>змінна = (Значення ЯКЩО ПРАВДА) if (УМОВА) else (Значення ЯКЩО БРЕХНЯ)</code>\n          </div>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">age = 20<br>status = \"Дорослий\" if age &gt;= 18 else \"Дитина\"<br>print(status)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Дорослий</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма швидко визначає агрегатний стан води залежно від її температури (менше нуля — Лід, інакше — Вода).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">temp = int(input(\"Температура: \"))</code>.<br>\n            Створи змінну <code style=\"color: #0ea5e9;\">state</code> і використай тернарний оператор: вона має дорівнювати <code style=\"color: #0ea5e9;\">\"Лід\"</code>, якщо <code style=\"color: #0ea5e9;\">temp &lt; 0</code>, інакше (else) <code style=\"color: #0ea5e9;\">\"Вода\"</code>.<br>\n            Виведи змінну <code style=\"color: #0ea5e9;\">state</code> на екран.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Увесь логічний блок має вміститися в один рядок: <code>state = ... if ... else ...</code>.\n          </div>\n        ",
+      "hint": "state = \"Лід\" if temp < 0 else \"Вода\"",
+      "expected": "Температура: -5\nЛід",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як число",
+          "pattern": "temp\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Тернарний оператор",
+          "pattern": "state\\s*=\\s*['\"]Лід['\"]\\s+if\\s+temp\\s*<\\s*0\\s+else\\s+['\"]Вода['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк змінної",
+          "pattern": "print\\s*\\(\\s*state\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Класичного if немає",
+          "pattern": "^if\\s+",
+          "flags": "gm",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "while_3_02",
+      "core": true,
+      "title": "🖨️ Тернарний в print()",
+      "xp": 290,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Миттєве рішення</h2>\n          <p>Оскільки тернарний оператор просто повертає значення, ми можемо засунути його ПРЯМО всередину функції <code>print()</code> або f-рядка!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">money = 50<br>print(\"Куплено\" if money &gt;= 100 else \"Відмова\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Відмова</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє кількість здоров'я героя і відразу друкує його статус одним рядком коду.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">hp = int(input(\"Здоров'я: \"))</code>.<br>\n            Прямо всередині <code style=\"color: #0ea5e9;\">print()</code> напиши тернарний оператор: виводь <code>\"Живий\"</code>, якщо <code>hp &gt; 0</code>, інакше виводь <code>\"Мертвий\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не створюй зайвих змінних. Твій другий рядок коду — це відразу <code style=\"color: #0ea5e9;\">print( \"...\" if ... else \"...\" )</code>.\n          </div>\n        ",
+      "hint": "print(\"Живий\" if hp > 0 else \"Мертвий\")",
+      "expected": "Здоров'я: 0\nМертвий",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит hp",
+          "pattern": "hp\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Тернарний оператор в print",
+          "pattern": "print\\s*\\(\\s*['\"]Живий['\"]\\s+if\\s+hp\\s*>\\s*0\\s+else\\s+['\"]Мертвий['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_3_03",
+      "core": true,
+      "title": "🎭 Трюк з OR (Дефолтне значення)",
+      "xp": 300,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Захист від порожнечі</h2>\n          <p>Пам'ятаєш ліниву логіку? Оператор <code>or</code> шукає перше значення <code>True</code>. Якщо зліва від нього стоїть порожній рядок <code>\"\"</code> (який є <code>False</code>), він автоматично візьме значення справа!</p>\n          <p>Це улюблений трюк програмістів для встановлення <b>дефолтних значень</b>, якщо користувач нічого не ввів (натиснув Enter).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">name = input(\"Ім'я: \") <b style=\"color: #3b82f6;\">or</b> \"Анонім\"<br>print(\"Привіт,\", name)</div>\n          <p><b>Результат у терміналі (якщо користувач просто натиснув Enter):</b></p>\n          <div class=\"output-box\">Ім'я: <br>Привіт, Анонім</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма просить ввести роль гравця. Якщо гравець нічого не введе (просто натисне Enter), програма має автоматично дати йому роль \"Гість\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">role = input(\"Роль: \")</code>, але відразу допиши <b>оператор <code>or</code></b> та дефолтне слово <code>\"Гість\"</code>.<br>\n            Виведи змінну <code>role</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Тобі потрібен всього один рядок для запиту і перевірки! При тестуванні просто натисни Enter, не вводячи нічого.\n          </div>\n        ",
+      "hint": "role = input(\"Роль: \") or \"Гість\"",
+      "expected": "Роль: \nГість",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Трюк з or",
+          "pattern": "role\\s*=\\s*input\\s*\\(.*\\)\\s+or\\s+['\"]Гість['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк змінної",
+          "pattern": "print\\s*\\(\\s*role\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "while_3_04",
+      "core": true,
+      "title": "🧲 Функція any() (Хоча б один)",
+      "xp": 310,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Масова перевірка</h2>\n          <p>Що робити, якщо нам треба перевірити багато умов одночасно? Писати <code>if a == 1 or b == 1 or c == 1:</code> дуже незручно.</p>\n          <p>Вбудована функція <b style=\"color: #10b981;\"><code>any()</code></b> приймає список логічних значень і повертає <code>True</code>, якщо <b>ХОЧА Б ОДИН</b> елемент у списку є <code>True</code>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">has_key = False<br>has_bomb = True<br>if any([has_key, has_bomb]):<br>    print(\"Відкриваємо двері!\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Детектор диму, вогню або газу. Якщо хоча б один сенсор покаже небезпеку (True), має увімкнутися тривога.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінні <code>smoke = False</code>, <code>fire = True</code>, <code>gas = False</code>.<br>\n            Напиши умову: <code style=\"color: #0ea5e9;\">if any([smoke, fire, gas]):</code> (передаємо змінні як список у квадратних дужках).<br>\n            Якщо так, виведи <code>\"ТРИВОГА\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу на синтаксис: <code>any([список])</code> — круглі дужки для функції, а всередині квадратні дужки для списку.\n          </div>\n        ",
+      "hint": "if any([smoke, fire, gas]):\n    print(\"ТРИВОГА\")",
+      "expected": "ТРИВОГА",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Тривога спрацювала",
+          "value": "ТРИВОГА",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано any",
+          "pattern": "if\\s+any\\s*\\(\\s*\\[\\s*smoke\\s*,\\s*fire\\s*,\\s*gas\\s*\\]\\s*\\)\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "while_3_05",
+      "core": true,
+      "title": "🛡️ Функція all() (Тільки якщо всі)",
+      "xp": 320,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ідеальні умови</h2>\n          <p>Функція <b style=\"color: #3b82f6;\"><code>all()</code></b> — це брат функції <code>any()</code>. Вона повертає <code>True</code> ТІЛЬКИ тоді, коли <b>АБСОЛЮТНО ВСІ</b> елементи у списку є <code>True</code> (заміняє купу операторів <code>and</code>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">s1 = True<br>s2 = True<br>if all([s1, s2]):<br>    print(\"Всі системи готові\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевірка запуску ракети. Усі три системи мають дати сигнал готовності (True), щоб ракета полетіла.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінні: <code>engine = True</code>, <code>fuel = True</code>, <code>weather = True</code>.<br>\n            Використовуючи функцію <code>all()</code> та список, перевір усі три змінні. Якщо всі готові, виведи <code>\"Запуск!\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Синтаксис такий самий: <code>all([елемент1, елемент2, елемент3])</code>.\n          </div>\n        ",
+      "hint": "if all([engine, fuel, weather]):",
+      "expected": "Запуск!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Запуск успішний",
+          "value": "Запуск!",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано all",
+          "pattern": "if\\s+all\\s*\\(\\s*\\[\\s*engine\\s*,\\s*fuel\\s*,\\s*weather\\s*\\]\\s*\\)\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "while_3_06",
+      "title": "🦭 Моржевий оператор (:=)",
+      "xp": 330,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Нова магія Python</h2>\n          <p>Починаючи з Python 3.8 з'явився оператор <b>\"Морж\"</b> (Walrus operator) — <b style=\"color: #ef4444;\"><code>:=</code></b>. Він виглядає як очі та ікла моржа.</p>\n          <p>Він дозволяє <b>СТВОРИТИ змінну</b> і відразу ж її <b>ПЕРЕВІРИТИ</b> прямо всередині <code>if</code>! Це економить купу рядків коду.</p>\n          \n          <div class=\"theory-alert theory-alert-info\">\n            💡 <b>Замість двох рядків:</b><br>\n            <code>length = len(pwd)</code><br>\n            <code>if length &gt; 8: print(length)</code><br><br>\n            😎 <b>Один рядок з моржем:</b><br>\n            <code>if (length := len(pwd)) &gt; 8: print(length)</code>\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє довжину введеного імені. Якщо вона більша за 3, програма має зберегти цю довжину і відразу вивести її в тексті.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code>name = input(\"Ім'я: \")</code>.<br>\n            Використай моржевий оператор всередині круглих дужок в умові: <code style=\"color: #0ea5e9;\">if (n := len(name)) &gt; 3:</code><br>\n            Виведи: <code>print(f\"Довжина імені: {n}\")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Моржевий оператор обов'язково треба брати в круглі дужки <code>(n := ...)</code> під час перевірки, щоб Python правильно зрозумів пріоритет.\n          </div>\n        ",
+      "hint": "if (n := len(name)) > 3:",
+      "expected": "Ім'я: Олександр\nДовжина імені: 9",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід імені",
+          "pattern": "name\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано моржевий оператор",
+          "pattern": "if\\s+\\(\\s*n\\s*:=\\s*len\\s*\\(\\s*name\\s*\\)\\s*\\)\\s*>\\s*3\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано створену змінну n",
+          "pattern": "print\\s*\\(\\s*f['\"]Довжина імені:\\s*\\{\\s*n\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_3_07",
+      "title": "🔄 Морж та Input разом",
+      "xp": 340,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Максимальне скорочення</h2>\n          <p>Моржевий оператор ідеально підходить для запиту <code>input()</code>. Ми можемо відразу запитати команду користувача, зберегти її у змінну і перевірити!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if (ans := input(\"Згоден? \")) == \"Так\":<br>    print(\"Відповідь:\", ans)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система просить ввести команду. Якщо це команда \"exit\", вона спрацьовує і друкує саму себе.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши <code>if</code>, в якому ти відразу створиш змінну <code>cmd</code> через моржа: <code style=\"color: #0ea5e9;\">if (cmd := input(\"Команда: \")) == \"exit\":</code>.<br>\n            Всередині (з відступом) виведи f-рядком: <code>print(f\"Виконано: {cmd}\")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> У нас немає попереднього рядка зі створенням змінної. Усе відбувається прямо в умові!\n          </div>\n        ",
+      "hint": "if (cmd := input(\"Команда: \")) == \"exit\":\n    print(f\"Виконано: {cmd}\")",
+      "expected": "Команда: exit\nВиконано: exit",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Відсутність окремого input",
+          "pattern": "^cmd\\s*=\\s*input",
+          "flags": "gm",
+          "max": 0
+        },
+        {
+          "type": "codeRegex",
+          "name": "Морж з input",
+          "pattern": "if\\s+\\(\\s*cmd\\s*:=\\s*input\\s*\\(.*\\)\\s*\\)\\s*==\\s*['\"]exit['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк f-рядком",
+          "pattern": "print\\s*\\(\\s*f['\"]Виконано:\\s*\\{\\s*cmd\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_3_08",
+      "title": "🛤️ Зіставлення: match-case",
+      "xp": 350,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вбивця нескінченних elif</h2>\n          <p>У Python 3.10 з'явився новий спосіб робити вибір — <b style=\"color: #10b981;\"><code>match / case</code></b>. Він схожий на <code>switch/case</code> в інших мовах. Він робить код набагато чистішим, якщо нам треба перевіряти одну й ту саму змінну на багато різних значень.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\"><b style=\"color: #10b981;\">match</b> color:<br>    <b style=\"color: #10b981;\">case</b> \"Червоний\":<br>        print(\"Стій\")<br>    <b style=\"color: #10b981;\">case</b> \"Зелений\":<br>        print(\"Йди\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Меню вибору зброї. Користувач вводить номер, а система через сучасний match-case видає йому відповідний предмет.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code>item_id = int(input(\"Зброя (1-2): \"))</code>.<br>\n            Напиши структуру <code>match item_id:</code><br>\n            - <code>case 1:</code> виведи <code>\"Меч\"</code><br>\n            - <code>case 2:</code> виведи <code>\"Лук\"</code>\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу на відступи! Блоки <code>case</code> мають відступ від <code>match</code>, а код всередині <code>case</code> — ще один відступ.\n          </div>\n        ",
+      "hint": "match item_id:\n    case 1:\n        print(\"Меч\")\n    case 2:\n        print(\"Лук\")",
+      "expected": "Зброя (1-2): 1\nМеч",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід id як int",
+          "pattern": "item_id\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Структура match-case",
+          "pattern": "match\\s+item_id\\s*:\\s*\\n\\s+case\\s+1\\s*:\\s*\\n\\s+print.*\\n\\s+case\\s+2\\s*:",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "while_3_09",
+      "title": "🛡️ Дефолтний case (_)",
+      "xp": 360,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Замінюємо else</h2>\n          <p>У <code>match-case</code> немає слова <code>else</code>. Щоб відловити \"всі інші варіанти\" (якщо жоден <code>case</code> не підійшов), використовується спеціальний символ підкреслення <b style=\"color: #ef4444;\"><code>case _:</code></b> (він називається wildcard).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">match color:<br>    case \"Червоний\": print(\"Стій\")<br>    <b style=\"color: #ef4444;\">case _:</b> print(\"Йди\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Додаємо до нашого меню вибору зброї захист від дурня. Якщо гравець введе число 3 або більше, він отримає попередження.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Скопіюй код з минулого завдання.<br>\n            Після <code>case 2:</code> додай дефолтний варіант: <code style=\"color: #0ea5e9;\">case _:</code><br>\n            Всередині нього виведи: <code>\"Невідомий предмет\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Дефолтний <code>case _:</code> завжди має писатися в самому кінці структури.\n          </div>\n        ",
+      "hint": "case _:\n    print(\"Невідомий предмет\")",
+      "expected": "Зброя (1-2): 5\nНевідомий предмет",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Наявність match",
+          "pattern": "match\\s+item_id\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Дефолтний case _",
+          "pattern": "case\\s+_\\s*:\\s*\\n\\s+print\\s*\\(\\s*['\"]Невідомий предмет['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_3_10",
+      "title": "🧲 Об'єднання в case (|)",
+      "xp": 370,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Замінюємо OR</h2>\n          <p>Ще одна фішка <code>match-case</code>: ми можемо об'єднувати кілька значень в один блок за допомогою вертикальної риски <b style=\"color: #3b82f6;\"><code>|</code></b> (це означає <i>АБО</i>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">match day:<br>    case \"субота\" | \"неділя\":<br>        print(\"Вихідний\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє роль гравця. І Адмін, і Модератор мають доступ до одного й того ж пульта керування.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code>role = input(\"Роль: \")</code>.<br>\n            Через <code>match role:</code> створи блок: <code style=\"color: #0ea5e9;\">case \"admin\" | \"moder\":</code><br>\n            Виведи <code>\"Доступ відкрито\"</code>.<br>\n            Для дефолтного варіанту (<code>case _:</code>) виведи <code>\"Відмова\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу на пряму лінію <code>|</code> між словами у лапках!\n          </div>\n        ",
+      "hint": "match role:\n    case \"admin\" | \"moder\":\n        print(\"Доступ відкрито\")\n    case _:\n        print(\"Відмова\")",
+      "expected": "Роль: admin\nДоступ відкрито",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано match",
+          "pattern": "match\\s+role\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Об'єднання через |",
+          "pattern": "case\\s+['\"]admin['\"]\\s*\\|\\s*['\"]moder['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Дефолтний case",
+          "pattern": "case\\s+_\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "while_3_11",
+      "title": "💂‍♂️ Охоронець Case (If guard)",
+      "xp": 380,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Умова всередині патерну</h2>\n          <p>Найпотужніша фішка <code>match</code>: ми можемо ставити додатковий <code>if</code> прямо в рядок з <code>case</code>! Це називається Guard (охоронець).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">match cmd:<br>    case \"атака\" <b style=\"color: #10b981;\">if</b> hp &gt; 10:<br>        print(\"Б'ємо ворога\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Користувач намагається купити зілля. Система через <code>match</code> перевіряє команду \"купити\", і відразу в <code>case</code> перевіряє, чи вистачає йому грошей (потрібно більше 50).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. <code>money = 100</code><br>\n            2. <code>cmd = input(\"Дія: \")</code><br>\n            3. Напиши: <code>match cmd:</code><br>\n            4. Створи захищений блок: <code style=\"color: #0ea5e9;\">case \"купити\" if money &gt;= 50:</code><br>\n            5. Виведи: <code>\"Успіх\"</code>.<br>\n            6. Додай дефолтний <code>case _:</code> і виведи <code>\"Помилка\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> <code>if</code> пишеться прямо в тому ж рядку, що й <code>case</code>, до двокрапки.\n          </div>\n        ",
+      "hint": "case \"купити\" if money >= 50:",
+      "expected": "Дія: купити\nУспіх",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано match",
+          "pattern": "match\\s+cmd\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Захищений case (If Guard)",
+          "pattern": "case\\s+['\"]купити['\"]\\s+if\\s+money\\s*>=\\s*50\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "while_3_12",
+      "title": "⛓️ Ланцюг порівнянь (a < b < c)",
+      "xp": 390,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Математична грація</h2>\n          <p>У рівні Middle ми писали <code>10 <= x <= 20</code>. Але в Python можна об'єднувати ВЗАГАЛІ будь-які перевірки в один довгий ланцюг!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if a == b == c == 100:<br>    print(\"Всі дорівнюють 100!\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система перевіряє цілісність даних: три датчики мають показувати ідеальний 0, щоб дозволити запуск.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи три змінні: <code>s1 = 0</code>, <code>s2 = 0</code>, <code>s3 = 0</code>.<br>\n            Напиши умову: якщо <code style=\"color: #0ea5e9;\">s1 == s2 == s3 == 0</code>, виведи <code>\"Система стабільна\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Жодних <code>and</code>! Тільки магічний потрійний ланцюжок <code>==</code>.\n          </div>\n        ",
+      "hint": "if s1 == s2 == s3 == 0:",
+      "expected": "Система стабільна",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Система спрацювала",
+          "value": "Система стабільна",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок порівнянь",
+          "pattern": "if\\s+s1\\s*==\\s*s2\\s*==\\s*s3\\s*==\\s*0\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "while_3_13",
+      "title": "🛡️ Жорстка логіка: assert",
+      "xp": 400,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Захисне програмування</h2>\n          <p>Іноді нам не потрібен <code>if/else</code>. Нам треба сказати комп'ютеру: \"Ось ця умова МАЄ бути правдою. Якщо це не так — миттєво зупини всю програму і видай помилку!\".</p>\n          <p>Для цього використовується команда <b style=\"color: #ef4444;\"><code>assert</code></b> (стверджувати). Якщо умова після <code>assert</code> є False, програма \"падає\" (AssertionError) з повідомленням, яке ми написали через кому.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\"><b style=\"color: #ef4444;\">assert</b> hp &gt; 0, \"Персонаж мертвий!\"</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє, чи є в користувача гроші перед початком операції. Якщо грошей 0, програма жорстко \"впаде\", щоб не допустити багів далі в коді.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>money = 50</code>.<br>\n            Напиши: <code style=\"color: #0ea5e9;\">assert money &gt; 0, \"Баланс порожній!\"</code>.<br>\n            На наступному рядку виведи: <code>\"Транзакція почалась\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Оскільки грошей 50 (більше нуля), <code>assert</code> промовчить і пропустить код далі.\n          </div>\n        ",
+      "hint": "assert money > 0, \"Баланс порожній!\"\nprint(\"Транзакція почалась\")",
+      "expected": "Транзакція почалась",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Пропущено далі",
+          "value": "Транзакція почалась",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано assert",
+          "pattern": "assert\\s+money\\s*>\\s*0\\s*,\\s*['\"]Баланс порожній!['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_3_14",
+      "title": "🎯 Підсумкова 1: Тернарний Інпут",
+      "xp": 450,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Тернарний в один рядок</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма питає баланс гравця. Якщо він більший або дорівнює 100, вона зберігає статус \"VIP\", інакше — \"Базовий\".</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>bal = int(input(\"Баланс: \"))</code>.<br>\n            В ОДИН рядок застосуй тернарний оператор: <code style=\"color: #0ea5e9;\">status = \"VIP\" if bal &gt;= 100 else \"Базовий\"</code>.<br>\n            Виведи <code>status</code>.\n          </div>\n        ",
+      "hint": "status = \"VIP\" if bal >= 100 else \"Базовий\"",
+      "expected": "Баланс: 150\nVIP",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як число",
+          "pattern": "bal\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Тернарний",
+          "pattern": "status\\s*=\\s*['\"]VIP['\"]\\s+if\\s+bal\\s*>=\\s*100\\s+else\\s+['\"]Базовий['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк",
+          "pattern": "print\\s*\\(\\s*status\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "while_3_15",
+      "title": "🎯 Підсумкова 2: Морж Валідатор",
+      "xp": 500,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Оператор :=</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система перевіряє довжину пароля під час реєстрації. Використай моржа, щоб заощадити рядки!</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>pwd = input(\"Пароль: \")</code>.<br>\n            Використай моржа: <code style=\"color: #0ea5e9;\">if (L := len(pwd)) &lt; 6:</code> виведи f-рядком <code>\"Слабко, символів: {L}\"</code>.<br>\n            Інакше виведи <code>\"Ок\"</code>.\n          </div>\n        ",
+      "hint": "if (L := len(pwd)) < 6:",
+      "expected": "Пароль: 12345\nСлабко, символів: 5",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід пароля",
+          "pattern": "pwd\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Моржевий оператор",
+          "pattern": "if\\s+\\(\\s*L\\s*:=\\s*len\\s*\\(\\s*pwd\\s*\\)\\s*\\)\\s*<\\s*6\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "f-рядок з L",
+          "pattern": "print\\s*\\(\\s*f['\"]Слабко, символів:\\s*\\{\\s*L\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_3_16",
+      "title": "🎯 Підсумкова 3: Меню в Match",
+      "xp": 550,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: match / case</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Меню гри на базі match-case.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>action = input(\"Команда: \")</code>.<br>\n            Напиши структуру <code>match action:</code><br>\n            - <code>case \"play\" | \"start\":</code> виведи <code>\"Запуск гри\"</code><br>\n            - <code>case \"exit\":</code> виведи <code>\"Вихід\"</code><br>\n            - <code>case _:</code> виведи <code>\"Не зрозумів\"</code>\n          </div>\n        ",
+      "hint": "case \"play\" | \"start\":",
+      "expected": "Команда: play\nЗапуск гри",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід команди",
+          "pattern": "action\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано match",
+          "pattern": "match\\s+action\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано | (або)",
+          "pattern": "case\\s+['\"]play['\"]\\s*\\|\\s*['\"]start['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Дефолтний case",
+          "pattern": "case\\s+_\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "while_3_17",
+      "title": "🔴 БОС (Senior): Архітектор систем",
+      "xp": 1500,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Сучасна логіка</h2>\n          <p>Об'єднай усе найкрутіше з Python 3.10+: морж, match-case та guard умови!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти розробляєш інтерфейс адмін-панелі. Система має прочитати команду користувача, розібрати її і виконати лише тоді, коли користувач є адміном.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Запитай логін із дефолтним значенням: <code>user = input(\"Логін: \") or \"Гість\"</code>.<br>\n            2. Відразу запитай і перевір команду через моржа: <code>match (cmd := input(\"Команда: \")):</code>.<br>\n            3. <code>case \"del\" if user == \"Admin\":</code> (це Guard! Видаляти може тільки адмін). Виведи: <code>\"Файл видалено\"</code>.<br>\n            4. <code>case \"del\":</code> (спрацює, якщо попередня умова відмовила, бо юзер не адмін). Виведи: <code>\"Доступ заборонено\"</code>.<br>\n            5. <code>case _:</code> виведи f-рядком: <code>\"Невідома команда {cmd}\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Для тестування введи Логін: \"Admin\", а Команду: \"del\". \n          </div>\n        ",
+      "hint": "Крок 2: match (cmd := input(\"Команда: \")): \nКрок 3: case \"del\" if user == \"Admin\":\n...",
+      "expected": "Логін: Admin\nКоманда: del\nФайл видалено",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит з or",
+          "pattern": "user\\s*=\\s*input\\(.*\\)\\s+or\\s+['\"]Гість['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Морж всередині match",
+          "pattern": "match\\s+\\(\\s*cmd\\s*:=\\s*input\\s*\\(.*\\)\\s*\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Guard if в case",
+          "pattern": "case\\s+['\"]del['\"]\\s+if\\s+user\\s*==\\s*['\"]Admin['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Простий case del",
+          "pattern": "\\n\\s+case\\s+['\"]del['\"]\\s*:\\s*\\n\\s+print"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Дефолт з форматуванням",
+          "pattern": "case\\s+_\\s*:\\s*\\n\\s*print\\s*\\(\\s*f['\"]Невідома команда\\s*\\{\\s*cmd\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

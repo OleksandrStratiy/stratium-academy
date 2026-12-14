@@ -1,0 +1,519 @@
+{
+  "id": "m_bonus_input",
+  "title": "Додаткові випробування: Input",
+  "icon": "ri-keyboard-box-line",
+  "color": "#f43f5e",
+  "desc": "24 додаткові задачі на ввід даних, парсинг тексту, очищення та множинне присвоєння.",
+  "source": "practice",
+  "tasks": [
+    {
+      "id": "binput_01",
+      "circle": 1,
+      "title": "🌟 Живий діалог",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Основи вводу</h2>\n          <p>Найпростіше використання <code>input()</code> — запитати рядок і підставити його в <code>print()</code> через кому.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Бот-офіціант запитує твоє ім'я і відразу пропонує меню.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">name = input(\"Ім'я: \")</code>.<br>\n            Виведи через кому: <code>\"Ось ваше меню,\"</code> та змінну <code>name</code>.\n          </div>\n        ",
+      "hint": "print(\"Ось ваше меню,\", name)",
+      "expected": "Ім'я: Макс\nОсь ваше меню, Макс",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит імені",
+          "pattern": "name\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід через кому",
+          "pattern": "print\\s*\\(\\s*['\"]Ось ваше меню,['\"]\\s*,\\s*name\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_02",
+      "circle": 1,
+      "title": "🌟 Рік народження",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Цілі числа</h2>\n          <p>Щоб робити математику з роками чи кількістю, обов'язково використовуй <code>int()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма дізнається вік користувача, запитуючи його рік народження, і віднімає його від поточного 2026 року.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">year = int(input(\"Рік: \"))</code>.<br>\n            Виведи результат обчислення: <code>2026 - year</code>.\n          </div>\n        ",
+      "hint": "print(2026 - year)",
+      "expected": "Рік: 2000\n26",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як int",
+          "pattern": "year\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Математика в print",
+          "pattern": "print\\s*\\(\\s*2026\\s*-\\s*year\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_03",
+      "circle": 1,
+      "title": "🌟 Площа кімнати",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дробові числа</h2>\n          <p>Для розмірів, ваги та грошей завжди використовується <code>float()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Калькулятор будівельника множить довжину на ширину, враховуючи, що стіни можуть бути нерівними (з дробами).</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>w = float(input(\"Ширина: \"))</code> та <code>h = float(input(\"Довжина: \"))</code>.<br>\n            Виведи їхній добуток: <code>w * h</code>.\n          </div>\n        ",
+      "hint": "print(w * h)",
+      "expected": "Ширина: 5.5\nДовжина: 4.0\n22.0",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід float",
+          "pattern": "float\\s*\\(\\s*input",
+          "flags": "g",
+          "min": 2
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множення",
+          "pattern": "print\\s*\\(\\s*w\\s*\\*\\s*h\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_04",
+      "circle": 1,
+      "title": "🌟 Ехо-множення",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Текст * Число</h2>\n          <p>Текст з <code>input()</code> можна множити на цілі числа, щоб продублювати його.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма просить символ і кількість разів, щоб намалювати лінію з цього символу.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай текст: <code>char = input(\"Символ: \")</code>.<br>\n            Запитай число: <code>count = int(input(\"Скільки: \"))</code>.<br>\n            Виведи результат множення: <code>char * count</code>.\n          </div>\n        ",
+      "hint": "print(char * count)",
+      "expected": "Символ: #\nСкільки: 5\n#####",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід символу",
+          "pattern": "char\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ввід числа",
+          "pattern": "count\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множення",
+          "pattern": "print\\s*\\(\\s*char\\s*\\*\\s*count\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_05",
+      "circle": 1,
+      "title": "🌟 Злипання слів",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Конкатенація</h2>\n          <p>Знак плюса <code>+</code> між двома рядками просто зліплює їх без пробілу.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма збирає префікс і корінь слова, щоб створити нове слово.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>p1 = input(\"Частина 1: \")</code> та <code>p2 = input(\"Частина 2: \")</code>.<br>\n            Виведи їх зліпленими за допомогою плюса: <code>p1 + p2</code>.\n          </div>\n        ",
+      "hint": "print(p1 + p2)",
+      "expected": "Частина 1: Супер\nЧастина 2: мен\nСупермен",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Два інпути",
+          "pattern": "input",
+          "flags": "g",
+          "min": 2
+        },
+        {
+          "type": "codeRegex",
+          "name": "Склеювання",
+          "pattern": "print\\s*\\(\\s*p1\\s*\\+\\s*p2\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_06",
+      "circle": 1,
+      "title": "🌟 Доказ типу",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Що там лежить?</h2>\n          <p>Щоб довести, що <code>input()</code> повертає рядок (навіть якщо ти ввів цифри), можна скористатися функцією <code>type()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Доведи, що введені дані є текстом.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>data = input(\"Введи 123: \")</code>.<br>\n            Виведи ТИП цієї змінної: <code>print(type(data))</code>.\n          </div>\n        ",
+      "hint": "print(type(data))",
+      "expected": "Введи 123: 123\n<class 'str'>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід без int",
+          "pattern": "data\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк типу",
+          "pattern": "print\\s*\\(\\s*type\\s*\\(\\s*data\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_07",
+      "circle": 1,
+      "title": "🌟 Ввід із f-рядком",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Красивий звіт</h2>\n          <p>Зібрані через <code>input</code> дані найкраще підставляти у фігурні дужки f-рядків.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Збери улюблену страву гравця і виведи її у гарному реченні.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>food = input(\"Страва: \")</code>.<br>\n            Виведи f-рядок: <code>\"Сьогодні на обід {food}!\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"Сьогодні на обід {food}!\")",
+      "expected": "Страва: Піца\nСьогодні на обід Піца!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "f-рядок",
+          "pattern": "print\\s*\\(\\s*f['\"]Сьогодні на обід \\{\\s*food\\s*\\}!['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_08",
+      "circle": 1,
+      "title": "🐉 БОС (Junior): Створення персонажа",
+      "xp": 300,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Junior</h2>\n          <p>Поєднай текстовий ввід, ввід чисел та красиве форматування!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Реєстрація у новій RPG грі.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. <code>name = input(\"Ім'я: \")</code><br>\n            2. <code>age = int(input(\"Вік: \"))</code><br>\n            3. <code>role = input(\"Клас: \")</code><br>\n            4. Виведи єдиним f-рядком: <code>\"Герой {name}, {age} років, обрав шлях: {role}\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"Герой {name}, {age} років, обрав шлях: {role}\")",
+      "expected": "Ім'я: Артур\nВік: 25\nКлас: Воїн\nГерой Артур, 25 років, обрав шлях: Воїн",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Три інпути",
+          "pattern": "input",
+          "flags": "g",
+          "min": 3
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вік як int",
+          "pattern": "age\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Фінальний f-рядок",
+          "pattern": "print\\s*\\(\\s*f['\"]Герой \\{\\s*name\\s*\\}, \\{\\s*age\\s*\\} років, обрав шлях: \\{\\s*role\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_09",
+      "circle": 2,
+      "title": "🌟 Чистий ввід (strip)",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Без зайвих пробілів</h2>\n          <p>Користувачі часто ставлять пробіл в кінці слова. <code>strip()</code> рятує ситуацію.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система запитує місто і відрізає пробіли по краях.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>city = input(\"Місто: \").strip()</code>.<br>\n            Виведи f-рядок: <code>\"[{city}]\"</code> (з квадратними дужками, щоб побачити чистоту).\n          </div>\n        ",
+      "hint": "print(f\"[{city}]\")",
+      "expected": "Місто:    Київ   \n[Київ]",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано strip",
+          "pattern": "\\.strip\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід у дужках",
+          "pattern": "f['\"]\\[\\{\\s*city\\s*\\}\\]['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_10",
+      "circle": 2,
+      "title": "🌟 Гучний ввід (upper)",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Капслок</h2>\n          <p>Автоматично робимо всі літери великими для промокодів.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Промокоди в базі даних зберігаються ВЕЛИКИМИ літерами.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>code = input(\"Код: \").upper()</code> і виведи його.\n          </div>\n        ",
+      "hint": "print(code)",
+      "expected": "Код: sale50\nSALE50",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано upper",
+          "pattern": "\\.upper\\s*\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_11",
+      "circle": 2,
+      "title": "🌟 Ідеальні імена (title)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Форматування ПІБ</h2>\n          <p><code>title()</code> робить першу літеру КОЖНОГО слова великою.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Виправ ім'я та прізвище, які користувач написав з маленьких літер.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>name = input(\"ПІБ: \").title()</code> і виведи його.\n          </div>\n        ",
+      "hint": "print(name)",
+      "expected": "ПІБ: тарас шевченко\nТарас Шевченко",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано title",
+          "pattern": "\\.title\\s*\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_12",
+      "circle": 2,
+      "title": "🌟 Перевірка на цифри (isdigit)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Захист від крашу</h2>\n          <p>Перед тим як робити <code>int()</code>, переконайся, що там справді цифри.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір, чи ввів користувач тільки цифри.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>txt = input(\"Цифри: \")</code>.<br>\n            Виведи результат роботи методу: <code>print(txt.isdigit())</code>.\n          </div>\n        ",
+      "hint": "print(txt.isdigit())",
+      "expected": "Цифри: 123a\nFalse",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано isdigit",
+          "pattern": "txt\\.isdigit\\s*\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_13",
+      "circle": 2,
+      "title": "🌟 Ланцюг очищення",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Комбо методів</h2>\n          <p>Методи можна викликати один за одним: <code>.strip().lower()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Очисти відповідь користувача від пробілів і зроби її маленькою.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>ans = input(\"Так/Ні: \").strip().lower()</code> і виведи результат.\n          </div>\n        ",
+      "hint": "print(ans)",
+      "expected": "Так/Ні:   ТАК  \nтак",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок методів",
+          "pattern": "\\.strip\\s*\\(\\)\\.lower\\s*\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_14",
+      "circle": 2,
+      "title": "🌟 Ремонт вводу (replace)",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Заміна на льоту</h2>\n          <p>Якщо користувач ввів кому замість крапки, ми можемо це виправити.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Заміни кому на крапку в дробовому числі.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>val = input(\"Дріб: \").replace(\",\", \".\")</code>.<br>\n            Виведи <code>val</code>.\n          </div>\n        ",
+      "hint": "print(val)",
+      "expected": "Дріб: 12,5\n12.5",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано replace",
+          "pattern": "\\.replace\\s*\\(\\s*['\"],['\"]\\s*,\\s*['\"]\\.['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_15",
+      "circle": 2,
+      "title": "🌟 Довжина вводу (len)",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рахуємо символи</h2>\n          <p>Функція <code>len()</code> рахує кількість літер у введеному тексті.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Дізнайся довжину повідомлення.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>msg = input(\"Текст: \")</code>.<br>\n            Виведи <code>len(msg)</code>.\n          </div>\n        ",
+      "hint": "print(len(msg))",
+      "expected": "Текст: Привіт\n6",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано len",
+          "pattern": "print\\s*\\(\\s*len\\s*\\(\\s*msg\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_16",
+      "circle": 2,
+      "title": "🐉 БОС (Middle): Адмін Парсер",
+      "xp": 400,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Middle</h2>\n          <p>Збери ідеально чистий ввід і підготуй його до бази даних.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Очисти краї, заміни дефіси на нижнє підкреслення і зроби всі букви маленькими.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>uid = input(\"ID: \")</code>.<br>\n            В один ланцюжок застосуй до <code>input()</code>: <code>.strip()</code>, потім <code>.replace(\"-\", \"_\")</code>, потім <code>.lower()</code>.<br>\n            Виведи <code>uid</code>.\n          </div>\n        ",
+      "hint": "input(\"ID: \").strip().replace(\"-\", \"_\").lower()",
+      "expected": "ID:  Super-User-1 \nsuper_user_1",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок 3 методів",
+          "pattern": "\\.strip\\s*\\(\\)\\.replace\\s*\\(\\s*['\"]-['\"]\\s*,\\s*['\"]_['\"]\\s*\\)\\.lower\\s*\\(\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_17",
+      "circle": 3,
+      "title": "🌟 Розрізання (split)",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Один ввід, багато слів</h2>\n          <p>Метод <code>.split()</code> розрізає рядок по пробілах і створює список.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Розріж речення на окремі слова.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>words = input(\"Фраза: \").split()</code>.<br>\n            Виведи <code>words</code>.\n          </div>\n        ",
+      "hint": "print(words)",
+      "expected": "Фраза: Один Два Три\n['Один', 'Два', 'Три']",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано split",
+          "pattern": "\\.split\\s*\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_18",
+      "circle": 3,
+      "title": "🌟 Спеціальний розділювач",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ріжемо по символу</h2>\n          <p>Вкажи символ у дужках <code>split(\",\")</code>, щоб розрізати по ньому.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Користувач вводить кольори через кому.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>colors = input(\"Кольори: \").split(\",\")</code>.<br>\n            Виведи <code>colors</code>.\n          </div>\n        ",
+      "hint": "print(colors)",
+      "expected": "Кольори: червоний,синій\n['червоний', 'синій']",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Split по комі",
+          "pattern": "\\.split\\s*\\(\\s*['\"],['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_19",
+      "circle": 3,
+      "title": "🌟 Розпакування (Unpacking)",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Одразу у змінні</h2>\n          <p>Якщо ти знаєш, скільки слів буде, ти можеш зберегти їх відразу в різні змінні: <code>a, b = input().split()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Отримай координати X та Y через пробіл в одному інпуті.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code>x, y = input(\"X Y: \").split()</code>.<br>\n            Виведи f-рядок: <code>\"Координати: X={x}, Y={y}\"</code>.\n          </div>\n        ",
+      "hint": "print(f\"Координати: X={x}, Y={y}\")",
+      "expected": "X Y: 10 50\nКоординати: X=10, Y=50",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Розпакування",
+          "pattern": "x\\s*,\\s*y\\s*=\\s*input\\s*\\(.*\\)\\.split\\s*\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_20",
+      "circle": 3,
+      "title": "🌟 Ліміт розрізів (maxsplit)",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Відрізаємо тільки команду</h2>\n          <p><code>split(\" \", 1)</code> розріже текст тільки 1 раз по першому пробілу.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Відділи команду (перше слово) від самого повідомлення (усі інші слова).</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>cmd, msg = input(\"Ввід: \").split(\" \", 1)</code>.<br>\n            Виведи <code>msg</code>.\n          </div>\n        ",
+      "hint": "print(msg)",
+      "expected": "Ввід: say Привіт всім!\nПривіт всім!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Maxsplit 1",
+          "pattern": "\\.split\\s*\\(\\s*['\"]\\s['\"]\\s*,\\s*1\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_21",
+      "circle": 3,
+      "title": "🌟 Множинний кастинг",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перетворення на льоту</h2>\n          <p>Отримавши <code>x</code> та <code>y</code> як текст зі спліта, ми можемо одразу перетворити їх на <code>int</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Отримай два числа через пробіл і додай їх.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>a, b = input(\"Числа: \").split()</code>.<br>\n            Перетвори їх: <code>a, b = int(a), int(b)</code>.<br>\n            Виведи <code>a + b</code>.\n          </div>\n        ",
+      "hint": "print(a + b)",
+      "expected": "Числа: 10 20\n30",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Кастинг двох змінних",
+          "pattern": "a\\s*,\\s*b\\s*=\\s*int\\s*\\(\\s*a\\s*\\)\\s*,\\s*int\\s*\\(\\s*b\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "binput_22",
+      "circle": 3,
+      "title": "🌟 Трюк з OR",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Значення за замовчуванням</h2>\n          <p><code>input() or \"Дефолт\"</code> підставить слово \"Дефолт\", якщо користувач натисне Enter нічого не ввівши.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Якщо користувач не введе ім'я, він стане Анонімом.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>user = input(\"Ім'я: \") or \"Анонім\"</code>.<br>\n            Виведи <code>user</code>.\n          </div>\n        ",
+      "hint": "print(user)",
+      "expected": "Ім'я: \nАнонім",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано or",
+          "pattern": "input\\s*\\(.*\\)\\s+or\\s+['\"]Анонім['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_23",
+      "circle": 3,
+      "title": "🌟 Тернарний з Input",
+      "xp": 260,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Все в один рядок</h2>\n          <p>Вбудовуємо логіку прямо під час вводу.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Якщо ввели \"1\", збережи \"Так\", інакше \"Ні\".</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши: <code>ans = \"Так\" if input(\"1 чи 0? \") == \"1\" else \"Ні\"</code>.<br>\n            Виведи <code>ans</code>.\n          </div>\n        ",
+      "hint": "print(ans)",
+      "expected": "1 чи 0? 1\nТак",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Тернарний інпут",
+          "pattern": "ans\\s*=\\s*['\"]Так['\"]\\s+if\\s+input\\s*\\(.*\\)\\s*==\\s*['\"]1['\"]\\s+else\\s+['\"]Ні['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "binput_24",
+      "circle": 3,
+      "title": "👑 БОС (Senior): Розбір Серверного Логу",
+      "xp": 500,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Senior</h2>\n          <p>Поєднай спліт, очистку, множинний кастинг та OR.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Сервер передає дані у форматі \"IP:PORT\". Якщо PORT не вказано, має бути 80.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай: <code>ip, port = (input(\"Дані: \") + \":80\").split(\":\", 1)</code> (хитрий трюк: ми доклеюємо :80 в кінець на випадок, якщо порта немає, і ріжемо 1 раз!).<br>\n            2. Очисти IP: <code>ip = ip.strip()</code>.<br>\n            3. Перетвори порт: <code>port = int(port)</code>.<br>\n            4. Виведи: <code>print(f\"IP={ip}, PORT={port}\")</code>.\n          </div>\n        ",
+      "hint": "Просто повтори кроки з умови.",
+      "expected": "Дані: 192.168.0.1\nIP=192.168.0.1, PORT=80",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Трюк +:80 та split",
+          "pattern": "\\(\\s*input\\s*\\(.*\\)\\s*\\+\\s*['\"]\\:80['\"]\\s*\\)\\.split\\s*\\(\\s*['\"]\\:['\"]\\s*,\\s*1\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Очищення IP",
+          "pattern": "ip\\s*=\\s*ip\\.strip\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Кастинг порту",
+          "pattern": "port\\s*=\\s*int\\s*\\(\\s*port\\s*\\)"
+        }
+      ]
+    }
+  ]
+}

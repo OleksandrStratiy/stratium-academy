@@ -1,0 +1,297 @@
+{
+  "id": "c3_types",
+  "circle": 3,
+  "order": 40,
+  "unit": "Змінні та типи",
+  "title": "Типи даних та Перетворення · рівень 3",
+  "icon": "ri-shapes-line",
+  "color": "#10b981",
+  "desc": "Вивчаємо int, str, float, bool та вчимося перетворювати один тип на інший.",
+  "tasks": [
+    {
+      "id": "types_3_01",
+      "core": true,
+      "title": "🕵️‍♂️ Декодування Hex (Base 16)",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Читаємо коди кольорів</h2>\n          <p>Функція <code>int()</code> вміє набагато більше, ніж просто перетворювати текст <code>\"10\"</code> на число <code>10</code>. Вона може перекладати числа з <b>інших систем числення</b>!</p>\n          <p>Щоб перетворити шістнадцятковий код (Hex, база 16) на звичайне десяткове число, треба передати в <code>int()</code> другий аргумент — базу (число 16).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(int(\"FF\", 16))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">255</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Дизайнер передав колір у форматі Hex: \"A5\". Програмі потрібно перетворити цей текст на звичайне ціле число для розрахунку яскравості.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">hex_str = \"A5\"</code>. Виведи результат роботи функції <code style=\"color: #0ea5e9;\">int()</code> для цього рядка, обов'язково вказавши другим аргументом базу <code style=\"color: #0ea5e9;\">16</code>.\n          </div>\n        ",
+      "hint": "Твій код: print(int(hex_str, 16)). Це перетворить \"A5\" на звичайне число 165.",
+      "expected": "165",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Hex декодовано",
+          "value": "165",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано базу 16",
+          "pattern": "int\\s*\\(\\s*hex_str\\s*,\\s*16\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_3_02",
+      "core": true,
+      "title": "💻 Декодування Binary (Base 2)",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Мова машин</h2>\n          <p>Точно так само ми можемо перетворити двійковий код (нулики та одинички) на нормальне число. Для цього як другий аргумент передаємо базу <b style=\"color: #10b981;\">2</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(int(\"1010\", 2))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">10</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Сенсор прислав сигнал у вигляді двійкового коду \"11011\". Розшифруй його для системи.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є <code style=\"color: #0ea5e9;\">bin_str = \"11011\"</code>. Пропусти його через функцію <code style=\"color: #0ea5e9;\">int()</code> з базою <code style=\"color: #0ea5e9;\">2</code> і виведи результат.\n          </div>\n        ",
+      "hint": "Твій код: print(int(bin_str, 2))",
+      "expected": "27",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Двійковий код декодовано",
+          "value": "27",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано базу 2",
+          "pattern": "int\\s*\\(\\s*bin_str\\s*,\\s*2\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_3_03",
+      "core": true,
+      "title": "🔤 Код символу: ord()",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Як комп'ютер бачить літери?</h2>\n          <p>Комп'ютер не розуміє літер. Для нього кожна літера (або символ) — це просто певне ціле число з таблиці Unicode.</p>\n          <p>Щоб дізнатися секретний числовий код будь-якої літери, використовується функція <b style=\"color: #3b82f6;\">ord()</b> (від англ. <i>ordinal</i>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(ord(\"A\"))<br>print(ord(\"B\"))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">65<br>66</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Хакерська програма має дізнатися числовий ідентифікатор символу '@' у системі.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">char = \"@\"</code>. Виведи її числовий код за допомогою функції <code style=\"color: #0ea5e9;\">ord()</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Функція <code>ord()</code> приймає строго один символ. Якщо передати туди довгий текст, буде помилка.\n          </div>\n        ",
+      "hint": "Напиши print(ord(char))",
+      "expected": "64",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Код літери знайдено",
+          "value": "64",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано ord()",
+          "pattern": "ord\\s*\\(\\s*char\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_3_04",
+      "core": true,
+      "title": "🎹 Число в символ: chr()",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Зворотна магія</h2>\n          <p>Функція <b style=\"color: #10b981;\">chr()</b> (від англ. <i>character</i>) робить абсолютно протилежне до <code>ord()</code>. Вона приймає число і повертає символ, який відповідає цьому числу в таблиці.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(chr(65))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">A</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Сервер надіслав зашифроване повідомлення у вигляді числа 88. Тобі потрібно розшифрувати його і побачити, яка це літера.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є <code style=\"color: #0ea5e9;\">secret_num = 88</code>. Застосуй до нього функцію <code style=\"color: #0ea5e9;\">chr()</code> і виведи результат.\n          </div>\n        ",
+      "hint": "Напиши print(chr(secret_num))",
+      "expected": "X",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Число перетворено на літеру",
+          "value": "X",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано chr()",
+          "pattern": "chr\\s*\\(\\s*secret_num\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_3_05",
+      "core": true,
+      "title": "🔠 Математика літер",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Шифр Цезаря</h2>\n          <p>Знаючи <code>ord()</code> та <code>chr()</code>, ми можемо робити <b style=\"color: #3b82f6;\">математику з літерами</b>! Наприклад, як отримати наступну літеру алфавіту після 'A'?</p>\n          <ol>\n            <li>Перетворюємо 'A' на число (65) через <code>ord()</code>.</li>\n            <li>Додаємо одиницю (+ 1 = 66).</li>\n            <li>Перетворюємо число 66 назад на літеру через <code>chr()</code> і отримуємо 'B'!</li>\n          </ol>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(chr(ord(\"A\") + 1))</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система шифрування має зсунути символ 'K' рівно на 2 позиції вперед по алфавіту.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">letter = \"K\"</code>. Напиши ланцюжок: спочатку застосуй <code style=\"color: #0ea5e9;\">ord()</code>, потім додай <code style=\"color: #0ea5e9;\">2</code>, а потім обгорни весь цей вираз у <code style=\"color: #0ea5e9;\">chr()</code>. Виведи результат.\n          </div>\n        ",
+      "hint": "Твій код має бути: print(chr(ord(letter) + 2))",
+      "expected": "M",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Літеру зсунуто",
+          "value": "M",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок chr(ord() + 2)",
+          "pattern": "chr\\s*\\(\\s*ord\\s*\\(\\s*letter\\s*\\)\\s*\\+\\s*2\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_3_06",
+      "title": "🌌 Нескінченність (inf)",
+      "xp": 260,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Безмежні числа</h2>\n          <p>Іноді в іграх потрібно задати босу стільки здоров'я, щоб його математично неможливо було вбити. Будь-яке число (навіть мільярд) можна відняти. Але не Нескінченність!</p>\n          <p>У Python можна створити справжню нескінченність, пропустивши текст <b style=\"color: #10b981;\">\"inf\"</b> (від англ. <i>infinity</i>) через кастинг <b style=\"color: #f59e0b;\">float()</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">god_hp = float(\"inf\")<br>print(god_hp &gt; 9999999999) <span style=\"color:gray;\"># Виведе True</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти розробляєш режим \"Безсмертя\". Тобі треба зробити так, щоб здоров'я героя не мало математичної межі.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">health</code> і присвой їй нескінченність через команду <code style=\"color: #0ea5e9;\">float(\"inf\")</code>. Виведи змінну на екран (вона надрукується як inf).\n          </div>\n        ",
+      "hint": "Напиши health = float(\"inf\")",
+      "expected": "inf",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Нескінченність створена",
+          "value": "inf",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано float('inf')",
+          "pattern": "float\\s*\\(\\s*['\"]inf['\"]\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_3_07",
+      "title": "🛡️ Неможлива математика (NaN)",
+      "xp": 270,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Not a Number</h2>\n          <p>Що буде, якщо від Нескінченності відняти Нескінченність? Математика ламається. Python поверне спеціальне значення <b style=\"color: #ef4444;\">NaN</b> (Not a Number — Не число).</p>\n          <p>Ти також можеш створити його штучно через <code>float(\"nan\")</code>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">infinity = float(\"inf\")<br>print(infinity - infinity)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">nan</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ігровий движок зіткнувся з парадоксом: гравець із нескінченною силою вдарив стіну з нескінченною міцністю. Доведи, що результат обчислень — це NaN.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи дві змінні <code style=\"color: #0ea5e9;\">a = float(\"inf\")</code> та <code style=\"color: #0ea5e9;\">b = float(\"inf\")</code>. Виведи результат їхнього віднімання: <code style=\"color: #0ea5e9;\">a - b</code>.\n          </div>\n        ",
+      "hint": "Просто відніми одну нескінченність від іншої.",
+      "expected": "nan",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Математика зламалась (nan)",
+          "value": "nan",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Створено дві нескінченності",
+          "pattern": "float\\s*\\(\\s*['\"]inf['\"]\\s*\\)",
+          "flags": "g",
+          "min": 2
+        },
+        {
+          "type": "codeRegex",
+          "name": "Віднімання",
+          "pattern": "a\\s*-\\s*b"
+        }
+      ]
+    },
+    {
+      "id": "types_3_08",
+      "title": "🎯 Підсумкова 1: Hex Валідатор",
+      "xp": 320,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: База 16</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма отримує текстовий код \"1A\". Тобі треба розшифрувати його в ціле число і додати 5.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Є <code style=\"color: #0ea5e9;\">code = \"1A\"</code>. Використай <code style=\"color: #0ea5e9;\">int()</code> з базою <code style=\"color: #0ea5e9;\">16</code>, щоб розшифрувати його. До результату розшифровки додай число <code style=\"color: #0ea5e9;\">5</code>. Виведи фінальну суму.\n          </div>\n        ",
+      "hint": "print(int(code, 16) + 5)",
+      "expected": "31",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Додавання правильне",
+          "value": "31",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Декодування і математика",
+          "pattern": "int\\s*\\(\\s*code\\s*,\\s*16\\s*\\)\\s*\\+\\s*5"
+        }
+      ]
+    },
+    {
+      "id": "types_3_09",
+      "title": "🎯 Підсумкова 2: Зсув шифру",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: chr() та ord()</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Декодер має зсунути літеру \"Y\" на дві позиції вперед.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Візьми літеру <code style=\"color: #0ea5e9;\">\"Y\"</code>, знайди її код через <code style=\"color: #0ea5e9;\">ord()</code>, додай <code style=\"color: #0ea5e9;\">2</code>, і пропусти результат назад через <code style=\"color: #0ea5e9;\">chr()</code>. Виведи отриманий символ (має бути '[', оскільки він йде після Z в таблиці ASCII).\n          </div>\n        ",
+      "hint": "print(chr(ord(\"Y\") + 2))",
+      "expected": "[",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Символ зсунуто",
+          "value": "[",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Правильний ланцюг",
+          "pattern": "chr\\s*\\(\\s*ord\\s*\\(\\s*['\"]Y['\"]\\s*\\)\\s*\\+\\s*2\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "types_3_10",
+      "title": "🎯 Підсумкова 3: Математика без меж",
+      "xp": 380,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Операції з inf</h2>\n          <p>Якщо додати до нескінченності 1000, вона залишиться нескінченністю.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Доведи, що нескінченність поглинає звичайні числа при додаванні.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">x = float(\"inf\")</code>. Виведи результат додавання: <code style=\"color: #0ea5e9;\">x + 99999</code>. Він має залишитися <code style=\"color: #0ea5e9;\">inf</code>.\n          </div>\n        ",
+      "hint": "print(x + 99999)",
+      "expected": "inf",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Нескінченність залишилась",
+          "value": "inf",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання до inf",
+          "pattern": "x\\s*\\+\\s*99999"
+        }
+      ]
+    },
+    {
+      "id": "types_3_11",
+      "title": "🧙‍♂️ БОС (Senior): Низькорівневий хакер",
+      "xp": 1000,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Аналітик ядра</h2>\n          <p>Поєднай декодування Hex, зсув символів та роботу з пам'яттю в одному системному звіті!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти пишеш скрипт діагностики ядра. Він має вивести звіт із трьох показників: декодовану пам'ять, наступний символ у черзі та ліміт операцій.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1) Змінна <code style=\"color: #0ea5e9;\">a</code>: Декодуй Hex-рядок <code style=\"color: #0ea5e9;\">\"FF\"</code> у звичайне число (через базу 16).<br>\n            2) Змінна <code style=\"color: #0ea5e9;\">b</code>: Знайди наступну літеру після <code style=\"color: #0ea5e9;\">'A'</code> (використай <code style=\"color: #0ea5e9;\">chr(ord('A') + 1)</code>).<br>\n            3) Змінна <code style=\"color: #0ea5e9;\">c</code>: Створи позитивну нескінченність <code style=\"color: #0ea5e9;\">float(\"inf\")</code>.<br>\n            4) За допомогою <b>ОДНОГО f-рядка</b> з перенесеннями <code style=\"color: #0ea5e9;\">\\n</code> склей фінальний текст і виведи його.\n          </div>\n          \n          <div class=\"task-note\">\n            <b>Формат виводу:</b><br>\n            Mem: 255<br>\n            Char: B<br>\n            Limit: inf\n          </div>\n        ",
+      "hint": "Крок 1: a = int(\"FF\", 16). Крок 2: b = chr(ord('A') + 1). Крок 3: c = float(\"inf\"). Крок 4: print(f\"Mem: {a}\\nChar: {b}\\nLimit: {c}\").",
+      "expected": "Mem: 255\nChar: B\nLimit: inf",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Звіт ідеальний",
+          "value": "Mem: 255\nChar: B\nLimit: inf",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Hex декодування",
+          "pattern": "int\\s*\\(\\s*['\"]FF['\"]\\s*,\\s*16\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Зсув літери",
+          "pattern": "chr\\s*\\(\\s*ord\\s*\\(\\s*['\"]A['\"]\\s*\\)\\s*\\+\\s*1\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Нескінченність",
+          "pattern": "float\\s*\\(\\s*['\"]inf['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Один f-рядок",
+          "pattern": "print\\s*\\(\\s*f['\"]Mem:\\s*\\{\\s*a\\s*\\}\\\\nChar:\\s*\\{\\s*b\\s*\\}\\\\nLimit:\\s*\\{\\s*c\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

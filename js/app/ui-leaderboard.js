@@ -23,6 +23,41 @@ const {
   renderSidebarHome
 } = deps;
 
+    /**
+     * Точність = відсоток задач, розвʼязаних з 1–3 спроб.
+     * Задачі з відкритим рішенням не враховуються.
+     */
+    function calcAccuracy(user) {
+      const completed = user?.completed || {};
+      const attempts = user?.attempts || {};
+      const spoiled = user?.spoiled || {};
+
+      let solved = 0;
+      let clean = 0;
+
+      Object.keys(completed).forEach((id) => {
+        if (spoiled[id]) return;
+        solved++;
+        if (Number(attempts[id] || 0) <= 3) clean++;
+      });
+
+      return { solved, clean, pct: solved ? Math.round((clean / solved) * 100) : 0 };
+    }
+
+    /** Рейтинг за точністю: мінімум задач, щоб не перемагали випадкові 1/1 */
+    const ACCURACY_MIN_TASKS = 10;
+
+    function sortByAccuracy(rows) {
+      return rows
+        .filter((u) => (u.solved || 0) >= ACCURACY_MIN_TASKS)
+        .sort((a, b) => {
+          if ((b.accuracy || 0) !== (a.accuracy || 0)) return (b.accuracy || 0) - (a.accuracy || 0);
+          if ((b.solved || 0) !== (a.solved || 0)) return (b.solved || 0) - (a.solved || 0);
+          return String(a.name || "").localeCompare(String(b.name || ""), "uk");
+        })
+        .slice(0, 100);
+    }
+
     function sortBoard(rows) {
       return rows
         .slice()
@@ -53,60 +88,20 @@ const {
       return [...merged.values()];
     }
 
-    async function loadClassesMap() {
-      if (!supa) return {};
-
-      const { data, error } = await supa
-        .from("classes")
-        .select("code, name, school_name, show_class_in_global, show_school_in_global, show_school_in_class");
-
-      if (error) throw error;
-
-      const map = {};
-      (data || []).forEach((c) => {
-        map[c.code] = {
-          name: c.name || null,
-          school_name: c.school_name || null,
-          show_class_in_global: !!c.show_class_in_global,
-          show_school_in_global: !!c.show_school_in_global,
-          show_school_in_class: !!c.show_school_in_class
-        };
-      });
-
-      return map;
-    }
-
-    function normalizeProfileRows(data, classesMap) {
-      return (data || [])
-        .map((row) => {
-          const user = row?.progress?.user || {};
-          const classCode = row.class_code || user.class_code || null;
-          const classMeta = classCode ? classesMap[classCode] || {} : {};
-
-          return {
-            id: row.id || null,
-            name: row.full_name || user.name || "Анонім",
-            xp: Number(user.xp || 0),
-            streak: Number(user.streak || 1),
-            class_code: classCode,
-            class_name: classMeta.name || null,
-            school_name: classMeta.school_name || null,
-            show_class_in_global: !!classMeta.show_class_in_global,
-            show_school_in_global: !!classMeta.show_school_in_global,
-            show_school_in_class: !!classMeta.show_school_in_class,
-            role: row.role || user.role || "student"
-          };
-        })
-        .filter((u) => u.role === "student");
-    }
-
     function normalizeLocalRows() {
       if (!state.user) return [];
+
+      const acc = calcAccuracy(state.user);
+      const xpValue = typeof state.user.xp === "number"
+        ? state.user.xp
+        : Number(state.user.xp?.total || 0);
 
       return [{
         id: "local-me",
         name: state.user.name || "Я",
-        xp: Number(state.user.xp || 0),
+        xp: xpValue,
+        accuracy: acc.pct,
+        solved: acc.solved,
         streak: Number(state.user.streak || 1),
         class_code: state.user.class_code || null,
         class_name: null,
@@ -142,7 +137,9 @@ const {
       if (!rows.length) {
         return `
           <div style="text-align:center; padding:40px 20px; color:var(--text-dim); font-weight:700;">
-            Рейтинг поки порожній.
+            ${mode === "accuracy"
+              ? `Тут зʼявляться учні, які розвʼязали щонайменше ${ACCURACY_MIN_TASKS} задач.`
+              : "Рейтинг поки порожній."}
           </div>
         `;
       }
@@ -170,8 +167,10 @@ const {
               </div>
             </div>
 
-            <div style="font-weight:900; color:var(--text); white-space:nowrap;">
-              ${u.xp || 0} XP
+            <div style="font-weight:900; color:var(--text); white-space:nowrap; text-align:right;">
+              ${mode === "accuracy"
+                ? `${u.accuracy || 0}%<div style="font-size:11px; font-weight:700; color:var(--text-dim); margin-top:2px;">${u.solved || 0} задач</div>`
+                : `${u.xp || 0} XP`}
             </div>
           </div>
         `;
@@ -200,21 +199,46 @@ const {
         let classesMap = {};
 
         if (supa) {
-          const [{ data: authData }, classes, profiles] = await Promise.all([
+          // Читаємо з подання leaderboard_view: там уже пораховані
+          // XP і точність, і немає жодних приватних даних учнів.
+          const [{ data: authData }, board] = await Promise.all([
             supa.auth.getUser(),
-            loadClassesMap(),
             supa
-              .from("profiles")
-              .select("id, full_name, class_code, role, progress, updated_at")
-              .eq("role", "student")
+              .from("leaderboard_view")
+              .select("id, name, xp, streak, accuracy, solved, class_code, class_name, school_name, show_class_in_global, show_school_in_global, show_school_in_class")
           ]);
 
           meId = authData?.user?.id || null;
-          classesMap = classes || {};
 
-          if (profiles.error) throw profiles.error;
+          if (board.error) throw board.error;
 
-          rows = normalizeProfileRows(profiles.data, classesMap);
+          rows = (board.data || []).map((r) => ({
+            id: r.id,
+            name: r.name || "Анонім",
+            xp: Number(r.xp || 0),
+            streak: Number(r.streak || 1),
+            accuracy: Number(r.accuracy || 0),
+            solved: Number(r.solved || 0),
+            class_code: r.class_code || null,
+            class_name: r.class_name || null,
+            school_name: r.school_name || null,
+            show_class_in_global: !!r.show_class_in_global,
+            show_school_in_global: !!r.show_school_in_global,
+            show_school_in_class: !!r.show_school_in_class
+          }));
+
+          // мапа класів потрібна лише для назви вкладки «мій клас»
+          rows.forEach((r) => {
+            if (r.class_code && !classesMap[r.class_code]) {
+              classesMap[r.class_code] = {
+                name: r.class_name,
+                school_name: r.school_name,
+                show_class_in_global: r.show_class_in_global,
+                show_school_in_global: r.show_school_in_global,
+                show_school_in_class: r.show_school_in_class
+              };
+            }
+          });
 
           if (state.user?.role === "local") {
             meId = "local-me";
@@ -236,6 +260,8 @@ const {
           ? sortBoard(merged.filter((u) => (u.class_code || null) === myClassCode))
           : [];
 
+        const accuracyBoard = sortByAccuracy(merged);
+
         const hasClassBoard = !!myClassCode;
 
         listEl.innerHTML = `
@@ -252,6 +278,9 @@ const {
                 `
                 : ""
             }
+            <button id="lbTabAccuracy" class="menu-btn" style="width:auto; padding:10px 16px;">
+              🎯 За точністю
+            </button>
           </div>
 
           <div id="leaderboardMeta" class="mutedish tiny" style="margin-bottom:12px;"></div>
@@ -262,12 +291,18 @@ const {
         const meta = $("leaderboardMeta");
         const btnGlobal = $("lbTabGlobal");
         const btnClass = $("lbTabClass");
+        const btnAccuracy = $("lbTabAccuracy");
 
         function activate(which) {
           if (btnGlobal) btnGlobal.classList.toggle("active", which === "global");
           if (btnClass) btnClass.classList.toggle("active", which === "class");
+          if (btnAccuracy) btnAccuracy.classList.toggle("active", which === "accuracy");
 
-          if (which === "class" && hasClassBoard) {
+          if (which === "accuracy") {
+            meta.innerHTML = `Відсоток задач, розвʼязаних з 1–3 спроб. ` +
+              `У рейтингу — від ${ACCURACY_MIN_TASKS} задач.`;
+            inner.innerHTML = renderBoardList(accuracyBoard, meId, "accuracy");
+          } else if (which === "class" && hasClassBoard) {
             meta.textContent = `Учнів у рейтингу класу: ${classBoard.length}`;
             inner.innerHTML = renderBoardList(classBoard, meId, "class");
           } else {
@@ -278,6 +313,7 @@ const {
 
         if (btnGlobal) btnGlobal.onclick = () => activate("global");
         if (btnClass) btnClass.onclick = () => activate("class");
+        if (btnAccuracy) btnAccuracy.onclick = () => activate("accuracy");
 
         activate("global");
       } catch (e) {

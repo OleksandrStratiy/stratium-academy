@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "m_bonus_print",
+      "file": "m_bonus_print.json",
+      "tasks": 24
+    },
+    {
+      "id": "m_bonus_input",
+      "file": "m_bonus_input.json",
+      "tasks": 24
+    },
+    {
+      "id": "m_bonus_logic",
+      "file": "m_bonus_logic.json",
+      "tasks": 24
+    },
+    {
+      "id": "m_bonus_types",
+      "file": "m_bonus_types.json",
+      "tasks": 24
+    }
+  ]
+}

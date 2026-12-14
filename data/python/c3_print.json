@@ -1,0 +1,529 @@
+{
+  "id": "c3_print",
+  "circle": 3,
+  "order": 10,
+  "unit": "Вивід і ввід",
+  "title": "Команда print() · рівень 3",
+  "icon": "ri-terminal-box-line",
+  "color": "#0ea5e9",
+  "desc": "Вивід у консоль: sep, end, математика, escape-символи та форматування.",
+  "tasks": [
+    {
+      "id": "print_3_01",
+      "core": true,
+      "title": "📐 Вирівнювання по центру",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Керування простором</h2>\n          <p>Усередині f-рядків можна не лише обчислювати математику, а й <b style=\"color: #3b82f6;\">вирівнювати текст</b>, ніби в невидимій таблиці. Для цього після значення ставиться двокрапка <code>:</code> і спеціальний символ.</p>\n          \n          <ul style=\"padding-left: 20px; line-height: 1.6;\">\n            <li><code>:^10</code> — вирівняти по <b>центру</b> на загальну ширину 10 символів.</li>\n          </ul>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"|{'Python':^10}|\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">|  Python  |</div>\n          \n          <div class=\"theory-alert theory-alert-info\">\n            💡 <b style=\"color: #0ea5e9;\">Підказка:</b> Можна навіть вказати символ, яким заповнити порожнечу! Наприклад, <code style=\"color: #0ea5e9;\">{'_Neo_':-^10}</code> виведе <code>--_Neo_---</code>.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система генерує меню для терміналу. Заголовок \" MENU \" має бути відцентрований, а простір навколо нього заповнений знаками дорівнює (=).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай f-рядок. Слово <code style=\"color: #0ea5e9;\">' MENU '</code> (з пробілами по краях) має бути вирівняне по центру на загальну ширину 14 символів, а порожнеча заповнена символом <code style=\"color: #0ea5e9;\">=</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Усе форматування пишеться всередині фігурних дужок після двокрапки.\n          </div>\n        ",
+      "hint": "У фігурних дужках напиши: {' MENU ':=^14}",
+      "expected": "==== MENU ====",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Заголовок рівний",
+          "value": "==== MENU ====",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано центрування (^)",
+          "pattern": "\\^14",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Заповнювач (=)",
+          "pattern": "=\\^",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_02",
+      "core": true,
+      "title": "➡️ Колонки: вліво і вправо",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рівні стовпчики без табуляції</h2>\n          <p>Табуляція <code>\\t</code> не завжди ідеально вирівнює текст, якщо слова різної довжини. Тут на допомогу приходять \"стрілки\" у f-рядках:</p>\n          \n          <ul style=\"padding-left: 20px; line-height: 1.6;\">\n            <li><code>:&lt;10</code> — притиснути <b>ліворуч</b> (залишити пробіли справа).</li>\n            <li><code>:&gt;10</code> — притиснути <b>праворуч</b> (залишити пробіли зліва).</li>\n          </ul>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"{'HP':&lt;5}|{100:&gt;4}\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">HP   | 100</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Таблиця лідерів потребує ідеальних стовпчиків. Ім'я гравця має бути притиснуте ліворуч, а його бали — праворуч.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай f-рядок. Ім'я <code style=\"color: #0ea5e9;\">'Neo'</code> має бути притиснуте ліворуч на ширину 10 символів, потім іде символ розділювача <code style=\"color: #0ea5e9;\">|</code>, а число <code style=\"color: #0ea5e9;\">999</code> притиснуте праворуч на ширину 5 символів.\n          </div>\n        ",
+      "hint": "Твій код має бути таким: print(f\"{'Neo':<10}|{999:>5}\")",
+      "expected": "Neo       |  999",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Колонки вирівняні",
+          "value": "Neo       |  999",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ліве вирівнювання (<10)",
+          "pattern": "<10",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Праве вирівнювання (>5)",
+          "pattern": ">5",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_03",
+      "core": true,
+      "title": "💰 Фінансовий формат",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Красиві гроші та дроби</h2>\n          <p>Коли ми працюємо з великими числами або цінами, вивід <code>1000000.333333</code> виглядає жахливо. F-рядки вміють робити це красиво:</p>\n          \n          <ul style=\"padding-left: 20px; line-height: 1.6;\">\n            <li><code>:,</code> — додає <b>коми</b> між тисячами (1,000,000).</li>\n            <li><code>:.2f</code> — округлює дріб до <b>2 знаків</b> після крапки (float).</li>\n            <li>Можна комбінувати: <code>:,.2f</code></li>\n          </ul>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"Ціна: {1500.777:,.2f} $\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Ціна: 1,500.78 $</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Банківський додаток має виводити великі суми так, щоб їх було зручно читати: з розділювачами тисяч і копійками.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Відформатуй число <code style=\"color: #0ea5e9;\">2500.5</code> усередині f-рядка. Застосуй до нього формат <code style=\"color: #0ea5e9;\">:,.2f</code>, щоб Python сам додав кому для тисяч і нуль у кінці. Додай текст \"Баланс: \" перед числом і \" ₴\" після нього.\n          </div>\n        ",
+      "hint": "Твій код має бути таким: print(f\"Баланс: {2500.5:,.2f} ₴\")",
+      "expected": "Баланс: 2,500.50 ₴",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Формат ідеальний",
+          "value": "Баланс: 2,500.50 ₴",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано форматування",
+          "pattern": ":,\\.2f",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Число 2500.5",
+          "value": "2500.5",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_04",
+      "core": true,
+      "title": "📈 Форматування відсотків",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дроби стають відсотками</h2>\n          <p>Щоб перетворити математичний дріб (наприклад, 0.75) на красиві відсотки (75%), у f-рядках є спеціальний формат <b style=\"color: #3b82f6;\">%</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"Завантажено: {1/2:.1%}\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Завантажено: 50.0%</div>\n          \n          <div class=\"theory-alert theory-alert-warn\">\n            💡 <b style=\"color: #f59e0b;\">Увага:</b> <code style=\"color: #0ea5e9;\">.1%</code> означає \"один знак після крапки\". Якщо написати просто <code style=\"color: #0ea5e9;\">.0%</code>, дробової частини не буде взагалі.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Індикатор прогресу рахує співвідношення виконаних завдань (7 з 8). Треба вивести цей прогрес у відсотках.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Всередині f-рядка поділи <code style=\"color: #0ea5e9;\">7 / 8</code> та відформатуй результат як відсоток з одним знаком після крапки (<code style=\"color: #0ea5e9;\">:.1%</code>). Перед відсотками має бути слово \"Прогрес: \".\n          </div>\n        ",
+      "hint": "У фігурних дужках напиши обчислення 7/8, а після нього двокрапку і формат .1%",
+      "expected": "Прогрес: 87.5%",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Відсотки виведено",
+          "value": "Прогрес: 87.5%",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Математика (7/8)",
+          "pattern": "7\\s*/\\s*8",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат %",
+          "pattern": ":\\.1%",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_05",
+      "core": true,
+      "title": "🎛️ Динамічна ширина",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вкладені фігурні дужки</h2>\n          <p>Найсильніша магія f-рядків полягає в тому, що ти можеш використовувати математику <b>навіть для налаштування форматування</b>! Для цього фігурні дужки вкладаються одна в одну.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"|{'Data':^{5+5}}|\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">|   Data   |</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ширина рамки навколо слова BOSS залежить від математичної формули (5 помножити на 2). Рамка має бути створена автоматично.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай вирівнювання по центру <code style=\"color: #0ea5e9;\">^</code> із заповнювачем <code style=\"color: #0ea5e9;\">*</code> для слова <code style=\"color: #0ea5e9;\">'BOSS'</code>. Але ширину (кількість символів) задай через математичне обчислення <code style=\"color: #0ea5e9;\">{5 * 2}</code> прямо в налаштуваннях формату.\n          </div>\n        ",
+      "hint": "Твій код: print(f\"{'BOSS':*^{5 * 2}}\")",
+      "expected": "***BOSS***",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Рамка рівна",
+          "value": "***BOSS***",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Вкладені дужки для ширини",
+          "value": "{5 * 2}",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_06",
+      "title": "💻 Двійковий та Hex формат",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Мова машин</h2>\n          <p>Програмістам часто треба перетворювати звичайні числа у шістнадцятковий код (наприклад, для кольорів) або у двійковий.</p>\n          \n          <ul style=\"padding-left: 20px; line-height: 1.6;\">\n            <li><code>:x</code> — конвертує число у шістнадцяткове (hex).</li>\n            <li><code>:b</code> — конвертує число у двійкове (binary).</li>\n            <li><code>:04x</code> — додає нулі на початку, щоб довжина була рівно 4 символи.</li>\n          </ul>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"Color: #{255:x}\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Color: #ff</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Системний адміністратор читає логи пам'яті. Звичайні числа потрібно конвертувати у машинний код прямо під час друку.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> В одному f-рядку виведи число <code style=\"color: #0ea5e9;\">255</code> у форматі hex з нулями на початку (<code style=\"color: #0ea5e9;\">:04x</code>), а число <code style=\"color: #0ea5e9;\">10</code> — у двійковому форматі (<code style=\"color: #0ea5e9;\">:b</code>). Не пиши ці відповіді вручну!\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Формат виводу має бути: <code>Mem: 0x00ff, Mask: 1010</code>.\n          </div>\n        ",
+      "hint": "Твій код: print(f\"Mem: 0x{255:04x}, Mask: {10:b}\")",
+      "expected": "Mem: 0x00ff, Mask: 1010",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Системний лог згенеровано",
+          "value": "Mem: 0x00ff, Mask: 1010",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат hex",
+          "pattern": ":04x",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат binary",
+          "pattern": ":b",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Число 255",
+          "value": "255",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_07",
+      "title": "🛡️ Сирі рядки (r-рядки)",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вимкнення магії</h2>\n          <p>Ти вже знаєш, що <code>\\n</code> і <code>\\t</code> роблять магію (перенос і відступ). Але що, якщо нам треба надрукувати шлях до файлу на Windows: <code>C:\\new\\test.txt</code>?</p>\n          <p>Python побачить <code>\\n</code> і <code>\\t</code> та зламає рядок! Щоб цього уникнути, можна ставити подвійні слеші <code>\\\\</code>, АБО використати <b style=\"color: #10b981;\">сирий рядок (Raw string)</b>.</p>\n          <p>Просто постав літеру <b style=\"color: #ef4444;\"><code>r</code></b> перед лапками, і Python ігноруватиме всі спецсимволи!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(r\"C:\\new\\test.txt\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">C:\\new\\test.txt</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма виводить шлях до системної папки на операційній системі Windows. Слеші не повинні сприйматися як спецсимволи.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Надрукуй текст <code style=\"color: #0ea5e9;\">C:\\ninja\\tricks\\new_file.py</code> використовуючи r-рядок.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Використовувати екранування (подвійні слеші <code>\\\\</code>) заборонено! Тільки сирий рядок (префікс <code>r</code>).\n          </div>\n        ",
+      "hint": "Твій код: print(r\"C:\\ninja\\tricks\\new_file.py\")",
+      "expected": "C:\\ninja\\tricks\\new_file.py",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Шлях виведено",
+          "value": "C:\\ninja\\tricks\\new_file.py",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано r-рядок",
+          "pattern": "r['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Слеші не екрановано",
+          "pattern": "\\\\\\\\",
+          "flags": "g",
+          "max": 0,
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_08",
+      "title": "🔄 Перезапис рядка (\\r)",
+      "xp": 260,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Анімація завантаження</h2>\n          <p>Крім <code>\\n</code> та <code>\\t</code> є ще один крутий спецсимвол: <b style=\"color: #3b82f6;\">\\r</b> (повернення каретки). Він повертає курсор на <b>самий початок поточного рядка</b>, не переходячи на новий.</p>\n          <p>Це дозволяє \"перезаписувати\" текст на екрані, створюючи таймери або індикатори завантаження!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Loading...\", end=\"\")<br>print(\"\\rDone!     \")</div>\n          \n          <div class=\"theory-alert theory-alert-warn\">\n            💡 <b style=\"color: #f59e0b;\">Увага:</b> Оскільки комп'ютер дуже швидкий, слово \"Loading...\" миттєво заміниться на \"Done!\". Пробіли в кінці слова \"Done!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\" потрібні, щоб затерти зайві літери від \"Loading...\".\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Імітація завантаження! Спочатку на екрані з'являється \"Wait...\", а потім на тому ж самому місці його перекриває \"Success!\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Перший <code style=\"color: #0ea5e9;\">print()</code> виводить <code style=\"color: #0ea5e9;\">Wait...</code> з відключеним переносом рядка (<code style=\"color: #0ea5e9;\">end=\"\"</code>). Другий містить символ повернення каретки <code style=\"color: #0ea5e9;\">\\r</code> і текст <code style=\"color: #0ea5e9;\">Success!</code>.\n          </div>\n        ",
+      "hint": "У першому print напиши \"Wait...\", end=\"\". У другому: \"\\rSuccess!\". Хоч у терміналі залишиться тільки Success!, наша система перевірить твій код.",
+      "expected": "Wait...\rSuccess!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Перезапис відпрацював",
+          "value": "Wait...\rSuccess!",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Два print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "min": 2
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано \\r",
+          "value": "\\r",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_09",
+      "title": "🧩 Багаторядковий f-рядок",
+      "xp": 280,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Масивні блоки з логікою</h2>\n          <p>Ти вже знаєш про потрійні лапки <code>\"\"\"</code>. Якщо додати до них літеру <b style=\"color: #ef4444;\"><code>f</code></b>, ти отримаєш найпотужніший інструмент для створення HTML-сторінок, SQL-запитів або великих звітів!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"\"\"\n&lt;h1&gt;{10*10}&lt;/h1&gt;\n&lt;p&gt;Результат&lt;/p&gt;\n\"\"\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Генератор віршів складає рядки з математикою. Все має бути написано в одному блоці.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай ОДИН f-рядок з потрійними лапками. На першому рядку має бути текст <code style=\"color: #0ea5e9;\">2 плюс 2</code>, на другому — слово <code style=\"color: #0ea5e9;\">дорівнює </code> і результат обчислення <code style=\"color: #0ea5e9;\">{2+2}</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Ти не маєш використовувати <code>\\n</code>. Перенос рядка зроби просто клавішею Enter всередині потрійних лапок.\n          </div>\n        ",
+      "hint": "Відкрий f\"\"\" і натисни Enter. Напиши \"2 плюс 2\", знову Enter, \"дорівнює {2+2}\", і закрий потрійні лапки.",
+      "expected": "2 плюс 2\nдорівнює 4",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Багаторядковий текст",
+          "value": "2 плюс 2\nдорівнює 4",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Багаторядковий f-рядок",
+          "pattern": "f['\"]{3}",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Обчислення {2+2}",
+          "value": "2+2",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Без \\n",
+          "pattern": "\\\\n",
+          "flags": "g",
+          "max": 0,
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_10",
+      "title": "🔢 Доповнення нулями",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Стандартизація довжини</h2>\n          <p>Іноді нам треба виводити номери квитків, ID користувачів або рахунки так, щоб вони мали однакову довжину. Наприклад, не <code>7</code>, а <code>00007</code>.</p>\n          <p>У f-рядках для цього достатньо написати <b style=\"color: #10b981;\">0</b> і загальну ширину після двокрапки.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"Квиток: {42:05}\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Квиток: 00042</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>База даних зберігає ID користувачів у п'ятизначному форматі. Навіть якщо ID дорівнює 7, він має виглядати як 00007.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Застосуй до числа <code style=\"color: #0ea5e9;\">7</code> формат доповнення нулями до 5 символів (<code style=\"color: #0ea5e9;\">:05</code>) усередині f-рядка. Текст перед числом: <code>Твій ID: </code>.\n          </div>\n        ",
+      "hint": "Твій код має бути таким: print(f\"Твій ID: {7:05}\")",
+      "expected": "Твій ID: 00007",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "ID виведено правильно",
+          "value": "Твій ID: 00007",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано форматування :05",
+          "pattern": ":05",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Число 7 передано як число",
+          "value": "7",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_11",
+      "title": "➕ Обов'язковий знак числа",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Показуємо плюси</h2>\n          <p>За замовчуванням Python ставить мінус <code>-</code> для від'ємних чисел, але нічого не ставить для додатних. Щоб змусити його завжди показувати знак (навіть плюс), використовуй формат <b style=\"color: #3b82f6;\">:+</b>.</p>\n          <p>Це дуже корисно для відображення зміни рейтингу, балів чи фінансів.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(f\"Зміна: {50:+}\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Зміна: +50</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гравець отримав досвід. Система завжди показує знак плюса перед додатними числами для наочності.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Число <code style=\"color: #0ea5e9;\">500</code> має бути відформатоване з обов'язковим показом знака <code style=\"color: #0ea5e9;\">:+</code> всередині f-рядка. Додай текст <code>Отримано: </code> перед числом, і <code> XP</code> після.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не пиши плюс вручну як текст! Змусь Python поставити його автоматично.\n          </div>\n        ",
+      "hint": "Твій код має бути таким: print(f\"Отримано: {500:+} XP\")",
+      "expected": "Отримано: +500 XP",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Плюс виведено",
+          "value": "Отримано: +500 XP",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано формат :+",
+          "pattern": ":\\+",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Число 500 без плюса у коді",
+          "value": "500",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_12",
+      "title": "🪄 Розпакування зірочкою (*)",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Колекції як окремі аргументи</h2>\n          <p>Якщо в тебе є список <code>[1, 2, 3]</code>, і ти хочеш вивести його елементи через пробіл або дефіс, не треба писати кожен елемент вручну. Можна поставити зірочку <b style=\"color: #ef4444;\">*</b> перед списком — вона \"розпакує\" його, ніби ти передав кожен елемент окремо.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(*[1, 2, 3], sep='-')</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">1-2-3</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Масив з трьох чисел (10, 20, 30) треба вивести як окремі елементи, розділені вертикальною рискою.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи список <code style=\"color: #0ea5e9;\">[10, 20, 30]</code> прямо всередині команди виводу. Розпакуй його за допомогою зірочки <code style=\"color: #0ea5e9;\">*</code> і додай параметр <code style=\"color: #0ea5e9;\">sep=\"|\"</code>.\n          </div>\n        ",
+      "hint": "Твій код має виглядати так: print(*[10, 20, 30], sep=\"|\")",
+      "expected": "10|20|30",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Елементи розпаковані",
+          "value": "10|20|30",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано розпакування зірочкою (*)",
+          "pattern": "\\*\\s*\\[",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep='|'",
+          "pattern": "sep\\s*=\\s*['\\\"]\\|['\\\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_13",
+      "title": "🎯 Підсумкова 1: Фінансовий звіт",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Майстерність f-рядків</h2>\n          <p>Поєднаємо вирівнювання, розділювачі тисяч та математику, щоб створити професійний звіт.</p>\n          \n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b style=\"color: #ef4444;\">Увага:</b> Коли передаєш кілька f-рядків через кому в один <code>print()</code>, не забувай про параметр <code style=\"color: #0ea5e9;\">sep=\"\\n\"</code>, щоб кожен шматочок звіту був на новому рядку!\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система формує фінансовий звіт компанії з відцентрованим заголовком, податками та розділювачами.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1) Використай ОДИН <code style=\"color: #0ea5e9;\">print()</code>, передавши 4 аргументи через кому з розділювачем <code style=\"color: #0ea5e9;\">sep=\"\\n\"</code>.<br>\n            2) Перший рядок: Заголовок <code style=\"color: #0ea5e9;\">' YEARLY REPORT '</code>, вирівняний по центру на 23 символи із заповнювачем <code style=\"color: #0ea5e9;\">=</code>.<br>\n            3) Другий рядок: Текст \"Revenue: \" та число <code style=\"color: #0ea5e9;\">2500000</code>, відформатоване з комами. Після числа додай <code> $</code>.<br>\n            4) Третій рядок: Текст \"Tax: \" та результат ділення <code style=\"color: #0ea5e9;\">2500000 / 3</code>, відформатований з комами та 2 знаками після крапки. Після числа додай <code> $</code>.<br>\n            5) Четвертий рядок: Множення символу <code style=\"color: #0ea5e9;\">\"=\" * 23</code>.\n          </div>\n        ",
+      "hint": "Структура твого print: 1. f-рядок із { ' YEARLY REPORT ':=^23 }. 2. f-рядок з Revenue і {2500000:,}. 3. f-рядок з Tax і діленням {2500000/3:,.2f}. 4. Рядок з '='*23. 5. sep=\"\\n\"",
+      "expected": "==== YEARLY REPORT ====\nRevenue: 2,500,000 $\nTax: 833,333.33 $\n=======================",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Звіт ідеальний",
+          "value": "==== YEARLY REPORT ====\nRevenue: 2,500,000 $\nTax: 833,333.33 $\n=======================",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Один print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "max": 1
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат :=^23",
+          "pattern": ":=\\^23",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ділення на 3",
+          "pattern": "/\\s*3",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Параметр sep=\\n",
+          "pattern": "sep\\s*=\\s*['\"]\\\\n['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_14",
+      "title": "🎯 Підсумкова 2: Дамп пам'яті",
+      "xp": 380,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Хакерські логи</h2>\n          <p>Покажи, як ти вмієш працювати з системними форматами чисел і сирими рядками водночас!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма виводить фейковий лог помилки з системними шляхами (без екранування) та машинним кодом.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1) Використай ОДИН <code style=\"color: #0ea5e9;\">print()</code> з двома аргументами і <code style=\"color: #0ea5e9;\">sep=\"\\n\"</code>.<br>\n            2) Перший аргумент — це <b>сирий рядок</b> (<code style=\"color: #0ea5e9;\">r\"...\"</code>), текст: <code>Error in C:\\Windows\\System32</code>.<br>\n            3) Другий аргумент — <b>f-рядок</b>.<br>\n            4) В ньому текст <code>Mem[0x</code>, далі число <code style=\"color: #0ea5e9;\">255</code> у форматі hex з 4 цифрами (<code style=\"color: #0ea5e9;\">00ff</code>), далі <code>]: </code> і число <code style=\"color: #0ea5e9;\">170</code> у двійковому форматі.\n          </div>\n        ",
+      "hint": "Перший аргумент: r\"Error in C:\\Windows\\System32\". Другий: f\"Mem[0x{255:04x}]: {170:b}\". Третій параметр: sep=\"\\n\".",
+      "expected": "Error in C:\\Windows\\System32\nMem[0x00ff]: 10101010",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Лог ідеальний",
+          "value": "Error in C:\\Windows\\System32\nMem[0x00ff]: 10101010",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Один print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "max": 1
+        },
+        {
+          "type": "codeRegex",
+          "name": "Сирий рядок (r-рядок)",
+          "pattern": "r['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат hex (:04x)",
+          "pattern": ":04x",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_15",
+      "title": "🎯 Підсумкова 3: Звіт адміністратора",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Комбінування форматів</h2>\n          <p>Час перевірити, як добре ти засвоїв доповнення нулями та форматування знаків.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Згенеруй рядок бази даних з відформатованим ID та обов'язковим знаком для рахунку.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай ОДИН f-рядок. Число <code style=\"color: #0ea5e9;\">99</code> має бути доповнене нулями до 5 символів (після тексту <code>ID: </code>). Число <code style=\"color: #0ea5e9;\">500</code> має виводитись із обов'язковим знаком плюса (після тексту <code> | Score: </code>).\n          </div>\n        ",
+      "hint": "У перших дужках використай :05, а в других :+",
+      "expected": "ID: 00099 | Score: +500",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Звіт сформовано ідеально",
+          "value": "ID: 00099 | Score: +500",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат нулів (:05)",
+          "pattern": ":05",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат знака (:+)",
+          "pattern": ":\\+",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "print_3_16",
+      "title": "🐈 БОС (Senior): Котик-програміст",
+      "xp": 800,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Абсолютний контроль</h2>\n          <p>ASCII-арт — це малювання символами. У таких завданнях кожен пробіл, кожна лапка і кожен бекслеш мають критичне значення.</p>\n          <p>Тут неможливо схитрувати. Твоя зброя: потрійні лапки <code style=\"color: #0ea5e9;\">\"\"\"</code> або чітке використання <code style=\"color: #0ea5e9;\">\\n</code> та екранування зворотного слеша <code style=\"color: #0ea5e9;\">\\\\</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Намалюй котика точно так, як показано нижче (зверни увагу на пробіли перед вушками та лапками!):</p>\n<pre style=\"color: #f59e0b; font-size: 16px;\"> /\\_/\\\n( o.o )\n &gt; ^ &lt;</pre>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1) Зроби це за допомогою ОДНОГО <code style=\"color: #0ea5e9;\">print()</code>.<br>\n            2) У першому рядку (вушка) є пробіл на початку.<br>\n            3) Щоб намалювати праве вушко, тобі доведеться заекранувати бекслеш (написати <code style=\"color: #0ea5e9;\">\\\\</code>).<br>\n            4) У третьому рядку (лапки) теж є пробіл на початку.<br>\n            5) Система працює в режимі <b>STRICT</b> — жодного зайвого чи пропущеного пробілу!\n          </div>\n        ",
+      "hint": "Найпростіше використати потрійні лапки \"\"\" і намалювати котика на кількох рядках. Але пам'ятай: щоб вивести один \\ у вушку, у коді треба написати \\\\.",
+      "expected": " /\\_/\\\n( o.o )\n > ^ <",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Котик ідеальний",
+          "value": " /\\_/\\\n( o.o )\n > ^ <",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Один print()",
+          "pattern": "print\\s*\\(",
+          "flags": "g",
+          "max": 1
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Є подвійний бекслеш (\\\\)",
+          "value": "\\\\",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

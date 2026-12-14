@@ -1,0 +1,465 @@
+{
+  "id": "c2_vars",
+  "circle": 2,
+  "order": 30,
+  "unit": "Змінні та типи",
+  "title": "Змінні та Коментарі · рівень 2",
+  "icon": "ri-box-3-line",
+  "color": "#8b5cf6",
+  "desc": "Створюємо коробки для даних, вчимося їх змінювати та керувати кодом за допомогою коментарів.",
+  "tasks": [
+    {
+      "id": "vars_2_01",
+      "core": true,
+      "title": "🧮 Математика змінних",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Додавання коробок</h2>\n          <p>Ми можемо використовувати змінні в математичних прикладах так само, як звичайні числа. Python сам дістане їхні значення і все порахує.</p>\n          <p>Більше того, результат ми можемо покласти в <b>нову змінну</b>!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">apples = 5<br>pears = 3<br>total = apples + pears<br>print(total)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">8</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система інвентарю має розрахувати загальну місткість двох скринь, з'єднавши їхні показники в один новий.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Задай <code style=\"color: #0ea5e9;\">a = 10</code> та <code style=\"color: #0ea5e9;\">b = 20</code>. Створи третю змінну <code style=\"color: #0ea5e9;\">result</code>, яка буде дорівнювати сумі <code style=\"color: #0ea5e9;\">a + b</code>. Виведи змінну <code style=\"color: #0ea5e9;\">result</code> на екран.\n          </div>\n        ",
+      "hint": "Тобі потрібен рядок result = a + b. Після цього просто роздрукуй змінну result.",
+      "expected": "30",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Сума правильна",
+          "value": "30",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Змінна result",
+          "pattern": "result\\s*=\\s*a\\s*\\+\\s*b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід result",
+          "pattern": "print\\s*\\(\\s*result\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_02",
+      "core": true,
+      "title": "⚔️ Складні формули",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ігрова математика</h2>\n          <p>За допомогою змінних пишуться формули для розрахунку урону, броні та досвіду. Python виконає всі дії за правилами математики.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">base_dmg = 50<br>armor = 15<br>real_dmg = base_dmg - armor<br>print(real_dmg)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">35</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Торговець продає тобі зілля. Програма має автоматично розрахувати і вивести твою решту після покупки.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінні <code style=\"color: #0ea5e9;\">gold = 100</code> та <code style=\"color: #0ea5e9;\">price = 35</code>. Створи нову змінну <code style=\"color: #0ea5e9;\">change</code> (решта), яка дорівнює результату віднімання: <code style=\"color: #0ea5e9;\">gold - price</code>. Виведи її на екран.\n          </div>\n        ",
+      "hint": "Спочатку створи змінні gold і price. Потім створи change і присвой їй результат віднімання двох попередніх змінних.",
+      "expected": "65",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Решту пораховано",
+          "value": "65",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано віднімання змінних",
+          "pattern": "change\\s*=\\s*gold\\s*-\\s*price"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід change",
+          "pattern": "print\\s*\\(\\s*change\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_03",
+      "core": true,
+      "title": "🔗 Склеювання тексту (+)",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Конкатенація (Склеювання)</h2>\n          <p>Що буде, якщо використати знак <b style=\"color: #ef4444;\"><code>+</code></b> не з числами, а з текстом? Python просто <b>склеїть</b> ці рядки в один!</p>\n          <p>Цей процес має складну наукову назву — <b style=\"color: #3b82f6;\">конкатенація</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">part1 = \"Spider\"<br>part2 = \"-Man\"<br>hero = part1 + part2<br>print(hero)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Spider-Man</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гра генерує клас персонажа, комбінуючи два різних слова в одне суцільне найменування.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">word1 = \"Супер\"</code> та <code style=\"color: #0ea5e9;\">word2 = \"герой\"</code>. Створи третю змінну <code style=\"color: #0ea5e9;\">result</code>, яка буде сумою <code style=\"color: #0ea5e9;\">word1 + word2</code>. Виведи <code style=\"color: #0ea5e9;\">result</code>.\n          </div>\n        ",
+      "hint": "Використай плюс (+), щоб зліпити word1 та word2 докупи і зберегти в result.",
+      "expected": "Супергерой",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Слова склеєні",
+          "value": "Супергерой",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є склеювання word1 + word2",
+          "pattern": "result\\s*=\\s*word1\\s*\\+\\s*word2"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід result",
+          "pattern": "print\\s*\\(\\s*result\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_04",
+      "core": true,
+      "title": "🚧 Проблема пробілів",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Плюс — це не кома!</h2>\n          <p>Коли ми передавали аргументи в <code>print()</code> через <b>кому</b>, Python сам ставив між ними пробіли. Але коли ми склеюємо текст <b>плюсом</b>, Python робить це <b style=\"color: #ef4444;\">впритул</b>!</p>\n          \n          <div class=\"theory-alert theory-alert-warn\">\n            💡 <b>Помилка новачків:</b><br>\n            <code style=\"color: #0ea5e9;\">name = \"Anna\"</code><br>\n            <code style=\"color: #0ea5e9;\">print(\"Привіт\" + name)</code> <span style=\"color:gray;\"># Виведе ПривітAnna</span>\n          </div>\n          \n          <p><b style=\"color: #10b981;\">Рішення:</b> Додай пробіл вручну прямо всередині лапок з текстом!</p>\n          <div class=\"code-box\">print(\"Привіт, \" + name)  <span style=\"color:gray;\"># Виведе Привіт, Anna</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Серверний лог формує запис про вхід гравця. Рядок збирається через конкатенацію (+), тому слова можуть \"злипнутися\", якщо не додати пробіли.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Задай <code style=\"color: #0ea5e9;\">player = \"Max\"</code>. Використовуючи виключно <b>плюс</b> (а не кому!), склей текст зі змінною, щоб вийшло <code>Гравець Max увійшов</code>. Не забудь додати пробіли всередині лапок!\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> За використання коми в цьому завданні тест не буде зарахований. Тільки конкатенація!\n          </div>\n        ",
+      "hint": "Твій принт має виглядати так: print(\"Гравець \" + player + \" увійшов\"). Зверни увагу на пробіли всередині лапок!",
+      "expected": "Гравець Max увійшов",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Текст із пробілами",
+          "value": "Гравець Max увійшов",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є конкатенація з player",
+          "pattern": "print\\s*\\(.*\\+\\s*player\\s*\\+.*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Кома не використовувалась",
+          "pattern": "print\\s*\\(.*,.*\\)",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "vars_2_05",
+      "core": true,
+      "title": "🚨 Правила імен (Помилки)",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Як не можна називати коробки</h2>\n          <p>У Python є суворі правила щодо імен змінних. Якщо їх порушити, програма видасть <code>SyntaxError</code> (Синтаксичну помилку) і взагалі не запуститься.</p>\n          \n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b style=\"color: #ef4444;\">ЗАБОРОНЕНО:</b><br>\n            ❌ Починати з цифри: <code style=\"color: #0ea5e9;\">1player = \"Max\"</code><br>\n            ❌ Робити пробіли: <code style=\"color: #0ea5e9;\">my score = 100</code><br>\n            ❌ Використовувати спецсимволи (!, @, -): <code style=\"color: #0ea5e9;\">hero-name = \"Бетмен\"</code>\n          </div>\n          \n          <p>Цифри використовувати можна, але тільки <b>НЕ на початку</b> імені (наприклад: <code>player1</code> — це ОК).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Новачок написав код, але програма крашнулася через неправильне ім'я змінної (він почав його з цифри). Допоможи йому виправити помилку.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Ось зламаний код:<br>\n            <code style=\"color: #0ea5e9;\">1_level = 5</code><br>\n            <code style=\"color: #0ea5e9;\">print(1_level)</code><br>\n            Виправ ім'я змінної так, щоб цифра перемістилася в самий кінець (зроби <code style=\"color: #0ea5e9;\">level_1</code>).\n          </div>\n        ",
+      "hint": "Просто перейменуй змінну в обох рядках (і там де створюєш, і там де друкуєш), поставивши одиницю в кінець.",
+      "expected": "5",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Код працює",
+          "value": "5",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Правильне ім'я",
+          "pattern": "\\blevel_1\\b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Помилку виправлено",
+          "pattern": "\\b1_level\\b",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "vars_2_06",
+      "title": "🐍 Зміїний регістр (snake_case)",
+      "xp": 180,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Стиль справжніх програмістів</h2>\n          <p>Ми з'ясували, що пробіли в іменах заборонені. Але як назвати змінну \"максимальне здоров'я гравця\", щоб це було легко читати?</p>\n          <p>У Python прийнято використовувати <b style=\"color: #10b981;\">snake_case (зміїний регістр)</b>. Замість пробілів ми ставимо <b>нижнє підкреслення <code>_</code></b>. Усі букви при цьому пишуться маленькими.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">max_health = 100<br>player_first_name = \"Alex\"</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Запиши свій рекорд у змінну, дотримуючись професійних стандартів найменування (зміїного регістру).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну для свого найкращого результату. Назви її <code style=\"color: #0ea5e9;\">best_score</code>. Дай їй значення <code style=\"color: #0ea5e9;\">999</code> і виведи на екран.\n          </div>\n        ",
+      "hint": "Не забудь про нижнє підкреслення між словами best та score.",
+      "expected": "999",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Виведено результат",
+          "value": "999",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано snake_case",
+          "pattern": "best_score\\s*=\\s*999"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід best_score",
+          "pattern": "print\\s*\\(\\s*best_score\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_07",
+      "title": "📈 Еволюція змінної (x = x + 1)",
+      "xp": 190,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Зміна на основі минулого</h2>\n          <p>Як в іграх монети збільшуються на одну, коли ти її підбираєш? Це робиться за допомогою магічної конструкції, яка ламає мозок математикам!</p>\n          \n          <div class=\"code-box\">coins = 10<br><b style=\"color: #ef4444;\">coins = coins + 1</b></div>\n          <p>Як це розуміє Python?</p>\n          <ul style=\"padding-left: 20px;\">\n            <li>Спочатку він дивиться на <b>ПРАВУ</b> частину від знака дорівнює: \"Ага, беру поточні монети (10) і додаю 1. Буде 11\".</li>\n            <li>Потім дивиться на <b>ЛІВУ</b> частину: \"Тепер кладу ці 11 назад у ту ж саму коробку <code>coins</code>. Старе значення стирається\".</li>\n          </ul>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Герой перейшов на новий рівень. Система має підвищити його поточний рівень рівно на 1.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Задай <code style=\"color: #0ea5e9;\">level = 1</code>. На наступному рядку збільш його на один, використавши конструкцію <code style=\"color: #0ea5e9;\">level = level + 1</code>. Виведи <code style=\"color: #0ea5e9;\">level</code> на екран.\n          </div>\n        ",
+      "hint": "Рядок оновлення має виглядати точно так: level = level + 1",
+      "expected": "2",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Рівень підвищено",
+          "value": "2",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Оновлення через саму себе",
+          "pattern": "level\\s*=\\s*level\\s*\\+\\s*1"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід level",
+          "pattern": "print\\s*\\(\\s*level\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_08",
+      "title": "💔 Втрата здоров'я",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Віднімання від себе</h2>\n          <p>Точно так само можна і зменшувати змінні, базуючись на їхньому ж минулому значенні. Наприклад, якщо герой отримав урон у бою.</p>\n          <div class=\"code-box\">hp = 100<br>hp = hp - 15  <span style=\"color:gray;\"># Втратив 15 здоров'я</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Герой отримав 20 одиниць урону від пастки. Система має оновити і вивести його залишок здоров'я.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Задай <code style=\"color: #0ea5e9;\">hp = 100</code>. Зроби перезапис змінної: <code style=\"color: #0ea5e9;\">hp = hp - 20</code>. Виведи поточне здоров'я.\n          </div>\n        ",
+      "hint": "Не створюй нову змінну для результату. Онови стару: hp = hp - 20.",
+      "expected": "80",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Здоров'я зменшилось",
+          "value": "80",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Оновлення зі знаком мінус",
+          "pattern": "hp\\s*=\\s*hp\\s*-\\s*20"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід hp",
+          "pattern": "print\\s*\\(\\s*hp\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_09",
+      "title": "✨ Магічне скорочення (+=)",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Код професіоналів</h2>\n          <p>Писати <code>score = score + 5</code> занадто довго. Програмісти дуже цінують свій час, тому вони придумали короткий запис: <b style=\"color: #3b82f6;\"><code>+=</code></b>.</p>\n          <p>Оператор <code>+=</code> означає \"Додай це число до того, що ВЖЕ лежить у коробці\".</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">xp = 50<br><b style=\"color: #10b981;\">xp += 10</b>  <span style=\"color:gray;\"># Це абсолютно те саме, що xp = xp + 10</span><br>print(xp)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">60</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гравець знайшов 5 бонусних монет. Система має додати їх до його рахунку найкоротшим способом.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Задай <code style=\"color: #0ea5e9;\">score = 10</code>. Збільш його на 5, використовуючи крутий оператор <code style=\"color: #0ea5e9;\">+=</code>. Виведи <code style=\"color: #0ea5e9;\">score</code>.\n          </div>\n        ",
+      "hint": "Напиши score += 5",
+      "expected": "15",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Бали додано",
+          "value": "15",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано +=",
+          "pattern": "score\\s*\\+=\\s*5"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Немає довгого запису",
+          "pattern": "score\\s*=\\s*score",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "vars_2_10",
+      "title": "🩸 Скорочений урон (-=)",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Так само для мінуса</h2>\n          <p>Логічно, що якщо є <code>+=</code>, то існує і <b style=\"color: #ef4444;\"><code>-=</code></b>. Він віднімає праве значення від поточної змінної і перезаписує її.</p>\n          <div class=\"code-box\">hp = 100<br>hp -= 25  <span style=\"color:gray;\"># Швидка втрата 25 життів</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Монстр пробив щит героя на 15 одиниць міцності.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Задай <code style=\"color: #0ea5e9;\">shield = 50</code>. Відніми 15 за допомогою оператора <code style=\"color: #0ea5e9;\">-=</code>. Виведи <code style=\"color: #0ea5e9;\">shield</code>.\n          </div>\n        ",
+      "hint": "Використай shield -= 15",
+      "expected": "35",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Щит пробито",
+          "value": "35",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано -=",
+          "pattern": "shield\\s*-=?=\\s*15"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_11",
+      "title": "✖️ Множник очок (*=)",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Подвійні бали</h2>\n          <p>Цей трюк працює для всіх математичних знаків! Щоб помножити значення само на себе, використовуй <b style=\"color: #f59e0b;\"><code>*=</code></b>.</p>\n          <div class=\"code-box\">score = 10<br>score *= 2  <span style=\"color:gray;\"># Бали подвоюються!</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гравець підняв магічний бустер x3! Усі його поточні гроші потроюються.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У гравця є <code style=\"color: #0ea5e9;\">money = 20</code>. Збільш гроші в 3 рази за допомогою <code style=\"color: #0ea5e9;\">*=</code> і виведи результат.\n          </div>\n        ",
+      "hint": "Напиши money *= 3",
+      "expected": "60",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Гроші помножено",
+          "value": "60",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано *=",
+          "pattern": "money\\s*\\*=\\s*3"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_12",
+      "title": "📝 += для тексту",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дописування тексту</h2>\n          <p>Оператор <code>+=</code> працює не тільки з числами, а й з текстом! Він просто \"доклеює\" нові слова в кінець старого рядка.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">message = \"Hello\"<br>message += \" World!\"<br>print(message)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Hello World!</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система дописує друге слово до вже збереженого в пам'яті тексту.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">text = \"Python\"</code>. На наступному рядку допиши до нього слово (обов'язково з пробілом на початку!): <code style=\"color: #0ea5e9;\">text += \" супер\"</code>. Виведи <code style=\"color: #0ea5e9;\">text</code>.\n          </div>\n        ",
+      "hint": "Не забудь пробіл перед словом 'супер' всередині лапок, інакше слова злипнуться.",
+      "expected": "Python супер",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Текст доповнено",
+          "value": "Python супер",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано += для тексту",
+          "pattern": "text\\s*\\+=\\s*['\"]\\s*супер['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід text",
+          "pattern": "print\\s*\\(\\s*text\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_13",
+      "title": "🎯 Підсумкова 1: Інвентар",
+      "xp": 300,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Змінні та Математика</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має скласти всі зібрані фрукти і вивести загальну суму.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Створи змінну <code style=\"color: #0ea5e9;\">apples = 5</code>.<br>\n            2. Створи <code style=\"color: #0ea5e9;\">pears = 3</code>.<br>\n            3. Створи третю змінну <code style=\"color: #0ea5e9;\">total_fruits</code>, яка буде сумою перших двох.<br>\n            4. Роздрукуй <code style=\"color: #0ea5e9;\">total_fruits</code>.\n          </div>\n        ",
+      "hint": "Створи третю змінну через додавання: total_fruits = apples + pears",
+      "expected": "8",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Підрахунок правильний",
+          "value": "8",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано snake_case та додавання",
+          "pattern": "total_fruits\\s*=\\s*apples\\s*\\+\\s*pears"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід total_fruits",
+          "pattern": "print\\s*\\(\\s*total_fruits\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_14",
+      "title": "🎯 Підсумкова 2: Лікування",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Оновлення змінної</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Зімітуй відновлення здоров'я після того, як персонаж випив лікувальне зілля.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Герой мав <code style=\"color: #0ea5e9;\">health = 40</code>. Онови змінну здоров'я за допомогою короткого оператора <code style=\"color: #0ea5e9;\">+=</code>, додавши 50. Виведи нове здоров'я на екран.\n          </div>\n        ",
+      "hint": "Створи health = 40, потім health += 50, потім print(health).",
+      "expected": "90",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вилікувано успішно",
+          "value": "90",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано +=",
+          "pattern": "health\\s*\\+=\\s*50"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_15",
+      "title": "🎯 Підсумкова 3: Склеювання імені",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Конкатенація рядків</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>База даних має об'єднати ім'я та прізвище користувача в єдиний профіль.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            Створи: <code style=\"color: #0ea5e9;\">first = \"Harry\"</code> та <code style=\"color: #0ea5e9;\">last = \"Potter\"</code>.<br>\n            Створи змінну <code style=\"color: #0ea5e9;\">full_name</code>. Зліпи ім'я та прізвище за допомогою плюса (<code style=\"color: #0ea5e9;\">+</code>), але <b>обов'язково встав пробіл</b> (<code>\" \"</code>) між ними! Виведи <code style=\"color: #0ea5e9;\">full_name</code>.\n          </div>\n        ",
+      "hint": "Тобі треба додати ТРИ частини: first + \" \" + last.",
+      "expected": "Harry Potter",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Ім'я з пробілом",
+          "value": "Harry Potter",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Конкатенація з пробілом",
+          "pattern": "full_name\\s*=\\s*first\\s*\\+\\s*['\"]\\s+['\"]\\s*\\+\\s*last",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід full_name",
+          "pattern": "print\\s*\\(\\s*full_name\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "vars_2_16",
+      "title": "🐉 БОС (Middle): RPG Магазин",
+      "xp": 600,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит рівня Middle</h2>\n          <p>Об'єднай усі свої знання про змінні, віднімання грошей та f-рядки, щоб зробити логіку магазину!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Після покупки нового меча система магазину має зняти золото з балансу гравця і вивести фінальний звіт: <code>Покупка успішна! Залишок: 50 золота</code>.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Задай золото гравця: <code style=\"color: #0ea5e9;\">gold = 200</code>.<br>\n            2. Задай ціну меча: <code style=\"color: #0ea5e9;\">sword_price = 150</code>.<br>\n            3. Зніми гроші з гравця! Використай оператор <code style=\"color: #0ea5e9;\">-=</code>, щоб відняти <code style=\"color: #0ea5e9;\">sword_price</code> від <code style=\"color: #0ea5e9;\">gold</code>.<br>\n            4. За допомогою <b>f-рядка</b> виведи фінальний звіт, передавши туди оновлене значення твоєї змінної <code style=\"color: #0ea5e9;\">gold</code>.\n          </div>\n        ",
+      "hint": "Спочатку створи дві змінні. Потім зроби віднімання: gold -= sword_price. Останній рядок - це print(f\"Покупка успішна! Залишок: {gold} золота\").",
+      "expected": "Покупка успішна! Залишок: 50 золота",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Логіка магазину працює",
+          "value": "Покупка успішна! Залишок: 50 золота",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Віднімання через -=",
+          "pattern": "gold\\s*-=?=\\s*sword_price"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано f-рядок",
+          "pattern": "print\\s*\\(\\s*f['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід змінної {gold}",
+          "pattern": "\\{\\s*gold\\s*\\}",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "id": "c2_ifelse",
+  "circle": 2,
+  "order": 50,
+  "unit": "Розгалуження",
+  "title": "Логіка: if, elif, else · рівень 2",
+  "icon": "ri-git-branch-line",
+  "color": "#ef4444",
+  "desc": "Вчимо програму приймати рішення! Умови, оператори порівняння та магія відступів.",
+  "tasks": [
+    {
+      "id": "ifelse_2_01",
+      "core": true,
+      "title": "🤝 Подвійна умова (and)",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">І те, і інше</h2>\n          <p>Іноді однієї перевірки замало. Наприклад, щоб отримати кредит, ти маєш бути повнолітнім <b>І</b> мати гарну зарплату.</p>\n          <p>Щоб об'єднати дві умови, ми використовуємо логічний оператор <b style=\"color: #10b981;\"><code>and</code></b> (та). Програма виконає код лише тоді, коли <b>ОБИДВІ</b> умови будуть <code>True</code>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if age &gt;= 18 <b style=\"color: #10b981;\">and</b> money &gt; 1000:<br>    print(\"Кредит схвалено\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Кредит схвалено</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>У грі магічні двері відчиняються тільки для тих, хто має спеціальний ключ і достатній рівень магії одночасно.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Запитай наявність ключа: <code style=\"color: #0ea5e9;\">has_key = input(\"Ключ є? \")</code>.<br>\n            2. Запитай рівень магії: <code style=\"color: #0ea5e9;\">magic = int(input(\"Магія: \"))</code>.<br>\n            3. Напиши перевірку: якщо <code style=\"color: #0ea5e9;\">has_key</code> дорівнює <code style=\"color: #0ea5e9;\">\"Так\"</code> <b>І</b> (<code style=\"color: #0ea5e9;\">and</code>) магія більша за <code style=\"color: #0ea5e9;\">50</code>, виведи <code>\"Двері відчинено\"</code>. Інакше виведи <code>\"Не вистачає сил або ключа\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Використовуй оператор <code>and</code>, щоб поєднати перевірку тексту та перевірку числа в одному рядку <code>if</code>.\n          </div>\n        ",
+      "hint": "if has_key == \"Так\" and magic > 50:",
+      "expected": "Ключ є? Так\nМагія: 60\nДвері відчинено",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит ключа",
+          "pattern": "has_key\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Запит магії як числа",
+          "pattern": "magic\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Оператор and",
+          "pattern": "if\\s+has_key\\s*==\\s*['\"]Так['\"]\\s+and\\s+magic\\s*>\\s*50\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є else",
+          "pattern": "else\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_02",
+      "core": true,
+      "title": "🔀 Або те, або інше (or)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Будь-який варіант підходить</h2>\n          <p>Якщо оператор <code>and</code> дуже строгий, то оператор <b style=\"color: #3b82f6;\"><code>or</code></b> (або) — добрий.</p>\n          <p>Він виконає код, якщо <b>ХОЧА Б ОДНА</b> з умов дорівнює <code>True</code>. Інша може бути хибною, це не страшно.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if day == \"Субота\" <b style=\"color: #3b82f6;\">or</b> day == \"Неділя\":<br>    print(\"Вихідний!\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Вихідний!</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>У нічний клуб пускають безкоштовно дівчат, а також усіх VIP-клієнтів (навіть якщо це хлопець). Система має перевіряти ці два критерії.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Запитай стать: <code style=\"color: #0ea5e9;\">gender = input(\"Стать: \")</code>.<br>\n            2. Запитай статус VIP: <code style=\"color: #0ea5e9;\">is_vip = input(\"Ти VIP? \")</code>.<br>\n            3. Якщо стать дорівнює <code style=\"color: #0ea5e9;\">\"Жінка\"</code> <b>АБО</b> статус дорівнює <code style=\"color: #0ea5e9;\">\"Так\"</code>, виведи <code>\"Проходь безкоштовно\"</code>. Інакше виведи <code>\"Купуй квиток\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Обидві змінні є текстовими, тому перетворювати їх на числа (int) не потрібно.\n          </div>\n        ",
+      "hint": "if gender == \"Жінка\" or is_vip == \"Так\":",
+      "expected": "Стать: Чоловік\nТи VIP? Так\nПроходь безкоштовно",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Два текстові запити",
+          "pattern": "gender\\s*=\\s*input.*is_vip\\s*=\\s*input",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Оператор or",
+          "pattern": "if\\s+gender\\s*==\\s*['\"]Жінка['\"]\\s+or\\s+is_vip\\s*==\\s*['\"]Так['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Наявність else",
+          "pattern": "else\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_03",
+      "core": true,
+      "title": "🛡️ Заперечення (not)",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Світ навиворіт</h2>\n          <p>Оператор <b style=\"color: #ef4444;\"><code>not</code></b> (не) просто перевертає логічне значення догори дриґом. <code>True</code> стає <code>False</code>, і навпаки.</p>\n          <p>Це дуже зручно, коли ми хочемо перевірити, чи чогось <b>НЕ</b> сталося, або змінна <b>НЕ</b> має певного статусу.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">is_banned = False<br>if <b style=\"color: #ef4444;\">not</b> is_banned:<br>    print(\"Ласкаво просимо на сервер!\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Ласкаво просимо на сервер!</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гравця не можна пускати на сервер, якщо його акаунт тимчасово заморожено. Система повинна перевірити, чи немає на ньому заморозки.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи логічну змінну <code style=\"color: #0ea5e9;\">is_frozen = False</code>.<br>\n            Використовуючи оператор <code style=\"color: #0ea5e9;\">not</code>, напиши елегантну умову: якщо акаунт <b>НЕ</b> заморожений, виведи <code>\"Граємо!\"</code>. Інакше виведи <code>\"Акаунт заблоковано\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не використовуй <code>== False</code> або <code>!= True</code>. Використай саме слово <code>not</code> перед змінною!\n          </div>\n        ",
+      "hint": "if not is_frozen:\n    print(\"Граємо!\")",
+      "expected": "Граємо!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Спрацювало логічне заперечення",
+          "value": "Граємо!",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано not",
+          "pattern": "if\\s+not\\s+is_frozen\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Без зайвих дорівнює",
+          "pattern": "==|!=",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_04",
+      "core": true,
+      "title": "🧮 Комбінування (and + or)",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Пріоритети операторів</h2>\n          <p>Що, якщо нам треба складна умова? Наприклад: \"Щоб купити гру, тобі має бути 18 років АБО в тебе є дозвіл батьків... АЛЕ в будь-якому разі в тебе мають бути гроші!\".</p>\n          \n          <div class=\"theory-alert theory-alert-warn\">\n            💡 <b>Правило дужок:</b> Оператор <code>and</code> завжди виконується ПЕРШИМ, як множення в математиці. Щоб <code>or</code> виконавсь раніше, треба брати його в <b>круглі дужки</b>.\n          </div>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if (age &gt;= 18 or has_permission) <b style=\"color: #3b82f6;\">and</b> money &gt;= 50:<br>    print(\"Гру куплено\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Гру куплено</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>В університеті учні можуть не складати фінальний іспит, якщо вони виграли олімпіаду АБО мають середній бал більше 9... І ПРИ ЦЬОМУ їхня поведінка має статус \"Добре\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є три змінні:<br>\n            <code style=\"color: #0ea5e9;\">is_winner = False</code><br>\n            <code style=\"color: #0ea5e9;\">score = 10</code><br>\n            <code style=\"color: #0ea5e9;\">behavior = \"Добре\"</code><br><br>\n            Напиши одну велику перевірку <code>if</code>. Якщо учень відповідає цим складним критеріям, виведи <code>\"Іспит скасовано\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Обов'язково візьми умови про олімпіаду та бал у круглі дужки!\n          </div>\n        ",
+      "hint": "if (is_winner or score > 9) and behavior == \"Добре\":",
+      "expected": "Іспит скасовано",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Складна логіка спрацювала",
+          "value": "Іспит скасовано",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано дужки та or",
+          "pattern": "\\(\\s*is_winner\\s+or\\s+score\\s*>\\s*9\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано and",
+          "pattern": "and\\s+behavior\\s*==\\s*['\"]Добре['\"]\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_05",
+      "core": true,
+      "title": "🔍 Перевірка входження (in)",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Чи є це тут?</h2>\n          <p>Щоб перевірити, чи є якась літера або слово всередині іншого, більшого тексту, не треба писати складних формул. Python має крутий оператор <b style=\"color: #10b981;\"><code>in</code></b> (в/у).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if \"кот\" <b style=\"color: #10b981;\">in</b> \"Теракотовий\":<br>    print(\"Знайдено!\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Знайдено!</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє, чи залишив користувач свою електронну пошту в коментарі. Для цього вона просто шукає символ собачки (@) в тексті.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай текст: <code style=\"color: #0ea5e9;\">text = input(\"Контакти: \")</code>. <br>Напиши перевірку: якщо символ <code style=\"color: #0ea5e9;\">\"@\"</code> є <b>в</b> (<code>in</code>) цьому тексті, виведи <code>\"Пошта знайдена\"</code>. Інакше виведи <code>\"Пошти немає\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зліва від <code>in</code> пишеться те, що ми шукаємо (у лапках), а справа — змінна, де ми шукаємо.\n          </div>\n        ",
+      "hint": "if \"@\" in text:",
+      "expected": "Контакти: max@mail.com\nПошта знайдена",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Отримання тексту",
+          "pattern": "text\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано оператор in",
+          "pattern": "if\\s+['\"]@['\"]\\s+in\\s+text\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є else",
+          "pattern": "else\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_06",
+      "title": "🚫 Перевірка відсутності (not in)",
+      "xp": 180,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Чистота даних</h2>\n          <p>Логічно, що ми можемо перевірити і зворотне: чи <b>ВІДСУТНІЙ</b> шматок тексту у змінній. Для цього ми комбінуємо два знайомі нам оператори: <b style=\"color: #ef4444;\"><code>not in</code></b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if \" \" <b style=\"color: #ef4444;\">not in</b> password:<br>    print(\"Пароль не має пробілів. Супер!\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Пароль не має пробілів. Супер!</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Фільтр безпеки перевіряє коментарі. Система не повинна дозволяти шкідливі HTML-теги, наприклад слово \"script\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай текст: <code style=\"color: #0ea5e9;\">comment = input(\"Коментар: \")</code>.<br>\n            Якщо слова <code style=\"color: #0ea5e9;\">\"script\"</code> <b>немає в</b> цьому коментарі, виведи <code>\"Коментар додано\"</code>. Інакше виведи <code>\"Блокування!\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Шукай саме слово \"script\" повністю, маленькими літерами.\n          </div>\n        ",
+      "hint": "if \"script\" not in comment:",
+      "expected": "Коментар: Привіт всім!\nКоментар додано",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Отримання коментаря",
+          "pattern": "comment\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано not in",
+          "pattern": "if\\s+['\"]script['\"]\\s+not\\s+in\\s+comment\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_07",
+      "title": "📦 Пошук у списку (in list)",
+      "xp": 190,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Крутий лайфхак</h2>\n          <p>Що, якщо нам треба перевірити, чи дорівнює статус <i>одному з багатьох</i> варіантів?</p>\n          <p>Замість того, щоб писати довжелезний код <code>if role == \"Admin\" or role == \"Модер\" or role == \"Власник\":</code>, ми можемо створити <b>список</b> у квадратних дужках і перевірити через <code>in</code>!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if role <b style=\"color: #3b82f6;\">in</b> [\"Admin\", \"Модер\", \"Власник\"]:<br>    print(\"Доступ до налаштувань відкрито\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Доступ до налаштувань відкрито</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система пропускає до адмін-панелі тільки працівників зі спеціальними ролями. Якщо введена роль збігається з однією зі списку дозволених — вхід відкривається.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">role = input(\"Роль: \")</code>. <br>Напиши перевірку: якщо введена роль знаходиться <b>в списку</b> <code style=\"color: #0ea5e9;\">[\"Директор\", \"Менеджер\"]</code>, виведи <code>\"Вхід дозволено\"</code>. Інакше виведи <code>\"Відмова\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Створи список прямо в умові <code>if</code>, обгорнувши слова у квадратні дужки та розділивши комами.\n          </div>\n        ",
+      "hint": "if role in [\"Директор\", \"Менеджер\"]:",
+      "expected": "Роль: Менеджер\nВхід дозволено",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит ролі",
+          "pattern": "role\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка через список",
+          "pattern": "if\\s+role\\s+in\\s*\\[\\s*['\"]Директор['\"]\\s*,\\s*['\"]Менеджер['\"]\\s*\\]\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_08",
+      "title": "🎭 Неявна істина (Truthy / Falsy)",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Таємниця порожнечі</h2>\n          <p>У модулі про типи ми вчили, що число <code>0</code> і порожній текст <code>\"\"</code> — це <code>False</code> (Брехня). А будь-яке число чи текст з символами — це <code>True</code>.</p>\n          <p>Завдяки цьому ми можемо писати супер-короткі умови! Якщо ми просто напишемо <code>if name:</code>, Python зрозуміє це як \"Якщо ім'я <b>НЕ ПОРОЖНЄ</b>\".</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">money = 0<br>if money:<br>    print(\"Гроші є!\")<br>else:<br>    print(\"Ти банкрут\") <span style=\"color:gray;\"># Спрацює це, бо 0 - це False</span></div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Ти банкрут</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє, чи ввів користувач своє ім'я, чи просто натиснув Enter (залишив поле порожнім). Порожнє поле вважається Брехнею (False).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">name = input(\"Ім'я: \")</code>. <br>Напиши коротку перевірку: <code style=\"color: #0ea5e9;\">if name:</code>. Якщо поле не порожнє, виведи <code>\"Привіт\"</code>. Інакше виведи <code>\"Ім'я не може бути порожнім\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Використай саме неявну перевірку. Тобі не потрібно писати <code>!= \"\"</code>.\n          </div>\n        ",
+      "hint": "if name:\n    print(\"Привіт\")",
+      "expected": "Ім'я: Макс\nПривіт",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Отримання імені",
+          "pattern": "name\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Неявна перевірка (Truthy)",
+          "pattern": "if\\s+name\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Без порівнянь",
+          "pattern": "!=|==",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_09",
+      "title": "🔗 Умова + Методи рядків",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Методи дають відповіді</h2>\n          <p>Такі методи як <code>.endswith()</code> або <code>.isdigit()</code> завжди повертають <code>True</code> або <code>False</code>. Тому вони ідеально підходять для того, щоб ставити їх прямо в умову <code>if</code> замість змінних!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">file = \"image.png\"<br>if file.endswith(\".png\"):<br>    print(\"Це картинка\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Це картинка</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Валідатор перевіряє, чи правильно користувач ввів пошту (вона обов'язково має закінчуватися на @gmail.com).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">email = input(\"Email: \")</code>. <br>В умові <code>if</code> застосуй метод <code style=\"color: #0ea5e9;\">.endswith(\"@gmail.com\")</code> до змінної <code>email</code>. Якщо він поверне True, виведи <code>\"Збережено\"</code>. Інакше виведи <code>\"Тільки gmail!\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Викликай метод прямо в рядку з <code>if</code>, не створюючи додаткових змінних.\n          </div>\n        ",
+      "hint": "if email.endswith(\"@gmail.com\"):",
+      "expected": "Email: test@gmail.com\nЗбережено",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Отримання пошти",
+          "pattern": "email\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Метод endswith в умові",
+          "pattern": "if\\s+email\\.endswith\\s*\\(\\s*['\"]@gmail\\.com['\"]\\s*\\)\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_10",
+      "title": "🧮 Діапазон чисел (10 <= x <= 20)",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Стиль Python</h2>\n          <p>В інших мовах, щоб перевірити чи число знаходиться між 10 і 20, треба писати так: <code>if x &gt;= 10 and x &lt;= 20:</code>.</p>\n          <p>Але Python розумний! Він дозволяє писати математичні діапазоні так само, як у школі на уроці алгебри.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">x = 15<br>if 10 &lt;= x &lt;= 20:<br>    print(\"Число в межах норми\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Число в межах норми</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Датчик перевіряє температуру реактора. Вона має бути строго від 50 до 80 градусів включно.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">temp = int(input(\"Температура: \"))</code>. <br>Використай подвійне порівняння: <code style=\"color: #0ea5e9;\">50 &lt;= temp &lt;= 80</code>. Якщо все ок, виведи <code>\"Норма\"</code>. Інакше <code>\"Тривога\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зроби це \"в стилі Python\", без використання слова <code>and</code>!\n          </div>\n        ",
+      "hint": "if 50 <= temp <= 80:",
+      "expected": "Температура: 65\nНорма",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як число",
+          "pattern": "temp\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Подвійне порівняння",
+          "pattern": "if\\s+50\\s*<=\\s*temp\\s*<=\\s*80\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Без and",
+          "pattern": "\\band\\b",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_11",
+      "title": "🚿 Очищення перед перевіркою",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Захист від дурня</h2>\n          <p>Люди постійно пишуть з помилками: великими літерами, ставлять випадкові пробіли. Якщо ти напишеш <code>if ans == \"так\":</code>, а людина введе <code>\" ТАК \"</code> — програма скаже False!</p>\n          <p>Щоб цього уникнути, ми маємо <b>нормалізувати</b> ввід: відрізати пробіли (<code>strip</code>) і зробити все маленьким (<code>lower</code>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">ans = input(\"Ти готовий? \").strip().lower()<br>if ans == \"так\":<br>    print(\"Поїхали\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма запитує згоду. Навіть якщо користувач напише слово криво (з пробілами чи великими літерами), логіка має спрацювати бездоганно.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">ans = input(\"Згоден? \")</code>. <br>Відразу до <code>input()</code> застосуй методи <code style=\"color: #0ea5e9;\">.strip().lower()</code>.<br>Потім перевір: якщо результат дорівнює <code style=\"color: #0ea5e9;\">\"так\"</code>, виведи <code>\"Чудово\"</code>. Інакше <code>\"Шкода\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Оскільки ти застосуєш <code>.lower()</code>, твоя перевірка в <code>if</code> має бути строго з маленьких літер: <code>\"так\"</code>.\n          </div>\n        ",
+      "hint": "ans = input(\"Згоден? \").strip().lower()\nif ans == \"так\":",
+      "expected": "Згоден?   тАк \nЧудово",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок нормалізації",
+          "pattern": "ans\\s*=\\s*input\\s*\\(.*\\)\\.strip\\s*\\(\\)\\.lower\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Порівняння з нижнім регістром",
+          "pattern": "if\\s+ans\\s*==\\s*['\"]так['\"]\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_12",
+      "title": "🔧 Рефакторинг: if всередині if",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Сплющуємо код</h2>\n          <p>У рівні Junior ми вчили \"вкладені\" умови (if всередині if). Вони корисні, але іноді роблять код занадто \"глибоким\" і незрозумілим (це називають \"пеклом відступів\").</p>\n          <p>Якщо внутрішній <code>if</code> не має свого власного <code>else</code>, ми можемо об'єднати їх в ОДИН рядок за допомогою <b style=\"color: #10b981;\"><code>and</code></b>!</p>\n          \n          <div class=\"theory-alert theory-alert-info\">\n            💡 <b>Було:</b><br>\n            <code>if a &gt; 5:</code><br>\n            <code>&nbsp;&nbsp;&nbsp;&nbsp;if b == 10:</code><br>\n            <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(\"Бінго\")</code><br>\n            <br>\n            😎 <b>Стало:</b><br>\n            <code>if a &gt; 5 <b style=\"color: #10b981;\">and</b> b == 10:</code><br>\n            <code>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Бінго\")</code>\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>У тебе є два параметри гравця. Тобі треба перевірити обидва, але без зайвих відступів і вкладених умов.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">hp = 100</code> та <code style=\"color: #0ea5e9;\">shield = 50</code>. <br>Напиши ОДНУ умову в одному рядку: якщо здоров'я дорівнює 100 <b>І</b> щит більший за 0, виведи <code>\"Гравець захищений\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Використай оператор <code>and</code>. Завдання перевіряє, щоб у тебе був тільки ОДИН <code>if</code>.\n          </div>\n        ",
+      "hint": "if hp == 100 and shield > 0:",
+      "expected": "Гравець захищений",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Гравець захищений",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Сплющена умова (and)",
+          "pattern": "if\\s+hp\\s*==\\s*100\\s+and\\s+shield\\s*>\\s*0\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Тільки один if",
+          "pattern": "if\\s+",
+          "flags": "g",
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_13",
+      "title": "🧠 Лінива логіка (Short-circuit)",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Розумний Python</h2>\n          <p>Оператор <code>and</code> має суперсилу — він <b style=\"color: #3b82f6;\">\"лінивий\"</b>. Python читає умови зліва направо. Якщо перша умова перед <code>and</code> є <code>False</code> (Брехня), Python відразу розуміє, що все речення провалилось, і <b style=\"color: #ef4444;\">НАВІТЬ НЕ ЧИТАЄ</b> другу частину!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">x = 0<br>if x != 0 <b style=\"color: #10b981;\">and</b> (100 / x) &gt; 5:<br>    print(\"Ок\")</div>\n          <p>Оскільки на нуль ділити не можна, друга частина викликала б помилку. Але Python побачив, що <code>x != 0</code> це False, і просто проігнорував небезпечне ділення!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Захисти код від помилки ділення на нуль за допомогою лінивої перевірки!</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">divisor = 0</code>. <br>Напиши безпечну умову: якщо <code>divisor</code> <b>не дорівнює</b> 0 <b>І</b> результат ділення <code>50 / divisor</code> дорівнює 10, виведи <code>\"Знайдено\"</code>. Інакше виведи <code>\"Безпечний вихід\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Перевірка на нерівність нулю МАЄ СТОЯТИ ПЕРШОЮ (зліва від <code>and</code>).\n          </div>\n        ",
+      "hint": "if divisor != 0 and (50 / divisor) == 10:\n    ...\nelse:\n    ...",
+      "expected": "Безпечний вихід",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Програма не впала",
+          "value": "Безпечний вихід",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Лінива перевірка",
+          "pattern": "if\\s+divisor\\s*!=\\s*0\\s+and\\s+"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_14",
+      "title": "🔎 Множинні перевірки методів",
+      "xp": 260,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Подвійний фільтр</h2>\n          <p>Ми можемо комбінувати перевірки методів рядків та перевірку довжини через оператор <code>and</code>, щоб створити ідеальний фільтр для введених даних.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if word.isalpha() and len(word) &gt; 3:<br>    print(\"Правильне слово\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система банку перевіряє ПІН-код. Він має складатися ТІЛЬКИ з цифр і мати довжину РІВНО 4 символи.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">pin = input(\"Пін: \")</code>.<br>\n            Напиши умову: якщо <code style=\"color: #0ea5e9;\">pin.isdigit()</code> <b>І</b> довжина <code>pin</code> дорівнює 4, виведи <code>\"Доступ дозволено\"</code>. Інакше — <code>\"Помилка формату\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Оскільки ми використовуємо <code>len(pin)</code> та <code>.isdigit()</code>, перетворювати пін-код на <code>int</code> не треба.\n          </div>\n        ",
+      "hint": "if pin.isdigit() and len(pin) == 4:",
+      "expected": "Пін: 1234\nДоступ дозволено",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит тексту",
+          "pattern": "pin\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Комбінована перевірка",
+          "pattern": "if\\s+pin\\.isdigit\\s*\\(\\)\\s+and\\s+len\\s*\\(\\s*pin\\s*\\)\\s*==\\s*4\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є else",
+          "pattern": "else\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_15",
+      "title": "🛡️ Складна валідація",
+      "xp": 270,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Професійний захист</h2>\n          <p>Перед тим як зареєструвати користувача, сайти перевіряють його пароль за кількома критеріями одночасно (довжина, наявність спецсимволів тощо). Це робиться за допомогою ланцюжка операторів.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if len(name) &gt; 5 and \"@\" not in name:<br>    print(\"Ім'я прийнято\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Надійний пароль має бути не коротшим за 8 символів і обов'язково містити зірочку (*).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">pwd = input(\"Пароль: \")</code>.<br>\n            Напиши умову: якщо довжина пароля (<code>len</code>) більше або дорівнює 8 <b>І</b> символ <code>\"*\"</code> є <b>в</b> (<code>in</code>) паролі, виведи <code>\"Прийнято\"</code>. Інакше виведи <code>\"Слабкий пароль\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Поєднай <code>len()</code>, оператор <code>and</code> та оператор <code>in</code> в одному рядку.\n          </div>\n        ",
+      "hint": "if len(pwd) >= 8 and \"*\" in pwd:",
+      "expected": "Пароль: Secret*Pass\nПрийнято",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Отримання пароля",
+          "pattern": "pwd\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Довжина та входження (and)",
+          "pattern": "if\\s+len\\s*\\(\\s*pwd\\s*\\)\\s*>=\\s*8\\s+and\\s+['\"]\\*['\"]\\s+in\\s+pwd\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_16",
+      "title": "🎯 Підсумкова 1: Бойова система",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: and / or</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гравець може атакувати, якщо має зброю або високий рівень... АЛЕ у нього обов'язково має бути витривалість (стаміна).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи три змінні:<br>\n            <code style=\"color: #0ea5e9;\">weapon = True</code><br>\n            <code style=\"color: #0ea5e9;\">level = 5</code><br>\n            <code style=\"color: #0ea5e9;\">stamina = 10</code><br>\n            Напиши умову: якщо (є зброя АБО рівень &gt; 10) І стаміна &gt; 0, виведи <code>\"Атака!\"</code>. Інакше <code>\"Немає сил\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Для змінної <code>weapon</code> не пиши <code>== True</code>. Обов'язково використай круглі дужки, щоб згрупувати \"зброю або рівень\".\n          </div>\n        ",
+      "hint": "if (weapon or level > 10) and stamina > 0:",
+      "expected": "Атака!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Логіка працює",
+          "value": "Атака!",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Дужки та оператори",
+          "pattern": "if\\s+\\(\\s*weapon\\s+or\\s+level\\s*>\\s*10\\s*\\)\\s+and\\s+stamina\\s*>\\s*0\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_17",
+      "title": "🎯 Підсумкова 2: Інвентар",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Оператор in зі списками</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє, чи є потрібний ресурс у швидкому слоті гравця.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">item = input(\"Що шукаєш? \")</code>.<br>\n            Перевір: якщо <code>item</code> є <b>у списку</b> <code>[\"Карта\", \"Зілля\", \"Ключ\"]</code>, виведи <code>\"Предмет знайдено\"</code>. Інакше виведи <code>\"Цього немає\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Створи список прямо в рядку з <code>if</code> за допомогою квадратних дужок і ком.\n          </div>\n        ",
+      "hint": "if item in [\"Карта\", \"Зілля\", \"Ключ\"]:",
+      "expected": "Що шукаєш? Зілля\nПредмет знайдено",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит предмета",
+          "pattern": "item\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Пошук у списку",
+          "pattern": "if\\s+item\\s+in\\s*\\[.*['\"]Ключ['\"].*\\]\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_18",
+      "title": "🎯 Підсумкова 3: Бот-модератор",
+      "xp": 450,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Нормалізація + not in</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Бот блокує повідомлення, в яких є заборонене слово \"спам\", незалежно від того, як користувач його написав (великими чи маленькими літерами).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">msg = input(\"Чат: \").lower()</code>.<br>\n            Якщо слова <code>\"спам\"</code> <b>НЕМАЄ В</b> (<code>not in</code>) повідомленні, виведи <code>\"Відправлено\"</code>. Інакше виведи <code>\"Повідомлення видалено\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Метод <code>.lower()</code> зробить усі літери маленькими, тому ми можемо легко шукати слово \"спам\".\n          </div>\n        ",
+      "hint": "if \"спам\" not in msg:",
+      "expected": "Чат: Це СпАм!!!\nПовідомлення видалено",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Нормалізація вводу",
+          "pattern": "input\\s*\\(.*\\)\\.lower\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка not in",
+          "pattern": "if\\s+['\"]спам['\"]\\s+not\\s+in\\s+msg\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "ifelse_2_19",
+      "title": "🐉 БОС (Middle): Валідатор Реєстрації",
+      "xp": 1000,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Секьюріті</h2>\n          <p>Створи систему, яка перевіряє ім'я користувача відразу за багатьма параметрами, використовуючи всі вивчені інструменти: перевірку на порожнечу, довжину, входження символів.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система має перевірити логін. Він повинен бути не порожнім, не надто коротким, і не містити заборонених символів.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Запитай логін: <code style=\"color: #0ea5e9;\">login = input(\"Логін: \").strip()</code>.<br>\n            2. Перевір (через ланцюг <code>if/elif/else</code>):<br>\n               - Якщо логін <b>порожній</b> (використай <code>not login</code> або порівняй з <code>\"\"</code>), виведи: <code>\"Порожній логін\"</code>.<br>\n               - Якщо довжина логіна <b>менша за 4</b>, виведи: <code>\"Короткий логін\"</code>.<br>\n               - Якщо символ <code>\"@\"</code> <b>є в</b> логіні, виведи: <code>\"Символ @ заборонено\"</code>.<br>\n               - Інакше (якщо всі перевірки пройдено), виведи: <code>\"Реєстрація успішна\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу на послідовність блоків <code>if</code>, <code>elif</code>, <code>elif</code>, <code>else</code>.\n          </div>\n        ",
+      "hint": "if not login:\n...\nelif len(login) < 4:\n...\nelif \"@\" in login:\n...\nelse:\n...",
+      "expected": "Логін: Admin\nРеєстрація успішна",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Очищення країв",
+          "pattern": "input\\s*\\(.*\\)\\.strip\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка на порожнечу",
+          "pattern": "if\\s+not\\s+login\\s*:|if\\s+login\\s*==\\s*['\"]['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка довжини (elif)",
+          "pattern": "elif\\s+len\\s*\\(\\s*login\\s*\\)\\s*<\\s*4\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка спецсимволу (elif)",
+          "pattern": "elif\\s+['\"]@['\"]\\s+in\\s+login\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Успішний фінал",
+          "pattern": "else\\s*:\\s*\\n\\s*print\\s*\\(\\s*['\"]Реєстрація успішна['\"]\\s*\\)"
+        }
+      ]
+    }
+  ]
+}

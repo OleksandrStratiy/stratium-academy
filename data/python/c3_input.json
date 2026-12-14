@@ -1,0 +1,364 @@
+{
+  "id": "c3_input",
+  "circle": 3,
+  "order": 20,
+  "unit": "Вивід і ввід",
+  "title": "Ввід даних: input() · рівень 3",
+  "icon": "ri-keyboard-line",
+  "color": "#f59e0b",
+  "desc": "Вчимо програму слухати! Зупинка коду, запит інформації від користувача та діалоги.",
+  "tasks": [
+    {
+      "id": "input_3_01",
+      "core": true,
+      "title": "🪓 Розрізаємо текст: .split()",
+      "xp": 280,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Один ввід — багато слів</h2>\n          <p>Метод <b style=\"color: #3b82f6;\"><code>.split()</code></b> (розділяти) дозволяє розрізати рядок на кілька частин. За замовчуванням він ріже текст <b>по пробілах</b> і створює <b>список</b> (list).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">words = \"Один Два Три\".split()<br>print(words)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">['Один', 'Два', 'Три']</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має розрізати введену фразу на окремі слова, щоб потім проаналізувати кожне з них.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай фразу: <code style=\"color: #0ea5e9;\">phrase = input(\"Фраза: \")</code> і відразу застосуй до неї метод <code style=\"color: #0ea5e9;\">.split()</code>. Виведи змінну <code style=\"color: #0ea5e9;\">phrase</code>.\n          </div>\n        ",
+      "hint": "Просто допиши .split() до функції input().",
+      "expected": "Фраза: Я люблю код\n['Я', 'люблю', 'код']",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .split()",
+          "pattern": "input\\s*\\(.*\\)\\.split\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід",
+          "pattern": "print\\s*\\(\\s*phrase\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_3_02",
+      "core": true,
+      "title": "📦 Розпакування списку",
+      "xp": 290,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Магія множинного вводу</h2>\n          <p>Оскільки <code>.split()</code> розрізає текст на кілька шматочків, ми можемо одразу \"розкласти\" ці шматочки по різних змінних (через кому)! Це ідеально для отримання координат або складених команд.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">cmd, target = input(\"Дія і Ціль: \").split()<br>print(f\"Робимо {cmd} на {target}\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Дія і Ціль: Attack Boss<br>Робимо Attack на Boss</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система просить ввести два улюблені кольори через пробіл і відразу записує їх у дві різні змінні.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай два кольори через пробіл: <code style=\"color: #0ea5e9;\">c1, c2 = input(\"Два кольори: \").split()</code>. Виведи їх через f-рядок: <code style=\"color: #0ea5e9;\">print(f\"Перший: {c1}, Другий: {c2}\")</code>.\n          </div>\n        ",
+      "hint": "Напиши c1, c2 = input(...).split(). Потім зроби print з f-рядком.",
+      "expected": "Два кольори: Синій Жовтий\nПерший: Синій, Другий: Жовтий",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Розпакування c1 та c2",
+          "pattern": "c1\\s*,\\s*c2\\s*=\\s*input\\s*\\(.*\\)\\.split\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Правильний f-рядок",
+          "pattern": "f['\"]Перший:\\s*\\{\\s*c1\\s*\\},\\s*Другий:\\s*\\{\\s*c2\\s*\\}['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_3_03",
+      "core": true,
+      "title": "✂️ Специфічний розділювач: .split(',')",
+      "xp": 300,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Свої правила</h2>\n          <p>Якщо дані розділені не пробілом, а комою чи тире, ми можемо вказати цей символ всередині <code>.split()</code>. Python розріже текст саме по цьому символу.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">login, domain = input(\"Email: \").split(\"@\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма просить перелічити фрукти через кому, а потім виводить кожен з них на окремому рядку.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">fruit1, fruit2 = input(\"Фрукти (через кому): \").split(\",\")</code>.<br>\n            Виведи: <code style=\"color: #0ea5e9;\">print(fruit1)</code>, а на наступному рядку <code style=\"color: #0ea5e9;\">print(fruit2)</code>.\n          </div>\n        ",
+      "hint": "Передай рядок \",\" (кома в лапках) всередину дужок split().",
+      "expected": "Фрукти (через кому): Ківі,Манго\nКіві\nМанго",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "split по комі",
+          "pattern": "\\.split\\s*\\(\\s*['\"],['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Два принти",
+          "pattern": "print\\s*\\(\\s*fruit1\\s*\\).*print\\s*\\(\\s*fruit2\\s*\\)",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "input_3_04",
+      "core": true,
+      "title": "🛑 Обмежений розпил: maxsplit",
+      "xp": 310,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ріжемо лише один раз</h2>\n          <p>Іноді текст містить багато пробілів або тире, але нам треба відрізати лише перше слово (наприклад, команду від самого повідомлення).</p>\n          <p>Для цього в <code>.split()</code> є другий аргумент — <b style=\"color: #f59e0b;\"><code>maxsplit</code></b> (максимальна кількість розрізів).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">user, msg = input(\"Чат: \").split(\":\", 1)<br>print(msg)</div>\n          <p>Навіть якщо в повідомленні є ще двокрапки, <code>split</code> зупиниться після першої!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Відділи статус від детального повідомлення у серверному лозі.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code style=\"color: #0ea5e9;\">status, details = input(\"Лог: \").split(\" - \", 1)</code> (зверни увагу на пробіли біля тире).<br>\n            Виведи f-рядком: <code style=\"color: #0ea5e9;\">Статус: {status} | Деталі: {details}</code>.\n          </div>\n        ",
+      "hint": "Використовуй split(\" - \", 1) щоб розрізати лише по першому тире з пробілами.",
+      "expected": "Лог: ПОМИЛКА - Сервер впав - Біда\nСтатус: ПОМИЛКА | Деталі: Сервер впав - Біда",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано maxsplit",
+          "pattern": "\\.split\\s*\\(\\s*['\"]\\s*-\\s*['\"]\\s*,\\s*1\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Розпакування та вивід",
+          "pattern": "f['\"]Статус:\\s*\\{\\s*status\\s*\\}\\s*\\|\\s*Деталі:\\s*\\{\\s*details\\s*\\}['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_3_05",
+      "core": true,
+      "title": "🧩 Збираємо назад: .join()",
+      "xp": 320,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Супер-клей для тексту</h2>\n          <p>Якщо <code>.split()</code> розрізає рядок на список слів, то <b style=\"color: #3b82f6;\"><code>.join()</code></b> склеює цей список назад у єдиний рядок, вставляючи між словами заданий розділювач.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">words = [\"Я\", \"люблю\", \"Python\"]<br>result = \"-\".join(words)<br>print(result)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Я-люблю-Python</div>\n          \n          <div class=\"theory-alert theory-alert-warn\">\n            💡 Зверни увагу на синтаксис: спочатку пишемо рядок-клей (наприклад <code style=\"color: #0ea5e9;\">\"-\"</code>), потім ставимо крапку, пишемо <code style=\"color: #0ea5e9;\">.join()</code>, а вже всередині дужок передаємо список слів.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має замінити всі пробіли у введеному тексті на плюсики, розрізавши його і відразу склеївши назад.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай список слів: <code style=\"color: #0ea5e9;\">words = input(\"Слова: \").split()</code>.<br>\n            Склей їх за допомогою плюсиків <code style=\"color: #0ea5e9;\">\"+\"</code> у нову змінну <code style=\"color: #0ea5e9;\">joined = \"+\".join(words)</code>.<br>\n            Виведи <code style=\"color: #0ea5e9;\">joined</code>.\n          </div>\n        ",
+      "hint": "Твоя формула: joined = \"+\".join(words)",
+      "expected": "Слова: Один Два Три\nОдин+Два+Три",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Слова через split",
+          "pattern": "words\\s*=\\s*input\\s*\\(.*\\)\\.split\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано join",
+          "pattern": "joined\\s*=\\s*['\"]\\+['\"]\\.join\\s*\\(\\s*words\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід",
+          "pattern": "print\\s*\\(\\s*joined\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_3_06",
+      "title": "⏪ Пошук з кінця: .rfind()",
+      "xp": 330,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Справа наліво</h2>\n          <p>У Middle-рівні ми вчили <code>.find()</code>. Але іноді символ зустрічається в тексті кілька разів, а нам потрібен <b>найбільш останній</b> (наприклад, щоб знайти ім'я файлу в довгому шляху <code>C:/folder/file.txt</code>).</p>\n          <p>Для цього є <b style=\"color: #3b82f6;\"><code>.rfind()</code></b> (від <i>right find</i>) — він шукає символ, починаючи з кінця рядка.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">path = \"C:/games/doom/run.exe\"<br>pos = path.rfind(\"/\")  <span style=\"color:gray;\"># Знайде останній слеш</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Знайди індекс останнього пробілу в реченні, щоб визначити, де починається останнє слово.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">text = input(\"Текст: \")</code>. Знайди індекс останнього пробілу <code style=\"color: #0ea5e9;\">\" \"</code> за допомогою методу <code style=\"color: #0ea5e9;\">.rfind()</code> і виведи цей індекс.\n          </div>\n        ",
+      "hint": "Твій код: print(text.rfind(\" \"))",
+      "expected": "Текст: Один Два Три\n8",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано rfind",
+          "pattern": "\\.rfind\\s*\\(\\s*['\"]\\s['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід",
+          "pattern": "print\\s*\\("
+        }
+      ]
+    },
+    {
+      "id": "input_3_07",
+      "title": "🔄 Заміна з лімітом: replace()",
+      "xp": 340,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Тільки один раз</h2>\n          <p>Метод <code>.replace()</code> за замовчуванням замінює <b>всі</b> знайдені збіги. Але йому можна передати третій аргумент — <b style=\"color: #f59e0b;\">ліміт замін</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">text = \"ha ha ha\"<br>print(text.replace(\"ha\", \"ho\", 1))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">ho ha ha</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Заміни тільки першу помилку в лозі (інші чіпати не можна).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">log = input(\"Лог: \")</code>. Заміни слово <code style=\"color: #0ea5e9;\">\"err\"</code> на <code style=\"color: #0ea5e9;\">\"warn\"</code> лише <b>1 раз</b>. Виведи результат.\n          </div>\n        ",
+      "hint": "log.replace(\"err\", \"warn\", 1)",
+      "expected": "Лог: err - err - ok\nwarn - err - ok",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано replace з лімітом",
+          "pattern": "replace\\s*\\(\\s*['\"]err['\"]\\s*,\\s*['\"]warn['\"]\\s*,\\s*1\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_3_08",
+      "title": "🔠 Перевірка регістру: .isupper()",
+      "xp": 350,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Чи всі кричать?</h2>\n          <p>Щоб перевірити, чи весь текст написаний ВЕЛИКИМИ літерами, є метод <b style=\"color: #3b82f6;\"><code>.isupper()</code></b>. А щоб перевірити, чи всі літери маленькі — <b style=\"color: #3b82f6;\"><code>.islower()</code></b>. Вони повертають <code>True</code> або <code>False</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір, чи не кричить користувач у чаті (чи не ввімкнений Caps Lock).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">msg = input(\"Повідомлення: \")</code>. Виведи f-рядком: <code style=\"color: #0ea5e9;\">Кричить: {msg.isupper()}</code>.\n          </div>\n        ",
+      "hint": "Всередині f-рядка: {msg.isupper()}",
+      "expected": "Повідомлення: ПРИВІТ\nКричить: True",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .isupper()",
+          "pattern": "\\{\\s*msg\\.isupper\\s*\\(\\)\\s*\\}",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_3_09",
+      "title": "🔤 Капіталізація речення: .capitalize()",
+      "xp": 360,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перша літера речення</h2>\n          <p>Метод <code>.title()</code> робив великою першу літеру <b>кожного слова</b>. А що, якщо нам потрібна велика літера тільки на самому початку всього речення?</p>\n          <p>Для цього існує <b style=\"color: #3b82f6;\"><code>.capitalize()</code></b>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Виправ форматування введеного речення, щоб лише найперша літера була великою, а інші — маленькими.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">text = input(\"Текст: \")</code>. Відразу застосуй до інпуту <code style=\"color: #0ea5e9;\">.capitalize()</code> і роздрукуй результат.\n          </div>\n        ",
+      "hint": "Допиши .capitalize() до input().",
+      "expected": "Текст: пРиВіТ сВіТ\nПривіт світ",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .capitalize()",
+          "pattern": "\\.capitalize\\s*\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_3_10",
+      "title": "🔀 Інверсія регістру: .swapcase()",
+      "xp": 370,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Міняємо місцями</h2>\n          <p>Рідкісний, але дуже веселий метод <b style=\"color: #3b82f6;\"><code>.swapcase()</code></b> перетворює всі великі літери на маленькі, а маленькі — на великі!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи мемний текст (імітація випадкового Caps Lock), інвертувавши регістр введеного слова.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">meme = input(\"Мем: \")</code>. Виведи його з інвертованим регістром за допомогою <code style=\"color: #0ea5e9;\">.swapcase()</code>.\n          </div>\n        ",
+      "hint": "print(meme.swapcase())",
+      "expected": "Мем: пРиВіТ\nПрИвІт",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .swapcase()",
+          "pattern": "\\.swapcase\\s*\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_3_11",
+      "title": "🧮 Лічильник слів (len + split)",
+      "xp": 380,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дві функції разом</h2>\n          <p>Щоб порахувати не кількість символів, а саме <b>кількість слів</b> у реченні, ми можемо об'єднати два інструменти: спочатку <code>.split()</code> розріже текст на список слів, а потім <code>len()</code> порахує кількість елементів у цьому списку!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Порахуй, скільки слів у введеному тексті.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">text = input(\"Текст: \")</code>. Виведи f-рядком: <code style=\"color: #0ea5e9;\">Слів: {len(text.split())}</code>.\n          </div>\n        ",
+      "hint": "У фігурних дужках напиши len(text.split()).",
+      "expected": "Текст: Раз два три\nСлів: 3",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок len(split)",
+          "pattern": "\\{\\s*len\\s*\\(\\s*text\\.split\\s*\\(\\)\\s*\\)\\s*\\}",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_3_12",
+      "title": "🎯 Підсумкова 1: Аналізатор URL",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: startswith та split</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи парсер, який перевіряє безпеку сайту і розбиває його на домени.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай <code style=\"color: #0ea5e9;\">url = input(\"Посилання: \")</code>.<br>\n            2. Збережи в змінну <code style=\"color: #0ea5e9;\">is_secure</code> результат перевірки, чи починається url з <code style=\"color: #0ea5e9;\">\"https\"</code>.<br>\n            3. Розріж url по символу <code style=\"color: #0ea5e9;\">\".\"</code> (крапка) і збережи в змінну <code style=\"color: #0ea5e9;\">parts</code> (використай <code style=\"color: #0ea5e9;\">.split(\".\")</code>).<br>\n            4. Виведи: <code style=\"color: #0ea5e9;\">print(f\"Безпечно: {is_secure} | Частини: {parts}\")</code>.\n          </div>\n        ",
+      "hint": "is_secure = url.startswith(\"https\"), parts = url.split(\".\")",
+      "expected": "Посилання: https://google.com\nБезпечно: True | Частини: ['https://google', 'com']",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Перевірка startswith",
+          "pattern": "is_secure\\s*=\\s*url\\.startswith\\s*\\(\\s*['\"]https['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Розріз split",
+          "pattern": "parts\\s*=\\s*url\\.split\\s*\\(\\s*['\"]\\.['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід f-рядком",
+          "pattern": "f['\"]Безпечно:\\s*\\{\\s*is_secure\\s*\\}\\s*\\|\\s*Частини:\\s*\\{\\s*parts\\s*\\}['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_3_13",
+      "title": "🎯 Підсумкова 2: База даних",
+      "xp": 450,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Парсинг і розпакування</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Оброби рядок з бази даних у форматі \"id:name:role\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай: <code style=\"color: #0ea5e9;\">uid, user, role = input(\"Дані: \").split(\":\")</code>.<br>\n            2. Виведи f-рядком: <code style=\"color: #0ea5e9;\">ID: {uid} | Гравець: {user.title()} | Ранг: {role.upper()}</code>.<br>\n            <i>Увага: методи .title() та .upper() застосовуються прямо у фігурних дужках f-рядка!</i>\n          </div>\n        ",
+      "hint": "У f-рядку допиши .title() до user і .upper() до role.",
+      "expected": "Дані: 42:макс:admin\nID: 42 | Гравець: Макс | Ранг: ADMIN",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Розпакування по двокрапці",
+          "pattern": "uid\\s*,\\s*user\\s*,\\s*role\\s*=\\s*input\\s*\\(.*\\)\\.split\\s*\\(\\s*['\"]\\:['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Методи у f-рядку",
+          "pattern": "f['\"]ID:\\s*\\{\\s*uid\\s*\\}\\s*\\|\\s*Гравець:\\s*\\{\\s*user\\.title\\(\\)\\s*\\}\\s*\\|\\s*Ранг:\\s*\\{\\s*role\\.upper\\(\\)\\s*\\}['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_3_14",
+      "title": "🎯 Підсумкова 3: Парсинг логів",
+      "xp": 500,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: strip, rfind та зрізи</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Оброби шлях до файлу, розділивши його на папку та ім'я файлу за допомогою індексу.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай <code style=\"color: #0ea5e9;\">path = input(\"Шлях: \").strip()</code><br>\n            2. Знайди останній слеш: <code style=\"color: #0ea5e9;\">pos = path.rfind(\"/\")</code><br>\n            3. Збережи в <code style=\"color: #0ea5e9;\">folder</code> частину до слеша (це називається \"зріз\"): <code style=\"color: #0ea5e9;\">path[:pos]</code><br>\n            4. Збережи в <code style=\"color: #0ea5e9;\">file</code> частину після слеша: <code style=\"color: #0ea5e9;\">path[pos+1:]</code><br>\n            5. Виведи f-рядком: <code style=\"color: #0ea5e9;\">Папка: {folder}, Файл: {file}</code>\n          </div>\n        ",
+      "hint": "Просто виконуй кроки. Зрізи (квадратні дужки) ми даємо як підказку, скопіюй їх.",
+      "expected": "Шлях: /games/doom/run.exe\nПапка: /games/doom, Файл: run.exe",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Очищення та rfind",
+          "pattern": "path\\s*=\\s*input\\(.*\\)\\.strip\\(\\).*pos\\s*=\\s*path\\.rfind\\(['\"]/['\"]\\)",
+          "flags": "s",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Зрізи та вивід",
+          "pattern": "f['\"]Папка:\\s*\\{\\s*folder\\s*\\},\\s*Файл:\\s*\\{\\s*file\\s*\\}['\"]",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_3_15",
+      "title": "🔴 БОС (Senior): Термінал Хакера",
+      "xp": 1200,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Data Engineer</h2>\n          <p>Об'єднай усе, що знаєш: очищення специфічних символів, розпакування з лімітом, перетворення типів та форматування рядків.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши парсер для розбору сирих системних команд.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Запитай: <code style=\"color: #0ea5e9;\">raw_cmd = input(\"Команда: \")</code><br>\n            2. Очисти <code style=\"color: #0ea5e9;\">raw_cmd</code> від пробілів ТА символів <code style=\"color: #0ea5e9;\">\">\"</code> по краях (через <code style=\"color: #0ea5e9;\">.strip(\"> \")</code>) і збережи в <code style=\"color: #0ea5e9;\">clean_cmd</code>.<br>\n            3. Розріж <code style=\"color: #0ea5e9;\">clean_cmd</code> по пробілах лише ОДИН раз (<code style=\"color: #0ea5e9;\">maxsplit=1</code>). Розпакуй у змінні: <code style=\"color: #0ea5e9;\">action, target = clean_cmd.split(\" \", 1)</code>.<br>\n            4. Розріж <code style=\"color: #0ea5e9;\">target</code> по двокрапці (<code style=\"color: #0ea5e9;\">\":\"</code>) на <code style=\"color: #0ea5e9;\">ip</code> та <code style=\"color: #0ea5e9;\">port</code>.<br>\n            5. Виведи звіт f-рядком: <code style=\"color: #0ea5e9;\">ДІЯ: {action.upper()} | IP: {ip} | ПОРТ: {int(port)}</code>.\n          </div>\n        ",
+      "hint": "Приклад вводу для тесту: \"  >>  connect 192.168.1.1:8080  \".\nКроки: 1) input. 2) raw_cmd.strip(\"> \"). 3) split(\" \", 1). 4) target.split(\":\"). 5) f-рядок з upper() та int().",
+      "expected": "Команда:   >>  connect 192.168.0.1:443  \nДІЯ: CONNECT | IP: 192.168.0.1 | ПОРТ: 443",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Очищення > і пробілів",
+          "pattern": "clean_cmd\\s*=\\s*raw_cmd\\.strip\\s*\\(\\s*['\"]> ['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Розпакування команди з maxsplit",
+          "pattern": "action\\s*,\\s*target\\s*=\\s*clean_cmd\\.split\\s*\\(\\s*['\"] ['\"]\\s*,\\s*1\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Розпакування IP:Port",
+          "pattern": "ip\\s*,\\s*port\\s*=\\s*target\\.split\\s*\\(\\s*['\"]\\:['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Форматування звіту",
+          "pattern": "f['\"]ДІЯ:\\s*\\{\\s*action\\.upper\\(\\)\\s*\\}\\s*\\|\\s*IP:\\s*\\{\\s*ip\\s*\\}\\s*\\|\\s*ПОРТ:\\s*\\{\\s*int\\(\\s*port\\s*\\)\\s*\\}['\"]",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

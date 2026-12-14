@@ -90,13 +90,15 @@
   if (!classCode) {
     state.user.classModuleAccess = {};
     state.user.classTaskAccess = {};
+    state.user.classCoreOverride = {};
+    state.user.focusModule = null;
     save();
     return;
   }
 
   const { data: classRow, error: classError } = await supa
     .from("classes")
-    .select("module_access, task_access")
+    .select("module_access, task_access, core_override, focus_module")
     .eq("code", classCode)
     .maybeSingle();
 
@@ -107,13 +109,51 @@
 
   state.user.classModuleAccess = classRow?.module_access || {};
   state.user.classTaskAccess = classRow?.task_access || {};
+  state.user.classCoreOverride = classRow?.core_override || {};
+  state.user.focusModule = classRow?.focus_module || null;
   save();
 }
 
+  /**
+   * Готує стан до відправки в хмару.
+   *
+   * Логи помилок і зайві чернетки потрібні лише на пристрої учня —
+   * возити їх туди-сюди немає сенсу. На активному учневі це найбільша
+   * частина JSON, і саме вона з'їдала трафік Supabase.
+   */
+  function trimStateForCloud(fullState) {
+    const copy = structuredClone(fullState || {});
+    if (!copy.user) return copy;
+
+    // логи помилок лишаються тільки локально
+    delete copy.user.errorLogs;
+
+    // чернетки: тримаємо 30 найсвіжіших, решта живе на пристрої
+    const drafts = copy.user.drafts || {};
+    const keys = Object.keys(drafts);
+
+    if (keys.length > 30) {
+      const kept = {};
+      keys.slice(-30).forEach((k) => { kept[k] = drafts[k]; });
+      copy.user.drafts = kept;
+    }
+
+    // тимчасовий інтерфейсний стан у хмарі не потрібен
+    delete copy.ui;
+    delete copy.teacherUI;
+    delete copy.teacherAssignmentsUI;
+    delete copy.teacherIssueUI;
+
+    return copy;
+  }
+
   async function cloudSaveState(userId, fullState) {
+    const payload = trimStateForCloud(fullState);
+
     const { error } = await supa
       .from("profiles")
-      .upsert({ id: userId, progress: fullState, updated_at: new Date().toISOString() });
+      .upsert({ id: userId, progress: payload, updated_at: new Date().toISOString() });
+
     if (error) throw error;
   }
 
@@ -146,7 +186,7 @@ async function upsertAutoAssignmentCompletion(
   assignmentId,
   courseId,
   moduleId,
-  taskIndex,
+  taskId,
   taskTitle = "",
   points = null,
   submissionText = ""
@@ -156,49 +196,42 @@ async function upsertAutoAssignmentCompletion(
   const { data: { user }, error: authError } = await supa.auth.getUser();
   if (authError || !user?.id) return false;
 
-  const taskId = uid(courseId, moduleId, taskIndex);
-  const isDoneNow = !!completionState(taskId);
+  const key = uid(courseId, moduleId, taskId);
+  const isDoneNow = !!completionState(key);
   if (!isDoneNow) return false;
 
-  const payload = {
-    assignment_id: assignmentId,
-    student_id: user.id,
-    submission_text: submissionText || `Авто-завдання виконано: ${taskTitle || `Завдання ${Number(taskIndex) + 1}`}.`,
-    status: "reviewed",
-    points,
-    submitted_at: new Date().toISOString(),
-    reviewed_at: new Date().toISOString(),
-    updated_at: new Date().toISOString()
-  };
-
-  const { error } = await supa
-    .from("assignment_submissions")
-    .upsert(payload, { onConflict: "assignment_id,student_id" });
+  // Бали рахує сервер. Клієнт лише повідомляє, що задача виконана,
+  // і скільки було невдалих спроб — сам бал підробити неможливо.
+  const { data, error } = await supa.rpc("submit_auto_assignment", {
+    p_assignment_id: assignmentId,
+    p_task_id: String(taskId),
+    p_attempts: getAttempts(key),
+    p_summary: submissionText || `Авто-завдання виконано: ${taskTitle || taskId}.`
+  });
 
   if (error) throw error;
-  return true;
+  return data || true;
 }
 
-async function finalizeActiveAutoAssignment(courseId, moduleId, taskIndex, taskTitle = "") {
+async function finalizeActiveAutoAssignment(courseId, moduleId, taskId, taskTitle = "") {
   const active = state.activeAutoAssignment || null;
   if (!active) return null;
 
   if (
     String(active.courseId) !== String(courseId) ||
-    String(active.moduleId) !== String(moduleId) ||
-    Number(active.taskIndex) !== Number(taskIndex)
+    String(active.moduleId) !== String(moduleId)
   ) {
     return null;
   }
 
-  const taskId = uid(courseId, moduleId, taskIndex);
+  const key = uid(courseId, moduleId, taskId);
   const score = calculateAssignedAutoPoints({
-    attemptsFailed: getAttempts(taskId),
+    attemptsFailed: getAttempts(key),
     dueAt: active.dueAt || null
   });
 
   const summary =
-    `Авто-завдання виконано: ${taskTitle || `Завдання ${Number(taskIndex) + 1}`}. ` +
+    `Авто-завдання виконано: ${taskTitle || taskId}. ` +
     `Бал: ${score.total}/12. ` +
     `Невдалих спроб: ${score.failed}. ` +
     `${score.isLate ? "Прострочено." : "Вчасно."}`;
@@ -207,21 +240,35 @@ async function finalizeActiveAutoAssignment(courseId, moduleId, taskIndex, taskT
     active.assignmentId,
     courseId,
     moduleId,
-    taskIndex,
+    taskId,
     taskTitle,
     score.total,
     summary
   );
 
-if (saved) {
-  state.activeAutoAssignment = {
-    ...active,
-    completedAt: new Date().toISOString(),
-    isCompleted: true
-  };
-  save();
-  toast("✅ Авто-завдання зараховано у вкладці «Мої завдання»");
-}
+  if (saved) {
+    state.activeAutoAssignment = {
+      ...active,
+      completedAt: new Date().toISOString(),
+      isCompleted: true
+    };
+    save();
+    toast("✅ Авто-завдання зараховано у вкладці «Мої завдання»");
+
+    // Сервер повертає остаточний бал — показуємо саме його,
+    // бо клієнтський розрахунок може відрізнятись від дедлайну в базі.
+    if (saved && typeof saved === "object" && saved.points != null) {
+      return {
+        total: Number(saved.points),
+        max: Number(saved.max || 12),
+        failed: Number(saved.failed || 0),
+        penalty: Number(saved.penalty || 0),
+        isLate: !!saved.isLate
+      };
+    }
+
+    return score;
+  }
 
   return null;
 }
@@ -234,9 +281,9 @@ function restoreSuccessOverlayXpMode() {
   const totalLabel = $("xpTotal")?.parentElement?.querySelector("span");
 
   if (baseLabel) baseLabel.textContent = "⭐ Базові XP:";
-  if (sniperLabel) sniperLabel.textContent = "🎯 Снайпер:";
-  if (speedLabel) speedLabel.textContent = "⚡ Швидкість:";
-  if (streakLabel) streakLabel.textContent = "🔥 Бонус за стрік:";
+  if (sniperLabel) sniperLabel.textContent = "🎯 Множник за спроби:";
+  if (speedLabel) speedLabel.textContent = "📌 Борг:";
+  if (streakLabel) streakLabel.textContent = "🏅 Бонус за досягнення:";
   if (totalLabel) totalLabel.textContent = "Усього:";
 
   const btnNext = $("btnSuccessNext");
@@ -295,10 +342,31 @@ function showAssignedAutoSuccessOverlay(taskTitle, score) {
 }
 
   let cloudTimer = null;
-  function scheduleCloudSync(getStateFn) {
+  let lastCloudSyncAt = 0;
+
+  // Мінімальна пауза між записами в хмару.
+  // Раніше кожне натискання клавіші в редакторі через 900 мс
+  // відправляло ВЕСЬ стан учня на сервер — на уроці з 25 дітьми
+  // це десятки зайвих запитів щохвилини.
+  const CLOUD_SYNC_MIN_GAP = 20000;   // 20 секунд
+
+  /**
+   * @param {Function} getStateFn
+   * @param {boolean} immediate — для важливих подій
+   *        (виконана задача, здане завдання) синхронізуємо одразу
+   */
+  function scheduleCloudSync(getStateFn, immediate = false) {
     if (!supa) return;
+
     clearTimeout(cloudTimer);
+
+    const sinceLast = Date.now() - lastCloudSyncAt;
+    const delay = immediate
+      ? 0
+      : Math.max(900, CLOUD_SYNC_MIN_GAP - sinceLast);
+
     cloudTimer = setTimeout(async () => {
+      lastCloudSyncAt = Date.now();
       try {
         const user = await getSessionUser();
         if (!user) return;
@@ -313,25 +381,14 @@ function showAssignedAutoSuccessOverlay(taskTitle, score) {
             user?.email?.split("@")?.[0] ||
             "User";
 
-          state.user = {
+          state.user = window.App.storage.createUser({
             name: fallbackName,
-            role: "local",
-            xp: 0,
-            streak: 1,
-            lastDay: null,
-            completed: {},
-            attempts: {},
-            spoiled: {},
-            drafts: {},
-            errorLogs: {},
-            moduleAccess: {},
-            taskAccess: {},
-            solutions: {}
-          };
+            role: "local"
+          });
           save();
         }
       }
-    }, 900);
+    }, delay);
   }
 
 
@@ -413,6 +470,7 @@ function showAssignedAutoSuccessOverlay(taskTitle, score) {
     const {
       KEY,
       defaultState,
+      createUser,
       load,
       resetAll,
       safeB64Encode,
@@ -421,7 +479,27 @@ function showAssignedAutoSuccessOverlay(taskTitle, score) {
 
 let state = load() || structuredClone(defaultState);
 function replaceState(nextState) {
-  const safeState = structuredClone(nextState || defaultState);
+  let safeState = structuredClone(nextState || defaultState);
+
+  // З хмари приходить урізаний стан (без логів помилок і старих чернеток).
+  // Те, що є на цьому пристрої, зберігаємо — інакше учень втратив би
+  // локальну історію просто через вхід з іншого браузера.
+  if (safeState.user && state.user) {
+    if (!safeState.user.errorLogs && state.user.errorLogs) {
+      safeState.user.errorLogs = state.user.errorLogs;
+    }
+
+    if (state.user.drafts) {
+      safeState.user.drafts = { ...state.user.drafts, ...(safeState.user.drafts || {}) };
+    }
+  }
+
+  // Хмарний запис міг бути збережений старішою версією порталу
+  // і не мати частини полів. Приводимо до повної структури,
+  // інакше інтерфейс падає на першому ж зверненні до відсутнього поля.
+  if (window.App.storage && typeof window.App.storage.normalize === "function") {
+    safeState = window.App.storage.normalize(safeState);
+  }
 
   Object.keys(state).forEach((key) => {
     delete state[key];
@@ -430,9 +508,13 @@ function replaceState(nextState) {
   Object.assign(state, safeState);
 }
 
-    function save() {
+    /**
+     * @param {boolean} immediate — записати в хмару негайно,
+     *        не чекаючи паузи (виконана задача, зміна профілю тощо)
+     */
+    function save(immediate = false) {
       window.App.storage.save(state);
-      scheduleCloudSync(() => state);
+      scheduleCloudSync(() => state, immediate);
     }
 
     // ===========================
@@ -463,15 +545,17 @@ function replaceState(nextState) {
     const authOverlay = $("authOverlay");
     const settingsOverlay = $("settingsOverlay");
 
-    const viewHome = $("view-home");
-    const viewModules = $("view-modules");
-    const viewLesson = $("view-lesson");
-    const viewLeaderboard = $("view-leaderboard");
-    const viewTeacher = $("viewTeacher"); // <-- Додали змінну
+const viewHome = $("view-home");
+const viewModules = $("view-modules");
+const viewLesson = $("view-lesson");
+const viewLeaderboard = $("view-leaderboard");
+const viewTeacher = $("viewTeacher");
+const viewReference = $("view-reference");
 
     function setActiveView(which) {
       // <-- Додали viewTeacher у масив для очищення
-      [viewHome, viewModules, viewLesson, viewLeaderboard, viewTeacher].forEach(v => v && v.classList.remove("active"));
+      [viewHome, viewModules, viewLesson, viewLeaderboard, viewTeacher, viewReference]
+  .forEach(v => v && v.classList.remove("active"));
       if (which) which.classList.add("active");
     }
 
@@ -483,31 +567,65 @@ function replaceState(nextState) {
     // ===========================
   // Course difficulty (Junior / Middle / Senior)
   // ===========================
-  const LEVELS = [
-    { id: "Junior",  title: "🟢 Junior",  desc: "Легкий старт, базові задачі" },
-    { id: "Middle",   title: "🟡 Middle",  desc: "Середній рівень, більше логіки" },
-    { id: "Senior",  title: "🔴 Senior",  desc: "Складні задачі та підводні камені" },
+  // Кола спіралі замінили рівні Junior/Middle/Senior.
+  // Коло задане в модулі (circle: 1|2|3), а не обирається учнем.
+  const CIRCLES = [
+    { id: 1, title: "🟢 Основи",   desc: "Базові команди й конструкції" },
+    { id: 2, title: "🟡 Впевнено", desc: "Ті самі теми глибше + нові інструменти" },
+    { id: 3, title: "🔴 Глибина",  desc: "Складні задачі та структури даних" }
   ];
 
-  function getCourseLevel(courseId) {
-    return state.courseLevels?.[courseId] || null;
+  /** Коло, на якому зараз учень */
+  function getCurrentCircle() {
+    return Number(state.user?.circle || 1);
   }
 
-  function setCourseLevel(courseId, levelId) {
-    state.courseLevels = state.courseLevels || {};
-    state.courseLevels[courseId] = levelId;
+  function setCurrentCircle(circle) {
+    if (!state.user) return;
+    state.user.circle = Number(circle) || 1;
     save();
+  }
+
+  /** Чи доступне коло: пройдене, поточне або дозволене вчителем */
+  function isCircleAvailable(courseId, circle) {
+    const n = Number(circle) || 1;
+    if (state?.user?.role === "teacher") return true;
+
+    const allowed = state.user?.allowedCircles;
+    if (Array.isArray(allowed) && allowed.length) {
+      return allowed.map(Number).includes(n);
+    }
+
+    if (n <= getCurrentCircle()) return true;
+
+    // наступне коло відкривається, коли попереднє закрите
+    return progressApi.isCircleCompleted(courseId, n - 1);
+  }
+
+  /** Ядро модуля, перевизначене вчителем через клас */
+  function getCoreOverride(courseId, moduleId) {
+    const map = state.user?.classCoreOverride || {};
+    const byModule = map[moduleId] || map[`${courseId}/${moduleId}`];
+    return Array.isArray(byModule) && byModule.length ? byModule : null;
   }
 
 function canOpenModule(courseId, moduleId) {
   const course = DB.find(c => c.id === courseId);
   if (!course) return false;
 
-  const modules = [...(course.modules || [])].sort((a, b) => (a.order || 999) - (b.order || 999));
-  const index = modules.findIndex(m => m.id === moduleId);
-  if (index === -1) return false;
+  const mod = course.modules.find(m => String(m.id) === String(moduleId));
+  if (!mod) return false;
 
   if ((state?.user?.role || "student") === "teacher") return true;
+
+  // Фокус уроку: вчитель тимчасово звузив клас до одного модуля.
+  // Він має пріоритет над усім іншим — і відкриває модуль,
+  // навіть якщо попередній ще не пройдений.
+  const focus = state?.user?.focusModule || null;
+  if (focus) return String(focus) === String(moduleId);
+
+  // модуль недоступного кола не відкривається
+  if (course.hasCircles && !isCircleAvailable(courseId, mod.circle || 1)) return false;
 
   const studentForced = state?.user?.moduleAccess?.[courseId]?.[moduleId] || null;
   if (studentForced === "unlocked") return true;
@@ -524,20 +642,21 @@ function canOpenModule(courseId, moduleId) {
   const classTaskMap = state?.user?.classTaskAccess?.[courseId]?.[moduleId] || {};
   if (Object.values(classTaskMap).some(v => v === "unlocked")) return true;
 
-  if (index === 0) return true;
+  // попередній модуль шукаємо в межах того самого кола
+  const prev = progressApi.getPrevModule(courseId, moduleId);
+  if (!prev) return true;   // перший модуль кола
 
-  const prev = modules[index - 1];
-  return isModuleCompleted(courseId, prev.id);
+  return progressApi.isModuleCompleted(courseId, prev.id);
 }
 
-function canOpenTask(courseId, moduleId, origIdx) {
+function canOpenTask(courseId, moduleId, taskId) {
   if ((state?.user?.role || "student") === "teacher") return true;
 
-  const studentTaskForced = state?.user?.taskAccess?.[courseId]?.[moduleId]?.[origIdx] || null;
+  const studentTaskForced = state?.user?.taskAccess?.[courseId]?.[moduleId]?.[taskId] || null;
   if (studentTaskForced === "unlocked") return true;
   if (studentTaskForced === "locked") return false;
 
-  const classTaskForced = state?.user?.classTaskAccess?.[courseId]?.[moduleId]?.[origIdx] || null;
+  const classTaskForced = state?.user?.classTaskAccess?.[courseId]?.[moduleId]?.[taskId] || null;
   if (classTaskForced === "unlocked") return true;
   if (classTaskForced === "locked") return false;
 
@@ -562,8 +681,50 @@ function canOpenTask(courseId, moduleId, origIdx) {
   // ===========================
   // User UI
   // ===========================
-  function showAuth() { authOverlay && authOverlay.classList.add("active"); }
-  function hideAuth() { authOverlay && authOverlay.classList.remove("active"); }
+  // Поки true — портал ще зʼясовує, чи є активна сесія.
+  // Стартуємо з true тільки якщо Supabase підключено і в браузері
+  // взагалі може бути збережена сесія.
+  let authRestoring = !!supa;
+
+  function showAuthLoader() {
+    let el = document.getElementById("authRestoring");
+
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "authRestoring";
+      el.style.cssText = `
+        position:fixed; inset:0; z-index:1200;
+        display:flex; align-items:center; justify-content:center;
+        background:var(--bg, #0b1220); color:var(--text-dim);
+        font-family:system-ui, sans-serif; font-weight:700; font-size:14px;
+        gap:10px; flex-direction:column;
+      `;
+      el.innerHTML = `
+        <div style="font-size:30px;">⏳</div>
+        <div>Входимо…</div>
+      `;
+      document.body.appendChild(el);
+    }
+
+    el.style.display = "flex";
+  }
+
+  function hideAuthLoader() {
+    const el = document.getElementById("authRestoring");
+    if (el) el.style.display = "none";
+  }
+
+  function showAuth() {
+    if (!authOverlay) return;
+    authOverlay.classList.add("active");
+  }
+
+  function hideAuth() {
+    if (!authOverlay) return;
+    authOverlay.classList.remove("active");
+    // прибираємо можливі інлайнові залишки від інших модулів
+    authOverlay.style.display = "";
+  }
 
 function updateUserUI() {
   if (!state.user) return;
@@ -578,17 +739,22 @@ function updateUserUI() {
     beforeLastDay !== state.user.lastDay ||
     beforeStreak !== state.user.streak;
 
-  $("uiName").innerText = state.user.name;
-  $("uiAvatar").innerText = (state.user.name[0] || "U").toUpperCase();
-  $("uiXP").innerText = `${state.user.xp} XP`;
+  const totalXp = getTotalXp();
+
+  // Імʼя може бути відсутнім у старих хмарних записах — не даємо впасти
+  const displayName = String(state.user.name || "Гість");
+
+  $("uiName").innerText = displayName;
+  $("uiAvatar").innerText = (displayName.trim()[0] || "U").toUpperCase();
+  $("uiXP").innerText = `${totalXp} XP`;
   $("uiStreak").innerText = String(state.user.streak || 1);
 
-  const lvl = levelFromXp(state.user.xp || 0);
+  const lvl = levelFromXp(totalXp);
   $("uiLevel").innerText = `Level ${lvl.level}`;
   $("uiLevelXP").innerText = `${lvl.inLevelXp}/${lvl.nextLevelXp} XP`;
   $("uiLevelFill").style.width = `${Math.round((lvl.inLevelXp / lvl.nextLevelXp) * 100)}%`;
 
-  const hx = $("homeTotalXP"); if (hx) hx.textContent = String(state.user.xp || 0);
+  const hx = $("homeTotalXP"); if (hx) hx.textContent = String(totalXp);
   const hs = $("homeStreak"); if (hs) hs.textContent = String(state.user.streak || 1);
 
   // зберігаємо тільки якщо streak реально змінився
@@ -612,8 +778,7 @@ const progressApi = window.App.progress.create({
   state,
   save,
   DB,
-  TASKS: (typeof TASKS !== "undefined" ? TASKS : undefined),
-  getCourseLevel
+  getCoreOverride
 });
 
 const uid = progressApi.uid;
@@ -626,14 +791,26 @@ const isSpoiled = progressApi.isSpoiled;
 const setSpoiled = progressApi.setSpoiled;
 const getDraft = progressApi.getDraft;
 const setDraft = progressApi.setDraft;
+const setSolution = progressApi.setSolution;
 const getErrorLogs = progressApi.getErrorLogs;
 const addErrorLog = progressApi.addErrorLog;
 const getModuleTasks = progressApi.getModuleTasks;
-const visibleTaskRefs = progressApi.visibleTaskRefs;
+const getTask = progressApi.getTask;
+const listTasks = progressApi.listTasks;
+const listModules = progressApi.listModules;
 const courseProgress = progressApi.courseProgress;
 const moduleProgress = progressApi.moduleProgress;
 const isModuleCompleted = progressApi.isModuleCompleted;
-const calculateBonuses = progressApi.calculateBonuses;
+const calculateXp = progressApi.calculateXp;
+const addXp = progressApi.addXp;
+const getTotalXp = progressApi.getTotalXp;
+
+// борги
+const addDebt = progressApi.addDebt;
+const resolveDebt = progressApi.resolveDebt;
+const hasActiveDebt = progressApi.hasActiveDebt;
+const shouldAutoDebt = progressApi.shouldAutoDebt;
+const DEBT_ATTEMPTS = progressApi.DEBT_ATTEMPTS_THRESHOLD;
  
 
 
@@ -657,9 +834,8 @@ const calculateBonuses = progressApi.calculateBonuses;
   goto,
   routeParse,
   openSettings,
-  visibleTaskRefs,
-  uid,
-  completionState,
+  listTasks,
+  listModules,
   moduleProgress,
   escapeHtml,
   state,
@@ -672,18 +848,13 @@ const isRoute = sidebarApi.isRoute;
 const renderSidebarHome = sidebarApi.renderSidebarHome;
 const renderSidebarModulesOnly = sidebarApi.renderSidebarModulesOnly;
 
-function renderSidebarModuleTasks(courseId, moduleId, taskIdx) {
-  return sidebarApi.renderSidebarModuleTasks(courseId, moduleId, taskIdx, kindLabel);
+function renderSidebarModuleTasks(courseId, moduleId, taskId) {
+  return sidebarApi.renderSidebarModuleTasks(courseId, moduleId, taskId, kindLabel);
 }
- 
-  
+
+
   function openCourseWithLevel(cid) {
     goto(`/course/${cid}`);
-  
-    // якщо рівень ще не обраний — просто підкажемо (без попапа)
-    if (!getCourseLevel(cid)) {
-      toast("🎚️ Обери складність курсу (Junior / Middle / Senior) — це впливає на задачі.");
-    }
   }
 
 
@@ -702,7 +873,11 @@ const uiHomeApi = window.App.uiHome.create({
   viewHome,
   renderSidebarHome,
   state,
-  supa
+  supa,
+  goto,
+  listActiveDebts: progressApi.listActiveDebts,
+  getAccuracy: progressApi.getAccuracy,
+  progressApi
 });
 
 const renderCoursesGrid = uiHomeApi.renderCoursesGrid;
@@ -712,13 +887,16 @@ const renderHome = uiHomeApi.renderHome;
 const uiCourseApi = window.App.uiCourse.create({
   $,
   DB,
-  LEVELS,
+  CIRCLES,
   escapeHtml,
   state,
   moduleProgress,
   isModuleCompleted,
-  getCourseLevel,
-  setCourseLevel,
+  listModules,
+  listTasks,
+  getCurrentCircle,
+  setCurrentCircle,
+  isCircleAvailable,
   setActiveView,
   viewModules,
   renderSidebarModulesOnly,
@@ -741,17 +919,484 @@ const uiLeaderboardApi = window.App.uiLeaderboard.create({
 
 const renderLeaderboard = uiLeaderboardApi.renderLeaderboard;
 
+const uiReferenceApi = window.App.uiReference.create({
+  $,
+  setActiveView,
+  viewReference,
+  renderSidebarHome,
+  escapeHtml,
+  toast
+});
+
+const renderReference = uiReferenceApi.renderReference;
 
 // ===========================
 // Terminal INPUT (for Python input())
 // ===========================
 let _pendingInputResolve = null;
 
-function termAppend(text) {
+/** Знімає очікування вводу і розблоковує термінал */
+function abortPendingRun() {
+  if (_pendingInputResolve) {
+    const resolveFn = _pendingInputResolve;
+    _pendingInputResolve = null;
+    try { resolveFn(""); } catch {}
+  }
+
+  try {
+    enableTermInput(false);
+    setTerminalPromptLabel("", false);
+  } catch {}
+}
+
+// ===========================
+// Термінал: ввід прямо в рядку, як у справжній консолі
+// ===========================
+
+let _termBuffer = "";        // усе, що вже виведено
+let _termHome = null;        // рідний контейнер поля вводу
+let _termTyped = "";         // те, що учень набирає зараз
+let _termWaiting = false;    // програма чекає на input()
+
+function ensureTerminalStyles() {
+  if (document.getElementById("termInlineStyles")) return;
+
+  const st = document.createElement("style");
+  st.id = "termInlineStyles";
+  st.textContent = `
+    #terminal { cursor: text; }
+
+    /* Поле вводу переїжджає всередину терміналу і стає його частиною:
+       жодних прихованих елементів — саме поле і є курсором. */
+    .term-input-row.term-inline {
+      display: inline-flex !important;
+      align-items: baseline !important;
+      gap: 0 !important;
+      font: inherit !important;
+      letter-spacing: inherit !important;
+      position: relative !important;
+      width: auto !important;
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none !important;
+      vertical-align: baseline;
+    }
+    .term-input-row.term-inline .term-prompt,
+    .term-input-row.term-inline .term-prompt-label { display: none !important; }
+
+    .term-input-row.term-inline .term-input {
+      background: none !important;
+      border: none !important;
+      outline: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: var(--text) !important;
+      /* Скорочення font одразу задає сімʼю, розмір, накреслення
+         і висоту рядка. Без цього набраний текст виходив жирним
+         і вужчим за вивід програми. */
+      font: inherit !important;
+      font-weight: inherit !important;
+      letter-spacing: inherit !important;
+      font-variant-ligatures: none !important;
+      text-transform: none !important;
+      /* Без цього підсвітка виділеного тексту виходила
+         із заокругленими краями — по формі самого поля */
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      min-width: 0 !important;
+      width: 0;
+      /* власний курсор помітніший за системну рисочку */
+      caret-color: transparent !important;
+    }
+
+    /* Блок-курсор, як у справжніх терміналах */
+    .term-cursor {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 1.15em;
+      margin: 0;
+      background: var(--primary);
+      border-radius: 1px;
+      pointer-events: none;
+      animation: termCaret 1.05s steps(1) infinite;
+    }
+    .term-input-row:not(.term-inline) .term-cursor { display: none; }
+    @keyframes termCaret {
+      0%, 55%   { opacity: 1; }
+      55.01%, 100% { opacity: 0; }
+    }
+  `;
+  document.head.appendChild(st);
+}
+
+/** Запамʼятовує, звідки взяли поле вводу, щоб було куди повернути */
+function rememberTermHome() {
+  if (_termHome) return;
+  const row = document.querySelector(".term-input-row");
+  if (row?.parentElement) _termHome = row.parentElement;
+}
+
+/**
+ * Ширина поля підганяється під набраний текст, щоб курсор стояв упритул.
+ *
+ * Одиниця ch тут не годиться: вона дорівнює ширині цифри «0»,
+ * а кириличні літери в терміналі трохи ширші — і похибка
+ * накопичувалась з кожним символом. Тому міряємо текст напряму.
+ */
+/** Вимірює ширину тексту тим самим шрифтом, що й у полі */
+function measureTermText(inp, text) {
+  let ruler = document.getElementById("termRuler");
+  if (!ruler) {
+    ruler = document.createElement("span");
+    ruler.id = "termRuler";
+    ruler.style.cssText =
+      "position:absolute; left:-9999px; top:0; visibility:hidden;" +
+      "white-space:pre; pointer-events:none;";
+    document.body.appendChild(ruler);
+  }
+
+  // Копіюємо шрифт максимально точно — інакше вимір розходиться
+  // з реальним рендером і курсор поступово зʼїжджає
+  const cs = getComputedStyle(inp);
+  ruler.style.font = cs.font || `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize}/${cs.lineHeight} ${cs.fontFamily}`;
+  ruler.style.fontFamily = cs.fontFamily;
+  ruler.style.fontSize = cs.fontSize;
+  ruler.style.fontWeight = cs.fontWeight;
+  ruler.style.fontStyle = cs.fontStyle;
+  ruler.style.letterSpacing = cs.letterSpacing;
+  ruler.style.fontVariantLigatures = "none";
+  ruler.style.textTransform = "none";
+
+  ruler.textContent = String(text ?? "");
+  return ruler.getBoundingClientRect().width;
+}
+
+/**
+ * Підганяє ширину поля і ставить курсор туди, де насправді каретка.
+ *
+ * Раніше курсор завжди стояв у кінці — тому редагувати середину тексту
+ * було наосліп. Тепер він рахує ширину тексту ДО позиції каретки.
+ */
+function fitTerminalInput() {
+  const inp = document.getElementById("terminalInput");
+  if (!inp) return;
+
+  const full = measureTermText(inp, inp.value);
+
+  // Запас справа: у деяких літер (й, д, Ф) хвостик виходить
+  // за межі розрахункової ширини і обрізався
+  const nextWidth = `${Math.ceil(full) + 4}px`;
+  if (inp.style.width !== nextWidth) {
+    inp.style.setProperty("width", nextWidth, "important");
+  }
+
+  const row = inp.closest(".term-input-row");
+  const cursor = row?.querySelector(".term-cursor");
+  if (!cursor) return;
+
+  // Каретка десь усередині — рахуємо, скільки тексту перед нею
+  const pos = inp.selectionStart ?? inp.value.length;
+  const before = measureTermText(inp, inp.value.slice(0, pos));
+
+  const nextLeft = `${Math.round(before)}px`;
+  if (cursor.style.left !== nextLeft) cursor.style.left = nextLeft;
+
+  // Виділення тексту — курсор ховаємо, щоб не заважав
+  const hasSelection = inp.selectionStart !== inp.selectionEnd;
+  cursor.style.display = hasSelection ? "none" : "inline-block";
+}
+
+let _stopRequested = false;
+let _runTimer = null;
+
+/**
+ * Живий відлік часу виконання.
+ * Показує, що програма справді працює, а не зависла —
+ * і одразу видно, коли цикл крутиться надто довго.
+ */
+function startRunClock(startedAt) {
+  stopRunClock();
+
+  _runTimer = setInterval(() => {
+    const sec = (performance.now() - startedAt) / 1000;
+
+    // під час очікування вводу час не показуємо — там працює учень
+    if (_termWaiting) return;
+
+    setTermStatus(`Виконую ${sec.toFixed(1)} с`);
+  }, 100);
+}
+
+function stopRunClock() {
+  if (_runTimer) {
+    clearInterval(_runTimer);
+    _runTimer = null;
+  }
+}
+
+/**
+ * Зупиняє програму, що виконується.
+ *
+ * Skulpt перевіряє ліміт часу під час роботи циклів, тому щоб перервати
+ * виконання, достатньо «зістарити» лічильник — наступна ж перевірка
+ * кине помилку і виконання припиниться.
+ */
+function requestStopRun() {
+  _stopRequested = true;
+
+  try {
+    Sk.execLimit = 1;
+    Sk.execStart = new Date(Date.now() - 3600000);
+  } catch {}
+
+  // якщо програма зависла на очікуванні вводу — звільняємо його
+  if (_pendingInputResolve) {
+    const resolve = _pendingInputResolve;
+    _pendingInputResolve = null;
+    try { resolve(""); } catch {}
+  }
+
+  enableTermInput(false);
+  setTermStatus("Зупиняю…");
+}
+
+function getTermOut() {
+  const terminal = document.getElementById("terminal");
+  if (!terminal) return null;
+
+  let out = document.getElementById("termOut");
+  if (!out || !terminal.contains(out)) {
+    terminal.innerHTML = '<span id="termOut"></span>';
+    out = document.getElementById("termOut");
+  }
+  return out;
+}
+
+/**
+ * Результат перевірки — друга вкладка в тій самій панелі, що й консоль.
+ *
+ * Окремий блок під редактором доводилось щоразу прокручувати,
+ * тому переносимо його сюди: перемикач угорі, вміст на місці.
+ */
+function ensureTerminalTabs() {
+  const terminal = document.getElementById("terminal");
+  const card = terminal?.closest(".term-card") || terminal?.parentElement;
+  if (!card) return null;
+
+  let report = document.getElementById("checkReport");
+  if (report) return report;
+
+  // 1. Панель результатів поруч із терміналом
+  report = document.createElement("div");
+  report.id = "checkReport";
+  report.style.cssText = `
+    display:none; overflow-y:auto; padding:0;
+    min-height:${terminal.clientHeight || 220}px;
+    max-height:${Math.max(terminal.clientHeight || 220, 260)}px;
+  `;
+  report.innerHTML = emptyReportHtml();
+  terminal.parentElement.insertBefore(report, terminal.nextSibling);
+
+  // 2. Вкладки в шапці панелі
+  const head = card.querySelector(".term-head");
+  if (head) {
+    const title = head.querySelector(".term-title");
+    if (title) {
+      const tabs = document.createElement("div");
+      tabs.style.cssText = "display:flex; gap:4px; align-items:center;";
+      tabs.innerHTML = `
+        <button type="button" id="tabTerminal" class="term-tab active">
+          <i class="ri-terminal-box-line"></i> Terminal
+        </button>
+        <button type="button" id="tabReport" class="term-tab">
+          <i class="ri-list-check-2"></i> Результат
+          <span id="tabReportCount" class="term-tab__count" style="display:none;"></span>
+        </button>
+      `;
+      title.replaceWith(tabs);
+    }
+  }
+
+  ensureTabStyles();
+
+  document.getElementById("tabTerminal")?.addEventListener("click", () => switchTermTab("terminal"));
+  document.getElementById("tabReport")?.addEventListener("click", () => switchTermTab("report"));
+
+  return report;
+}
+
+function ensureTabStyles() {
+  if (document.getElementById("termTabStyles")) return;
+
+  const st = document.createElement("style");
+  st.id = "termTabStyles";
+  st.textContent = `
+    .term-tab {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:5px 12px; border-radius:9px; cursor:pointer;
+      border:1px solid transparent; background:transparent;
+      color:var(--text-dim); font-family:inherit;
+      font-size:12.5px; font-weight:800; transition:.15s;
+    }
+    .term-tab:hover { color:var(--text); background:rgba(255,255,255,.05); }
+    .term-tab.active {
+      color:var(--text); background:rgba(255,255,255,.07);
+      border-color:rgba(255,255,255,.1);
+    }
+    .term-tab__count {
+      padding:0 6px; border-radius:999px; font-size:10px; font-weight:900;
+      background:rgba(248,113,113,.22); color:#fca5a5;
+    }
+    .term-tab__count.ok { background:rgba(34,197,94,.22); color:#86efac; }
+
+    /* Є помилки — вкладку видно навіть боковим зором */
+    .term-tab.has-errors {
+      color:#fca5a5 !important;
+      background:rgba(248,113,113,.12) !important;
+      border-color:rgba(248,113,113,.45) !important;
+      animation: tabPulse 1.4s ease-in-out 3;
+    }
+    @keyframes tabPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248,113,113,0); }
+      50%      { box-shadow: 0 0 0 4px rgba(248,113,113,.18); }
+    }
+  `;
+  document.head.appendChild(st);
+}
+
+/**
+ * Маркер завершення програми — як у Thonny.
+ * Без нього після виконання в терміналі просто тиша,
+ * і незрозуміло, чи програма ще працює.
+ */
+function termFinishMarker({ ok, seconds, errorLine }) {
+  const time = seconds != null ? ` за ${seconds.toFixed(2)} с` : "";
+
+  const text = ok
+    ? `\n>>> Програма завершилась${time}`
+    : `\n>>> Завершено з помилкою${errorLine ? ` (рядок ${errorLine})` : ""}`;
+
+  _termBuffer += text + "\n";
+
   const terminal = document.getElementById("terminal");
   if (!terminal) return;
-  terminal.textContent += String(text ?? "");
+
+  // ВАЖЛИВО: не чіпаємо innerHTML — інакше з терміналу зникне
+  // поле вводу, і наступний запуск з input() зависне.
+  const mark = document.createElement("span");
+  mark.className = "term-finish";
+  mark.textContent = text + "\n";
+  mark.style.color = ok ? "var(--success)" : "var(--danger)";
+  mark.style.fontWeight = "800";
+
+  const row = document.querySelector(".term-input-row");
+  if (row && row.parentElement === terminal) terminal.insertBefore(mark, row);
+  else terminal.appendChild(mark);
+
+  terminal.scrollTop = terminal.scrollHeight;
 }
+
+function emptyReportHtml() {
+  return `
+    <div style="padding:30px 18px; text-align:center; color:var(--text-dim); font-size:13px;">
+      Натисни «Запустити» — тут зʼявиться результат перевірки
+    </div>
+  `;
+}
+
+/** @param {"terminal"|"report"} which */
+function switchTermTab(which) {
+  const terminal = document.getElementById("terminal");
+  const report = document.getElementById("checkReport");
+  const showReport = which === "report";
+
+  if (terminal) terminal.style.display = showReport ? "none" : "block";
+  if (report) report.style.display = showReport ? "block" : "none";
+
+  document.getElementById("tabTerminal")?.classList.toggle("active", !showReport);
+  document.getElementById("tabReport")?.classList.toggle("active", showReport);
+}
+
+function setReport(html, meta = null) {
+  const panel = ensureTerminalTabs();
+  if (panel) panel.innerHTML = html;
+
+  const badge = document.getElementById("tabReportCount");
+  if (!badge) return;
+
+  const tabReset = document.getElementById("tabReport");
+
+  if (!meta) {
+    badge.style.display = "none";
+    // знімаємо червону підсвітку від попереднього запуску
+    if (tabReset) tabReset.classList.remove("has-errors");
+    return;
+  }
+
+  badge.style.display = "inline-block";
+  badge.textContent = meta.failed ? `${meta.failed}` : "✓";
+  badge.classList.toggle("ok", !meta.failed);
+
+  const tab = document.getElementById("tabReport");
+  if (tab) {
+    tab.classList.remove("has-errors");
+    if (meta.failed) {
+      // перезапускаємо анімацію, навіть якщо клас уже був
+      void tab.offsetWidth;
+      tab.classList.add("has-errors");
+    }
+  }
+}
+
+
+function renderTerminal() {
+  rememberTermHome();
+  const terminal = document.getElementById("terminal");
+  const out = getTermOut();
+  if (!terminal || !out) return;
+
+  out.textContent = _termBuffer;
+
+  const row = document.querySelector(".term-input-row");
+  if (row) {
+    if (_termWaiting) {
+      stripInputRowStyles();
+      row.classList.add("term-inline");
+      row.style.removeProperty("display");
+      fitTerminalInput();
+      // поле стає в рядок одразу після виведеного тексту
+      terminal.appendChild(row);
+    } else {
+      row.classList.remove("term-inline");
+      if (row.parentElement === terminal && _termHome) {
+        _termHome.appendChild(row);
+      }
+      // поза терміналом рядок не показуємо взагалі
+      row.style.setProperty("display", "none", "important");
+    }
+  }
+
+  terminal.scrollTop = terminal.scrollHeight;
+}
+
+function termSet(text) {
+  _termBuffer = String(text ?? "");
+
+  // прибираємо маркери попереднього запуску
+  document.querySelectorAll("#terminal .term-finish").forEach((el) => el.remove());
+
+  renderTerminal();
+}
+
+function termAppend(text) {
+  _termBuffer += String(text ?? "");
+  renderTerminal();
+}
+
 function setTerminalPromptLabel(text = "", active = false) {
   const el = document.getElementById("terminalPromptLabel");
   if (!el) return;
@@ -764,14 +1409,76 @@ function setTermStatus(text) {
   if (status) status.textContent = text;
 }
 
-function enableTermInput(enable) {
+/**
+ * Прибирає всі сліди старого оформлення рядка вводу.
+ *
+ * Раніше він стилізувався як окрема панель під терміналом (рамка, фон).
+ * Тепер поле стає частиною тексту в терміналі, тому будь-які інлайнові
+ * стилі треба зняти — вони перемагають клас .term-inline.
+ */
+function stripInputRowStyles() {
   const inp = document.getElementById("terminalInput");
   if (!inp) return;
-  inp.disabled = !enable;
-  if (enable) {
-    inp.value = "";
-    inp.focus();
+
+  const row = inp.closest(".term-input-row");
+  if (row) {
+    row.removeAttribute("style");
+
+    // блок-курсор одразу після поля — він і є видимим курсором
+    if (!row.querySelector(".term-cursor")) {
+      const cursor = document.createElement("span");
+      cursor.className = "term-cursor";
+      row.appendChild(cursor);
+    }
   }
+
+  inp.removeAttribute("style");
+
+  // у справжньому терміналі підказки в полі немає
+  inp.placeholder = "";
+
+  const label = document.getElementById("terminalPromptLabel");
+  if (label) label.style.setProperty("display", "none", "important");
+
+  const prompt = row?.querySelector(".term-prompt");
+  if (prompt) prompt.style.setProperty("display", "none", "important");
+}
+
+function enableTermInput(enable) {
+  ensureTerminalStyles();
+  stripInputRowStyles();
+
+  const inp = document.getElementById("terminalInput");
+  const row = inp?.closest(".term-input-row");
+  const wasWaiting = _termWaiting;
+
+  _termWaiting = !!enable;
+  _termTyped = "";
+
+  // Ховаємо рядок одразу: покладатись лише на перемальовку не можна,
+  // бо після останнього вводу вона могла не спрацювати — і під
+  // терміналом лишався порожній блок.
+  if (!enable && row) {
+    row.classList.remove("term-inline");
+    if (row.parentElement === document.getElementById("terminal") && _termHome) {
+      _termHome.appendChild(row);
+    }
+    row.style.setProperty("display", "none", "important");
+  }
+
+  if (inp) {
+    inp.disabled = !enable;
+    inp.value = "";
+    if (enable) {
+      // фокус потрібен, щоб працювала клавіатура (зокрема на телефоні)
+      setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch {} }, 0);
+    }
+  }
+
+  // Перемальовуємо лише коли це справді потрібно.
+  // Інакше виклик після завершення програми затирав звіт із
+  // результатами перевірки сирим текстом.
+  if (enable || wasWaiting) renderTerminal();
 }
 
 // підключаємо listener 1 раз
@@ -783,16 +1490,92 @@ function enableTermInput(enable) {
     if (!inp) return;
     bound = true;
 
+    // Курсор слідує за кареткою. Перерахунок робимо один раз на кадр —
+    // інакше на кожну клавішу він спрацьовував двічі, і текст смикався.
+    let fitScheduled = false;
+    const scheduleFit = () => {
+      if (fitScheduled) return;
+      fitScheduled = true;
+      requestAnimationFrame(() => {
+        fitScheduled = false;
+        fitTerminalInput();
+      });
+    };
+
+    ["input", "keyup", "click", "select", "focus", "mouseup", "paste"]
+      .forEach((evt) => inp.addEventListener(evt, scheduleFit));
+
+    inp.addEventListener("blur", () => {
+      const cursor = inp.closest(".term-input-row")?.querySelector(".term-cursor");
+      if (cursor) cursor.style.display = "none";
+    });
+
     inp.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter") return;
-  if (!_pendingInputResolve) return;
+      if (!_pendingInputResolve) return;
 
-  const val = inp.value;
-  const resolve = _pendingInputResolve;
-  _pendingInputResolve = null;
+      if (e.key === "Enter") {
+        e.preventDefault();
 
-  resolve(val);
-});
+        const val = inp.value;
+        const resolve = _pendingInputResolve;
+        _pendingInputResolve = null;
+
+        _termWaiting = false;
+        _termTyped = "";
+
+        resolve(val);
+        return;
+      }
+
+      // Esc — віддати порожнє значення і не зависати
+      if (e.key === "Escape") {
+        e.preventDefault();
+
+        const resolve = _pendingInputResolve;
+        _pendingInputResolve = null;
+
+        _termWaiting = false;
+        _termTyped = "";
+
+        resolve("");
+      }
+    });
+
+    // Клік будь-де по терміналу повертає фокус у ввід — як у справжній консолі.
+    // Слухаємо click, а не mousedown: браузер спершу сам переносить фокус
+    // на клікнутий елемент, і наш виклик до цього просто губився.
+    const term = document.getElementById("terminal");
+    const focusInput = () => {
+      if (!_termWaiting) return;
+      if (window.getSelection()?.toString()) return;   // не заважаємо виділяти текст
+      try { inp.focus({ preventScroll: true }); } catch {}
+      fitTerminalInput();
+    };
+
+    if (term) {
+      term.addEventListener("click", (e) => {
+        if (!_termWaiting) return;
+        if (window.getSelection()?.toString()) return;
+
+        focusInput();
+
+        // Клікнув у порожньому місці праворуч — ставимо каретку в кінець,
+        // як роблять справжні термінали
+        const row = inp.closest(".term-input-row");
+        const rect = row?.getBoundingClientRect();
+
+        if (rect && e.clientX > rect.right) {
+          try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch {}
+          fitTerminalInput();
+        }
+      });
+
+      term.style.cursor = "text";
+    }
+
+    // Повернення у вкладку: браузер відновлює фокус сам, тому чекаємо
+    // і лише потім ставимо свій — інакше він перебивав наш
+    window.addEventListener("focus", () => setTimeout(focusInput, 60));
   }
 
   // пробуємо привʼязатися одразу і ще раз після рендеру lesson view
@@ -806,14 +1589,139 @@ function enableTermInput(enable) {
 // ===========================
   // SKULPT PYTHON ENGINE
   // ===========================
+  /**
+   * Витягує номер рядка з помилки Skulpt.
+   * Skulpt кладе його у traceback, але не завжди — тоді шукаємо в тексті.
+   */
+  /** Ctrl+/ — закоментувати або розкоментувати виділені рядки */
+  function toggleComment(cm) {
+    const from = cm.getCursor("from").line;
+    const to = cm.getCursor("to").line;
+
+    let allCommented = true;
+    for (let i = from; i <= to; i++) {
+      if (!/^\s*#/.test(cm.getLine(i) || "")) { allCommented = false; break; }
+    }
+
+    for (let i = from; i <= to; i++) {
+      const line = cm.getLine(i) || "";
+
+      if (allCommented) {
+        cm.replaceRange(
+          line.replace(/^(\s*)#\s?/, "$1"),
+          { line: i, ch: 0 },
+          { line: i, ch: line.length }
+        );
+      } else if (line.trim()) {
+        const indent = line.match(/^\s*/)[0];
+        cm.replaceRange(
+          `${indent}# ${line.slice(indent.length)}`,
+          { line: i, ch: 0 },
+          { line: i, ch: line.length }
+        );
+      }
+    }
+  }
+
+  /** Shift+Alt+↓ — продублювати рядок */
+  function duplicateLine(cm) {
+    const cursor = cm.getCursor();
+    const line = cm.getLine(cursor.line) || "";
+    cm.replaceRange(`\n${line}`, { line: cursor.line, ch: line.length });
+    cm.setCursor({ line: cursor.line + 1, ch: cursor.ch });
+  }
+
+  let _errorLineMark = null;
+
+  function ensureErrorLineStyles() {
+    if (document.getElementById("errorLineStyles")) return;
+
+    const st = document.createElement("style");
+    st.id = "errorLineStyles";
+    st.textContent = `
+      .cm-error-line {
+        background: rgba(248,113,113,.16) !important;
+        border-left: 3px solid #f87171;
+        margin-left: -3px;
+      }
+      .cm-error-gutter {
+        color: #fca5a5 !important;
+        font-weight: 900;
+      }
+      .cm-error-gutter::after {
+        content: " ●";
+        font-size: 9px;
+        vertical-align: middle;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  /** Прибирає підсвітку рядка з помилкою */
+  function clearErrorLine() {
+    if (!myCodeMirror || _errorLineMark == null) return;
+
+    try {
+      myCodeMirror.removeLineClass(_errorLineMark, "background", "cm-error-line");
+      myCodeMirror.removeLineClass(_errorLineMark, "gutter", "cm-error-gutter");
+    } catch {}
+
+    _errorLineMark = null;
+  }
+
+  /**
+   * Підсвічує рядок, у якому Python спіткнувся.
+   * Це найчастіше питання дитини — «а де саме помилка?».
+   */
+  function markErrorLine(lineNumber) {
+    if (!myCodeMirror || !lineNumber) return;
+
+    ensureErrorLineStyles();
+    clearErrorLine();
+
+    const idx = Math.max(0, Number(lineNumber) - 1);
+    if (idx >= myCodeMirror.lineCount()) return;
+
+    try {
+      myCodeMirror.addLineClass(idx, "background", "cm-error-line");
+      myCodeMirror.addLineClass(idx, "gutter", "cm-error-gutter");
+      _errorLineMark = idx;
+
+      // показуємо рядок, якщо він поза видимою областю
+      myCodeMirror.scrollIntoView({ line: idx, ch: 0 }, 80);
+    } catch {}
+  }
+
+  function extractErrorLine(err) {
+    try {
+      const tb = err?.traceback;
+      if (Array.isArray(tb) && tb.length) {
+        const n = Number(tb[0]?.lineno);
+        if (Number.isFinite(n) && n > 0) return n;
+      }
+
+      const text = String(err?.toString?.() || err || "");
+      const m = text.match(/on line (\d+)/i) || text.match(/line (\d+)/i);
+      if (m) {
+        const n = Number(m[1]);
+        if (Number.isFinite(n) && n > 0) return n;
+      }
+    } catch {}
+
+    return null;
+  }
+
   function runPythonSkulpt(code) {
     
     return new Promise((resolve) => {
       let output = "";
       
-      // Функція для збору виводу print()
-      function outf(text) { 
-        output += text; 
+      // Вивід одразу летить у термінал — як у справжній консолі,
+      // а не з'являється весь разом наприкінці.
+      function outf(text) {
+        const chunk = String(text ?? "");
+        output += chunk;
+        termAppend(chunk);
       }
       
       // Функція для читання вбудованих файлів Skulpt
@@ -831,6 +1739,9 @@ Sk.configure({
   __future__: Sk.python3,
   inputfunTakesPrompt: true,
   inputfun: function (promptMsg) {
+    // Програму зупинено — далі не питаємо нічого
+    if (_stopRequested) return Promise.resolve("");
+
     return new Promise((resolveInput) => {
       const msg = (promptMsg || "").toString();
 
@@ -839,8 +1750,8 @@ Sk.configure({
         output += msg;
       }
 
-      setTerminalPromptLabel(msg, true);
-      setTermStatus("Waiting input...");
+      setTermStatus("Чекаю на ввід");
+      switchTermTab("terminal");
       enableTermInput(true);
 
       _pendingInputResolve = (val) => {
@@ -849,9 +1760,16 @@ Sk.configure({
         termAppend(s + "\n");
         output += s + "\n";
 
-        setTerminalPromptLabel("", false);
         enableTermInput(false);
-        setTermStatus("Running...");
+        setTermStatus("Виконую");
+
+        // Skulpt рахує ліміт часу від початку виконання і не зупиняє
+        // лічильник, поки програма чекає на input() — тому скидаємо його.
+        // Але НЕ скидаємо, якщо натиснуто «Зупинити»: інакше зупинка
+        // скасовувалась би на кожному наступному input().
+        if (!_stopRequested) {
+          try { Sk.execStart = new Date(); } catch {}
+        }
 
         resolveInput(s);
       };
@@ -869,7 +1787,12 @@ Sk.configure({
           resolve({ ok: true, stdout: output.replace(/\s+$/g, "") });
         },
         function(err) {
-          resolve({ ok: false, error: err.toString(), stdout: output.replace(/\s+$/g, "") });
+          resolve({
+            ok: false,
+            error: err.toString(),
+            errorLine: extractErrorLine(err),
+            stdout: output.replace(/\s+$/g, "")
+          });
         }
       );
     });
@@ -1166,6 +2089,24 @@ async function runTaskTestsSmart(task, code) {
 function explainPythonError(rawError = "") {
   const error = String(rawError || "");
 
+  // Зациклення — найпоширеніша причина зупинки програми на уроці.
+  // Skulpt повідомляє про це технічно, тому перекладаємо першою чергою.
+  if (/execution.*timed?\s*out|TimeLimitError|too long/i.test(error)) {
+    return {
+      short: "Програма виконувалась надто довго і була зупинена.",
+      help: "Найчастіше так буває, коли цикл ніколи не закінчується.",
+      tip: "Перевір, чи змінюється всередині циклу те, від чого залежить умова. Наприклад, у while count <= 3 має бути count += 1."
+    };
+  }
+
+  if (/RecursionError|maximum recursion/i.test(error)) {
+    return {
+      short: "Забагато вкладених викликів.",
+      help: "Схоже, функція викликає саму себе без умови зупинки.",
+      tip: "Перевір, чи є в рекурсії випадок, коли вона припиняється."
+    };
+  }
+
   if (/IndentationError:\s*unexpected indent/i.test(error)) {
     return {
       short: "Зайвий відступ на початку рядка.",
@@ -1226,29 +2167,49 @@ function buildTerminalReport(runResult) {
     const { exec, results } = runResult;
     
     // Починаємо формувати HTML-рядок
-    let html = `<div style="font-weight:900; color:var(--text-dim); margin-bottom:14px; text-transform:uppercase; font-size:11px; letter-spacing:1px;">Python Academy • Terminal</div>`;
+    const passedAll = (runResult.results || []).every(r => r.pass) && runResult.exec?.ok;
+
+    let html = `<div style="padding:16px;">`;
+
+    // Коротке підсумкове повідомлення замість другого заголовка
+    html += `
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;
+                  padding:9px 13px; border-radius:10px; font-size:13px; font-weight:800;
+                  background:${passedAll ? "rgba(34,197,94,.1)" : "rgba(251,191,36,.09)"};
+                  color:${passedAll ? "var(--success)" : "var(--warn)"};">
+        ${passedAll
+          ? `<i class="ri-checkbox-circle-fill"></i> Усе вірно — можна йти далі`
+          : `<i class="ri-error-warning-line"></i> Ще не все — дивись деталі нижче`}
+      </div>
+    `;
 
     // ==========================================
     // БЛОК 1: ЩО НАДРУКУВАЛА ПРОГРАМА (ВИВІД)
     // ==========================================
     html += `<div style="margin-bottom: 20px;">`;
-    html += `<div style="font-size:12px; color:var(--primary); font-weight:900; margin-bottom:6px;">📺 Твій вивід:</div>`;
-    
+
+// Успішний вивід уже видно в терміналі — не дублюємо.
+// Показуємо тільки пояснення помилки, якщо вона була.
 if (!exec.ok) {
   const friendly = explainPythonError(exec.error);
-  html += `<div style="background:rgba(239,68,68,0.10);border-left:3px solid #ef4444;padding:8px 10px;border-radius:6px;white-space:normal;line-height:1.25;"><div style="color:#fecaca;font-weight:800;font-size:13px;margin:0 0 4px 0;">❌ ${escapeHtml(friendly.short)}</div><div style="color:#fee2e2;font-size:12px;margin:0 0 4px 0;">${escapeHtml(friendly.help)}</div><div style="color:#fca5a5;font-size:12px;margin:0 0 6px 0;">💡 ${escapeHtml(friendly.tip)}</div><details style="margin:0;white-space:normal;"><summary style="cursor:pointer;color:#fda4af;font-weight:700;font-size:12px;">▶ Показати технічну помилку</summary><div style="margin-top:5px;color:#fca5a5;font-family:var(--mono);font-size:11px;line-height:1.3;white-space:pre-wrap;">${escapeHtml(exec.error)}</div></details></div>`;
-} else {
-      // Якщо програма відпрацювала нормально - нейтральний фон
-      const outText = exec.stdout ? escapeHtml(exec.stdout) : "<i style='color: rgba(255,255,255,0.3);'>(нічого не виведено)</i>";
-      html += `<div style="color: var(--text); background: rgba(255, 255, 255, 0.05); border-left: 3px solid var(--text-dim); padding: 10px 14px; border-radius: 6px; font-family: var(--mono); font-size: 14px; white-space: pre-wrap; min-height: 42px;">${outText}</div>`;
-    }
+
+  // Номер рядка допомагає знайти помилку швидше за будь-яке пояснення
+  const lineBadge = exec.errorLine
+    ? `<span style="display:inline-block; margin-left:8px; padding:1px 8px; border-radius:999px;
+                    background:rgba(248,113,113,.2); color:#fecaca; font-size:11px; font-weight:900;">
+         рядок ${exec.errorLine}
+       </span>`
+    : "";
+
+  html += `<div style="background:rgba(239,68,68,0.10);border-left:3px solid #ef4444;padding:8px 10px;border-radius:6px;white-space:normal;line-height:1.25;"><div style="color:#fecaca;font-weight:800;font-size:13px;margin:0 0 4px 0;"><i class="ri-error-warning-fill"></i> ${escapeHtml(friendly.short)}${lineBadge}</div><div style="color:#fee2e2;font-size:12px;margin:0 0 4px 0;">${escapeHtml(friendly.help)}</div><div style="color:#fca5a5;font-size:12px;margin:0 0 6px 0;"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(friendly.tip)}</div><details style="margin:0;white-space:normal;"><summary style="cursor:pointer;color:#fda4af;font-weight:700;font-size:12px;"><i class="ri-code-line"></i> Показати технічну помилку</summary><div style="margin-top:5px;color:#fca5a5;font-family:var(--mono);font-size:11px;line-height:1.3;white-space:pre-wrap;">${escapeHtml(exec.error)}</div></details></div>`;
+}
     html += `</div>`;
 
     // ==========================================
     // БЛОК 2: ПЕРЕВІРКА ТЕСТІВ (ЗВІТ)
     // ==========================================
     html += `<div>`;
-    html += `<div style="font-size:12px; color:var(--primary); font-weight:900; margin-bottom:6px;">🎯 Результат перевірки:</div>`;
+    html += `<div style="font-size:12px; color:var(--primary); font-weight:900; margin-bottom:6px;">Перевірка по пунктах:</div>`;
 
     // Визначаємо загальний колір блоку перевірки
     const allPass = results.length ? results.every(r => r.pass) : true;
@@ -1258,7 +2219,9 @@ if (!exec.ok) {
     html += `<div style="background: ${testBg}; border-left: 3px solid ${testBorder}; padding: 12px 14px; border-radius: 6px;">`;
 
     for (const r of results) {
-      const icon = r.pass ? "✅" : "❌";
+      const icon = r.pass
+        ? `<i class="ri-checkbox-circle-fill"></i>`
+        : `<i class="ri-close-circle-fill"></i>`;
       const color = r.pass ? "var(--success)" : "var(--warn)";
       
       html += `<div style="margin-bottom: 8px;">`;
@@ -1274,7 +2237,7 @@ if (!exec.ok) {
         // Розумні підказки (якщо є проблеми з пробілами чи апострофами)
         const hints = r.meta?.hints || [];
         for (const h of hints) {
-           html += `<div style="margin-top:6px; color: #fbbf24; font-weight:700;">💡 ${escapeHtml(h)}</div>`;
+           html += `<div style="margin-top:6px; color: #fbbf24; font-weight:700;"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(h)}</div>`;
         }
         html += `</div>`;
       }
@@ -1293,6 +2256,7 @@ if (!exec.ok) {
     }
 
     html += `</div></div>`; // Закриваємо тест-блок
+    html += `</div>`;
     return html;
   }
 
@@ -1361,10 +2325,135 @@ let myCodeMirror = null;
   // ===========================
   // Lesson render
   // ===========================
-  function renderLesson(courseId, moduleId, taskIdx) {
+  /**
+   * Кнопка "🆘 Не виходить — покажу вчителю".
+   *
+   * Показується тільки коли:
+   *   • задача обовʼязкова (ядро);
+   *   • ще не виконана;
+   *   • учень уже зробив кілька спроб.
+   *
+   * Останнє важливе: якщо показати її одразу, частина дітей натисне
+   * її замість того, щоб спробувати. Хай спершу попрацюють.
+   */
+  const DEBT_BUTTON_MIN_ATTEMPTS = 3;
+
+  function ensureDebtStyles() {
+    if (document.getElementById("debtBtnStyles")) return;
+
+    const style = document.createElement("style");
+    style.id = "debtBtnStyles";
+    style.textContent = `
+      .debt-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin-top: 14px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(251,191,36,.35);
+        background: rgba(251,191,36,.08);
+        color: #fcd34d;
+        font-weight: 800;
+        font-size: 14px;
+        font-family: inherit;
+        cursor: pointer;
+        text-align: left;
+        transition: background .15s ease, border-color .15s ease, transform .1s ease;
+      }
+      .debt-btn:hover {
+        background: rgba(251,191,36,.16);
+        border-color: rgba(251,191,36,.6);
+      }
+      .debt-btn:active { transform: scale(.99); }
+      .debt-btn__emoji { font-size: 20px; line-height: 1; }
+      .debt-btn__text { display: flex; flex-direction: column; gap: 2px; }
+      .debt-btn__sub {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-dim);
+        opacity: .9;
+      }
+      .debt-btn--done {
+        border-color: rgba(148,163,184,.3);
+        background: rgba(148,163,184,.08);
+        color: var(--text-dim);
+        cursor: default;
+      }
+      .debt-btn--done:hover {
+        background: rgba(148,163,184,.08);
+        border-color: rgba(148,163,184,.3);
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function renderDebtButton({ id, ref, course, mod, task }) {
+    ensureDebtStyles();
+
+    const host = $("hintBox")?.parentElement || $("lessonTask")?.parentElement;
+    if (!host) return;
+
+    let btn = $("btnTaskDebt");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "btnTaskDebt";
+      btn.type = "button";
+      host.appendChild(btn);
+    }
+
+    const done = !!completionState(id);
+    const active = hasActiveDebt(id);
+    const tries = getAttempts(id);
+
+    // ховаємо: не ядро, вже виконано, або ще замало спроб
+    if (!ref.core || done || (!active && tries < DEBT_BUTTON_MIN_ATTEMPTS)) {
+      btn.style.display = "none";
+      return;
+    }
+
+    btn.style.display = "flex";
+
+    if (active) {
+      btn.className = "debt-btn debt-btn--done";
+      btn.disabled = true;
+      btn.innerHTML = `
+        <span class="debt-btn__emoji">📌</span>
+        <span class="debt-btn__text">
+          <span>Учитель бачить, що тут потрібна допомога</span>
+          <span class="debt-btn__sub">Можеш повернутись до цієї задачі будь-коли</span>
+        </span>
+      `;
+      return;
+    }
+
+    btn.className = "debt-btn";
+    btn.disabled = false;
+    btn.innerHTML = `
+      <span class="debt-btn__emoji">🆘</span>
+      <span class="debt-btn__text">
+        <span>Не виходить — покажу вчителю</span>
+        <span class="debt-btn__sub">XP не втратиш. Підеш далі, а сюди повернешся пізніше</span>
+      </span>
+    `;
+
+    btn.onclick = () => {
+      if (!confirm("Показати вчителю, що ця задача складна?\n\nТи нічого не втрачаєш — підеш далі, а повернутись зможеш будь-коли.")) return;
+
+      addDebt(id, "manual");
+      renderDebtButton({ id, ref, course, mod, task });
+      toast("📌 Позначено. Можеш іти далі");
+
+      if (String(course.id) !== "practice") {
+        renderSidebarModuleTasks(course.id, mod.id, ref.taskId);
+      }
+    };
+  }
+
+  function renderLesson(courseId, moduleId, taskIdParam) {
 let course = DB.find(c => c.id === courseId);
 let mod = course?.modules.find(m => m.id === moduleId);
-const idx = Number(taskIdx);
 
 // ПІДТРИМКА PRACTICE_DB
 if ((!course || !mod) && String(courseId) === "practice") {
@@ -1403,8 +2492,15 @@ if (!course || !mod) {
 }
 
 
-  const refs = visibleTaskRefs(courseId, moduleId);
-  const ref = refs[idx];
+  const refs = listTasks(courseId, moduleId);
+
+  // Задачу шукаємо за стабільним id.
+  // Якщо в посиланні опинилось число — беремо задачу за позицією (сумісність).
+  let ref = refs.find(r => String(r.taskId) === String(taskIdParam));
+  if (!ref && /^\d+$/.test(String(taskIdParam))) {
+    ref = refs[Number(taskIdParam)];
+  }
+  if (!ref) ref = refs[0];
 
   // Для practice не відправляємо на /course/practice,
   // бо такого "курсу" в звичайній DB немає
@@ -1420,8 +2516,9 @@ if (!course || !mod) {
     return;
   }
 
-  const task = ref.t;
-  const origIdx = ref.origIdx;
+  const task = ref.task;
+  const taskId = ref.taskId;
+  const idx = ref.index;
 
 const activeAuto = state.activeAutoAssignment || null;
 const isAssignedAutoTask =
@@ -1429,8 +2526,11 @@ const isAssignedAutoTask =
   String(activeAuto.assignmentId || "").trim() !== "" &&
   String(activeAuto.courseId) === String(courseId) &&
   String(activeAuto.moduleId) === String(moduleId) &&
-  Number(activeAuto.taskIndex) === Number(origIdx);
- 
+  (
+    String(activeAuto.taskId || "") === String(taskId) ||
+    (activeAuto.taskId == null && Number(activeAuto.taskIndex) === Number(idx))
+  );
+
   let isTeacherPreview = false;
 
 try {
@@ -1441,15 +2541,18 @@ try {
     isTeacherPreview =
       String(preview?.courseId || "") === String(courseId) &&
       String(preview?.moduleId || "") === String(moduleId) &&
-      Number(preview?.taskIndex) === Number(origIdx);
+      (
+        String(preview?.taskId || "") === String(taskId) ||
+        (preview?.taskId == null && Number(preview?.taskIndex) === Number(idx))
+      );
   }
 } catch {}
 
-    if (!canOpenTask(courseId, moduleId, origIdx)) {
-      const firstOpenIdx = refs.findIndex(r => canOpenTask(courseId, moduleId, r.origIdx));
+    if (!canOpenTask(courseId, moduleId, taskId)) {
+      const firstOpen = refs.find(r => canOpenTask(courseId, moduleId, r.taskId));
       toast("🔒 Це завдання тимчасово заблоковане вчителем");
-      if (firstOpenIdx >= 0 && firstOpenIdx !== idx) {
-        goto(`/lesson/${courseId}/${moduleId}/${firstOpenIdx}`);
+      if (firstOpen && firstOpen.taskId !== taskId) {
+        goto(`/lesson/${courseId}/${moduleId}/${firstOpen.taskId}`);
      } else {
   if (String(courseId) === "practice") {
     goto("/home");
@@ -1465,8 +2568,6 @@ try {
     currentTaskIndex = idx;
 
     setActiveView(viewLesson);
-    // Запускаємо таймер для бонусу "Швидкість"
-    window.currentTaskStartTime = Date.now();
 
     $("breadcrumbs").innerHTML =
       `<span class="crumb" data-crumb-home style="cursor:pointer">Головна</span> / ` +
@@ -1502,18 +2603,18 @@ try {
     const kind = task.kind || "practice";
     $("badgeKind").textContent = kindLabel(kind);
 
-    const id = uid(course.id, mod.id, origIdx);
+    const id = uid(course.id, mod.id, taskId);
     const tries = getAttempts(id);
-    $("badgeAttempts").textContent = `Спроби: ${Math.min(tries, 10)}/10`;
+    $("badgeAttempts").textContent = `Спроби: ${Math.min(tries, DEBT_ATTEMPTS)}/${DEBT_ATTEMPTS}`;
 
     $("badgeNoXP").style.display = isSpoiled(id) ? "inline-flex" : "none";
 
-    // Запуск сесії задачі (таймер)
-    state.user.taskSession = {
-      id,
-      startedAt: Date.now()
-    };
-    save();
+    // Позначка "обовʼязкова задача" в заголовку
+    const kindBadge = $("badgeKind");
+    if (kindBadge && ref.core) {
+      kindBadge.textContent = `${kindLabel(task.kind || "practice")} • обовʼязкова`;
+    }
+
     // hint
     $("hintBox").innerHTML = task.hint || "";
     $("hintBox").style.display = "none";
@@ -1523,9 +2624,19 @@ try {
     // solution availability + button behavior
     const solBox = $("solutionBox");
     const solPre = $("solutionPre");
-    const btnShowSol = $("btnShowSolution");
 
-    const available = tries >= 10;
+    // Кнопки "Показати рішення" не було в HTML — створюємо її сама раз.
+    let btnShowSol = $("btnShowSolution");
+    if (!btnShowSol && solBox) {
+      btnShowSol = document.createElement("button");
+      btnShowSol.id = "btnShowSolution";
+      btnShowSol.className = "btn";
+      btnShowSol.style.marginTop = "10px";
+      btnShowSol.innerHTML = `<i class="ri-lightbulb-flash-line"></i> Показати рішення (без XP)`;
+      solBox.appendChild(btnShowSol);
+    }
+
+    const available = tries >= DEBT_ATTEMPTS;
     const spoiled = isSpoiled(id);
 
     if (spoiled) {
@@ -1534,7 +2645,7 @@ try {
       if (btnShowSol) btnShowSol.style.display = "none";
     } else if (available) {
       solBox.style.display = "block";
-      solPre.textContent = "Рішення доступне після 10 спроб. Натисни кнопку нижче, щоб відкрити (буде без XP).";
+      solPre.textContent = `Рішення доступне після ${DEBT_ATTEMPTS} спроб. Натисни кнопку нижче, щоб відкрити (буде без XP).`;
       if (btnShowSol) btnShowSol.style.display = "inline-flex";
     } else {
       solBox.style.display = "none";
@@ -1551,6 +2662,11 @@ try {
       };
     }
 
+    // ===========================
+    // Кнопка "Не виходить" (борг)
+    // ===========================
+    renderDebtButton({ id, ref, course, mod, task });
+
     // exam warning (no locks)
     const warn = $("examWarnBox");
     const isExam = (kind === "quiz" || kind === "final");
@@ -1558,8 +2674,8 @@ try {
     if (isExam && !moduleDone) {
       const mp = moduleProgress(courseId, moduleId);
       warn.style.display = "block";
-      warn.innerHTML = `⚠️ <b>${escapeHtml(kindLabel(kind))}</b>: у модулі ще не виконані всі завдання (${mp.done}/${mp.total}). 
-      Ти можеш проходити зараз, але рекомендовано спочатку завершити модуль.`;
+      warn.innerHTML = `⚠️ <b>${escapeHtml(kindLabel(kind))}</b>: у модулі ще не закрите ядро (${mp.coreDone}/${mp.coreTotal} обовʼязкових).
+      Ти можеш проходити зараз, але рекомендовано спочатку завершити обовʼязкові завдання.`;
     } else {
       warn.style.display = "none";
     }
@@ -1571,7 +2687,9 @@ try {
     const terminal = $("terminal");
     const status = $("termStatus");
     if (status) status.textContent = "Ready";
-    if (terminal) terminal.textContent = ">>> Ready...";
+    termSet(">>> Готовий до запуску.");
+    setReport(emptyReportHtml());
+    switchTermTab("terminal");
 
     // Якщо редактор ще не створено - створюємо
     if (!myCodeMirror) {
@@ -1580,17 +2698,42 @@ try {
         theme: state.settings.theme === "light" ? "default" : "dracula",
         lineNumbers: true,
         indentUnit: 4,
+        tabSize: 4,
+        indentWithTabs: false,
         autoCloseBrackets: true,
+
+        // Поведінка, звична за професійними редакторами
+        styleActiveLine: true,        // підсвітка поточного рядка
+        matchBrackets: true,          // парна дужка підсвічується
+        showCursorWhenSelecting: true,
+        lineWrapping: true,
+        smartIndent: true,
+
         extraKeys: {
           "Ctrl-Enter": () => $("btnRun").click(),
-          "Cmd-Enter": () => $("btnRun").click()
+          "Cmd-Enter": () => $("btnRun").click(),
+
+          // Tab вставляє 4 пробіли, а не символ табуляції —
+          // Python до цього чутливий
+          Tab: (cm) => {
+            if (cm.somethingSelected()) cm.indentSelection("add");
+            else cm.replaceSelection("    ", "end");
+          },
+          "Shift-Tab": (cm) => cm.indentSelection("subtract"),
+
+          // Коментування рядка, як у VS Code
+          "Ctrl-/": (cm) => toggleComment(cm),
+          "Cmd-/": (cm) => toggleComment(cm),
+
+          // Дублювання рядка
+          "Shift-Alt-Down": (cm) => duplicateLine(cm)
         }
       });
     }
 
 // Завантажуємо фінальне рішення (якщо є), або чернетку
 // 1. Формуємо код, який треба показати
-    const pastSolution = state.user?.solutions?.[id];
+    const pastSolution = progressApi.getSolution(id);
     const draft = getDraft(id);
     const codeToShow = pastSolution !== undefined ? pastSolution : (draft || "");
 
@@ -1604,7 +2747,7 @@ try {
 
     const savedBadge = $("badgeSaved");
     if (savedBadge) {
-      savedBadge.textContent = draft ? "Saved" : "Not saved";
+      savedBadge.textContent = draft ? "Збережено" : "Не збережено";
       savedBadge.style.opacity = draft ? "1" : ".75";
     }
 
@@ -1613,11 +2756,14 @@ try {
       // Ігноруємо штучну зміну (коли код просто підвантажується через setValue)
       if (changeObj.origin === "setValue") return; 
 
-      if (savedBadge) { savedBadge.textContent = "Saving..."; savedBadge.style.opacity = "1"; }
+      // Учень почав правити — підсвітка помилки більше не актуальна
+      clearErrorLine();
+
+      if (savedBadge) { savedBadge.textContent = "Зберігаю…"; savedBadge.style.opacity = "1"; }
       clearTimeout(myCodeMirror._autosaveTimer);
       myCodeMirror._autosaveTimer = setTimeout(() => {
         setDraft(id, myCodeMirror.getValue());
-        if (savedBadge) { savedBadge.textContent = "Saved"; savedBadge.style.opacity = "1"; }
+        if (savedBadge) { savedBadge.textContent = "Збережено"; savedBadge.style.opacity = "1"; }
       }, 350);
     };
 
@@ -1629,8 +2775,8 @@ try {
       if (!confirm("Очистити редактор?")) return;
       myCodeMirror.setValue(""); // Замість editor.value = ""
       setDraft(id, "");
-      if (savedBadge) savedBadge.textContent = "Not saved";
-      if (terminal) terminal.textContent = ">>> Cleared.";
+      if (savedBadge) savedBadge.textContent = "Не збережено";
+      termSet(">>> Редактор очищено.");
       toast("🧼 Очищено");
     };
 
@@ -1648,7 +2794,7 @@ if (isAssignedAutoTask) {
   $("btnNext").style.display = "";
 
   $("btnPrev").onclick = () => {
-    if (idx > 0) goto(`/lesson/${course.id}/${mod.id}/${idx - 1}`);
+    if (idx > 0) goto(`/lesson/${course.id}/${mod.id}/${refs[idx - 1].taskId}`);
     else {
       if (String(course.id) === "practice") {
         goto("/home");
@@ -1660,7 +2806,7 @@ if (isAssignedAutoTask) {
 
   $("btnNext").onclick = () => {
     if (!$("btnNext").classList.contains("unlocked")) return;
-    if (idx < refs.length - 1) goto(`/lesson/${course.id}/${mod.id}/${idx + 1}`);
+    if (idx < refs.length - 1) goto(`/lesson/${course.id}/${mod.id}/${refs[idx + 1].taskId}`);
     else goto(`/course/${course.id}`);
   };
 
@@ -1670,33 +2816,83 @@ if (isAssignedAutoTask) {
 
   enableTermInput(false);
   _pendingInputResolve = null;
-  setTermStatus("Running...");
+  setTermStatus("Готово");
 // RUN
     $("btnRun").onclick = async () => {
       const btn = $("btnRun");
-      if (btn.disabled) return; // Блокуємо повторні натискання
-      
-      btn.disabled = true;
-      btn.style.opacity = "0.5";
-      btn.innerHTML = `<i class="ri-loader-4-line ri-spin"></i> Running...`; // Змінюємо текст кнопки
+
+      // Друге натискання під час виконання = зупинити програму
+      if (btn.dataset.running === "1") {
+        requestStopRun();
+        return;
+      }
+
+      btn.dataset.running = "1";
+      _stopRequested = false;
+      btn.style.opacity = "1";
+      btn.innerHTML = `<i class="ri-stop-circle-line"></i> Зупинити`;
 
       const code = myCodeMirror.getValue();
       setTerminalPromptLabel("", false);
-      // Показуємо користувачу, що код виконується
-      if (terminal) terminal.textContent = ">>> Running...\n";
-      
-// Чекаємо результатів від Skulpt
+
+      termSet(">>> Запускаю програму…\n");
+
+      // Скидаємо результат попереднього запуску: інакше поки програма
+      // чекає на ввід, вкладка «Результат» світиться червоним від старої спроби.
+      setReport(emptyReportHtml());
+      switchTermTab("terminal");
+
+      const startedAt = performance.now();
+      startRunClock(startedAt);
+
+      clearErrorLine();
       const run = await runTaskTestsSmart(task, code);
 
-      if (terminal) terminal.innerHTML = buildTerminalReport(run);
-      // setTerminalPromptLabel("", false);
-enableTermInput(false);
-_pendingInputResolve = null;
+      stopRunClock();
+
+      // Спершу знімаємо очікування вводу, і лише потім чіпаємо термінал.
+      enableTermInput(false);
+      _pendingInputResolve = null;
+
+      const seconds = (performance.now() - startedAt) / 1000;
+      const execOk = !!run.exec?.ok;
+
+      // Зупинку на вимогу не показуємо як помилку в коді
+      if (_stopRequested) {
+        termAppend("\n>>> Програму зупинено\n");
+        setTermStatus("Зупинено");
+        setReport(emptyReportHtml());
+
+        btn.dataset.running = "0";
+        btn.disabled = false;
+        btn.style.opacity = "1";
+        btn.innerHTML = `<i class="ri-play-fill"></i> Запустити`;
+        return;
+      }
+
+      // Маркер завершення — як у Thonny, щоб було видно, що програма стала
+      termFinishMarker({
+        ok: execOk,
+        seconds,
+        errorLine: run.exec?.errorLine || null
+      });
+
+      const failedCount = (run.results || []).filter(r => !r.pass).length
+        + (execOk ? 0 : 1);
+
+      setReport(buildTerminalReport(run), { failed: failedCount });
+
+      // Якщо все вірно — лишаємось у терміналі: учень і так побачить
+      // вікно перемоги. Якщо ні — одразу показуємо, чого бракує.
+      if (failedCount > 0) {
+        switchTermTab("report");
+      }
 
       // ✅ ВСТАВЛЯЄМО РОЗБЛОКУВАННЯ ТУТ (одразу як код відпрацював)
+      btn.dataset.running = "0";
       btn.disabled = false;
       btn.style.opacity = "1";
-      btn.innerHTML = `<i class="ri-play-fill"></i> Run`;
+      btn.innerHTML = `<i class="ri-play-fill"></i> Запустити`;
 
       // ==============================
       // FAIL (Помилка виконання або не пройдені тести)
@@ -1715,34 +2911,61 @@ _pendingInputResolve = null;
           courseId: course.id,
           moduleId: mod.id,
           moduleTitle: mod.title,
-          taskIndex: origIdx,
-          taskTitle: task.title || `Task ${origIdx + 1}`,
+          taskId,
+          taskTitle: task.title || taskId,
           kind: !run.exec?.ok ? "runtime" : "tests",
           runtimeError: run.exec?.ok ? "" : String(run.exec?.error || ""),
           failedTests,
           code: myCodeMirror.getValue()
         });
+
+        // Пояснення помилки рахуємо один раз — воно потрібне в обох гілках нижче.
+        const runtimeFriendly = !run.exec?.ok
+          ? explainPythonError(run.exec?.error || "")
+          : null;
+
+        // Підсвічуємо рядок, на якому спіткнувся Python
+        if (!run.exec?.ok && run.exec?.errorLine) {
+          markErrorLine(run.exec.errorLine);
+        } else {
+          clearErrorLine();
+        }
+
+        const failMessage = runtimeFriendly
+          ? `❌ ${runtimeFriendly.short}`
+          : "❌ Не всі тести пройдені";
+
         const alreadyDone = !!completionState(id);
+
         if (!alreadyDone) {
           const n = incAttempts(id);
-          $("badgeAttempts").textContent = `Спроби: ${Math.min(n, 10)}/10`;
+          $("badgeAttempts").textContent = `Спроби: ${Math.min(n, DEBT_ATTEMPTS)}/${DEBT_ATTEMPTS}`;
 
-const runtimeFriendly = !run.exec?.ok ? explainPythonError(run.exec?.error || "") : null;
+          if (n >= DEBT_ATTEMPTS && !isSpoiled(id)) {
+            if (solBox) {
+              solBox.style.display = "block";
+              solPre.textContent = `Рішення доступне після ${DEBT_ATTEMPTS} спроб. Натисни кнопку, щоб відкрити (буде без XP).`;
+              if (btnShowSol) btnShowSol.style.display = "inline-flex";
+            }
+            toast(`🧩 Рішення стало доступним після ${DEBT_ATTEMPTS} спроб`);
+          } else {
+            toast(failMessage);
+          }
 
-if (n >= 10 && !isSpoiled(id)) {
-  if (solBox) {
-    solBox.style.display = "block";
-    solPre.textContent = "Рішення доступне після 10 спроб. Натисни кнопку, щоб відкрити (буде без XP).";
-    if (btnShowSol) btnShowSol.style.display = "inline-flex";
-  }
-  toast("🧩 Рішення стало доступним після 10 спроб");
-} else {
-  toast(!run.exec?.ok ? `❌ ${runtimeFriendly.short}` : "❌ Не всі тести пройдені");
-}
-} else {
-  toast(!run.exec?.ok ? `❌ ${runtimeFriendly.short}` : "❌ Не всі тести пройдені");
-}
-        
+          // Автоматичний борг: обовʼязкова задача не далась після N спроб.
+          // Модуль від цього НЕ блокується, але вчитель побачить сигнал.
+          if (ref.core && shouldAutoDebt(id) && !hasActiveDebt(id)) {
+            addDebt(id, "attempts");
+            toast("📌 Позначено для вчителя — можеш іти далі, повернешся пізніше");
+          }
+
+          // Оновлюємо кнопку "Не виходить" — вона зʼявляється
+          // після DEBT_BUTTON_MIN_ATTEMPTS спроб.
+          renderDebtButton({ id, ref, course, mod, task });
+        } else {
+          toast(failMessage);
+        }
+
         // Тут ми ПЕРЕРИВАЄМО виконання функції, якщо є помилка, щоб не йти в SUCCESS
         return; 
       }
@@ -1760,7 +2983,7 @@ if (isTeacherPreview) {
 
   btn.disabled = false;
   btn.style.opacity = "1";
-  btn.innerHTML = `<i class="ri-play-fill"></i> Run`;
+  btn.innerHTML = `<i class="ri-play-fill"></i> Запустити`;
   return;
 }
 
@@ -1770,12 +2993,11 @@ if (!already) {
   // === ВЧИТЕЛЬСЬКЕ АВТО-ЗАВДАННЯ ===
   if (isAssignedAutoTask) {
     setCompleted(id, "no_xp");
-
-    state.user.solutions = state.user.solutions || {};
-    state.user.solutions[id] = myCodeMirror.getValue();
+    setSolution(id, myCodeMirror.getValue());
+    resolveDebt(id);
 
     updateStreak(state.user);
-    save();
+    save(true);
     updateUserUI();
 
     let score = null;
@@ -1783,8 +3005,8 @@ if (!already) {
       score = await finalizeActiveAutoAssignment(
         course.id,
         mod.id,
-        origIdx,
-        task.title || `Завдання ${origIdx + 1}`
+        taskId,
+        task.title || taskId
       );
     } catch (e) {
       console.error("Auto assignment sync error:", e);
@@ -1794,9 +3016,8 @@ if (!already) {
     fireConfetti();
 
     if (!score) {
-      const fallbackTaskId = uid(course.id, mod.id, origIdx);
       score = calculateAssignedAutoPoints({
-        attemptsFailed: getAttempts(fallbackTaskId),
+        attemptsFailed: getAttempts(id),
         dueAt: activeAuto?.dueAt || null
       });
     }
@@ -1806,26 +3027,33 @@ if (!already) {
 
   // === ЗВИЧАЙНЕ КУРСОВЕ ЗАВДАННЯ З XP ===
   else if (!spoiledNow) {
-    setCompleted(id, "xp");
+    const attemptsBefore = getAttempts(id);
+    const wasDebt = hasActiveDebt(id);
 
-    state.user.solutions = state.user.solutions || {};
-    state.user.solutions[id] = myCodeMirror.getValue();
+    setCompleted(id, "xp");
+    setSolution(id, myCodeMirror.getValue());
+    if (wasDebt) resolveDebt(id);
 
     const baseXp = task.xp || 0;
-    const attemptsBefore = getAttempts(id);
-    const bonuses = calculateBonuses({
-      baseXp,
-      attemptsBefore,
-      taskId: id,
-      courseId: course.id
-    });
+    const xpResult = calculateXp({ baseXp, attemptsBefore });
 
-    const totalXP = baseXp + bonuses.sniper + bonuses.speed + bonuses.streakBonus;
-
-    state.user.xp += totalXP;
+    addXp(course.id, xpResult.total);
 
     updateStreak(state.user);
     save();
+
+    const newBadges = progressApi.evaluateModuleBadges(course.id, mod.id);
+
+    // Бонусні XP за досягнення — саме вони виділяють тих,
+    // хто робить більше за обовʼязковий мінімум.
+    let bonusXp = 0;
+    newBadges.forEach((key) => {
+      bonusXp += progressApi.badgeXp(key);
+    });
+
+    if (bonusXp > 0) addXp(course.id, bonusXp);
+
+    save(true);          // виконана задача — записуємо в хмару одразу
     updateUserUI();
 
     playSuccessSound(!!state.settings.sound);
@@ -1833,12 +3061,19 @@ if (!already) {
 
     restoreSuccessOverlayXpMode();
 
+    const grandTotal = xpResult.total + bonusXp;
+
     $("successTaskName").textContent = task.title;
     $("xpBase").textContent = `+${baseXp}`;
-    $("xpSniper").textContent = bonuses.sniper ? `+${bonuses.sniper}` : "0";
-    $("xpSpeed").textContent = bonuses.speed ? `+${bonuses.speed}` : "0";
-    $("xpStreak").textContent = bonuses.streakBonus ? `+${bonuses.streakBonus}` : "0";
-    $("xpTotal").textContent = `+${totalXP} XP`;
+    $("xpSniper").textContent = `×${xpResult.multiplier}`;
+    $("xpSpeed").textContent = wasDebt ? "закрито ✅" : "—";
+    $("xpStreak").textContent = bonusXp ? `+${bonusXp}` : "0";
+    $("xpTotal").textContent = `+${grandTotal} XP`;
+
+    if (newBadges.length) {
+      const names = newBadges.map((k) => progressApi.badgeTitle(k)).join(", ");
+      setTimeout(() => toast(`🏅 ${names}`), 1000);
+    }
 
     const successOverlay = $("successOverlay");
     if (successOverlay) {
@@ -1846,7 +3081,7 @@ if (!already) {
 
       $("btnSuccessNext").onclick = () => {
         successOverlay.classList.remove("active");
-        if (idx < refs.length - 1) goto(`/lesson/${course.id}/${mod.id}/${idx + 1}`);
+        if (idx < refs.length - 1) goto(`/lesson/${course.id}/${mod.id}/${refs[idx + 1].taskId}`);
         else goto(`/course/${course.id}`);
       };
 
@@ -1858,7 +3093,7 @@ if (!already) {
         };
       }
     } else {
-      toast(`✅ SUCCESS! +${totalXP} XP`);
+      toast(`✅ SUCCESS! +${grandTotal} XP`);
       $("btnNext").classList.add("unlocked");
     }
   }
@@ -1866,21 +3101,18 @@ if (!already) {
   // === ЗВИЧАЙНЕ КУРСОВЕ ЗАВДАННЯ БЕЗ XP (відкривали рішення) ===
   else {
     setCompleted(id, "no_xp");
-
-    state.user.solutions = state.user.solutions || {};
-    state.user.solutions[id] = myCodeMirror.getValue();
+    setSolution(id, myCodeMirror.getValue());
+    resolveDebt(id);
 
     updateStreak(state.user);
-    save();
+    save(true);
     updateUserUI();
 
     toast("✅ Зараховано, але без XP (було відкрито рішення)");
     $("btnNext").classList.add("unlocked");
   }
 } else {
-  state.user.solutions = state.user.solutions || {};
-  state.user.solutions[id] = myCodeMirror.getValue();
-  save();
+  setSolution(id, myCodeMirror.getValue());
 
   if (isAssignedAutoTask) {
     let score = null;
@@ -1888,8 +3120,8 @@ if (!already) {
       score = await finalizeActiveAutoAssignment(
         course.id,
         mod.id,
-        origIdx,
-        task.title || `Завдання ${origIdx + 1}`
+        taskId,
+        task.title || taskId
       );
     } catch (e) {
       console.error("Auto assignment sync error:", e);
@@ -1905,23 +3137,32 @@ if (!already) {
     $("btnNext").classList.add("unlocked");
   }
 }
-      // Перевірка, чи це була остання задача в модулі
+      // Ядро модуля закрите — вітаємо і показуємо, що є ще
       const mp = moduleProgress(course.id, mod.id);
-      if (mp.done === mp.total) {
+
+      if (mp.coreTotal > 0 && mp.coreDone === mp.coreTotal) {
+        const rest = mp.allTotal - mp.allDone;
+
         setTimeout(() => fireConfetti(), 160);
-        toast("🎉 Модуль завершено!");
+
+        if (rest > 0) {
+          toast(`🎉 Обовʼязкові виконано! Є ще ${rest} задач — за них додаткові XP`);
+        } else {
+          toast("🏆 Модуль пройдено повністю!");
+        }
       }
 
       if (String(course.id) === "practice") {
   renderSidebarHome();
 } else {
-  renderSidebarModuleTasks(course.id, mod.id, idx);
+  renderSidebarModuleTasks(course.id, mod.id, taskId);
 }
 
       // Розблоковуємо кнопку після завершення
+      btn.dataset.running = "0";
       btn.disabled = false;
       btn.style.opacity = "1";
-      btn.innerHTML = `<i class="ri-play-fill"></i> Run`;
+      btn.innerHTML = `<i class="ri-play-fill"></i> Запустити`;
     };
 
     // breadcrumbs
@@ -1942,9 +3183,10 @@ document.querySelectorAll("[data-crumb-course]").forEach(el => {
     if (String(course.id) === "practice") {
   renderSidebarHome();
 } else {
-  renderSidebarModuleTasks(course.id, mod.id, idx);
+  renderSidebarModuleTasks(course.id, mod.id, taskId);
 }
-    setTerminalPromptLabel("Тест: prompt видно", true);
+
+    setTerminalPromptLabel("", false);
   }
 
   // ===========================
@@ -1985,14 +3227,40 @@ function renderByRoute() {
 
     closeMobileMenu();
 
+    // Після повернення від Google в адресі лежить #access_token=...
+    // Supabase читає його асинхронно. Якщо ми в цей момент перепишемо
+    // хеш на #/home, токен зникне і вхід «мовчки» не спрацює —
+    // саме тому раніше доводилось натискати F5.
+    const rawHash = window.location.hash || "";
+    if (
+      rawHash.includes("access_token") ||
+      rawHash.includes("refresh_token") ||
+      rawHash.includes("error_description")
+    ) {
+      return;
+    }
+
     if (!location.hash) goto("/home");
 
     if (!state.user) {
       setTeacherModeChrome(false);
+
+      const sb = $("sidebarContent");
+      if (sb) sb.innerHTML = "";
+
+      // Поки Supabase відновлює сесію (наприклад, одразу після
+      // повернення від Google), вікно входу не показуємо —
+      // інакше воно встигає блимнути й одразу зникнути.
+      if (authRestoring) {
+        showAuthLoader();
+        return;
+      }
+
+      hideAuthLoader();
       showAuth();
-      renderHome();
       return;
     } else {
+      hideAuthLoader();
       hideAuth();
     }
 
@@ -2002,12 +3270,17 @@ function renderByRoute() {
     const parts = routeParse();
     const root = parts[0] || "home";
 
+    // Якщо учень пішов з уроку, поки програма чекала вводу —
+    // звільняємо термінал, інакше він лишається заблокованим.
+    if (root !== "lesson") abortPendingRun();
+
     setTeacherModeChrome(root === "teacher");
     if (root === "home") return renderHome();
     if ((root === "course" || root === "modules") && parts[1]) return renderCourseModules(parts[1]);
     if (root === "lesson" && parts.length === 4) return renderLesson(parts[1], parts[2], parts[3]);
-    if (root === "leaderboard") return renderLeaderboard();
-    if (root === "teacher") return renderTeacher(); // <--- ДОДАЛИ ЦЕЙ РЯДОК
+if (root === "leaderboard") return renderLeaderboard();
+if (root === "reference") return renderReference();
+if (root === "teacher") return renderTeacher();
 
     goto("/home");
   }
@@ -2193,57 +3466,126 @@ if (btnJoinClass) {
       };
     }
 
-    // Зміна ролі: З Учня на Вчителя
-    const btnBecomeTeacher = $("btnSettingsBecomeTeacher");
-    if (btnBecomeTeacher) {
-      btnBecomeTeacher.onclick = async () => {
-        if (!confirm("Дійсно хочеш стати Вчителем? Ти автоматично вийдеш зі свого поточного класу учнів.")) return;
-        btnBecomeTeacher.textContent = "⏳...";
-        try {
-          const { data: { user } } = await supa.auth.getUser();
-          if (user) await supa.from("profiles").update({ role: "teacher", class_code: null }).eq("id", user.id);
-          
-          state.user.role = "teacher";
-          state.user.class_code = null; // Виходимо з класу
-          state.user.teacherClasses = state.user.teacherClasses || [];
-          save();
-          toast("✅ Тепер ти Вчитель!");
-          if (typeof sidebarApi !== "undefined") sidebarApi.renderSidebarHome();
-          showSettings();
-          // автоматично відкриваємо кабінет вчителя
-          goto("/teacher");
-        } catch (e) {
-          toast("❌ Помилка");
-          btnBecomeTeacher.innerHTML = `<i class="ri-user-star-line"></i> Стати Вчителем`;
+    // ==========================================================
+    // Видалення акаунта
+    //
+    // Ролі більше не змінюються з клієнта (це заборонено на рівні
+    // бази). Якщо людина помилилась при реєстрації — вона видаляє
+    // профіль і входить наново, обравши правильну роль.
+    // ==========================================================
+    async function deleteAccountFlow(btn) {
+      if (!supa) {
+        // локальний режим — просто чистимо все
+        if (!confirm("Видалити локальний профіль? Весь прогрес буде втрачено.")) return;
+        resetAll();
+        location.reload();
+        return;
+      }
+
+      const isTeacher = state?.user?.role === "teacher";
+      const originalHtml = btn ? btn.innerHTML : "";
+
+      let warning =
+        "Видалити акаунт?\n\n" +
+        "• Твій прогрес, XP і збережений код буде стерто\n" +
+        "• Дію не можна скасувати\n\n" +
+        "Після видалення можна увійти знову й обрати іншу роль.";
+
+      try {
+        const { data: { user } } = await supa.auth.getUser();
+        if (!user) throw new Error("Немає активної сесії");
+
+        // Учителю окремо попереджаємо про класи
+        let myClasses = [];
+        if (isTeacher) {
+          const { data } = await supa
+            .from("classes")
+            .select("code, name")
+            .eq("teacher_id", user.id);
+
+          myClasses = data || [];
+
+          if (myClasses.length) {
+            warning =
+              `Видалити акаунт вчителя?\n\n` +
+              `Буде видалено ${myClasses.length} клас(ів): ` +
+              myClasses.map((c) => c.name).join(", ") + "\n" +
+              "Учні залишаться в системі, але втратять привʼязку до класу.\n\n" +
+              "Дію не можна скасувати.";
+          }
         }
-      };
+
+        if (!confirm(warning)) return;
+
+        const check = prompt('Для підтвердження введи слово: ВИДАЛИТИ');
+        if (String(check || "").trim().toUpperCase() !== "ВИДАЛИТИ") {
+          toast("Скасовано");
+          return;
+        }
+
+        if (btn) { btn.disabled = true; btn.innerHTML = "⏳ Видаляю…"; }
+
+        // 1. відвʼязуємо учнів і прибираємо класи
+        if (isTeacher && myClasses.length) {
+          const codes = myClasses.map((c) => c.code);
+
+          await supa
+            .from("profiles")
+            .update({ class_code: null })
+            .in("class_code", codes);
+
+          await supa
+            .from("classes")
+            .delete()
+            .eq("teacher_id", user.id);
+        }
+
+        // 2. видаляємо профіль (прогрес зберігається в ньому ж)
+        const { error } = await supa
+          .from("profiles")
+          .delete()
+          .eq("id", user.id);
+
+        if (error) throw error;
+
+        // 3. чистимо локальний стан і виходимо
+        resetAll();
+        try { sessionStorage.clear(); } catch {}
+        await supa.auth.signOut();
+
+        alert("Акаунт видалено. Зараз сторінка перезавантажиться — можеш увійти знову й обрати роль.");
+        location.reload();
+
+      } catch (e) {
+        console.error("Account deletion error:", e);
+        toast("❌ Не вдалося видалити акаунт");
+        if (btn) { btn.disabled = false; btn.innerHTML = originalHtml; }
+      }
     }
 
-    // Зміна ролі: З Вчителя на Учня
-    const btnBecomeStudent = $("btnSettingsBecomeStudent");
-    if (btnBecomeStudent) {
-      btnBecomeStudent.onclick = async () => {
-        if (!confirm("Дійсно хочеш стати Учнем?")) return;
-        btnBecomeStudent.textContent = "⏳...";
-        try {
-          const { data: { user } } = await supa.auth.getUser();
-          if (user) await supa.from("profiles").update({ role: "student", class_code: null }).eq("id", user.id);
-          
-          state.user.role = "student";
-          state.user.class_code = null;
-          save();
-          toast("✅ Тепер ти Учень!");
-          if (typeof sidebarApi !== "undefined") sidebarApi.renderSidebarHome();
-          
-          // Якщо він був у кабінеті вчителя, перекидаємо на головну сторінку
-          if (location.hash === "#/teacher") window.location.hash = "#/home";
-          
-          showSettings();
-        } catch (e) {
-          toast("❌ Помилка");
-          btnBecomeStudent.innerHTML = `<i class="ri-user-smile-line"></i> Стати Учнем`;
-        }
-      };
+    // Кнопка стоїть на місці колишньої «Стати Вчителем»
+    const btnDeleteAccount = $("btnSettingsBecomeTeacher");
+    if (btnDeleteAccount) {
+      btnDeleteAccount.innerHTML = `<i class="ri-delete-bin-line"></i> Видалити акаунт`;
+      btnDeleteAccount.style.background = "rgba(244,63,94,0.1)";
+      btnDeleteAccount.style.color = "#fca5a5";
+      btnDeleteAccount.style.borderColor = "rgba(244,63,94,0.3)";
+
+      const hint = btnDeleteAccount.previousElementSibling;
+      if (hint) hint.textContent = "Помилився з роллю при реєстрації?";
+
+      btnDeleteAccount.onclick = () => deleteAccountFlow(btnDeleteAccount);
+    }
+
+    // Кнопка «Стати Учнем» теж перетворюється на видалення акаунта
+    const btnDeleteAccount2 = $("btnSettingsBecomeStudent");
+    if (btnDeleteAccount2) {
+      btnDeleteAccount2.innerHTML = `<i class="ri-delete-bin-line"></i> Видалити акаунт`;
+      btnDeleteAccount2.style.background = "rgba(244,63,94,0.1)";
+      btnDeleteAccount2.style.color = "#fca5a5";
+      btnDeleteAccount2.style.borderColor = "rgba(244,63,94,0.3)";
+
+      btnDeleteAccount2.onclick = () => deleteAccountFlow(btnDeleteAccount2);
     }
 
     // Вийти з акаунта
@@ -2251,13 +3593,44 @@ if (btnJoinClass) {
     if (btnLogout) {
       btnLogout.onclick = async () => {
         if (!confirm("Дійсно хочеш вийти з акаунта? Твій прогрес збережено у хмарі.")) return;
+
+        btnLogout.disabled = true;
+        const original = btnLogout.innerHTML;
+        btnLogout.innerHTML = "⏳ Виходжу…";
+
         try {
-          if (supa) await supa.auth.signOut();
+          // 1. Спершу завершуємо сесію в Supabase — інакше клієнт
+          //    лишається з простроченими даними і наступний вхід
+          //    через Google не спрацьовує без перезавантаження.
+          if (supa) {
+            try {
+              await supa.auth.signOut();
+            } catch (e) {
+              console.warn("signOut:", e);
+            }
+          }
+
+          // 2. Чистимо і сховище, і стан у памʼяті.
+          //    Без другого інтерфейс ще якийсь час показує старого користувача.
           window.App.storage.resetAll();
-          window.location.hash = "";
+          replaceState(defaultState);
+          try { sessionStorage.clear(); } catch {}
+
+          // 3. Прибираємо хеш з адреси БЕЗ навігації, а потім
+          //    робимо справжнє перезавантаження.
+          //    location.replace() тут не годиться: якщо відрізняється
+          //    лише хеш, браузер не перезавантажує сторінку.
+          try {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          } catch {}
+
           window.location.reload();
+
         } catch (e) {
+          console.error("Logout error:", e);
           toast("❌ Помилка при виході");
+          btnLogout.disabled = false;
+          btnLogout.innerHTML = original;
         }
       };
     }
@@ -2304,8 +3677,74 @@ onAuthSuccess: async () => {
 });
 
 
+  // --- 1.5 Реакція на зміну сесії ---
+  //
+  // Без цього портал дізнавався про вхід/вихід лише при завантаженні
+  // сторінки — тому після Google-входу доводилось тиснути F5.
+  if (supa) {
+    let lastUserId = null;
+
+    supa.auth.onAuthStateChange(async (event, session) => {
+      const userId = session?.user?.id || null;
+
+      // ігноруємо технічні події оновлення токена
+      if (event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") {
+        lastUserId = userId;
+        return;
+      }
+
+      if (event === "SIGNED_OUT") {
+        lastUserId = null;
+        authRestoring = false;
+        hideAuthLoader();
+        return;
+      }
+
+      if (event === "SIGNED_IN" && userId && userId !== lastUserId) {
+        lastUserId = userId;
+
+        try {
+          const cloud = await cloudLoadState(userId);
+          if (cloud) {
+            replaceState(cloud);
+            save();
+          } else if (!state.user) {
+            const name =
+              session.user.user_metadata?.full_name ||
+              session.user.email?.split("@")?.[0] ||
+              "User";
+
+            state.user = createUser({ name, role: "student" });
+            save();
+            await cloudSaveState(userId, state);
+          }
+
+          const complete = await authUI.checkCloudProfile(session.user);
+
+          authRestoring = false;
+          hideAuthLoader();
+
+          if (!complete) return;   // authUI показує вибір ролі
+
+          await loadClassAccessForStudent(userId);
+
+          hideAuth();
+          goto("/home");
+          renderByRoute();
+        } catch (e) {
+          console.error("Auth state sync error:", e);
+        }
+      }
+    });
+  }
+
   // --- 2. Стартовий запуск (з перевіркою ролей) ---
   (async () => {
+    // Спочатку вантажимо контент із JSON — без нього рендерити нічого
+    if (window.App.content) {
+      await window.App.content.loadAll();
+    }
+
     // якщо користувач уже увійшов через Google — підтягуємо прогрес
 
     if (supa) {
@@ -2324,39 +3763,23 @@ onAuthSuccess: async () => {
                 user.email?.split("@")?.[0] ||
                 "User";
 
-              state.user = {
-              name,
-              role: "student",
-              xp: 0,
-              streak: 1,
-              lastDay: null,
-              completed: {},
-              attempts: {},
-              spoiled: {},
-              drafts: {},
-              errorLogs: {},
-              moduleAccess: {},
-taskAccess: {},
-classModuleAccess: {},
-classTaskAccess: {},
-solutions: {},
-teacherClasses: [],
-teacherSchoolName: ""
-};
+              state.user = createUser({ name, role: "student" });
             }
             save();
             await cloudSaveState(user.id, state);
           }
 
-          // === НОВЕ: ПЕРЕВІРЯЄМО ПРОФІЛЬ (Роль) ===
+          // === ПЕРЕВІРЯЄМО ПРОФІЛЬ (Роль) ===
           const isProfileComplete = await authUI.checkCloudProfile(user);
-          
-          // Якщо профілю немає, authUI покаже вікно вибору ролі і зупинить подальше завантаження
-          if (!isProfileComplete) {
 
-  return;
-  await loadClassAccessForStudent(user.id);
-}
+          // Якщо профілю немає, authUI покаже вікно вибору ролі
+          // і подальше завантаження зупиниться до вибору.
+          if (!isProfileComplete) {
+            authRestoring = false;
+            hideAuthLoader();
+            return;
+          }
+
           await loadClassAccessForStudent(user.id);
         } catch {
           // якщо щось з хмарою не так — просто працюємо локально
@@ -2364,8 +3787,9 @@ teacherSchoolName: ""
       }
     }
 
-  
-renderByRoute();
+    authRestoring = false;
+    hideAuthLoader();
+    renderByRoute();
   })();
 })(); // Це закриває найпершу функцію (function () { ... з початку файлу
 

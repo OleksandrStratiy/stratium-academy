@@ -1,0 +1,146 @@
+{
+  "course": "python_basics",
+  "version": 1,
+  "modules": [
+    {
+      "id": "c1_print",
+      "circle": 1,
+      "order": 10,
+      "file": "c1_print.json",
+      "tasks": 23
+    },
+    {
+      "id": "c1_input",
+      "circle": 1,
+      "order": 20,
+      "file": "c1_input.json",
+      "tasks": 22
+    },
+    {
+      "id": "c1_vars",
+      "circle": 1,
+      "order": 30,
+      "file": "c1_vars.json",
+      "tasks": 20
+    },
+    {
+      "id": "c1_types",
+      "circle": 1,
+      "order": 40,
+      "file": "c1_types.json",
+      "tasks": 19
+    },
+    {
+      "id": "c1_ifelse",
+      "circle": 1,
+      "order": 50,
+      "file": "c1_ifelse.json",
+      "tasks": 19
+    },
+    {
+      "id": "c1_while",
+      "circle": 1,
+      "order": 60,
+      "file": "c1_while.json",
+      "tasks": 16
+    },
+    {
+      "id": "c1_forloop",
+      "circle": 1,
+      "order": 70,
+      "file": "c1_forloop.json",
+      "tasks": 19
+    },
+    {
+      "id": "c2_print",
+      "circle": 2,
+      "order": 10,
+      "file": "c2_print.json",
+      "tasks": 16
+    },
+    {
+      "id": "c2_input",
+      "circle": 2,
+      "order": 20,
+      "file": "c2_input.json",
+      "tasks": 19
+    },
+    {
+      "id": "c2_vars",
+      "circle": 2,
+      "order": 30,
+      "file": "c2_vars.json",
+      "tasks": 16
+    },
+    {
+      "id": "c2_types",
+      "circle": 2,
+      "order": 40,
+      "file": "c2_types.json",
+      "tasks": 19
+    },
+    {
+      "id": "c2_ifelse",
+      "circle": 2,
+      "order": 50,
+      "file": "c2_ifelse.json",
+      "tasks": 19
+    },
+    {
+      "id": "c2_while",
+      "circle": 2,
+      "order": 60,
+      "file": "c2_while.json",
+      "tasks": 16
+    },
+    {
+      "id": "c2_forloop",
+      "circle": 2,
+      "order": 70,
+      "file": "c2_forloop.json",
+      "tasks": 19
+    },
+    {
+      "id": "c3_print",
+      "circle": 3,
+      "order": 10,
+      "file": "c3_print.json",
+      "tasks": 16
+    },
+    {
+      "id": "c3_input",
+      "circle": 3,
+      "order": 20,
+      "file": "c3_input.json",
+      "tasks": 15
+    },
+    {
+      "id": "c3_vars",
+      "circle": 3,
+      "order": 30,
+      "file": "c3_vars.json",
+      "tasks": 11
+    },
+    {
+      "id": "c3_types",
+      "circle": 3,
+      "order": 40,
+      "file": "c3_types.json",
+      "tasks": 11
+    },
+    {
+      "id": "c3_ifelse",
+      "circle": 3,
+      "order": 50,
+      "file": "c3_ifelse.json",
+      "tasks": 17
+    },
+    {
+      "id": "c3_while",
+      "circle": 3,
+      "order": 60,
+      "file": "c3_while.json",
+      "tasks": 17
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "id": "c2_while",
+  "circle": 2,
+  "order": 60,
+  "unit": "Цикли",
+  "title": "Цикли: while · рівень 2",
+  "icon": "ri-repeat-2-line",
+  "color": "#8b5cf6",
+  "desc": "Змушуємо код повторюватися! Створення лічильників, ігрових циклів (Game Loop) та акумуляторів.",
+  "tasks": [
+    {
+      "id": "while_2_01",
+      "core": true,
+      "title": "♾️ Нескінченність (while True)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Двигун програми</h2>\n          <p>Більшість сучасних програм (сайти, ігри, сервери) працюють нескінченно, поки ти їх не вимкнеш. Для цього використовується цикл, умова якого <b>ЗАВЖДИ правдива</b>.</p>\n          <p>Замість того, щоб писати математику або створювати змінну-прапорець, програмісти пишуть просто <b style=\"color: #3b82f6;\"><code>while True:</code></b>.</p>\n          <p>Але як його зупинити? За допомогою команди <b style=\"color: #ef4444;\"><code>break</code></b> (зламати/розірвати)! Вона миттєво знищує цикл, і програма йде далі.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\"><b style=\"color: #3b82f6;\">while True:</b><br>    cmd = input(\"Команда: \")<br>    if cmd == \"вихід\":<br>        <b style=\"color: #ef4444;\">break</b>  <span style=\"color:gray;\"># Виходимо з циклу!</span><br>    print(\"Працюю...\")<br>print(\"Вимкнено\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Команда: тест<br>Працюю...<br>Команда: вихід<br>Вимкнено</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Бот-помічник нескінченно приймає команди користувача. Він зупиниться і вимкнеться тільки тоді, коли користувач введе секретне слово \"стоп\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши нескінченний цикл: <code style=\"color: #0ea5e9;\">while True:</code>.<br>\n            Всередині запитай: <code style=\"color: #0ea5e9;\">cmd = input(\"Команда: \")</code>.<br>\n            Додай умову: <code style=\"color: #0ea5e9;\">if cmd == \"стоп\":</code>, і всередині неї напиши команду <code style=\"color: #0ea5e9;\">break</code>.<br>\n            Зовні циклу (без відступів, у самому кінці) виведи: <code>\"Бот вимкнений\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Слово <code>True</code> обов'язково пишеться з ВЕЛИКОЇ літери! Команда <code>break</code> має бути з подвійним відступом (бо вона всередині <code>if</code>, який всередині <code>while</code>).\n          </div>\n        ",
+      "hint": "while True:\n    cmd = input(\"Команда: \")\n    if cmd == \"стоп\":\n        break\nprint(\"Бот вимкнений\")",
+      "expected": "Команда: стоп\nБот вимкнений",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Нескінченний цикл",
+          "pattern": "while\\s+True\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова зупинки",
+          "pattern": "if\\s+cmd\\s*==\\s*['\"]стоп['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано break",
+          "pattern": "\\n\\s{4,}break"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Зовнішній print",
+          "pattern": "\\nprint\\s*\\(\\s*['\"]Бот вимкнений['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_2_02",
+      "core": true,
+      "title": "🛡️ Броньований ввід (Валідація)",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Захист від дурня</h2>\n          <p>Що, якщо програма просить ввести ПІН-код, а користувач вводить літери \"qwerty\"? Якщо застосувати <code>int()</code> до літер, програма впаде з помилкою <code>ValueError</code>.</p>\n          <p>Щоб цього уникнути, ми використовуємо нескінченний цикл, який <b>не випустить користувача</b>, поки він не введе правильні дані (наприклад, перевіряючи їх через <code>.isdigit()</code>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">while True:<br>    age = input(\"Вік: \")<br>    if age.isdigit():<br>        <b style=\"color: #10b981;\">break</b><br>    print(\"Помилка!\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма просить ввести ПІН-код. Якщо користувач вводить букви, вона свариться і просить знову. Якщо він вводить цифри — цикл переривається, і код йде далі.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши: <code style=\"color: #0ea5e9;\">while True:</code>.<br>\n            Всередині запитай текст: <code style=\"color: #0ea5e9;\">pin = input(\"Пін-код: \")</code>.<br>\n            Якщо ввід складається тільки з цифр (<code style=\"color: #0ea5e9;\">if pin.isdigit():</code>), зроби <code style=\"color: #0ea5e9;\">break</code>.<br>\n            Інакше (<code style=\"color: #0ea5e9;\">else:</code>) виведи <code style=\"color: #0ea5e9;\">\"Тільки цифри!\"</code>.<br>\n            Зовні циклу виведи: <code style=\"color: #0ea5e9;\">\"Збережено\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Цикл \"крутитиметься\", поки <code>pin.isdigit()</code> не стане True і не викличе <code>break</code>.\n          </div>\n        ",
+      "hint": "while True:\n    pin = input(\"Пін-код: \")\n    if pin.isdigit():\n        break\n    else:\n        print(\"Тільки цифри!\")\nprint(\"Збережено\")",
+      "expected": "Пін-код: abc\nТільки цифри!\nПін-код: 1234\nЗбережено",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Нескінченний цикл",
+          "pattern": "while\\s+True\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка isdigit",
+          "pattern": "if\\s+pin\\.isdigit\\s*\\(\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вихід (break)",
+          "pattern": "\\n\\s{4,}break"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Попередження (else)",
+          "pattern": "else\\s*:\\s*\\n\\s*print\\s*\\(\\s*['\"]Тільки цифри!['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_2_03",
+      "core": true,
+      "title": "⏭️ Пропуск кроку (continue)",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ігноруємо зайве</h2>\n          <p>Команда <code>break</code> знищує цикл назавжди. А що, якщо ми хочемо просто <b>проігнорувати один хід</b> і одразу почати наступне коло?</p>\n          <p>Для цього існує команда <b style=\"color: #f59e0b;\"><code>continue</code></b> (продовжити). Коли Python бачить <code>continue</code>, він ігнорує весь код нижче і миттєво стрибає на початок циклу (до слова <code>while</code>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">while True:<br>    cmd = input(\"Дія: \")<br>    if cmd == \"спам\":<br>        <b style=\"color: #f59e0b;\">continue</b> <span style=\"color:gray;\"># Ігноруємо і йдемо на нове коло</span><br>    print(\"Виконано:\", cmd)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Бот-рахівник просить вводити числа і додає їх у суму. Але якщо користувач вводить від'ємне число, бот просто ігнорує його і йде на нове коло. Зупинка відбувається при введенні \"0\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>total = 0</code>. Зроби <code>while True:</code>.<br>\n            Всередині запитай <code style=\"color: #0ea5e9;\">num = int(input(\"Число: \"))</code>.<br>\n            1. Якщо <code style=\"color: #0ea5e9;\">num == 0:</code>, то <code style=\"color: #0ea5e9;\">break</code>.<br>\n            2. Якщо <code style=\"color: #0ea5e9;\">num &lt; 0:</code>, то <code style=\"color: #0ea5e9;\">continue</code> (пропускаємо мінусові).<br>\n            3. Прямо в циклі (на рівні з if) додай до суми: <code style=\"color: #0ea5e9;\">total += num</code>.<br>\n            Зовні циклу виведи <code>total</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Рядок <code>total += num</code> НЕ виконається для від'ємних чисел, бо <code>continue</code> відкине програму на початок до того, як вона до нього дійде!\n          </div>\n        ",
+      "hint": "while True:\n    num = int(input(\"Число: \"))\n    if num == 0:\n        break\n    if num < 0:\n        continue\n    total += num",
+      "expected": "Число: -5\nЧисло: 10\nЧисло: 0\n10",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як число",
+          "pattern": "num\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано break",
+          "pattern": "if\\s+num\\s*==\\s*0\\s*:\\s*\\n\\s*break"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано continue",
+          "pattern": "if\\s+num\\s*<\\s*0\\s*:\\s*\\n\\s*continue"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання до суми",
+          "pattern": "total\\s*\\+\\s*=\\s*num"
+        }
+      ]
+    },
+    {
+      "id": "while_2_04",
+      "core": true,
+      "title": "⚠️ Обережно з continue!",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Пастка нескінченності</h2>\n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b>Часта помилка:</b> Якщо ти використовуєш лічильник (наприклад, <code>x += 1</code>) і ставиш <code>continue</code> <b>ПЕРЕД</b> його збільшенням, цикл зависне назавжди! Комп'ютер буде вічно повертатися на початок, так і не збільшивши лічильник.\n          </div>\n          <p><b>Правило:</b> У циклах з математичною умовою (не <code>while True</code>) збільшуй лічильник ДО команди <code>continue</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перебирає поверхи від 1 до 5. Але ліфт не зупиняється на 3 поверсі (пропускає його).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">floor = 0</code>. Зроби цикл <code style=\"color: #0ea5e9;\">while floor &lt; 5:</code>.<br>\n            1. ВІДРАЗУ всередині збільш поверх: <code style=\"color: #0ea5e9;\">floor += 1</code>.<br>\n            2. Напиши: якщо <code style=\"color: #0ea5e9;\">floor == 3:</code>, то <code style=\"color: #0ea5e9;\">continue</code>.<br>\n            3. В кінці циклу виведи: <code>print(f\"Поверх {floor}\")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Оскільки <code>floor += 1</code> стоїть на самому початку, <code>continue</code> не зламає цикл. Третій поверх просто не надрукується.\n          </div>\n        ",
+      "hint": "while floor < 5:\n    floor += 1\n    if floor == 3:\n        continue\n    print(f\"Поверх {floor}\")",
+      "expected": "Поверх 1\nПоверх 2\nПоверх 4\nПоверх 5",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Лічильник росте ДО continue",
+          "pattern": "floor\\s*\\+\\s*=\\s*1.*continue",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова пропуску",
+          "pattern": "if\\s+floor\\s*==\\s*3\\s*:\\s*\\n\\s*continue"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід f-рядком",
+          "pattern": "print\\s*\\(\\s*f['\"]Поверх \\{\\s*floor\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_2_05",
+      "core": true,
+      "title": "💬 Ігноруємо Enter",
+      "xp": 180,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Чистота чату</h2>\n          <p>Коли користувачі просто тиснуть Enter, <code>input()</code> повертає порожній рядок <code>\"\"</code>. Ми можемо використовувати <code>continue</code>, щоб ігнорувати такі вводи і просити знову!</p>\n          <p>Згадай: порожній рядок — це <code>False</code>. Тому <b style=\"color: #3b82f6;\"><code>if not text:</code></b> означає \"якщо тексту немає\".</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">while True:<br>    msg = input(\"Ввід: \")<br>    if not msg:<br>        continue <span style=\"color:gray;\"># Ігноруємо порожній Enter</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Чат-бот луна. Він повторює фрази. Якщо відправити йому порожнечу — він промовчить і чекатиме далі. Щоб вимкнути його, треба написати \"вихід\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши <code style=\"color: #0ea5e9;\">while True:</code>.<br>\n            Запитай <code style=\"color: #0ea5e9;\">msg = input(\"Ти: \").strip()</code>.<br>\n            - Якщо <code style=\"color: #0ea5e9;\">not msg:</code>, то <code style=\"color: #0ea5e9;\">continue</code>.<br>\n            - Якщо <code style=\"color: #0ea5e9;\">msg == \"вихід\":</code>, то <code style=\"color: #0ea5e9;\">break</code>.<br>\n            В кінці циклу: <code style=\"color: #0ea5e9;\">print(f\"Бот: {msg}\")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Завдяки <code>.strip()</code>, навіть якщо користувач введе купу пробілів і натисне Enter, вони зріжуться, рядок стане порожнім і <code>continue</code> спрацює ідеально!\n          </div>\n        ",
+      "hint": "if not msg:\n    continue\nif msg == \"вихід\":\n    break",
+      "expected": "Ти: привіт\nБот: привіт\nТи: вихід",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Перевірка на порожнечу",
+          "pattern": "if\\s+not\\s+msg\\s*:\\s*\\n\\s*continue"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вихід",
+          "pattern": "if\\s+msg\\s*==\\s*['\"]вихід['\"]\\s*:\\s*\\n\\s*break"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід бота",
+          "pattern": "print\\s*\\(\\s*f['\"]Бот:\\s*\\{\\s*msg\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_2_06",
+      "title": "🔢 Ліміт спроб",
+      "xp": 190,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Три спроби і бан</h2>\n          <p>Поєднаємо лічильник (який зменшується) і <code>break</code>. Це класична система входу: даємо користувачеві 3 спроби. Якщо вгадав — <code>break</code> (перемога). Якщо спроби закінчилися — цикл зупиниться сам (провал).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Банківський термінал просить ПІН-код \"0000\". У користувача є рівно 3 спроби. Якщо він вгадує, термінал відчиняється. Якщо помиляється 3 рази — блокується.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">tries = 3</code>.<br>\n            Зроби цикл <code style=\"color: #0ea5e9;\">while tries &gt; 0:</code><br>\n            - Запитай <code style=\"color: #0ea5e9;\">pin = input(\"Пін: \")</code>.<br>\n            - Якщо <code style=\"color: #0ea5e9;\">pin == \"0000\":</code>, виведи <code>\"Доступ відкрито\"</code> і <b>ОБОВ'ЯЗКОВО</b> зроби <code style=\"color: #0ea5e9;\">break</code>.<br>\n            - Інакше (<code>else:</code>) зменш спроби: <code style=\"color: #0ea5e9;\">tries -= 1</code>.<br>\n            <b>Поза циклом</b> (в самому кінці): якщо <code>tries == 0:</code>, виведи <code>\"Картку заблоковано\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Перевірка поза циклом потрібна, щоб дізнатися, ЧОМУ ми вийшли з циклу: бо вгадали (break), чи бо закінчилися спроби (tries стало 0).\n          </div>\n        ",
+      "hint": "while tries > 0:\n    pin = input(...)\n    if pin == \"0000\":\n        print(\"Доступ відкрито\")\n        break\n    else:\n        tries -= 1\nif tries == 0:\n    print(\"Картку заблоковано\")",
+      "expected": "Пін: 1111\nПін: 0000\nДоступ відкрито",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Цикл по спробах",
+          "pattern": "while\\s+tries\\s*>\\s*0\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вихід при успіху (break)",
+          "pattern": "if\\s+pin\\s*==\\s*['\"]0000['\"]\\s*:\\s*\\n.*print.*\\n.*break",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Зменшення спроб",
+          "pattern": "else\\s*:\\s*\\n\\s*tries\\s*-\\s*=\\s*1"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка блокування зовні",
+          "pattern": "\\nif\\s+tries\\s*==\\s*0\\s*:\\s*\\n\\s*print"
+        }
+      ]
+    },
+    {
+      "id": "while_2_07",
+      "title": "🏆 Рекордсмен (Max Value)",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Зберігаємо найкраще</h2>\n          <p>Ще один класичний алгоритм — <b>пошук максимуму</b>. Ми створюємо змінну <code>best = 0</code> і постійно порівнюємо з нею нові числа. Якщо нове число більше за <code>best</code>, ми перезаписуємо <code>best</code>!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">best = 0<br>while True:<br>    score = int(input(\"Бал: \"))<br>    if score == 0: break<br>    if score &gt; best:<br>        best = score  <span style=\"color:gray;\"># Оновлюємо рекорд!</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Суддя записує стрибки спортсменів. Ввід закінчується, коли суддя вводить \"0\". Після цього програма виводить найкращий результат.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">best = 0</code>.<br>\n            В <code style=\"color: #0ea5e9;\">while True:</code> запитуй <code style=\"color: #0ea5e9;\">jump = int(input(\"Стрибок: \"))</code>.<br>\n            - Якщо <code>jump == 0: break</code>.<br>\n            - Якщо <code>jump &gt; best: best = jump</code> (перезаписуємо рекорд!).<br>\n            Зовні циклу виведи: <code>print(\"Рекорд:\", best)</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Ніколи не додавай тут <code>else: break</code>, інакше програма зупиниться, як тільки хтось стрибне гірше за рекорд!\n          </div>\n        ",
+      "hint": "if jump > best:\n    best = jump",
+      "expected": "Стрибок: 10\nСтрибок: 15\nСтрибок: 0\nРекорд: 15",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Умова виходу",
+          "pattern": "if\\s+jump\\s*==\\s*0\\s*:\\s*\\n\\s*break"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Оновлення рекорду",
+          "pattern": "if\\s+jump\\s*>\\s*best\\s*:\\s*\\n\\s*best\\s*=\\s*jump"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк рекорду",
+          "pattern": "\\nprint\\s*\\(\\s*['\"]Рекорд:['\"]\\s*,\\s*best\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_2_08",
+      "title": "🛒 Касовий апарат (Ліміт акумулятора)",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Зупинка по ліміту</h2>\n          <p>Іноді нам треба зупинити <code>while True</code> не за командою \"стоп\", а коли сума акумулятора перевищить певний ліміт.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ліфт має обмеження ваги 300 кг. Люди заходять по одному (їхню вагу вводять з клавіатури). Якщо загальна вага перевищує норму, ліфт зупиняє посадку і видає тривогу.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">weight = 0</code>. Зроби <code style=\"color: #0ea5e9;\">while True:</code>.<br>\n            Всередині: <code style=\"color: #0ea5e9;\">weight += int(input(\"Вага: \"))</code>.<br>\n            Перевір: <code>if weight &gt; 300:</code><br>\n            Виведи <code>\"Перевантаження!\"</code> і зроби <code>break</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу, що <code>break</code> спрацює ТІЛЬКИ якщо сума перевищить 300. Доти цикл буде просити нову вагу.\n          </div>\n        ",
+      "hint": "weight += int(input(\"Вага: \"))\nif weight > 300:\n    print(\"Перевантаження!\")\n    break",
+      "expected": "Вага: 200\nВага: 150\nПеревантаження!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Накопичення ваги",
+          "pattern": "weight\\s*\\+\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка ліміту",
+          "pattern": "if\\s+weight\\s*>\\s*300\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевантаження і break",
+          "pattern": "print\\s*\\(\\s*['\"]Перевантаження!['\"]\\s*\\)\\s*\\n\\s*break",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_2_09",
+      "title": "🕹️ Вкладена логіка (Shop)",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Справжній застосунок</h2>\n          <p>В іграх і ботах всередині <code>while True</code> завжди є розгалуження (<code>if / elif</code>). Це дозволяє програмі реагувати на різні команди по-різному, не вимикаючись.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">while True:<br>    cmd = input(\"Дія: \")<br>    if cmd == \"1\":<br>        print(\"Атака\")<br>    elif cmd == \"2\":<br>        print(\"Захист\")<br>    elif cmd == \"0\":<br>        break</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Простий магазин. У тебе є 100 монет. Ти можеш купувати зілля за 30 монет. Якщо грошей не вистачає — магазин відмовляє. Команда \"вихід\" закриває магазин.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>money = 100</code> та <code>while True:</code>.<br>\n            Запитай <code>cmd = input(\"Дія: \")</code>.<br>\n            - Якщо <code>cmd == \"купити\":</code> перевір <code>if money &gt;= 30:</code>. Якщо так, відніми 30 (<code>money -= 30</code>) і виведи <code>\"Куплено\"</code>. Якщо ні (<code>else:</code>), виведи <code>\"Мало грошей\"</code>.<br>\n            - <b>elif</b> <code>cmd == \"вихід\":</code> зроби <code>break</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Умова з перевіркою грошей має бути <b>вкладеною</b> (мати подвійний відступ) всередині гілки \"купити\".\n          </div>\n        ",
+      "hint": "if cmd == \"купити\":\n    if money >= 30:\n        money -= 30\n        print(\"Куплено\")\n    else:\n        print(\"Мало грошей\")\nelif cmd == \"вихід\":\n    break",
+      "expected": "Дія: купити\nКуплено\nДія: вихід",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Зовнішні гілки дій",
+          "pattern": "if\\s+cmd\\s*==\\s*['\"]купити['\"]\\s*:.*elif\\s+cmd\\s*==\\s*['\"]вихід['\"]\\s*:\\s*\\n\\s*break",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вкладена перевірка грошей",
+          "pattern": "\\n\\s{4,}if\\s+money\\s*>=\\s*30\\s*:\\s*\\n\\s{8,}money\\s*-\\s*=\\s*30",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вкладена відмова (else)",
+          "pattern": "\\n\\s{4,}else\\s*:\\s*\\n\\s{8,}print\\s*\\(\\s*['\"]Мало грошей['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_2_10",
+      "title": "🧲 Фільтр голосних (in)",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевірка входження</h2>\n          <p>Оператор <code>in</code> ідеально працює в циклах! Наприклад, ми можемо перевірити, чи є введена літера голосною, шукаючи її у рядку <code>\"аеєиіїоуюя\"</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Бот просить вводити літери. Він реагує тільки на голосні (аеєиіїоуюя). Якщо ввести приголосну — він її ігнорує (continue). Якщо ввести \"0\" — зупиняється.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши <code>while True:</code>.<br>\n            Запитай <code>char = input(\"Літера: \").lower()</code>.<br>\n            - Якщо <code>char == \"0\": break</code>.<br>\n            - Якщо <code>char not in \"аеєиіїоуюя\": continue</code>.<br>\n            В кінці (в самому циклі) виведи <code>print(\"Це голосна!\")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Завдяки <code>continue</code>, приголосні літери просто перекинуть цикл на початок, і фінальний принт не спрацює.\n          </div>\n        ",
+      "hint": "if char not in \"аеєиіїоуюя\":\n    continue\nprint(\"Це голосна!\")",
+      "expected": "Літера: к\nЛітера: а\nЦе голосна!\nЛітера: 0",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Умова виходу",
+          "pattern": "if\\s+char\\s*==\\s*['\"]0['\"]\\s*:\\s*\\n\\s*break"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Фільтр голосних",
+          "pattern": "if\\s+char\\s+not\\s+in\\s+['\"]аеєиіїоуюя['\"]\\s*:\\s*\\n\\s*continue"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк в кінці циклу",
+          "pattern": "\\n\\s{4,}print\\s*\\(\\s*['\"]Це голосна!['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "while_2_11",
+      "title": "🧩 Складання слів",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Текстовий акумулятор</h2>\n          <p>Оператор <code>+=</code> працює не тільки з числами, а й з текстом (конкатенація). Ми можемо створити порожній рядок <code>\"\"</code> і поступово \"доклеювати\" до нього літери в циклі!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">word = \"\"<br>while True:<br>    char = input(\"Символ: \")<br>    if char == \"0\": break<br>    word += char</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма просить користувача вводити по одній літері і склеює їх у єдине слово. Коли користувач вводить крапку \".\", збір закінчується.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>word = \"\"</code>. Зроби <code>while True:</code>.<br>\n            Запитай <code>char = input(\"Символ: \")</code>.<br>\n            Якщо <code>char == \".\": break</code>.<br>\n            Інакше додай символ до слова: <code>word += char</code>.<br>\n            Зовні циклу виведи f-рядком: <code>print(f\"Зібрано: {word}\")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Знак <code>+=</code> для тексту просто приклеїть нову літеру в кінець змінної <code>word</code>.\n          </div>\n        ",
+      "hint": "if char == \".\":\n    break\nword += char",
+      "expected": "Символ: К\nСимвол: о\nСимвол: т\nСимвол: .\nЗібрано: Кот",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Текстовий акумулятор",
+          "pattern": "word\\s*=\\s*['\"]['\"]"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Конкатенація",
+          "pattern": "word\\s*\\+\\s*=\\s*char|word\\s*=\\s*word\\s*\\+\\s*char"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Зупинка по крапці",
+          "pattern": "if\\s+char\\s*==\\s*['\"]\\.['\"]\\s*:\\s*\\n\\s*break"
+        }
+      ]
+    },
+    {
+      "id": "while_2_12",
+      "title": "🔄 Складна логіка (and / or)",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Мульти-умови</h2>\n          <p>Ти можеш використовувати <code>and</code> та <code>or</code> прямо в умові циклу <code>while</code>. Цикл працюватиме, поки вся велика логічна конструкція є правдою.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Герой біжить уперед. Він може бігти, ТІЛЬКИ якщо в нього є здоров'я (hp > 0) І водночас є витривалість (stamina > 0).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>hp = 100</code> та <code>stamina = 20</code>.<br>\n            Напиши цикл: <code style=\"color: #0ea5e9;\">while hp &gt; 0 and stamina &gt; 0:</code><br>\n            Всередині віднімай: <code>hp -= 10</code> та <code>stamina -= 10</code>.<br>\n            Там само виведи: <code>print(\"Біжу!\")</code>.<br>\n            Зовні виведи: <code>print(\"Зупинка\")</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Цикл зупиниться вже на 2 кроці, бо витривалість впаде до 0 (навіть незважаючи на те, що здоров'я ще багато).\n          </div>\n        ",
+      "hint": "while hp > 0 and stamina > 0:\n    hp -= 10\n    stamina -= 10\n    print(\"Біжу!\")",
+      "expected": "Біжу!\nБіжу!\nЗупинка",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Умова and в циклі",
+          "pattern": "while\\s+hp\\s*>\\s*0\\s+and\\s+stamina\\s*>\\s*0\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Віднімання обох статів",
+          "pattern": "hp\\s*-\\s*=\\s*10.*stamina\\s*-\\s*=\\s*10",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "while_2_13",
+      "title": "🎯 Підсумкова 1: Ідеальний пароль",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Валідація + len</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Реєстрація. Користувач не зможе пройти далі, поки не введе пароль довжиною більше 5 символів.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>while True:</code>.<br>\n            Запитай <code>pwd = input(\"Пароль: \")</code>.<br>\n            Якщо <code>len(pwd) &gt; 5:</code>, виведи <code>\"Прийнято\"</code> і зроби <code>break</code>.<br>\n            Інакше виведи <code>\"Занадто короткий\"</code>.\n          </div>\n        ",
+      "hint": "if len(pwd) > 5:\n    print(\"Прийнято\")\n    break",
+      "expected": "Пароль: 123\nЗанадто короткий\nПароль: 123456\nПрийнято",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Цикл while True",
+          "pattern": "while\\s+True\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка довжини та break",
+          "pattern": "if\\s+len\\s*\\(\\s*pwd\\s*\\)\\s*>\\s*5\\s*:\\s*\\n\\s*print.*\\n\\s*break",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Відмова (else)",
+          "pattern": "else\\s*:\\s*\\n\\s*print"
+        }
+      ]
+    },
+    {
+      "id": "while_2_14",
+      "title": "🎯 Підсумкова 2: Вгадай число",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Багато умов (elif) у циклі</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Класична міні-гра \"Вгадай число\". Секретне число — 7. Гравець вводить здогадки, а гра підказує \"Більше\" або \"Менше\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>while True:</code>.<br>\n            Запитай <code>guess = int(input(\"Твій варіант: \"))</code>.<br>\n            - Якщо <code>guess == 7:</code> виведи <code>\"Вгадав!\"</code> і <code>break</code>.<br>\n            - <b>elif</b> <code>guess &lt; 7:</code> виведи <code>\"Більше\"</code>.<br>\n            - <b>else:</b> виведи <code>\"Менше\"</code>.\n          </div>\n        ",
+      "hint": "if guess == 7: ... elif guess < 7: ... else: ...",
+      "expected": "Твій варіант: 5\nБільше\nТвій варіант: 9\nМенше\nТвій варіант: 7\nВгадав!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит як int",
+          "pattern": "guess\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перемога і вихід",
+          "pattern": "if\\s+guess\\s*==\\s*7\\s*:\\s*\\n\\s*print.*\\n\\s*break",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Підказки (elif, else)",
+          "pattern": "elif\\s+guess\\s*<\\s*7\\s*:.*else\\s*:",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "while_2_15",
+      "title": "🎯 Підсумкова 3: Меню Банку",
+      "xp": 450,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Інтерактивний додаток</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Проста система банкомату з балансом та меню. Дозволяє знімати гроші та виходити.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>bal = 100</code> та <code>while True:</code>.<br>\n            Запитай: <code>cmd = input(\"1-Зняти, 2-Вихід: \")</code>.<br>\n            - Якщо <code>cmd == \"1\":</code> відніми 50 (<code>bal -= 50</code>) і виведи <code>bal</code>.<br>\n            - Якщо <code>cmd == \"2\":</code> виведи <code>\"До побачення\"</code> і зроби <code>break</code>.\n          </div>\n        ",
+      "hint": "if cmd == \"1\":\n    bal -= 50\n    print(bal)\nelif cmd == \"2\":\n    print(\"До побачення\")\n    break",
+      "expected": "1-Зняти, 2-Вихід: 1\n50\n1-Зняти, 2-Вихід: 2\nДо побачення",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Зовнішній баланс",
+          "pattern": "bal\\s*=\\s*100"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Логіка 1",
+          "pattern": "if\\s+cmd\\s*==\\s*['\"]1['\"]\\s*:\\s*\\n\\s*bal\\s*-\\s*=\\s*50\\s*\\n\\s*print\\s*\\(\\s*bal\\s*\\)",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Логіка 2 (Вихід)",
+          "pattern": "elif\\s+cmd\\s*==\\s*['\"]2['\"]\\s*:\\s*\\n\\s*print.*\\n\\s*break",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "while_2_16",
+      "title": "🐉 БОС (Middle): Тамагочі",
+      "xp": 1000,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Симуляція життя</h2>\n          <p>Створи віртуального улюбленця (Game Loop), в якого постійно падає енергія та зростає голод. Гравцю треба встигати реагувати на ці зміни!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Улюбленець має енергію та голод. Кожну дію він витрачає енергію і стає голоднішим. Якщо показники вийдуть за межі — гра закінчиться (програш).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Створи: <code>energy = 50</code>, <code>hunger = 50</code>, <code>is_alive = True</code>.<br>\n            2. Напиши цикл: <code>while is_alive:</code><br>\n            3. Всередині виведи: <code>print(f\"Енергія: {energy}, Голод: {hunger}\")</code>.<br>\n            4. Запитай дію: <code>act = input(\"1-Їсти, 2-Спати, 3-Вийти: \")</code>.<br>\n            5. <b>Логіка дій:</b><br>\n               - Якщо <code>act == \"1\"</code>: <code>hunger -= 20</code><br>\n               - Якщо <code>act == \"2\"</code>: <code>energy += 20</code><br>\n               - Якщо <code>act == \"3\"</code>: <code>is_alive = False</code><br>\n            6. <b>Пасивні витрати</b> (поза <code>if</code>, виконуються щокроку): <code>energy -= 10</code> та <code>hunger += 10</code>.<br>\n            7. <b>Перевірка смерті:</b> Якщо <code>energy &lt;= 0</code> <b>АБО</b> (<code>or</code>) <code>hunger &gt;= 100</code>:<br>\n               Виведи <code>\"Гра закінчена\"</code> і <code>break</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу на порядок коду в циклі! Спочатку друк статів, потім інпут, потім обробка дій (if/elif), потім пасивні витрати, і В КІНЦІ — перевірка на смерть.\n          </div>\n        ",
+      "hint": "while is_alive:\n    print(...)\n    act = input(...)\n    if act == \"1\": hunger -= 20\n    elif act == \"2\": energy += 20\n    elif act == \"3\": is_alive = False\n    energy -= 10\n    hunger += 10\n    if energy <= 0 or hunger >= 100:\n        print(\"Гра закінчена\")\n        break",
+      "expected": "Енергія: 50, Голод: 50\n1-Їсти, 2-Спати, 3-Вийти: 1\nЕнергія: 40, Голод: 40\n1-Їсти, 2-Спати, 3-Вийти: 3",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Game Loop по прапорцю",
+          "pattern": "while\\s+is_alive\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Обробка дій",
+          "pattern": "if\\s+act\\s*==\\s*['\"]1['\"]\\s*:\\s*\\n\\s*hunger\\s*-\\s*=\\s*20",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Пасивні витрати",
+          "pattern": "energy\\s*-\\s*=\\s*10.*hunger\\s*\\+\\s*=\\s*10",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова смерті (or)",
+          "pattern": "if\\s+energy\\s*<=\\s*0\\s+or\\s+hunger\\s*>=\\s*100\\s*:\\s*\\n\\s*print.*\\n\\s*break",
+          "flags": "s"
+        }
+      ]
+    }
+  ]
+}

@@ -45,23 +45,11 @@ window.App.authUI = (function () {
       }
       err.style.display = "none";
 
-      state.user = {
-        name,
-        role: "local",
-        xp: 0,
-        streak: 1,
-        lastDay: null,
-        completed: {},
-        attempts: {},
-        spoiled: {},
-        drafts: {},
-        errorLogs: {},
-        moduleAccess: {},
-        taskAccess: {},
-        solutions: {},
-        teacherClasses: [],
-        teacherSchoolName: ""
-      };
+      // Структура користувача описана в одному місці — storage.createUser().
+      // Раніше тут був власний обʼєкт, і після переходу на нову модель
+      // у локального користувача бракувало полів (борги, значки,
+      // xp як обʼєкт), через що інтерфейс міг падати.
+      state.user = window.App.storage.createUser({ name, role: "local" });
       
       updateStreak(state.user);
       save();

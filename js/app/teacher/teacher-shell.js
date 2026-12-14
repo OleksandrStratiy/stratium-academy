@@ -1,5 +1,14 @@
 window.App = window.App || {};
 
+/**
+ * teacher-shell.js — каркас кабінету (версія 4)
+ *
+ * Було: Дашборд · Класи · Завдання · Перевірити
+ * Стало: Клас · Завдання · Перевірити
+ *
+ * Дашборд прибрано — він дублював вкладку «Класи».
+ * Його зміст (хто відстає, топ учнів) переїхав усередину класу.
+ */
 window.App.teacherShell = (function () {
   "use strict";
 
@@ -7,12 +16,15 @@ window.App.teacherShell = (function () {
     const { $, state } = deps;
 
     function getTeacherTab() {
-      return state.teacherUI?.tab || "dashboard";
+      const raw = state.teacherUI?.tab || "classes";
+      // сумісність зі старим станом
+      if (raw === "dashboard") return "classes";
+      return ["classes", "assignments"].includes(raw) ? raw : "classes";
     }
 
     function setTeacherTab(tab) {
       state.teacherUI = state.teacherUI || {};
-      state.teacherUI.tab = tab;
+      state.teacherUI.tab = tab === "assignments" ? "assignments" : "classes";
     }
 
     function getTeacherAssignmentsTab() {
@@ -27,68 +39,59 @@ window.App.teacherShell = (function () {
       state.teacherAssignmentsUI.mainTab = tab === "review" ? "review" : "issue";
     }
 
-function renderShell(contentHtml = "") {
-  const currentTab = getTeacherTab();
-  const currentAssignmentsTab = getTeacherAssignmentsTab();
-  const assignmentsActive = currentTab === "assignments";
+    /**
+     * @param {string} contentHtml
+     * @param {string} focusBanner — рядок з активними фокусами (може бути порожній)
+     */
+    function renderShell(contentHtml = "", focusBanner = "") {
+      const tab = getTeacherTab();
+      const aTab = getTeacherAssignmentsTab();
+      const assignmentsActive = tab === "assignments";
 
-  return `
-    <section class="teacher-shell teacher-shell--v2">
-      <div class="teacher-shell__head teacher-shell__head--simple">
-        <div class="teacher-shell__title-wrap">
-          <h2 class="teacher-shell__title">Кабінет вчителя</h2>
-          <p class="teacher-shell__sub">Класи, учні та завдання</p>
-        </div>
-      </div>
+      return `
+        <section class="teacher-shell teacher-shell--v2">
+          <div class="teacher-shell__head teacher-shell__head--simple">
+            <div class="teacher-shell__title-wrap">
+              <h2 class="teacher-shell__title">Кабінет вчителя</h2>
+              <p class="teacher-shell__sub">Класи, учні та завдання</p>
+            </div>
+          </div>
 
-      <div class="teacher-shell__navline">
-        <div class="teacher-tabs teacher-tabs--unified">
-          <button
-            type="button"
-            class="teacher-tab ${currentTab === "dashboard" ? "active" : ""}"
-            data-teacher-tab="dashboard"
-          >
-            <i class="ri-dashboard-3-line"></i>
-            <span>Дашборд</span>
-          </button>
+          ${focusBanner}
 
-          <button
-            type="button"
-            class="teacher-tab ${currentTab === "classes" ? "active" : ""}"
-            data-teacher-tab="classes"
-          >
-            <i class="ri-group-line"></i>
-            <span>Класи</span>
-          </button>
+          <div class="teacher-shell__navline">
+            <div class="teacher-tabs teacher-tabs--unified">
+              <button type="button"
+                      class="teacher-tab ${tab === "classes" ? "active" : ""}"
+                      data-teacher-tab="classes">
+                <i class="ri-group-line"></i>
+                <span>Класи</span>
+              </button>
 
-          <span class="teacher-tabs__divider" aria-hidden="true"></span>
+              <span class="teacher-tabs__divider" aria-hidden="true"></span>
 
-          <button
-            type="button"
-            class="teacher-tab teacher-tab--task ${assignmentsActive && currentAssignmentsTab === "issue" ? "active" : ""}"
-            data-teacher-assignments-tab="issue"
-          >
-            <i class="ri-book-open-line"></i>
-            <span>Завдання</span>
-          </button>
+              <button type="button"
+                      class="teacher-tab teacher-tab--task ${assignmentsActive && aTab === "issue" ? "active" : ""}"
+                      data-teacher-assignments-tab="issue">
+                <i class="ri-book-open-line"></i>
+                <span>Завдання</span>
+              </button>
 
-          <button
-            type="button"
-            class="teacher-tab teacher-tab--task ${assignmentsActive && currentAssignmentsTab === "review" ? "active" : ""}"
-            data-teacher-assignments-tab="review"
-          >
-            <i class="ri-check-double-line"></i>
-            <span>Перевірити</span>
-          </button>
-        </div>
-      </div>
+              <button type="button"
+                      class="teacher-tab teacher-tab--task ${assignmentsActive && aTab === "review" ? "active" : ""}"
+                      data-teacher-assignments-tab="review">
+                <i class="ri-check-double-line"></i>
+                <span>Перевірити</span>
+              </button>
+            </div>
+          </div>
 
-      <div id="teacherInnerView" class="teacher-inner-view">
-        ${contentHtml}
-      </div>
-    </section>
-  `;
-}
+          <div id="teacherInnerView" class="teacher-inner-view">
+            ${contentHtml}
+          </div>
+        </section>
+      `;
+    }
 
     function bindTabEvents(onChange) {
       const root = $("teacherContent");
@@ -96,17 +99,15 @@ function renderShell(contentHtml = "") {
 
       root.querySelectorAll("[data-teacher-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const tab = btn.getAttribute("data-teacher-tab");
-          setTeacherTab(tab);
-          if (typeof onChange === "function") onChange(tab);
+          setTeacherTab(btn.getAttribute("data-teacher-tab"));
+          if (typeof onChange === "function") onChange(getTeacherTab());
         });
       });
 
       root.querySelectorAll("[data-teacher-assignments-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const tab = btn.getAttribute("data-teacher-assignments-tab");
           setTeacherTab("assignments");
-          setTeacherAssignmentsTab(tab);
+          setTeacherAssignmentsTab(btn.getAttribute("data-teacher-assignments-tab"));
           if (typeof onChange === "function") onChange("assignments");
         });
       });

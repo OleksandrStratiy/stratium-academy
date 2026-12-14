@@ -1,0 +1,493 @@
+{
+  "id": "c2_input",
+  "circle": 2,
+  "order": 20,
+  "unit": "Вивід і ввід",
+  "title": "Ввід даних: input() · рівень 2",
+  "icon": "ri-keyboard-line",
+  "color": "#f59e0b",
+  "desc": "Вчимо програму слухати! Зупинка коду, запит інформації від користувача та діалоги.",
+  "tasks": [
+    {
+      "id": "input_2_01",
+      "core": true,
+      "title": "🧹 Очищення країв: .strip()",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Проблема невидимих символів</h2>\n          <p>Користувачі часто випадково ставлять пробіли перед або після тексту. Якщо програма чекає пароль <code>\"qwerty\"</code>, а користувач ввів <code>\" qwerty \"</code> (з пробілами), програма видасть помилку (паролі не збігаються).</p>\n          <p>Щоб автоматично відрізати ці зайві пробіли по краях, існує метод рядка <b style=\"color: #3b82f6;\"><code>.strip()</code></b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">ans = input(\"Пароль: \")<b style=\"color: #10b981;\">.strip()</b><br>print(f\"[{ans}]\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Пароль: &nbsp;&nbsp;&nbsp;12345&nbsp;&nbsp;&nbsp;<br>[12345]</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма отримує секретний код від користувача. Твоя задача — захистити систему від випадкових пробілів, відрізавши їх відразу під час вводу.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">code = input(\"Код: \")</code>, але відразу допиши до нього метод <code style=\"color: #0ea5e9;\">.strip()</code>. На наступному рядку виведи f-рядок: <code style=\"color: #0ea5e9;\">print(f\"Очищено: {code}\")</code>.\n          </div>\n        ",
+      "hint": "Допиши .strip() відразу після закриваючої дужки input(). Тобто: input(\"...\").strip()",
+      "expected": "Код:    (ввід)   \nОчищено: (ввід без пробілів)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .strip()",
+          "pattern": "input\\s*\\(.*\\)\\.strip\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід f-рядком",
+          "pattern": "print\\s*\\(\\s*f['\"]Очищено:\\s*\\{\\s*code\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_2_02",
+      "core": true,
+      "title": "🪒 Хірургічне очищення: .strip('chars')",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ріжемо не тільки пробіли</h2>\n          <p>Метод <code>.strip()</code> може видаляти не лише пробіли! Якщо передати йому в дужках текст (рядок із символами), він відріже саме ці символи по краях тексту.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">nick = input(\"Нік: \").strip(\"-_*\")<br>print(nick)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Нік: -_-Ninja_*-<br>Ninja</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Користувачі часто прикрашають свої юзернейми зайвими символами \"@\" та \"!\". Очисти їхнє ім'я для бази даних.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">username = input(\"Юзернейм: \")</code>. Очисти його від символів <code style=\"color: #0ea5e9;\">\"@\"</code> та <code style=\"color: #0ea5e9;\">\"!\"</code> по краях (передай їх як один суцільний рядок у <code style=\"color: #0ea5e9;\">.strip()</code>). Виведи <code style=\"color: #0ea5e9;\">username</code>.\n          </div>\n        ",
+      "hint": "Твій код має бути таким: username = input(\"...\").strip(\"@!\")",
+      "expected": "Юзернейм: @@(ввід)!!\n(чистий ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .strip('@!')",
+          "pattern": "strip\\s*\\(\\s*['\"]@!['\"]\\s*\\)|strip\\s*\\(\\s*['\"]!@['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід username",
+          "pattern": "print\\s*\\(\\s*username\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_03",
+      "core": true,
+      "title": "⬅️ Очищення з одного боку (lstrip)",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Одностороннє різання</h2>\n          <p>Якщо нам треба видалити символи <b>тільки зліва</b> (на початку), ми використовуємо <b style=\"color: #3b82f6;\"><code>.lstrip()</code></b> (від <i>left strip</i>).</p>\n          <p>Для видалення <b>тільки справа</b> (в кінці) використовується <b style=\"color: #3b82f6;\"><code>.rstrip()</code></b> (від <i>right strip</i>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">code = input(\"Код: \").lstrip(\"0\")<br>print(code)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Код: 000100<br>100</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Фінансові документи іноді приходять із зайвими нулями на початку. Тобі треба відрізати нулі зліва, але залишити ті, що справа (щоб не зламати суму).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">code = input(\"Код: \")</code>. Відріж усі нулі <code style=\"color: #0ea5e9;\">\"0\"</code> тільки зліва за допомогою методу <code style=\"color: #0ea5e9;\">.lstrip()</code>. Виведи результат.\n          </div>\n        ",
+      "hint": "Твій код: input(\"...\").lstrip(\"0\")",
+      "expected": "Код: 000(ввід)00\n(ввід)00",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано lstrip",
+          "pattern": "lstrip\\s*\\(\\s*['\"]0['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід",
+          "pattern": "print\\s*\\(\\s*code\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_04",
+      "core": true,
+      "title": "⬇️ Контроль регістру: .lower()",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Нормалізація даних</h2>\n          <p>Користувачі пишуть email-и як хочуть: <code>MaX@gmail.com</code>. Бази даних цього не люблять (бо <code>Max</code> і <code>max</code> для комп'ютера — це різні слова).</p>\n          <p>Щоб усе було одноманітно, використовують метод <b style=\"color: #3b82f6;\"><code>.lower()</code></b>, який робить абсолютно всі літери маленькими.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">email = input(\"Email: \").lower()<br>print(email)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Приведи введений користувачем email до правильного формату (усі літери мають бути маленькими).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">email = input(\"Email: \")</code> і відразу застосуй до нього метод <code style=\"color: #0ea5e9;\">.lower()</code>. На наступному рядку виведи його через f-рядок: <code style=\"color: #0ea5e9;\">print(f\"Збережено: {email}\")</code>.\n          </div>\n        ",
+      "hint": "Відразу застосовуй метод до input(). Потім використай f-рядок для виводу.",
+      "expected": "Email: mAx@MaIl.com\nЗбережено: max@mail.com",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .lower()",
+          "pattern": "email\\s*=\\s*input.*\\.lower\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід f-рядком",
+          "pattern": "print\\s*\\(\\s*f['\"]Збережено:\\s*\\{\\s*email\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_2_05",
+      "core": true,
+      "title": "⬆️ Крик у терміналі: .upper()",
+      "xp": 180,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Тільки великі</h2>\n          <p>Метод <b style=\"color: #3b82f6;\"><code>.upper()</code></b> робить протилежне — він перетворює всі літери тексту на ВЕЛИКІ.</p>\n          <p>Це найчастіше використовують для збереження промокодів, автомобільних номерів або паспортних даних.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Користувач вводить промокод на знижку. Система має автоматично перетворити його на великі літери, щоб він успішно активувався.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">promo = input(\"Промокод: \")</code> і застосуй до нього <code style=\"color: #0ea5e9;\">.upper()</code>. Виведи f-рядок: <code style=\"color: #0ea5e9;\">print(f\"Активовано: {promo}\")</code>.\n          </div>\n        ",
+      "hint": "Допиши .upper() до input().",
+      "expected": "Промокод: (ввід)\nАктивовано: (ВЕЛИКИЙ ВВІД)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .upper()",
+          "pattern": "promo\\s*=\\s*input.*\\.upper\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід f-рядком",
+          "pattern": "print\\s*\\(\\s*f['\"]Активовано:\\s*\\{\\s*promo\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_2_06",
+      "title": "📝 Ідеальні імена: .title()",
+      "xp": 190,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Форматування ПІБ</h2>\n          <p>Метод <b style=\"color: #3b82f6;\"><code>.title()</code></b> робить першу літеру КОЖНОГО слова великою, а всі інші літери в слові — маленькими.</p>\n          <p>Це просто ідеально для імен, прізвищ та назв міст!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">city = input(\"Місто: \").title()<br>print(city)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Місто: нЬЮ-йОРК<br>Нью-Йорк</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Люди часто пишуть свої імена з маленької літери або випадково натискають Caps Lock посеред слова. Виправ це!</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">fullname = input(\"ПІБ: \")</code>. Відразу застосуй до нього <code style=\"color: #0ea5e9;\">.title()</code>. На наступному рядку виведи змінну <code style=\"color: #0ea5e9;\">fullname</code>.\n          </div>\n        ",
+      "hint": "Допиши .title() до функції input().",
+      "expected": "ПІБ: (ввід)\n(Ввід з великих літер)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .title()",
+          "pattern": "input\\s*\\(.*\\)\\.title\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід",
+          "pattern": "print\\s*\\(\\s*fullname\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_07",
+      "title": "🔗 Ланцюжок методів (Chaining)",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Комбо майстра</h2>\n          <p>Методи можна викликати <b style=\"color: #10b981;\">один за одним</b> у вигляді ланцюжка! Вони будуть виконуватися послідовно зліва направо.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">cmd = input(\"Команда: \").strip().lower()<br>print(cmd)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Команда: &nbsp;&nbsp;&nbsp;EXIT&nbsp;&nbsp;&nbsp;<br>exit</div>\n          <p>Як це працює: Python бере ввід <code>\"  EXIT  \"</code>, відрізає пробіли (стає <code>\"EXIT\"</code>), а потім робить усе маленьким (стає <code>\"exit\"</code>).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Очисти краї та виправ регістр введеного слова в одному рядку коду.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">country = input(\"Країна: \")</code>. Застосуй до неї ОДРАЗУ ДВА методи: очищення від пробілів (<code style=\"color: #0ea5e9;\">.strip()</code>) та перетворення на формат з великої літери (<code style=\"color: #0ea5e9;\">.title()</code>). Виведи результат.\n          </div>\n        ",
+      "hint": "Твій перший рядок: country = input(\"Країна: \").strip().title()",
+      "expected": "Країна: (ввід)\n(чистий ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок .strip().title()",
+          "pattern": "input\\s*\\(.*\\)\\.strip\\s*\\(\\)\\.title\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід",
+          "pattern": "print\\s*\\(\\s*country\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_08",
+      "title": "🔢 Чи це цифри? .isdigit()",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевірка вводу (Валідація)</h2>\n          <p>Користувачі часто помиляються і вводять букви там, де треба цифри. Якщо ми спробуємо застосувати <code>int()</code> до літер, програма впаде з помилкою.</p>\n          <p>Метод рядка <b style=\"color: #3b82f6;\"><code>.isdigit()</code></b> повертає логічне значення <code>True</code>, якщо весь текст складається ТІЛЬКИ з цифр, і <code>False</code> в іншому випадку.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">ans = input(\"Пін: \").isdigit()<br>print(ans)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система безпеки повинна перевірити, чи ввів користувач правильний пін-код (чи немає там випадкових літер).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">pin = input(\"Пін-код: \")</code>. Одразу допиши до нього метод <code style=\"color: #0ea5e9;\">.isdigit()</code>, щоб змінна <code style=\"color: #0ea5e9;\">pin</code> зберегла в собі <code>True</code> або <code>False</code>. Роздрукуй змінну <code style=\"color: #0ea5e9;\">pin</code>.\n          </div>\n        ",
+      "hint": "Твій перший рядок: pin = input(\"Пін-код: \").isdigit()",
+      "expected": "Пін-код: (ввід)\nTrue/False",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .isdigit()",
+          "pattern": "input\\s*\\(.*\\)\\.isdigit\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк змінної",
+          "pattern": "print\\s*\\(\\s*pin\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_09",
+      "title": "🅰️ Чи це букви? .isalpha()",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Тільки літери!</h2>\n          <p>Протилежний метод — <b style=\"color: #3b82f6;\"><code>.isalpha()</code></b> (чи є алфавітом). Він повертає <code>True</code> тільки тоді, коли текст складається <b style=\"color: #ef4444;\">виключно з літер</b> (без пробілів і цифр).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір, чи ім'я користувача не містить цифр або спецсимволів.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай ім'я: <code style=\"color: #0ea5e9;\">name = input(\"Ім'я: \")</code>. Допиши до <code>input()</code> метод <code style=\"color: #0ea5e9;\">.isalpha()</code> та виведи результат перевірки.\n          </div>\n        ",
+      "hint": "Роби за аналогією з попереднім завданням, але використай isalpha().",
+      "expected": "Ім'я: (ввід)\nTrue/False",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано .isalpha()",
+          "pattern": "input\\s*\\(.*\\)\\.isalpha\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк змінної",
+          "pattern": "print\\s*\\(\\s*name\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_10",
+      "title": "🛠️ Ремонт вводу: .replace()",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Заміна на льоту</h2>\n          <p>Метод <b style=\"color: #3b82f6;\"><code>.replace(\"що\", \"на_що\")</code></b> дозволяє знайти в тексті певний шматок і замінити його на щось інше.</p>\n          <p>Це ідеально для виправлення помилок користувача! Наприклад, якщо користувач ввів дробове число через кому (<code>\"3,5\"</code>), функція <code>float()</code> видасть помилку. Ми можемо автоматично замінити кому на крапку!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">txt = input(\"Вага: \").replace(\",\", \".\")<br>num = float(txt)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши безпечний конвертер ціни, який зможе зрозуміти користувача, навіть якщо він введе ціну через кому (наприклад 15,99).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Запитай: <code style=\"color: #0ea5e9;\">raw = input(\"Ціна: \").replace(\",\", \".\")</code><br>\n            2. Перетвори на число: <code style=\"color: #0ea5e9;\">price = float(raw)</code><br>\n            3. Виведи змінну <code style=\"color: #0ea5e9;\">price</code>.\n          </div>\n        ",
+      "hint": "У першому рядку додай .replace(\",\", \".\") після input(). У другому обгорни raw у float().",
+      "expected": "Ціна: (ввід)\n(число з крапкою)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано replace",
+          "pattern": "\\.replace\\s*\\(\\s*['\"],['\"]\\s*,\\s*['\"]\\.['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перетворення у float",
+          "pattern": "price\\s*=\\s*float\\s*\\(\\s*raw\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід price",
+          "pattern": "print\\s*\\(\\s*price\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_11",
+      "title": "🎛️ Меню по центру: .center()",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дизайн терміналу</h2>\n          <p>Метод <b style=\"color: #3b82f6;\"><code>.center(ширина, \"символ\")</code></b> ідеально вирівнює текст по центру заданої ширини, заповнюючи порожнечу вказаним символом з обох боків.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">title = \"МЕНЮ\"<br>print(title.center(20, \"=\"))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">========МЕНЮ========</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи красивий заголовок для програми з того тексту, який введе користувач.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">title = input(\"Заголовок: \")</code>. Виведи цей заголовок по центру шириною <b>30</b> символів, заповнивши краї тире <code style=\"color: #0ea5e9;\">\"-\"</code>.\n          </div>\n        ",
+      "hint": "print(title.center(30, \"-\"))",
+      "expected": "Заголовок: (ввід)\n-----(ввід)-----",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід title",
+          "pattern": "title\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано center",
+          "pattern": "print\\s*\\(\\s*title\\.center\\s*\\(\\s*30\\s*,\\s*['\"]-['\"]\\s*\\)\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_2_12",
+      "title": "📊 Таблиці: .ljust() та .rjust()",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вирівнювання країв</h2>\n          <p>Аналогічно до центрування існують <b style=\"color: #3b82f6;\"><code>.ljust()</code></b> (по лівому краю) та <b style=\"color: #3b82f6;\"><code>.rjust()</code></b> (по правому краю). Вони дозволяють робити ідеально рівні стовпчики, якщо застосовувати їх до різних частин тексту.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">item = \"Меч\".ljust(15, \".\")<br>price = \"150G\".rjust(6)<br>print(item + price)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Меч............  150G</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи один рядок рейтингу з двох вводів користувача: зліва ім'я (притиснуте ліворуч з крапками), справа — бали (притиснуті праворуч з пробілами).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">name = input(\"Гравець: \")</code> та <code style=\"color: #0ea5e9;\">score = input(\"Очки: \")</code>.<br>\n            Застосуй до <code style=\"color: #0ea5e9;\">name</code> метод <code style=\"color: #0ea5e9;\">.ljust(20, \".\")</code>.<br>\n            Застосуй до <code style=\"color: #0ea5e9;\">score</code> метод <code style=\"color: #0ea5e9;\">.rjust(5)</code> (без другого аргумента, за замовчуванням це будуть пробіли).<br>\n            Виведи їх, склеївши знаком плюса.\n          </div>\n        ",
+      "hint": "print(name.ljust(20, \".\") + score.rjust(5))",
+      "expected": "Гравець: (ввід)\nОчки: (ввід)\n(ввід)...........(ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Запит name",
+          "pattern": "name\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Запит score",
+          "pattern": "score\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "name.ljust(20, '.')",
+          "pattern": "name.*\\.ljust\\s*\\(\\s*20\\s*,\\s*['\"]\\.['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "score.rjust(5)",
+          "pattern": "score.*\\.rjust\\s*\\(\\s*5\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк з плюсом",
+          "pattern": "print\\s*\\(\\s*name.*\\+\\s*score.*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_13",
+      "title": "🏁 Як починається? .startswith()",
+      "xp": 260,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевірка країв</h2>\n          <p>Метод <b style=\"color: #3b82f6;\"><code>.startswith()</code></b> (чи починається з...) повертає <code>True</code> або <code>False</code>, перевіряючи, чи починається текст із певного слова чи символу.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">url = input(\"Сайт: \")<br>is_secure = url.startswith(\"https://\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір, чи безпечний сайт ввів користувач (він має починатися з \"https\").</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">url = input(\"Сайт: \")</code>. За допомогою методу <code style=\"color: #0ea5e9;\">.startswith(\"https\")</code> перевір посилання і виведи результат (True або False).\n          </div>\n        ",
+      "hint": "print(url.startswith(\"https\"))",
+      "expected": "Сайт: (ввід)\nTrue/False",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано startswith",
+          "pattern": "url\\.startswith\\s*\\(\\s*['\"]https['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід результату",
+          "pattern": "print\\s*\\("
+        }
+      ]
+    },
+    {
+      "id": "input_2_14",
+      "title": "🏁 Чим закінчується? .endswith()",
+      "xp": 270,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевірка формату</h2>\n          <p>Аналогічно працює <b style=\"color: #3b82f6;\"><code>.endswith()</code></b> (чи закінчується на...). Його дуже часто використовують, щоб перевірити формат файлу (наприклад, чи закінчується він на <code>.jpg</code> або <code>.py</code>).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система приймає тільки скрипти Python. Перевір, чи ввів користувач правильний файл.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">filename = input(\"Файл: \")</code>. Перевір, чи закінчується він на <code style=\"color: #0ea5e9;\">\".py\"</code> і виведи результат (True/False).\n          </div>\n        ",
+      "hint": "Використай метод .endswith(\".py\") на змінній filename.",
+      "expected": "Файл: (ввід)\nTrue/False",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано endswith",
+          "pattern": "filename\\.endswith\\s*\\(\\s*['\"]\\.py['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід результату",
+          "pattern": "print\\s*\\("
+        }
+      ]
+    },
+    {
+      "id": "input_2_15",
+      "title": "🔍 Де сховався символ? .find()",
+      "xp": 280,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Пошук індексу</h2>\n          <p>Щоб дізнатися, на якій позиції (індексі) знаходиться конкретний символ або слово у тексті, використовують метод <b style=\"color: #3b82f6;\"><code>.find()</code></b>.</p>\n          <p>Він повертає цифру (починаючи з 0). Якщо шуканий текст не знайдено, він повертає <code>-1</code>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">email = input(\"Email: \")<br>pos = email.find(\"@\")<br>print(\"Собачка на позиції:\", pos)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Знайди позицію літери у введеному слові.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">word = input(\"Слово: \")</code>. Знайди позицію літери <code style=\"color: #0ea5e9;\">\"а\"</code> (української): <code style=\"color: #0ea5e9;\">pos = word.find(\"а\")</code>. Виведи <code style=\"color: #0ea5e9;\">pos</code> на екран.\n          </div>\n        ",
+      "hint": "Використай word.find(\"а\") і роздрукуй результат. Пам'ятай, програмісти рахують з нуля!",
+      "expected": "Слово: (ввід)\n(позиція)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано find",
+          "pattern": "pos\\s*=\\s*word\\.find\\s*\\(\\s*['\"]а['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід позиції",
+          "pattern": "print\\s*\\(\\s*pos\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_16",
+      "title": "🎯 Підсумкова 1: Валідатор Пін-коду",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: len() та isdigit()</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши скрипт, який перевіряє пін-код на два критерії: він має містити рівно 4 символи і складатися тільки з цифр.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай <code style=\"color: #0ea5e9;\">pin = input(\"Пін: \").strip()</code>.<br>\n            2. Створи змінну <code style=\"color: #0ea5e9;\">is_length_ok = (len(pin) == 4)</code>.<br>\n            3. Створи змінну <code style=\"color: #0ea5e9;\">is_numbers = pin.isdigit()</code>.<br>\n            4. Виведи f-рядком: <code style=\"color: #0ea5e9;\">print(f\"Довжина 4: {is_length_ok} | Тільки цифри: {is_numbers}\")</code>.\n          </div>\n        ",
+      "hint": "Просто перенеси формули з опису в код! (len(pin) == 4) перевіряє рівність і записує True або False.",
+      "expected": "Пін: (ввід)\nДовжина 4: True/False | Тільки цифри: True/False",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Перевірка довжини (== 4)",
+          "pattern": "is_length_ok\\s*=\\s*\\(?\\s*len\\s*\\(\\s*pin\\s*\\)\\s*==\\s*4\\s*\\)?"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка на цифри",
+          "pattern": "is_numbers\\s*=\\s*pin\\.isdigit\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід f-рядком",
+          "pattern": "print\\s*\\(\\s*f['\"]Довжина 4:\\s*\\{\\s*is_length_ok\\s*\\}\\s*\\|\\s*Тільки цифри:\\s*\\{\\s*is_numbers\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_2_17",
+      "title": "🎯 Підсумкова 2: UI-Майстер",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: replace та ljust</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Оброби слово: заміни в ньому всі літери \"а\" на \"собачку\" і вирівняй по лівому краю.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай <code style=\"color: #0ea5e9;\">word = input(\"Слово: \").strip()</code>.<br>\n            2. Заміни в ньому всі букви <code style=\"color: #0ea5e9;\">\"а\"</code> на <code style=\"color: #0ea5e9;\">\"@\"</code> і збережи в ту ж змінну <code style=\"color: #0ea5e9;\">word</code>.<br>\n            3. Виведи це слово, вирівняне по лівому краю на 10 символів, заповнивши пустоту зірочками <code style=\"color: #0ea5e9;\">\"*\"</code>.\n          </div>\n        ",
+      "hint": "Ланцюжок такий: спочатку word = word.replace(\"а\", \"@\"). А в принті: print(word.ljust(10, \"*\"))",
+      "expected": "Слово: (ввід)\n(результат)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано replace",
+          "pattern": "replace\\s*\\(\\s*['\"]а['\"]\\s*,\\s*['\"]@['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано ljust(10, '*')",
+          "pattern": "print\\s*\\(\\s*word\\.ljust\\s*\\(\\s*10\\s*,\\s*['\"]\\*['\"]\\s*\\)\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_2_18",
+      "title": "🎯 Підсумкова 3: Чистий Код",
+      "xp": 450,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Ланцюжки методів</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Користувач часто вводить свої ПІБ як завгодно (з пробілами і різним регістром). Зроби їх ідеальними в один рядок.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">name = input(\"ПІБ: \")</code>.<br>\n            В <b>одному рядку</b> застосуй до <code style=\"color: #0ea5e9;\">input()</code> два методи: спочатку видали пробіли по краях, а потім зроби всі слова з великої літери.<br>\n            Роздрукуй <code style=\"color: #0ea5e9;\">name</code>.\n          </div>\n        ",
+      "hint": "Ланцюжок: input(...).strip().title()",
+      "expected": "ПІБ: (ввід)\n(чистий вивід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок strip().title()",
+          "pattern": "name\\s*=\\s*input\\s*\\(.*\\)\\.strip\\s*\\(\\)\\.title\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід",
+          "pattern": "print\\s*\\(\\s*name\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_2_19",
+      "title": "🐉 БОС (Middle): Квиток на потяг",
+      "xp": 1000,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Логіка і Дизайн</h2>\n          <p>Ти маєш прийняти неідеальні дані, обробити їх (замінити коми, прибрати пробіли, зробити математику) і роздрукувати гарний чек.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши систему друку квитків, яка робить знижку і форматує квиток.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Виведи по центру шириною 30 символів заголовок <code style=\"color: #0ea5e9;\">\"UKRZALIZNYTSIA\"</code> (заповнювач <code style=\"color: #0ea5e9;\">\"=\"</code>).<br>\n            2. Запитай ім'я, відразу відрізавши краї і зробивши його з великої літери: <code style=\"color: #0ea5e9;\">name = input(\"Пасажир: \").strip().title()</code>.<br>\n            3. Запитай ціну: <code style=\"color: #0ea5e9;\">price_str = input(\"Ціна: \")</code>.<br>\n            4. Заміни в <code style=\"color: #0ea5e9;\">price_str</code> кому на крапку і перетвори на <code style=\"color: #0ea5e9;\">float</code> у змінну <code style=\"color: #0ea5e9;\">price</code>.<br>\n            5. Знайди ціну зі знижкою 10% (помнож на 0.9) і збережи в <code style=\"color: #0ea5e9;\">discounted</code>.<br>\n            6. Виведи рядок: зліва ім'я (ширина 20, крапки), справа знижка (ширина 10, пробіли): <code style=\"color: #0ea5e9;\">print(name.ljust(20, \".\") + str(discounted).rjust(10))</code>.\n          </div>\n        ",
+      "hint": "Покроково: 1) print(\"UKRZALIZNYTSIA\".center(30, \"=\")). 2,3) input. 4) price = float(price_str.replace(\",\", \".\")). 5) discounted = price * 0.9. 6) print(name.ljust... + str(discounted).rjust...).",
+      "expected": "========UKRZALIZNYTSIA========\nПасажир: (ввід)\nЦіна: (ввід)\n(результат)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Заголовок по центру",
+          "pattern": "print\\s*\\(\\s*['\"]UKRZALIZNYTSIA['\"]\\.center\\s*\\(\\s*30\\s*,\\s*['\"]=['\"]\\s*\\)\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок strip і title",
+          "pattern": "name\\s*=\\s*input\\s*\\(.*\\)\\.strip\\s*\\(\\)\\.title\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "replace та float",
+          "pattern": "price\\s*=\\s*float\\s*\\(\\s*price_str\\.replace\\s*\\(\\s*['\"],['\"]\\s*,\\s*['\"]\\.['\"]\\s*\\)\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Знижка 10%",
+          "pattern": "discounted\\s*=\\s*price\\s*\\*\\s*0.9"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вирівнювання (ljust + rjust)",
+          "pattern": "print\\s*\\(\\s*name\\.ljust\\s*\\(\\s*20\\s*,\\s*['\"]\\.['\"]\\s*\\)\\s*\\+\\s*str\\s*\\(\\s*discounted\\s*\\)\\.rjust\\s*\\(\\s*10\\s*\\)\\s*\\)",
+          "flags": "s",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,522 @@
+{
+  "id": "c2_forloop",
+  "circle": 2,
+  "order": 70,
+  "unit": "Цикли",
+  "title": "Цикл: for та range() · рівень 2",
+  "icon": "ri-loop-right-line",
+  "color": "#3b82f6",
+  "desc": "Найзручніший цикл у Python. Генерація числових послідовностей, повторення дій та перебір тексту.",
+  "tasks": [
+    {
+      "id": "forloop_2_01",
+      "core": true,
+      "title": "🔎 Аналізатор тексту",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Літера за літерою</h2>\n          <p>Цикл <code>for</code> ідеально підходить для того, щоб перевірити кожну літеру в тексті (наприклад, чи є вона цифрою, чи велика вона тощо).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">for char in \"a1b2\":<br>    if char.isdigit():<br>        print(\"Знайшов цифру:\", char)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Знайшов цифру: 1<br>Знайшов цифру: 2</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система безпеки перевіряє пароль і виводить на екран ТІЛЬКИ ті символи, які є великими літерами.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">pwd = input(\"Пароль: \")</code>.<br>\n            Створи цикл: <code style=\"color: #0ea5e9;\">for char in pwd:</code><br>\n            Всередині перевір: <code style=\"color: #0ea5e9;\">if char.isupper():</code><br>\n            Якщо так, виведи змінну <code>char</code>.\n          </div>\n        ",
+      "hint": "for char in pwd:\n    if char.isupper():\n        print(char)",
+      "expected": "Пароль: aBcD\nB\nD",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід пароля",
+          "pattern": "pwd\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл по паролю",
+          "pattern": "for\\s+char\\s+in\\s+pwd\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова isupper",
+          "pattern": "if\\s+char\\.isupper\\s*\\(\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк літери",
+          "pattern": "print\\s*\\(\\s*char\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_02",
+      "core": true,
+      "title": "🧮 Лічильник символів",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Акумулятор + For</h2>\n          <p>Поєднуємо цикл <code>for</code> зі змінною-акумулятором, щоб порахувати кількість конкретних символів у довгому тексті.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має порахувати, скільки пробілів міститься у введеному реченні.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">spaces = 0</code>.<br>\n            Запитай <code style=\"color: #0ea5e9;\">text = input(\"Текст: \")</code>.<br>\n            Перебери кожну літеру: <code style=\"color: #0ea5e9;\">for char in text:</code><br>\n            Якщо <code style=\"color: #0ea5e9;\">char == \" \":</code> збільш <code>spaces += 1</code>.<br>\n            Зовні циклу виведи: <code>print(\"Пробілів:\", spaces)</code>.\n          </div>\n        ",
+      "hint": "if char == \" \":\n    spaces += 1",
+      "expected": "Текст: Раз два три\nПробілів: 2",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Змінна spaces = 0",
+          "pattern": "spaces\\s*=\\s*0"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл по text",
+          "pattern": "for\\s+char\\s+in\\s+text\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Збільшення лічильника",
+          "pattern": "spaces\\s*\\+\\s*=\\s*1"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_03",
+      "core": true,
+      "title": "🧱 Будівник рядків",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Фільтрація</h2>\n          <p>Замість того, щоб рахувати, ми можемо створити порожній рядок <code>\"\"</code> і додавати (<code>+=</code>) до нього тільки ті літери, які пройшли перевірку!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Антивірус очищає код від усіх цифр, залишаючи тільки літери та спецсимволи.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">clean = \"\"</code>.<br>\n            Запитай <code style=\"color: #0ea5e9;\">data = input(\"Дані: \")</code>.<br>\n            Напиши цикл <code>for</code>. Всередині перевір: <code style=\"color: #0ea5e9;\">if not char.isdigit():</code><br>\n            Якщо цифри немає, приклей символ: <code style=\"color: #0ea5e9;\">clean += char</code>.<br>\n            Зовні виведи <code>clean</code>.\n          </div>\n        ",
+      "hint": "if not char.isdigit():\n    clean += char",
+      "expected": "Дані: a1b2c\nabc",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Порожній рядок clean",
+          "pattern": "clean\\s*=\\s*['\"]['\"]"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Умова без цифр",
+          "pattern": "if\\s+not\\s+char\\.isdigit\\s*\\(\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання до рядка",
+          "pattern": "clean\\s*\\+\\s*=\\s*char"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_04",
+      "core": true,
+      "title": "🛑 Екстрена зупинка (break)",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Відміна циклу</h2>\n          <p>У циклі <code>for</code> команда <code>break</code> працює так само, як і в <code>while</code>. Вона миттєво зупиняє перебір.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма виводить символи по черзі. Але як тільки вона зустріне крапку \".\", вона має зупинитися (не виводячи саму крапку).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>text = input(\"Текст: \")</code>.<br>\n            Напиши цикл <code>for char in text:</code><br>\n            Якщо <code>char == \".\"</code>, зроби <code style=\"color: #0ea5e9;\">break</code>.<br>\n            Інакше (на рівні з <code>if</code>) виведи <code>print(char)</code>.\n          </div>\n        ",
+      "hint": "for char in text:\n    if char == \".\":\n        break\n    print(char)",
+      "expected": "Текст: hello.world\nh\ne\nl\nl\no",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Умова крапки",
+          "pattern": "if\\s+char\\s*==\\s*['\"]\\.['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано break",
+          "pattern": "\\n\\s{4,}break"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк після if",
+          "pattern": "\\n\\s{4,}print\\s*\\(\\s*char\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_05",
+      "core": true,
+      "title": "⏭️ Пропуск символу (continue)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ігноруємо і йдемо далі</h2>\n          <p>Команда <code>continue</code> змушує <code>for</code> пропустити поточний крок і відразу перейти до наступної літери.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма виводить літери, але ігнорує пробіли (не друкує їх і не зупиняється).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>text = input(\"Текст: \")</code>.<br>\n            Перебери текст через <code>for</code>.<br>\n            Якщо <code>char == \" \"</code>, зроби <code style=\"color: #0ea5e9;\">continue</code>.<br>\n            Нижче (на рівні з if) виведи <code>print(char)</code>.\n          </div>\n        ",
+      "hint": "if char == \" \":\n    continue\nprint(char)",
+      "expected": "Текст: a b\na\nb",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Умова пробілу",
+          "pattern": "if\\s+char\\s*==\\s*['\"]\\s['\"]\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано continue",
+          "pattern": "\\n\\s{4,}continue"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_06",
+      "title": "🔪 Перебір слів (split)",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ріжемо і перебираємо</h2>\n          <p>Найчастіше <code>for</code> використовують для перебору не окремих літер, а цілих <b>слів</b>. Для цього текст спочатку треба розрізати на список слів функцією <code>.split()</code>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">for word in \"Один Два Три\".split():<br>    print(\"Слово:\", word)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має вивести кожне введене слово на новому рядку, щоб зробити з них стовпчик.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>msg = input(\"Фраза: \")</code>.<br>\n            Напиши цикл: <code style=\"color: #0ea5e9;\">for word in msg.split():</code><br>\n            Виведи змінну <code>word</code>.\n          </div>\n        ",
+      "hint": "for word in msg.split():\n    print(word)",
+      "expected": "Фраза: Я люблю код\nЯ\nлюблю\nкод",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Цикл по спліту",
+          "pattern": "for\\s+word\\s+in\\s+msg\\.split\\s*\\(\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк слова",
+          "pattern": "print\\s*\\(\\s*word\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_07",
+      "title": "📏 Аналіз списку слів",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Фільтр довжини</h2>\n          <p>Перебираючи слова зі списку, ми можемо перевіряти кожне з них за допомогою <code>len()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>SEO-аналізатор рахує, скільки в тексті довгих слів (більше 4 літер).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>long_words = 0</code>.<br>\n            Запитай <code>msg = input(\"Текст: \")</code>.<br>\n            Напиши <code>for word in msg.split():</code><br>\n            Всередині перевір: <code>if len(word) &gt; 4:</code> збільш лічильник на 1.<br>\n            Зовні виведи <code>print(\"Довгих слів:\", long_words)</code>.\n          </div>\n        ",
+      "hint": "if len(word) > 4:\n    long_words += 1",
+      "expected": "Текст: Це просто супер круто\nДовгих слів: 2",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Цикл зі split",
+          "pattern": "for\\s+word\\s+in\\s+msg\\.split\\s*\\(\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка довжини слова",
+          "pattern": "if\\s+len\\s*\\(\\s*word\\s*\\)\\s*>\\s*4\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Збільшення лічильника",
+          "pattern": "long_words\\s*\\+\\s*=\\s*1"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_08",
+      "title": "✨ Форматування слів",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Методи на ходу</h2>\n          <p>Коли ми перебираємо слова (<code>word</code>), кожне з них є рядком (str). Отже, ми можемо застосовувати до нього <code>.upper()</code>, <code>.lower()</code> тощо.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма кричить (Caps Lock) кожне слово з повідомлення.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>msg = input(\"Чат: \")</code>.<br>\n            Перебери всі слова через <code>for word in msg.split():</code><br>\n            Виведи кожне слово великими літерами: <code style=\"color: #0ea5e9;\">print(word.upper())</code>.\n          </div>\n        ",
+      "hint": "print(word.upper())",
+      "expected": "Чат: всім привіт\nВСІМ\nПРИВІТ",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Цикл зі split",
+          "pattern": "for\\s+word\\s+in\\s+msg\\.split\\s*\\(\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк з upper()",
+          "pattern": "print\\s*\\(\\s*word\\.upper\\s*\\(\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_09",
+      "title": "🔢 Індекси: enumerate()",
+      "xp": 180,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Номер і Значення</h2>\n          <p>Що, якщо нам потрібна не тільки сама літера, а й її <b>порядковий номер (індекс)</b>? Для цього рядок обгортають у функцію <b style=\"color: #10b981;\"><code>enumerate()</code></b>.</p>\n          <p>Ця функція змушує цикл видавати відразу <b>ДВІ змінні</b> на кожному кроці: індекс та саму літеру.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">for i, char in <b style=\"color: #10b981;\">enumerate</b>(\"КІТ\"):<br>    print(i, \"-\", char)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">0 - К<br>1 - І<br>2 - Т</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Виведи всі літери пароля разом із їхніми індексами для аналізу бази даних.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>pwd = input(\"Пароль: \")</code>.<br>\n            Напиши цикл: <code style=\"color: #0ea5e9;\">for i, char in enumerate(pwd):</code><br>\n            Виведи f-рядок: <code style=\"color: #0ea5e9;\">print(f\"Індекс {i}: {char}\")</code>.\n          </div>\n        ",
+      "hint": "for i, char in enumerate(pwd):\n    print(f\"Індекс {i}: {char}\")",
+      "expected": "Пароль: код\nІндекс 0: к\nІндекс 1: о\nІндекс 2: д",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано enumerate",
+          "pattern": "for\\s+i\\s*,\\s*char\\s+in\\s+enumerate\\s*\\(\\s*pwd\\s*\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "f-рядок з i та char",
+          "pattern": "print\\s*\\(\\s*f['\"]Індекс \\{\\s*i\\s*\\}: \\{\\s*char\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_10",
+      "title": "🔎 Пошук з індексом",
+      "xp": 190,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Точна координата</h2>\n          <p>За допомогою <code>enumerate()</code> можна легко знайти позицію специфічного символу і зупинити пошук.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Знайди позицію (індекс) першої великої літери у слові.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>word = input(\"Слово: \")</code>.<br>\n            Використай <code style=\"color: #0ea5e9;\">for i, char in enumerate(word):</code><br>\n            Якщо літера велика (<code>char.isupper()</code>):<br>\n            - Виведи <code>print(\"Позиція:\", i)</code>.<br>\n            - Зроби <code>break</code> (бо нам потрібна лише ПЕРША велика літера).\n          </div>\n        ",
+      "hint": "if char.isupper():\n    print(\"Позиція:\", i)\n    break",
+      "expected": "Слово: aBcd\nПозиція: 1",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Перебір з enumerate",
+          "pattern": "for\\s+i\\s*,\\s*char\\s+in\\s+enumerate\\s*\\(\\s*word\\s*\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка isupper",
+          "pattern": "if\\s+char\\.isupper\\s*\\(\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк і break",
+          "pattern": "print\\s*\\(\\s*['\"]Позиція:['\"]\\s*,\\s*i\\s*\\)\\s*\\n\\s*break",
+          "flags": "s",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_11",
+      "title": "🛠️ Зсув індексу (start)",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Для людей</h2>\n          <p>Комп'ютери рахують з 0, але люди — з 1. Функції <code>enumerate(text, 1)</code> можна передати другий аргумент — <b style=\"color: #f59e0b;\">стартовий індекс</b>!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи нумерований список слів (як у меню) так, щоб він починався з одиниці.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>msg = input(\"Слова: \")</code>.<br>\n            Напиши: <code style=\"color: #0ea5e9;\">for num, word in enumerate(msg.split(), 1):</code><br>\n            Виведи f-рядок: <code style=\"color: #0ea5e9;\">print(f\"{num}. {word}\")</code>.\n          </div>\n        ",
+      "hint": "for num, word in enumerate(msg.split(), 1):",
+      "expected": "Слова: Яблуко Груша\n1. Яблуко\n2. Груша",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Enumerate зі стартом 1",
+          "pattern": "enumerate\\s*\\(\\s*msg\\.split\\s*\\(\\)\\s*,\\s*1\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат списку",
+          "pattern": "print\\s*\\(\\s*f['\"]\\{\\s*num\\s*\\}\\. \\{\\s*word\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_12",
+      "title": "🛡️ Запасний план (for-else)",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Унікальна фішка Python</h2>\n          <p>Як і цикл <code>while</code>, цикл <code>for</code> має свій власний блок <code>else:</code>. Він спрацьовує ТІЛЬКИ тоді, коли цикл пройшов усі літери до самого кінця і <b>не був перерваний командою <code>break</code></b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">for char in \"abc\":<br>    if char == \"x\":<br>        print(\"Знайшов x!\")<br>        break<br><b style=\"color: #10b981;\">else:</b><br>    print(\"Літери x немає в тексті\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє, чи є в паролі хоча б одна цифра. Якщо є — цикл зупиняється. Якщо цикл завершився, а цифр так і не було, видається попередження.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>pwd = input(\"Пароль: \")</code>.<br>\n            Зроби <code>for char in pwd:</code><br>\n            Якщо <code>char.isdigit()</code>: виведи <code>\"Цифру знайдено\"</code> і <code>break</code>.<br>\n            Зовні циклу (на рівні з <code>for</code>) напиши <code style=\"color: #0ea5e9;\">else:</code><br>\n            Всередині виведи <code>\"Пароль без цифр!\"</code>.\n          </div>\n        ",
+      "hint": "for char in pwd:\n    if char.isdigit():\n        print(\"Цифру знайдено\")\n        break\nelse:\n    print(\"Пароль без цифр!\")",
+      "expected": "Пароль: abc\nПароль без цифр!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Перевірка isdigit і break",
+          "pattern": "if\\s+char\\.isdigit\\s*\\(\\)\\s*:\\s*\\n.*print.*\\n.*break",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Блок for-else",
+          "pattern": "for\\s+char\\s+in\\s+pwd\\s*:.*\\nelse\\s*:\\s*\\n\\s*print\\s*\\(\\s*['\"]Пароль без цифр!['\"]\\s*\\)",
+          "flags": "s",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_13",
+      "title": "📏 Ітерація за індексом",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Математичний підхід</h2>\n          <p>Іноді програмісти перебирають не самі літери (<code>for char in text:</code>), а <b>довжину тексту</b> за допомогою <code>range(len(text))</code>. Це дає їм індекси: 0, 1, 2...</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Виведи всі індекси від 0 до кінця довжини пароля.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>text = input(\"Текст: \")</code>.<br>\n            Напиши цикл: <code style=\"color: #0ea5e9;\">for i in range(len(text)):</code><br>\n            Виведи змінну <code>i</code>.\n          </div>\n        ",
+      "hint": "for i in range(len(text)):\n    print(i)",
+      "expected": "Текст: Кіт\n0\n1\n2",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано range(len())",
+          "pattern": "for\\s+i\\s+in\\s+range\\s*\\(\\s*len\\s*\\(\\s*text\\s*\\)\\s*\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк i",
+          "pattern": "print\\s*\\(\\s*i\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_14",
+      "title": "🪆 Вкладені цикли for",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">2D Світ</h2>\n          <p>Так само як і в <code>while</code>, ми можемо вкладати <code>for</code> один в одного. Це набагато коротше!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">for y in range(1, 3):<br>    for x in range(1, 3):<br>        print(f\"y{y} x{x}\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Згенеруй просту таблицю координат 2x2.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Зовнішній цикл: <code>for y in range(1, 3):</code><br>\n            2. Внутрішній цикл: <code>for x in range(1, 3):</code><br>\n            3. Всередині виведи f-рядок: <code style=\"color: #0ea5e9;\">print(f\"[{x}:{y}]\")</code>.\n          </div>\n        ",
+      "hint": "for y in range(1, 3):\n    for x in range(1, 3):\n        print(f\"[{x}:{y}]\")",
+      "expected": "[1:1]\n[2:1]\n[1:2]\n[2:2]",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Всі координати",
+          "value": "[1:1]\n[2:1]\n[1:2]\n[2:2]",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Два цикли",
+          "pattern": "for\\s+y\\s+in\\s+range.*for\\s+x\\s+in\\s+range",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формат виводу",
+          "pattern": "print\\s*\\(\\s*f['\"]\\[\\{\\s*x\\s*\\}:\\{\\s*y\\s*\\}\\]['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_15",
+      "title": "🧱 Малюємо матрицю",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">ASCII Графіка</h2>\n          <p>Замість <code>while</code> ми можемо малювати сітку за допомогою <code>for</code>. Це економить купу рядків коду, бо нам не треба створювати і скидати лічильники!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Намалюй квадрат 3x3 із символів \"@\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. <code>for row in range(3):</code><br>\n            2. Всередині створи: <code>line = \"\"</code>.<br>\n            3. Внутрішній цикл: <code>for col in range(3):</code><br>\n            4. Всередині нього додай символ: <code>line += \"@\"</code>.<br>\n            5. <b>На рівні внутрішнього for</b> (після нього) виведи: <code>print(line)</code>.\n          </div>\n        ",
+      "hint": "for row in range(3):\n    line = \"\"\n    for col in range(3):\n        line += \"@\"\n    print(line)",
+      "expected": "@@@\n@@@\n@@@",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Матриця готова",
+          "value": "@@@\n@@@\n@@@",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Два цикли range(3)",
+          "pattern": "for\\s+row\\s+in\\s+range\\s*\\(\\s*3\\s*\\)\\s*:.*for\\s+col\\s+in\\s+range\\s*\\(\\s*3\\s*\\)\\s*:",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк рядка",
+          "pattern": "\\n\\s{4,}print\\s*\\(\\s*line\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_16",
+      "title": "🎯 Підсумкова 1: Цензура",
+      "xp": 300,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: split та for</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Фільтр чату. Якщо слово \"погано\" зустрічається в повідомленні, воно замінюється на зірочки. Всі слова друкуються у стовпчик.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>msg = input(\"Текст: \")</code>.<br>\n            Перебери всі слова (через <code>.split()</code>).<br>\n            Якщо слово дорівнює <code>\"погано\"</code>, виведи <code>\"***\"</code>.<br>\n            Інакше виведи саме слово.\n          </div>\n        ",
+      "hint": "for word in msg.split():\n    if word == \"погано\":\n        print(\"***\")\n    else:\n        print(word)",
+      "expected": "Текст: це дуже погано\nце\nпросто\n***",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Цикл по спліту",
+          "pattern": "for\\s+word\\s+in\\s+msg\\.split\\s*\\(\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Заміна слова",
+          "pattern": "if\\s+word\\s*==\\s*['\"]погано['\"]\\s*:\\s*\\n\\s*print\\s*\\(\\s*['\"]\\*\\*\\*['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Блок else",
+          "pattern": "else\\s*:\\s*\\n\\s*print\\s*\\(\\s*word\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_17",
+      "title": "🎯 Підсумкова 2: Генератор Інвентарю",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: enumerate та split</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Користувач вводить предмети через пробіл. Програма автоматично нумерує їх, починаючи з 1.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>items = input(\"Предмети: \")</code>.<br>\n            Зроби цикл: <code style=\"color: #0ea5e9;\">for num, item in enumerate(items.split(), 1):</code><br>\n            Виведи f-рядок: <code style=\"color: #0ea5e9;\">print(f\"Слот {num}: {item}\")</code>.\n          </div>\n        ",
+      "hint": "Просто повтори те, що написано в умові. Не забудь одиничку в кінці enumerate.",
+      "expected": "Предмети: Меч Лук\nСлот 1: Меч\nСлот 2: Лук",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Enumerate зі стартом",
+          "pattern": "for\\s+num\\s*,\\s*item\\s+in\\s+enumerate\\s*\\(\\s*items\\.split\\s*\\(\\)\\s*,\\s*1\\s*\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "f-рядок виводу",
+          "pattern": "print\\s*\\(\\s*f['\"]Слот \\{\\s*num\\s*\\}: \\{\\s*item\\s*\\}['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_18",
+      "title": "🎯 Підсумкова 3: Валідатор (for-else)",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Запасний план</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє, чи є в логіні хоча б один пробіл. Якщо пробілів взагалі немає, логін вважається правильним.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>login = input(\"Логін: \")</code>.<br>\n            <code>for char in login:</code><br>\n            - Якщо <code>char == \" \"</code>: виведи <code>\"Пробіли заборонені\"</code> і зроби <code>break</code>.<br>\n            Додай блок <code>else:</code> на рівні з циклом <code>for</code>.<br>\n            Всередині нього виведи <code>\"Логін прийнято\"</code>.\n          </div>\n        ",
+      "hint": "for char in login:\n    if char == \" \":\n        print(...)\n        break\nelse:\n    print(...)",
+      "expected": "Логін: my login\nПробіли заборонені\nЛогін: my_login\nЛогін прийнято",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Перевірка пробілу і break",
+          "pattern": "if\\s+char\\s*==\\s*['\"]\\s['\"]\\s*:\\s*\\n.*print.*\\n.*break",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Блок for-else",
+          "pattern": "for\\s+char\\s+in\\s+login\\s*:.*\\nelse\\s*:\\s*\\n\\s*print\\s*\\(\\s*['\"]Логін прийнято['\"]\\s*\\)",
+          "flags": "s",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "forloop_2_19",
+      "title": "🐉 БОС (Middle): Дешифратор Матриці",
+      "xp": 1000,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Middle</h2>\n          <p>Поєднай побудову нового рядка, <code>enumerate</code>, парність індексів та зміну регістру!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши програму, яка створює \"парканчик\" з тексту. Усі парні індекси (0, 2, 4...) стають ВЕЛИКИМИ літерами, а непарні (1, 3, 5...) — маленькими.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Запитай <code>text = input(\"Текст: \")</code>.<br>\n            2. Створи порожню змінну <code style=\"color: #0ea5e9;\">result = \"\"</code>.<br>\n            3. Запусти цикл: <code style=\"color: #0ea5e9;\">for i, char in enumerate(text):</code><br>\n            4. Якщо індекс парний (<code style=\"color: #0ea5e9;\">i % 2 == 0</code>), додай до <code>result</code> велику літеру: <code style=\"color: #0ea5e9;\">result += char.upper()</code>.<br>\n            5. Інакше (<code>else</code>), додай маленьку літеру: <code style=\"color: #0ea5e9;\">result += char.lower()</code>.<br>\n            6. Після циклу виведи <code style=\"color: #0ea5e9;\">result</code>.\n          </div>\n        ",
+      "hint": "for i, char in enumerate(text):\n    if i % 2 == 0:\n        result += char.upper()\n    else:\n        result += char.lower()\nprint(result)",
+      "expected": "Текст: hello\nHeLlO",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Порожній рядок result",
+          "pattern": "result\\s*=\\s*['\"]['\"]"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл enumerate",
+          "pattern": "for\\s+i\\s*,\\s*char\\s+in\\s+enumerate\\s*\\(\\s*text\\s*\\)\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Перевірка парності індексу",
+          "pattern": "if\\s+i\\s*%\\s*2\\s*==\\s*0\\s*:"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання upper",
+          "pattern": "result\\s*\\+\\s*=\\s*char\\.upper\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання lower в else",
+          "pattern": "else\\s*:\\s*\\n\\s*result\\s*\\+\\s*=\\s*char\\.lower\\s*\\(\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Фінальний вивід",
+          "pattern": "\\nprint\\s*\\(\\s*result\\s*\\)"
+        }
+      ]
+    }
+  ]
+}

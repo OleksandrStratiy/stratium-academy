@@ -1,0 +1,501 @@
+{
+  "id": "c2_types",
+  "circle": 2,
+  "order": 40,
+  "unit": "Змінні та типи",
+  "title": "Типи даних та Перетворення · рівень 2",
+  "icon": "ri-shapes-line",
+  "color": "#10b981",
+  "desc": "Вивчаємо int, str, float, bool та вчимося перетворювати один тип на інший.",
+  "tasks": [
+    {
+      "id": "types_2_01",
+      "core": true,
+      "title": "🎭 Істина в числах",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Що таке Правда (Truthy)?</h2>\n          <p>Ми знаємо, що <code>True</code> — це 1, а <code>False</code> — це 0. Але що буде, якщо пропустити звичайні числа через функцію <b style=\"color: #8b5cf6;\">bool()</b>?</p>\n          <p>У Python є золоте правило: <b style=\"color: #ef4444;\">Нуль (0) — це ЗАВЖДИ False</b>. Будь-яке інше число (навіть від'ємне, наприклад -5 або 100) — це <b style=\"color: #10b981;\">True</b>!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(bool(0))<br>print(bool(42))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">False<br>True</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>У грі будь-яка позитивна кількість монет означає, що гаманець не порожній (True). Доведи це за допомогою функції.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">coins = 15</code>. Застосуй до неї кастинг <code style=\"color: #0ea5e9;\">bool()</code> і виведи результат на екран.\n          </div>\n        ",
+      "hint": "Просто напиши print(bool(coins)). Оскільки 15 — це не нуль, Python поверне True.",
+      "expected": "True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Виведено логічне значення",
+          "value": "True",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано bool()",
+          "pattern": "bool\\s*\\(\\s*coins\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_2_02",
+      "core": true,
+      "title": "🕳️ Істина в тексті",
+      "xp": 135,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Порожнеча — це Брехня</h2>\n          <p>Так само функція <code>bool()</code> працює і з текстом (<code>str</code>). Правило просте:</p>\n          <ul>\n            <li><b style=\"color: #ef4444;\">Порожній рядок <code>\"\"</code></b> (без жодної літери і пробілу) — це <b style=\"color: #ef4444;\">False</b>.</li>\n            <li>Рядок, у якому є <b style=\"color: #10b981;\">хоча б один символ</b> (навіть просто пробіл <code>\" \"</code>) — це <b style=\"color: #10b981;\">True</b>.</li>\n          </ul>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система перевіряє, чи ввів користувач своє ім'я. Якщо він просто натиснув Enter і залишив поле порожнім, система вважає це Брехнею (False).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">empty_text = \"\"</code> (дві лапки без нічого всередині). Виведи результат роботи <code style=\"color: #0ea5e9;\">bool(empty_text)</code>.\n          </div>\n        ",
+      "hint": "print(bool(empty_text)). Оскільки тексту немає, це сприймається як False.",
+      "expected": "False",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Порожнеча це False",
+          "value": "False",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Порожні лапки",
+          "pattern": "empty_text\\s*=\\s*['\"]['\"]"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано bool()",
+          "pattern": "bool\\s*\\("
+        }
+      ]
+    },
+    {
+      "id": "types_2_03",
+      "core": true,
+      "title": "🏷️ Bool стає Текстом",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Склеювання несклеюваного</h2>\n          <p>Ти знаєш, що не можна склеїти текст і число через <code>+</code>. Те саме стосується логічного типу! <code>\"Статус: \" + True</code> видасть помилку (TypeError).</p>\n          <p>Щоб цього уникнути, треба використати команду <b style=\"color: #f59e0b;\">str()</b>, яка перетворить <code>True</code> на звичайне слово <code>\"True\"</code>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Статус: \" + str(True))</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Гравець натиснув кнопку \"Готовий\". Система має склеїти текст зі статусом готовності в один суцільний рядок.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є змінна <code style=\"color: #0ea5e9;\">is_ready = True</code>. За допомогою конкатенації (знака <code style=\"color: #0ea5e9;\">+</code>) склей рядок <code style=\"color: #0ea5e9;\">\"Готовий: \"</code> та змінну, попередньо пропустивши її через <code style=\"color: #0ea5e9;\">str()</code>.\n          </div>\n        ",
+      "hint": "Твій код: print(\"Готовий: \" + str(is_ready))",
+      "expected": "Готовий: True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Склеєно успішно",
+          "value": "Готовий: True",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано str()",
+          "pattern": "str\\s*\\(\\s*is_ready\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано плюс (+)",
+          "pattern": "\\+\\s*str"
+        }
+      ]
+    },
+    {
+      "id": "types_2_04",
+      "core": true,
+      "title": "🪄 Магія f-рядків",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Автоматичний кастинг</h2>\n          <p>Функція <code>str()</code> корисна, але в сучасному Python є дещо краще — <b style=\"color: #10b981;\">f-рядки</b>!</p>\n          <p>Коли ти ставиш змінну у фігурні дужки <code>{}</code> всередині f-рядка, Python <b style=\"color: #3b82f6;\">АВТОМАТИЧНО</b> застосовує до неї <code>str()</code>. Тобі більше не треба думати про типи при виводі тексту!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">hp = 100<br>is_alive = True<br>print(f\"HP: {hp}, Alive: {is_alive}\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система профілю має вивести звіт про рівень і статус підписки, автоматично перетворивши число та bool на текст.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">lvl = 5</code> та <code style=\"color: #0ea5e9;\">vip = False</code>. Використай один <b>f-рядок</b>, щоб вивести цей текст: <code>Рівень: 5, VIP: False</code>. Забооронено використовувати <code style=\"color: #0ea5e9;\">str()</code> або коми для розділення аргументів.\n          </div>\n        ",
+      "hint": "Не забувай літеру f перед лапками: print(f\"Рівень: {lvl}, VIP: {vip}\")",
+      "expected": "Рівень: 5, VIP: False",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "F-рядок працює",
+          "value": "Рівень: 5, VIP: False",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано f-рядок",
+          "pattern": "print\\s*\\(\\s*f['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Не використано str()",
+          "pattern": "str\\s*\\(",
+          "flags": "g",
+          "max": 0
+        }
+      ]
+    },
+    {
+      "id": "types_2_05",
+      "core": true,
+      "title": "🔪 Ділення: Народження Дробу",
+      "xp": 155,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Чому 10 / 2 не дорівнює 5?</h2>\n          <p>У Python є супер-важливе правило: звичайне ділення (один слеш <b style=\"color: #ef4444;\"><code>/</code></b>) <b style=\"color: #f59e0b;\">ЗАВЖДИ повертає тип float</b> (дріб).</p>\n          <p>Навіть якщо число ділиться націло (наприклад 10 / 2), результатом буде <code>5.0</code>, а не ціле <code>5</code>. Це зроблено, щоб ніколи не втрачати залишок при розрахунках.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(10 / 2)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">5.0</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Двоє піратів ділять 10 монет порівну. Програма має показати, що результатом ділення завжди буде дріб.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">result = 10 / 2</code>. Виведи її на екран (ти побачиш, що там з'явилася крапка з нулем!).\n          </div>\n        ",
+      "hint": "print(10 / 2) автоматично створить float.",
+      "expected": "5.0",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Ділення дало float",
+          "value": "5.0",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є ділення (/)",
+          "pattern": "10\\s*/\\s*2"
+        }
+      ]
+    },
+    {
+      "id": "types_2_06",
+      "title": "🪓 Цілочисельне ділення (//)",
+      "xp": 165,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Відрубаємо зайве</h2>\n          <p>Що, якщо нам потрібен саме тип <code>int</code> при діленні? (Наприклад, скільки <b>цілих</b> аптечок можна купити на 10 монет, якщо одна коштує 3 монети).</p>\n          <p>Для цього використовують подвійний слеш <b style=\"color: #3b82f6;\"><code>//</code></b>. Він ділить числа і <b>миттєво відкидає</b> всю дробову частину, повертаючи ціле число.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(10 // 3)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">3 <span style=\"color:gray;\"># Бо 3 повні аптечки влізуть у 10 монет</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>У тебе є 25 днів до виходу гри. Програма має порахувати, скільки це ПОВНИХ тижнів.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай цілочисельне ділення <code style=\"color: #0ea5e9;\">//</code>, щоб поділити <code style=\"color: #0ea5e9;\">25</code> на <code style=\"color: #0ea5e9;\">7</code>. Виведи результат.\n          </div>\n        ",
+      "hint": "Напиши print(25 // 7). Результатом буде ціле число 3.",
+      "expected": "3",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Відсікання успішне",
+          "value": "3",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано //",
+          "pattern": "25\\s*//\\s*7"
+        }
+      ]
+    },
+    {
+      "id": "types_2_07",
+      "title": "🎯 Округлення: round()",
+      "xp": 175,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Математична справедливість</h2>\n          <p>Ми вчили, що <code>int(3.9)</code> працює як сокира і повертає <code>3</code>. Але за правилами математики 3.9 має округлюватися до 4!</p>\n          <p>Для правильного округлення використовується функція <b style=\"color: #10b981;\">round()</b>. Вона повертає найближче ціле число.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(round(3.9))<br>print(round(3.2))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">4<br>3</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Монстр отримав 7.6 урону від отрути. Система має округлити цей урон за правилами математики, щоб відняти ціле здоров'я.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є урон <code style=\"color: #0ea5e9;\">dmg = 7.6</code>. Застосуй до нього функцію <code style=\"color: #0ea5e9;\">round()</code> і виведи результат на екран.\n          </div>\n        ",
+      "hint": "Твій код: print(round(dmg)). Відповідь буде 8.",
+      "expected": "8",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Округлено до 8",
+          "value": "8",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано round()",
+          "pattern": "round\\s*\\(\\s*dmg\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_2_08",
+      "title": "⚖️ Модуль числа: abs()",
+      "xp": 180,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Завжди на позитиві</h2>\n          <p>Іноді в грі координати можуть бути від'ємними (наприклад, ти пройшов назад <code>-50</code> метрів). Якщо нам потрібна просто відстань (без мінуса), ми використовуємо функцію <b style=\"color: #3b82f6;\">abs()</b> (абсолютне значення або модуль).</p>\n          <p>Вона перетворює будь-яке від'ємне число на додатне. Додатні залишає як є.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(abs(-100))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">100</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Датчик цілі показує позицію \"-45\" відносно центру. Програмі потрібна точна абсолютна відстань без знака мінус.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Змінна позиції <code style=\"color: #0ea5e9;\">pos = -45</code>. Виведи її абсолютне значення за допомогою <code style=\"color: #0ea5e9;\">abs()</code>.\n          </div>\n        ",
+      "hint": "Напиши print(abs(pos)). Мінус зникне.",
+      "expected": "45",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Мінус прибрано",
+          "value": "45",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано abs()",
+          "pattern": "abs\\s*\\(\\s*pos\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_2_09",
+      "title": "📏 Довжина рядка: len()",
+      "xp": 190,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вимірюємо текст</h2>\n          <p>Як дізнатися, скільки літер у слові? Для цього є супер-функція <b style=\"color: #f59e0b;\">len()</b> (від англ. <i>length</i> — довжина).</p>\n          <p>Вона приймає рядок (<code>str</code>) і повертає ціле число (<code>int</code>) — кількість символів, включаючи пробіли!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(len(\"Python\"))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">6</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Валідатор паролів має дізнатися, чи достатньо довгий пароль ввів користувач. Для цього він рахує кожен символ.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Задай <code style=\"color: #0ea5e9;\">password = \"SuperAdmin\"</code>. Виведи результат роботи функції <code style=\"color: #0ea5e9;\">len()</code> для цієї змінної.\n          </div>\n        ",
+      "hint": "Код має бути: print(len(password)). Програма порахує всі літери і видасть 10.",
+      "expected": "10",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Довжина правильна",
+          "value": "10",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано len()",
+          "pattern": "len\\s*\\(\\s*password\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_2_10",
+      "title": "🔎 Чи це число? (.isdigit)",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Методи типів даних</h2>\n          <p>У типів даних є власні вбудовані функції, які називаються <b style=\"color: #10b981;\">методами</b>. Вони викликаються через крапку <code>.</code> після змінної.</p>\n          <p>Наприклад, у текста (<code>str</code>) є метод <b style=\"color: #3b82f6;\">.isdigit()</b>. Він перевіряє, чи складається текст <i>виключно з цифр</i>, і повертає <code>True</code> або <code>False</code> (тип <code>bool</code>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"123\".isdigit())<br>print(\"A123\".isdigit())</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">True<br>False</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система отримала дані з поля вводу. Перед тим як перетворити їх на число (кастинг), вона має переконатися, що там дійсно тільки цифри і немає літер.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">user_input = \"404\"</code>. Виклич метод <code style=\"color: #0ea5e9;\">.isdigit()</code> через крапку і роздрукуй результат.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни увагу, що в кінці методу <code>.isdigit()</code> обов'язково мають бути порожні круглі дужки!\n          </div>\n        ",
+      "hint": "Напиши print(user_input.isdigit()). Дужки в кінці методу обов'язкові!",
+      "expected": "True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Перевірка пройдена",
+          "value": "True",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано метод .isdigit()",
+          "pattern": "user_input\\.isdigit\\s*\\(\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_2_11",
+      "title": "🧩 Складний кастинг",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Спочатку клей, потім перетворюй</h2>\n          <p>Іноді числа приходять по шматочках у вигляді тексту. Наприклад, перша цифра окремо, друга окремо.</p>\n          <p>Ми можемо їх <b style=\"color: #3b82f6;\">склеїти</b> як текст плюсом, а вже фінальний рядок <b style=\"color: #10b981;\">перетворити</b> на математичне число!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">res = int(\"1\" + \"0\") <span style=\"color:gray;\"># Склеїть у \"10\", потім зробить числом 10</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Дві частини секретного коду прийшли окремо. Їх потрібно з'єднати в єдине число і додати бонус 5.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є дві половинки тексту: <code style=\"color: #0ea5e9;\">part1 = \"5\"</code> та <code style=\"color: #0ea5e9;\">part2 = \"0\"</code>. Склей їх, пропусти через <code style=\"color: #0ea5e9;\">int()</code> і додай число <code style=\"color: #0ea5e9;\">5</code>. Виведи результат.\n          </div>\n        ",
+      "hint": "Твій print має виглядати так: print(int(part1 + part2) + 5).",
+      "expected": "55",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Склеєно і додано",
+          "value": "55",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Склеювання всередині int",
+          "pattern": "int\\s*\\(\\s*part1\\s*\\+\\s*part2\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Математичне додавання",
+          "pattern": "int\\s*\\(.*\\)\\s*\\+\\s*5"
+        }
+      ]
+    },
+    {
+      "id": "types_2_12",
+      "title": "🤯 Множення на логіку",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Хакерський трюк</h2>\n          <p>Ми вже знаємо: текст можна множити на ціле число (<code>str * int</code>), а <code>True / False</code> дорівнюють <code>1 / 0</code>.</p>\n          <p>Отже, ми можемо <b style=\"color: #ef4444;\">помножити текст на логічне значення!</b></p>\n          <ul>\n            <li><code>\"Текст\" * True</code> (це множення на 1) — виведе <code>\"Текст\"</code>.</li>\n            <li><code>\"Текст\" * False</code> (це множення на 0) — виведе порожнечу <code>\"\"</code>.</li>\n          </ul>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система безпеки повинна приховати пароль, якщо статус дозволу дорівнює False.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">secret = \"Пароль\"</code>. Роздрукуй її, помноживши на <code style=\"color: #0ea5e9;\">False</code>. У терміналі не має бути нічого!\n          </div>\n        ",
+      "hint": "print(secret * False). Оскільки множення на 0 знищує текст, виведеться порожній рядок.",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Текст знищено",
+          "value": "",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множення на False",
+          "pattern": "secret\\s*\\*\\s*False"
+        }
+      ]
+    },
+    {
+      "id": "types_2_13",
+      "title": "🛡️ Професійна перевірка (isinstance)",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Краще ніж type()</h2>\n          <p>Функція <code>type()</code> корисна, але в реальних програмах її використовують рідко. Програмісти віддають перевагу функції <b style=\"color: #10b981;\">isinstance()</b> (перекладається як \"чи є екземпляром\").</p>\n          <p>Вона ставить пряме запитання: <i>\"Чи є ця змінна ось таким типом?\"</i> і повертає <code>True</code> або <code>False</code>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(isinstance(50, int)) <span style=\"color:gray;\"># Чи є число 50 типом int?</span><br>print(isinstance(\"50\", int)) <span style=\"color:gray;\"># Чи є текст типом int?</span></div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">True<br>False</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має перевірити, чи є передане їй значення дробом (типом float).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code style=\"color: #0ea5e9;\">value = 9.99</code>. Використай функцію <code style=\"color: #0ea5e9;\">isinstance(value, float)</code> всередині принта, щоб перевірити тип.\n          </div>\n        ",
+      "hint": "Напиши print(isinstance(value, float)).",
+      "expected": "True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Перевірка пройдена",
+          "value": "True",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано isinstance()",
+          "pattern": "isinstance\\s*\\(\\s*value\\s*,\\s*float\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_2_14",
+      "title": "🪄 Кастинг Дробу з тексту",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рятуємо дроби</h2>\n          <p>Ми пам'ятаємо, що <code>int(\"9.9\")</code> видасть помилку, бо <code>int</code> не розуміє крапки в тексті. Але для цього є функція <b style=\"color: #3b82f6;\">float()</b>!</p>\n          <p>Вона ідеально \"знімає\" лапки з текстових дробів, дозволяючи робити з ними математику.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">weight = float(\"50.5\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ціна прийшла з бази даних як текст. Тобі потрібно зробити з неї справжнє дробове число і додати податок.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є <code style=\"color: #0ea5e9;\">price_str = \"10.5\"</code>. Перетвори її на справжній дріб за допомогою <code style=\"color: #0ea5e9;\">float()</code> і додай до неї число <code style=\"color: #0ea5e9;\">2.0</code>. Виведи результат.\n          </div>\n        ",
+      "hint": "print(float(price_str) + 2.0)",
+      "expected": "12.5",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Податок додано",
+          "value": "12.5",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано float()",
+          "pattern": "float\\s*\\(\\s*price_str\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додано 2.0",
+          "pattern": "\\+\\s*2\\.0"
+        }
+      ]
+    },
+    {
+      "id": "types_2_15",
+      "title": "🛠️ Практика: type() та f-рядки",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вбудований сканер у звіті</h2>\n          <p>F-рядки можуть виконувати функції прямо всередині фігурних дужок. Давай виведемо значення і його тип одночасно!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Адміністратор хоче бачити і саме значення, і його тип на одному екрані для дебагінгу.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">code = 77</code>. Використай один f-рядок. У перші дужки передай саму змінну, а в другі — результат функції <code style=\"color: #0ea5e9;\">type(code)</code>. Текст має бути <code>Дані: 77, Тип: &lt;class 'int'&gt;</code>.\n          </div>\n        ",
+      "hint": "Твій код: print(f\"Дані: {code}, Тип: {type(code)}\")",
+      "expected": "Дані: 77, Тип: <class 'int'>",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Звіт ідеальний",
+          "value": "Дані: 77, Тип: <class 'int'>",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано f-рядок",
+          "pattern": "print\\s*\\(\\s*f['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Функція в дужках",
+          "pattern": "\\{\\s*type\\s*\\(\\s*code\\s*\\)\\s*\\}",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "types_2_16",
+      "title": "🎯 Підсумкова 1: Валідатор чисел",
+      "xp": 300,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: isdigit + bool</h2>\n          <p>Час поєднати перевірку тексту на цифри і вивід за допомогою f-рядків.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір, чи дійсно рядок містить лише цифри, і виведи результат.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Задай <code style=\"color: #0ea5e9;\">pin = \"999\"</code>. За допомогою f-рядка виведи текст <code>Число: </code> і результат роботи методу <code style=\"color: #0ea5e9;\">.isdigit()</code> для цієї змінної.\n          </div>\n        ",
+      "hint": "Усередині f-рядка в фігурних дужках напиши pin.isdigit().",
+      "expected": "Число: True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Перевірка правильна",
+          "value": "Число: True",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Метод isdigit у f-рядку",
+          "pattern": "\\{\\s*pin\\.isdigit\\(\\)\\s*\\}",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "types_2_17",
+      "title": "🎯 Підсумкова 2: Математика округлення",
+      "xp": 350,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Ділення та round()</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Тобі потрібно розділити 10 на 3 і округлити результат до найближчого цілого числа.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи результат <code style=\"color: #0ea5e9;\">10 / 3</code>, але обгорни цю дію у функцію <code style=\"color: #0ea5e9;\">round()</code>, щоб отримати красиве ціле число.\n          </div>\n        ",
+      "hint": "print(round(10 / 3))",
+      "expected": "3",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Округлено правильно",
+          "value": "3",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано round",
+          "pattern": "round\\s*\\(\\s*10\\s*/\\s*3\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_2_18",
+      "title": "🎯 Підсумкова 3: Складний ланцюжок",
+      "xp": 400,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Кастинг та len()</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Тобі потрібно порахувати кількість цифр у числі.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Є ціле число <code style=\"color: #0ea5e9;\">num = 5050</code>. Ти НЕ можеш застосувати <code style=\"color: #0ea5e9;\">len()</code> до числа (буде помилка). Спочатку перетвори його на текст за допомогою <code style=\"color: #0ea5e9;\">str()</code>, а вже потім застосуй <code style=\"color: #0ea5e9;\">len()</code> до отриманого тексту. Виведи результат.\n          </div>\n        ",
+      "hint": "Подвійна функція: print(len(str(num)))",
+      "expected": "4",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Довжину пораховано",
+          "value": "4",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок len(str())",
+          "pattern": "len\\s*\\(\\s*str\\s*\\(\\s*num\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "types_2_19",
+      "title": "🐉 БОС (Middle): Банкомат",
+      "xp": 800,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Аналітик даних</h2>\n          <p>Покажи, як ти вмієш розбирати брудні текстові дані, робити математику та округлення!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши алгоритм банкомату, який виводить фінансовий звіт: <code>Залишок: 651, Статус: True</code>.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1) У тебе є баланс текстом: <code style=\"color: #0ea5e9;\">money_text = \"700.75\"</code>.<br>\n            2) У тебе є комісія текстом: <code style=\"color: #0ea5e9;\">fee_text = \"50\"</code>.<br>\n            3) Створи змінну <code style=\"color: #0ea5e9;\">total</code>. Вона має дорівнювати <code style=\"color: #0ea5e9;\">money_text</code> (перетвореному на <code style=\"color: #0ea5e9;\">float</code>) <b>мінус</b> <code style=\"color: #0ea5e9;\">fee_text</code> (перетвореному на <code style=\"color: #0ea5e9;\">int</code>).<br>\n            4) Округли отриманий <code style=\"color: #0ea5e9;\">total</code> до цілого числа за допомогою <code style=\"color: #0ea5e9;\">round()</code>.<br>\n            5) За допомогою <b>f-рядка</b> виведи фінальний звіт. Статус <code style=\"color: #0ea5e9;\">True</code> — це результат перевірки <code style=\"color: #0ea5e9;\">bool(total)</code> (бо гроші ще залишились!).\n          </div>\n        ",
+      "hint": "Крок 1: total = float(money_text) - int(fee_text). Крок 2: total = round(total). Крок 3: print(f\"Залишок: {total}, Статус: {bool(total)}\").",
+      "expected": "Залишок: 651, Статус: True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Звіт ідеальний",
+          "value": "Залишок: 651, Статус: True",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Змішаний кастинг",
+          "pattern": "float\\s*\\(\\s*money_text\\s*\\)\\s*-\\s*int\\s*\\(\\s*fee_text\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Округлення round()",
+          "pattern": "round\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "bool(total) у f-рядку",
+          "pattern": "\\{\\s*bool\\s*\\(\\s*total\\s*\\)\\s*\\}",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

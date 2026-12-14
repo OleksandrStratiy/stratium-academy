@@ -1,0 +1,589 @@
+{
+  "id": "c1_input",
+  "circle": 1,
+  "order": 20,
+  "unit": "Вивід і ввід",
+  "title": "Ввід даних: input()",
+  "icon": "ri-keyboard-line",
+  "color": "#f59e0b",
+  "desc": "Вчимо програму слухати! Зупинка коду, запит інформації від користувача та діалоги.",
+  "tasks": [
+    {
+      "id": "input_1_01",
+      "core": true,
+      "title": "⏳ Програма вміє чекати",
+      "xp": 40,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Оживлення коду</h2>\n          <p>До цього моменту наші програми були \"глухими\". Вони просто виконували команди і закінчували роботу. Але справжні ігри та додатки <b style=\"color: #3b82f6;\">чекають на дії користувача</b>.</p>\n          <p>Для цього в Python є функція — <b style=\"color: #10b981;\"><code>input()</code></b> (з англ. <i>ввід</i>).</p>\n          <p>Коли Python бачить <code>input()</code>, він <b style=\"color: #ef4444;\">повністю зупиняє програму</b> і чекає, поки користувач щось напише в терміналі і натисне Enter.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Програма почалась\")<br>input()  <span style=\"color:gray;\"># Тут програма завмре і буде чекати</span><br>print(\"Програма закінчилась\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Програма почалась<br><i>(термінал зупинився і чекає на ваш ввід...)</i><br>Програма закінчилась</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти розробляєш екран \"Натисни будь-яку клавішу, щоб продовжити\". Програма має привітати гравця, почекати на його дію, а потім попрощатися.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши три команди по черзі на різних рядках:<br>\n            1. Виведи текст <code style=\"color: #0ea5e9;\">\"Старт\"</code>.<br>\n            2. Виклич функцію <code style=\"color: #0ea5e9;\">input()</code>, щоб програма зробила паузу.<br>\n            3. Виведи текст <code style=\"color: #0ea5e9;\">\"Фініш\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> При запуску коду клікни в термінал і натисни Enter, щоб код пішов далі!\n          </div>\n        ",
+      "hint": "Тобі потрібен один print, потім функція вводу з порожніми дужками на новому рядку, і ще один print.",
+      "expected": "Старт\n(твій ввід)\nФініш",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є print('Старт')",
+          "pattern": "print\\s*\\(\\s*['\"]Старт['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeIncludes",
+          "name": "Використано input()",
+          "value": "input("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є print('Фініш')",
+          "pattern": "print\\s*\\(\\s*['\"]Фініш['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Правильний порядок",
+          "pattern": "print.*input.*print",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "input_1_02",
+      "core": true,
+      "title": "📥 Ловимо дані в коробку",
+      "xp": 45,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Куди зникає текст?</h2>\n          <p>Якщо ти просто напишеш <code>input()</code>, користувач щось введе, але ці дані відразу зникнуть!</p>\n          <p>Щоб зберегти те, що ввів користувач, ми маємо покласти виклик <code>input()</code> у <b style=\"color: #ef4444;\">змінну</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">word = input()<br>print(word)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\"><i>(Ввід: Привіт)</i><br>Привіт</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма має запам'ятати повідомлення, яке вводить користувач, і відразу роздрукувати його на екрані як доказ того, що дані збережено.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">message</code> і прирівняй її до функції <code style=\"color: #0ea5e9;\">input()</code>. На наступному рядку роздрукуй цю змінну.\n          </div>\n        ",
+      "hint": "Використай знак дорівнює (=), щоб зберегти результат input(). Потім передай змінну у функцію виводу.",
+      "expected": "(ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Змінна message зберігає ввід",
+          "pattern": "message\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід змінної",
+          "pattern": "print\\s*\\(\\s*message\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_03",
+      "core": true,
+      "title": "💬 Вбудована підказка",
+      "xp": 50,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Що від мене хочуть?</h2>\n          <p>Порожній <code>input()</code> — це незручно. Користувач просто бачить блимаючий курсор і не розуміє, чого від нього хочуть (пароль? ім'я? вік?).</p>\n          <p>На щастя, всередину дужок можна передати <b style=\"color: #3b82f6;\">текст-підказку</b> (у лапках). Він надрукується прямо перед тим місцем, де користувач буде вводити дані.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">hero = input(\"Як тебе звати? \")<br>print(hero)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Як тебе звати? <i>(ввід: Макс)</i><br>Макс</div>\n          \n          <div class=\"theory-alert theory-alert-info\">\n            💡 <b style=\"color: #0ea5e9;\">Порада:</b> Завжди став <b>пробіл</b> у кінці підказки перед закриваючою лапкою, щоб ввід користувача не злипався з твоїм текстом.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти розробляєш тест для визначення магічної тварини гравця. Комп'ютер має запитати про це з підказкою.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Збережи ввід у змінну <code style=\"color: #0ea5e9;\">animal</code>. Підказка всередині <code style=\"color: #0ea5e9;\">input()</code> має бути точно такою: <code style=\"color: #0ea5e9;\">\"Твоя тварина: \"</code>. На наступному рядку виведи змінну <code style=\"color: #0ea5e9;\">animal</code>.\n          </div>\n        ",
+      "hint": "Напиши текст підказки в лапках прямо всередині дужок input(). Не забудь пробіл після двокрапки!",
+      "expected": "Твоя тварина: (ввід)\n(ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підказка всередині input",
+          "pattern": "animal\\s*=\\s*input\\s*\\(\\s*['\"]Твоя тварина:\\s+['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід змінної",
+          "pattern": "print\\s*\\(\\s*animal\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_04",
+      "core": true,
+      "title": "🗣️ Діалог (через кому)",
+      "xp": 60,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Відповідь реченням</h2>\n          <p>Тепер ми можемо об'єднати наші знання про <code>print()</code> із комами та ввід даних!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">color = input(\"Улюблений колір: \")<br>print(\"Клас, мені теж подобається\", color)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Улюблений колір: Синій<br>Клас, мені теж подобається Синій</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Охоронець воріт запитує ім'я подорожнього, а потім ввічливо його вітає.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай ім'я гравця, використовуючи підказку <code style=\"color: #0ea5e9;\">\"Ім'я: \"</code> (збережи у змінну <code style=\"color: #0ea5e9;\">name</code>). У функції <code style=\"color: #0ea5e9;\">print()</code> передай два аргументи <b>через кому</b>: текст <code style=\"color: #0ea5e9;\">\"Вітаю в грі,\"</code> та змінну <code style=\"color: #0ea5e9;\">name</code>.\n          </div>\n        ",
+      "hint": "Твій другий рядок: print(\"Вітаю в грі,\", name)",
+      "expected": "Ім'я: (ввід)\nВітаю в грі, (ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Змінна name з підказкою",
+          "pattern": "name\\s*=\\s*input\\s*\\(\\s*['\"]Ім'я:\\s+['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк через кому",
+          "pattern": "print\\s*\\(\\s*['\"]Вітаю в грі,['\"]\\s*,\\s*name\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_05",
+      "core": true,
+      "title": "✨ Конкатенація вводу (+)",
+      "xp": 70,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Злипання слів</h2>\n          <p>Коли ми використовуємо <b>кому</b> в <code>print()</code>, Python автоматично ставить пробіл. Але що, якщо нам потрібно додати знак оклику без пробілу? Для цього ми використовуємо склеювання (знак <b style=\"color: #f59e0b;\"><code>+</code></b>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">food = input(\"Що ти їв? \")<br>print(\"Ого, \" + food + \"!\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Що ти їв? Піцу<br>Ого, Піцу!</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма просить користувача назвати свою професію і виводить її на екран зі знаком оклику в кінці, без жодного зайвого пробілу.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай професію (змінна <code style=\"color: #0ea5e9;\">job</code> з підказкою <code style=\"color: #0ea5e9;\">\"Професія: \"</code>). За допомогою <b>плюсів</b> склей рядок <code style=\"color: #0ea5e9;\">\"Твоя професія: \"</code>, змінну <code style=\"color: #0ea5e9;\">job</code> та рядок <code style=\"color: #0ea5e9;\">\"!\"</code>.\n          </div>\n        ",
+      "hint": "Твій код: print(\"Твоя професія: \" + job + \"!\")",
+      "expected": "Професія: (ввід)\nТвоя професія: (ввід)!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід професії",
+          "pattern": "job\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано конкатенацію (+)",
+          "pattern": "print\\s*\\(\\s*['\"]Твоя професія:\\s*['\"]\\s*\\+\\s*job\\s*\\+\\s*['\"]!['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_06",
+      "title": "📝 Декілька питань підряд",
+      "xp": 80,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Анкетування</h2>\n          <p>Програма може мати скільки завгодно викликів <code>input()</code>. Вона буде зупинятися на кожному з них по черзі, чекаючи на відповідь, і лише потім піде далі.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">n1 = input(\"Перше слово: \")<br>n2 = input(\"Друге слово: \")<br>print(n1, n2)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши програму, яка збирає дані для служби доставки і виводить їх через кому.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Змінна <code style=\"color: #0ea5e9;\">city</code> = запит <code style=\"color: #0ea5e9;\">\"Місто: \"</code><br>\n            2. Змінна <code style=\"color: #0ea5e9;\">street</code> = запит <code style=\"color: #0ea5e9;\">\"Вулиця: \"</code><br>\n            3. Передай у <code style=\"color: #0ea5e9;\">print()</code> через кому три аргументи: <code style=\"color: #0ea5e9;\">\"Доставка:\"</code>, змінну <code style=\"color: #0ea5e9;\">city</code>, змінну <code style=\"color: #0ea5e9;\">street</code>.\n          </div>\n        ",
+      "hint": "Тобі потрібно три рядки коду. Останній рядок: print(\"Доставка:\", city, street)",
+      "expected": "Місто: (ввід)\nВулиця: (ввід)\nДоставка: (ввід) (ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Змінна city",
+          "pattern": "city\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Змінна street",
+          "pattern": "street\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк через кому",
+          "pattern": "print\\s*\\(\\s*['\"]Доставка:['\"]\\s*,\\s*city\\s*,\\s*street\\s*\\)",
+          "flags": "s",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_07",
+      "title": "♻️ Перезапис вводу",
+      "xp": 90,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Одна змінна — багато відповідей</h2>\n          <p>Ми можемо використовувати одну й ту саму коробку (змінну) для різних питань, якщо попередні дані нам більше не потрібні.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">ans = input(\"Питання 1: \")<br>ans = input(\"Питання 2: \")  <span style=\"color:gray;\"># Стара відповідь назавжди зникне!</span></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма просить користувача ввести дані. Вона друкує їх, а потім перезаписує ту саму змінну новим запитом.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">text</code> і запитай <code style=\"color: #0ea5e9;\">\"Введи щось: \"</code>. Виведи <code style=\"color: #0ea5e9;\">text</code>. На наступному рядку <b>ПЕРЕЗАПИШИ</b> цю саму змінну <code style=\"color: #0ea5e9;\">text</code> новим запитом <code style=\"color: #0ea5e9;\">\"Ще раз: \"</code>. І знову виведи її.\n          </div>\n        ",
+      "hint": "У тебе має бути 4 рядки: запит у змінну text, вивід, знову запит у ту САМУ змінну text, і знову вивід.",
+      "expected": "Введи щось: (ввід)\n(ввід)\nЩе раз: (ввід)\n(ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Два інпути в text",
+          "pattern": "text\\s*=\\s*input.*text\\s*=\\s*input",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Два принти",
+          "pattern": "print\\s*\\(\\s*text\\s*\\).*print\\s*\\(\\s*text\\s*\\)",
+          "flags": "s"
+        }
+      ]
+    },
+    {
+      "id": "input_1_08",
+      "title": "🪤 Пастка: Input = текст",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Головна ілюзія Python</h2>\n          <p>Подивись на цей код. Як думаєш, що він виведе, якщо користувач введе числа 2 і 3?</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">a = input(\"Число: \")<br>b = input(\"Число: \")<br>print(a + b)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Число: 2<br>Число: 3<br>23</div>\n          \n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b style=\"color: #ef4444;\">ВАЖЛИВО:</b> <code style=\"color: #0ea5e9;\">input()</code> <b>ЗАВЖДИ повертає текст (рядок)</b>. Python бачить їх як символи <code>\"2\"</code> та <code>\"3\"</code> і просто <b>склеює</b> їх.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Давай відтворимо цей баг, щоб запам'ятати його назавжди. Хакер написав зламаний калькулятор, який просто зліплює цифри.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">x</code> (підказка <code style=\"color: #0ea5e9;\">\"X: \"</code>) та <code style=\"color: #0ea5e9;\">y</code> (підказка <code style=\"color: #0ea5e9;\">\"Y: \"</code>). Виведи їхню \"суму\": <code style=\"color: #0ea5e9;\">print(x + y)</code>. \n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не використовуй тут жодних перетворень на кшталт <code>int()</code>. Наша мета — побачити помилку склеювання. Запусти код і введи два числа.\n          </div>\n        ",
+      "hint": "Просто створи x та y через input(), а потім зроби print(x + y). Python їх склеїть.",
+      "expected": "X: (ввід)\nY: (ввід)\n(ввід)(ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Змінні x та y існують",
+          "pattern": "x\\s*=\\s*input.*y\\s*=\\s*input",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Склеювання (баг)",
+          "pattern": "print\\s*\\(\\s*x\\s*\\+\\s*y\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_09",
+      "title": "🖨️ Множення тексту",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ехо-машина</h2>\n          <p>Оскільки все, що повертає <code>input()</code> — це текст, ми можемо множити його на число! Це просто продублює текст багато разів.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">sound = input(\"Звук: \")<br>print(sound * 3)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Звук: Гав<br>ГавГавГав</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Намалюй лінію із символу, який введе користувач. Якщо він введе дефіс, програма має видати довгу смугу з дефісів.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай символ (підказка <code style=\"color: #0ea5e9;\">\"Символ: \"</code>, змінна <code style=\"color: #0ea5e9;\">char</code>). Виведи цей символ, помножений на <b>20</b>.\n          </div>\n        ",
+      "hint": "Всередині print() помнож змінну char на число 20 за допомогою зірочки (*).",
+      "expected": "Символ: (ввід)\n(ввід помножений на 20)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід у char",
+          "pattern": "char\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множення на 20",
+          "pattern": "print\\s*\\(\\s*char\\s*\\*\\s*20\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_10",
+      "title": "↩️ Новий рядок у підказці (\\n)",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Красивий дизайн терміналу</h2>\n          <p>Замість того, щоб користувач вводив відповідь в кінці довгого тексту, ми можемо перенести поле вводу на новий рядок за допомогою спецсимволу <b style=\"color: #3b82f6;\"><code>\\n</code></b> прямо всередині підказки.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">choice = input(\"Обери рівень:\\n> \")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Обери рівень:<br>> <i>(тут блимає курсор)</i></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Запитай у гравця зброю, перенісши місце для вводу на новий рядок для красивого оформлення.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Текст підказки: <code style=\"color: #0ea5e9;\">\"Що ти береш у бій?\\n=> \"</code>. Збережи ввід у змінну <code style=\"color: #0ea5e9;\">weapon</code> і роздрукуй її.\n          </div>\n        ",
+      "hint": "Встав спецсимвол \\n всередину лапок перед стрілочкою '=> ' у підказці input().",
+      "expected": "Що ти береш у бій?\n=> (ввід)\n(ввід)",
+      "tests": [
+        {
+          "type": "codeIncludes",
+          "name": "Символ \\n у підказці",
+          "value": "\\n=>",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід weapon",
+          "pattern": "print\\s*\\(\\s*weapon\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_11",
+      "title": "⏸️ Пауза: Press Enter",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Зупинка без збереження</h2>\n          <p>Іноді нам взагалі не потрібно те, що введе користувач. Нам потрібен сам факт <b>ПАУЗИ</b>.</p>\n          <p>У такому разі ми можемо викликати <code>input()</code> і <b style=\"color: #ef4444;\">не зберігати його в змінну</b>!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Ворог наближається!\")<br>input(\"Натисни Enter...\")<br>print(\"Бій почався!\")</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи симуляцію завантаження гри. Програма зупиняється і просить натиснути Enter, щоб продовжити.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши 3 рядки коду:<br>\n            1. Виведи <code style=\"color: #0ea5e9;\">\"Завантаження 100%\"</code>.<br>\n            2. Зроби паузу за допомогою <code style=\"color: #0ea5e9;\">input(\"Натисни Enter...\")</code> без використання знака дорівнює.<br>\n            3. Виведи <code style=\"color: #0ea5e9;\">\"Гра почалась!\"</code>.\n          </div>\n        ",
+      "hint": "Не використовуй змінну для input(). Просто виклич його як самостійну команду на другому рядку.",
+      "expected": "Завантаження 100%\nНатисни Enter...(ввід)\nГра почалась!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Вивід Завантаження",
+          "pattern": "print\\s*\\(\\s*['\"]Завантаження 100%['\"]\\s*\\)",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Пауза без змінної",
+          "pattern": "^\\s*input\\s*\\(\\s*['\"]Натисни Enter\\.\\.\\.['\"]\\s*\\)",
+          "flags": "m",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід фіналу",
+          "pattern": "print\\s*\\(\\s*['\"]Гра почалась!['\"]\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_12",
+      "title": "⚡ Матрьошка: Input у Print",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Швидкий код</h2>\n          <p>Якщо дані потрібні нам лише на секунду (щоб відразу їх вивести), ми можемо вставити <code>input()</code> <b style=\"color: #10b981;\">прямо всередину <code>print()</code></b>!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Твій статус:\", input(\"Введи статус: \"))</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Введи статус: Супер<br>Твій статус: Супер</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши програму ОДНИМ рядком коду без створення жодних змінних.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використай <code style=\"color: #0ea5e9;\">print()</code>, щоб вивести текст <code style=\"color: #0ea5e9;\">\"Ти написав:\"</code>, а другим аргументом відразу виклич <code style=\"color: #0ea5e9;\">input(\"Введи слово: \")</code>.\n          </div>\n        ",
+      "hint": "Твій код має бути буквально одним рядком, де виклик input() є другим аргументом для print().",
+      "expected": "Введи слово: (ввід)\nТи написав: (ввід)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Жодних змінних",
+          "pattern": "=",
+          "flags": "g",
+          "max": 0
+        },
+        {
+          "type": "codeRegex",
+          "name": "Матрьошка функцій",
+          "pattern": "print\\s*\\(\\s*['\"]Ти написав:?\\s*['\"]\\s*,\\s*input\\s*\\(",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_13",
+      "title": "🔢 Магія перетворення: int()",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Знімаємо лапки</h2>\n          <p>Щоб перетворити текст, який ми отримали з <code>input()</code>, на справжнє ціле число (для математики), існує функція <b style=\"color: #3b82f6;\"><code>int()</code></b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">x_text = input(\"Число: \")<br>x_num = <b style=\"color: #10b981;\">int(</b>x_text<b style=\"color: #10b981;\">)</b>  <span style=\"color:gray;\"># Перетворили текст на число</span><br>print(x_num + 5)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система має отримати кількість балів від гравця, перетворити їх на число і додати бонус 50 балів.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є <code style=\"color: #0ea5e9;\">str_score = input(\"Очки: \")</code>. На наступному рядку створи змінну <code style=\"color: #0ea5e9;\">num_score</code> і застосуй до <code style=\"color: #0ea5e9;\">str_score</code> функцію <code style=\"color: #0ea5e9;\">int()</code>. Виведи суму <code style=\"color: #0ea5e9;\">num_score + 50</code>.\n          </div>\n        ",
+      "hint": "Спочатку отримай рядок через input. Потім перетвори його через int(). Потім роздрукуй з математикою.",
+      "expected": "Очки: 100\n150",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід у str_score",
+          "pattern": "str_score\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано int()",
+          "pattern": "num_score\\s*=\\s*int\\s*\\(\\s*str_score\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додано 50",
+          "pattern": "print\\s*\\(.*num_score\\s*\\+\\s*50.*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_14",
+      "title": "🎯 Одразу число: int(input())",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Матрьошка для чисел</h2>\n          <p>Замість того, щоб писати два рядки (отримувати текст, а потім його перетворювати), ми можемо огорнути <code>input()</code> усередину <code>int()</code>!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">age = <b style=\"color: #10b981;\">int(</b>input(\"Вік: \")<b style=\"color: #10b981;\">)</b><br>print(\"Через рік:\", age + 1)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Отримай рівень гравця відразу як число в одному рядку і покажи його наступний рівень.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай рівень (підказка <code style=\"color: #0ea5e9;\">\"Рівень: \"</code>, змінна <code style=\"color: #0ea5e9;\">level</code>). Обов'язково огорни <code>input</code> у функцію <code style=\"color: #0ea5e9;\">int()</code>. На наступному рядку виведи <code style=\"color: #0ea5e9;\">level + 1</code>.\n          </div>\n        ",
+      "hint": "Твій перший рядок має виглядати так: level = int(input(\"Рівень: \")). Не забудь закрити ДВІ дужки в кінці!",
+      "expected": "Рівень: (ввід)\n(ввід + 1)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід обгорнуто в int()",
+          "pattern": "level\\s*=\\s*int\\s*\\(\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід level + 1",
+          "pattern": "print\\s*\\(\\s*level\\s*\\+\\s*1\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_15",
+      "title": "🧮 Калькулятор (Додавання)",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Справжня математика</h2>\n          <p>Тепер ми можемо створити свій перший справжній калькулятор. Оскільки ми перетворюємо вводи на <code>int</code>, знак <code>+</code> буде додавати числа математично, а не склеювати їх!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи калькулятор, який запитує два числа і складає їх.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай два числа з перетворенням у <code>int()</code>: <code style=\"color: #0ea5e9;\">a = int(input(\"A: \"))</code> та <code style=\"color: #0ea5e9;\">b = int(input(\"B: \"))</code>. Виведи їхню суму за допомогою плюса.\n          </div>\n        ",
+      "hint": "Просто створи дві змінні з цілочисельним вводом, а в print() напиши a + b.",
+      "expected": "A: (ввід)\nB: (ввід)\n(сума)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Змінні a та b (int)",
+          "pattern": "a\\s*=\\s*int.*b\\s*=\\s*int",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання a + b",
+          "pattern": "print\\s*\\(\\s*a\\s*\\+\\s*b\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_16",
+      "title": "🛑 Пастка TypeError",
+      "xp": 180,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Несумісні типи</h2>\n          <p>Що буде, якщо спробувати додати текст (який ми отримали з <code>input</code> без кастингу) до цілого числа?</p>\n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b style=\"color: #ef4444;\">Помилка (TypeError):</b> Якщо ти напишеш <code style=\"color: #0ea5e9;\">\"10\" + 5</code>, Python запанікує і зламається. Він не може склеїти текст із математикою!\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Хтось написав код для отримання монет, але забув перетворити ввід на число. Програма видає помилку.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Ось зламаний код:<br>\n            <code style=\"color: #0ea5e9;\">coins = input(\"Монети: \")</code><br>\n            <code style=\"color: #0ea5e9;\">print(coins + 50)</code><br>\n            Додай функцію <code style=\"color: #0ea5e9;\">int()</code> туди, де це необхідно, щоб код запрацював і порахував математику.\n          </div>\n        ",
+      "hint": "Огорни input(...) у функцію int(), щоб змінна coins стала числом.",
+      "expected": "Монети: (ввід)\n(ввід + 50)",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Код виправлено (додано int)",
+          "pattern": "coins\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання працює",
+          "pattern": "print\\s*\\(\\s*coins\\s*\\+\\s*50\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "input_1_17",
+      "title": "💧 Дробові числа: float()",
+      "xp": 190,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Копійки та вага</h2>\n          <p>Функція <code>int()</code> ламається, якщо користувач вводить число з крапкою (наприклад <code>3.5</code>). Для цілих чисел вона працює, а для дробів — ні.</p>\n          <p>Якщо нам потрібні дробові числа (вага, ціна, температура), ми використовуємо функцію <b style=\"color: #3b82f6;\"><code>float()</code></b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">weight = <b style=\"color: #3b82f6;\">float(</b>input(\"Вага: \")<b style=\"color: #3b82f6;\">)</b></div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Датчик отримує температуру як дробове число і автоматично додає до неї 1.5 градуса похибки.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">temp = float(input(\"Температура: \"))</code>. Виведи <code style=\"color: #0ea5e9;\">temp + 1.5</code>.\n          </div>\n        ",
+      "hint": "Використай float(input(...)). Тоді ти зможеш додавати дробове число 1.5 без помилок.",
+      "expected": "Температура: 36.6\n38.1",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід через float()",
+          "pattern": "temp\\s*=\\s*float\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додано 1.5",
+          "pattern": "print\\s*\\(\\s*temp\\s*\\+\\s*1\\.5\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_18",
+      "title": "🚀 Математика в print()",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рахуємо на льоту</h2>\n          <p>Якщо ти використовуєш <b>кому</b> в <code>print()</code>, ти можеш робити обчислення прямо серед аргументів! Це економить код.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">lvl = int(input(\"Рівень: \"))<br>print(\"Наступний рівень:\", lvl + 1)</div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма питає поточний рік і відразу друкує, який рік буде через 10 років, обчислюючи це прямо у виводі.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">year = int(input(\"Рік: \"))</code>. За допомогою ком у <code style=\"color: #0ea5e9;\">print()</code> виведи 3 аргументи: текст <code style=\"color: #0ea5e9;\">\"Через 10 років буде\"</code>, обчислення <code style=\"color: #0ea5e9;\">year + 10</code>, і текст <code style=\"color: #0ea5e9;\">\"рік\"</code>.\n          </div>\n        ",
+      "hint": "Твій код: print(\"Через 10 років буде\", year + 10, \"рік\")",
+      "expected": "Рік: (ввід)\nЧерез 10 років буде (ввід + 10) рік",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як int",
+          "pattern": "year\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Коми та математика",
+          "pattern": "print\\s*\\(.*,\\s*year\\s*\\+\\s*10\\s*,.*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Без f-рядків",
+          "pattern": "f['\"]",
+          "flags": "g",
+          "max": 0,
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_19",
+      "title": "🎯 Підсумкова 1: Генератор бейджів",
+      "xp": 250,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Збір даних та коми</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши скрипт для генерації бейджів учасників конференції.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай ім'я: <code style=\"color: #0ea5e9;\">\"Ім'я: \"</code> (змінна <code style=\"color: #0ea5e9;\">user</code>).<br>\n            2. Запитай посада: <code style=\"color: #0ea5e9;\">\"Посада: \"</code> (змінна <code style=\"color: #0ea5e9;\">role</code>).<br>\n            3. За допомогою ком виведи бейдж у форматі: <code style=\"color: #0ea5e9;\">print(\"Бейдж: [\" + role + \"]\", user)</code>.\n          </div>\n        ",
+      "hint": "Оскільки коми ставлять пробіли, твій принт має виглядати так: print(\"Бейдж: [\" + role + \"]\", user). Тобто склеюй квадратні дужки плюсом, а ім'я додай через кому.",
+      "expected": "Ім'я: Макс\nПосада: Бос\nБейдж: [Бос] Макс",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Опитування",
+          "pattern": "user\\s*=\\s*input.*role\\s*=\\s*input",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Форматування бейджа",
+          "pattern": "print\\s*\\(.*role.*,.*user\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_20",
+      "title": "🎯 Підсумкова 2: Обмінник",
+      "xp": 270,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: int та float разом</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши конвертер валют для обмінного пункту.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай кількість доларів: <code style=\"color: #0ea5e9;\">dollars</code> (обов'язково <code style=\"color: #0ea5e9;\">int()</code>).<br>\n            2. Задай курс вручну в коді: <code style=\"color: #0ea5e9;\">rate = 41.5</code>.<br>\n            3. Через кому виведи суму (множення доларів на курс): <code style=\"color: #0ea5e9;\">print(\"До сплати:\", dollars * rate, \"грн\")</code>.\n          </div>\n        ",
+      "hint": "print(\"До сплати:\", dollars * rate, \"грн\")",
+      "expected": "Долари: 10\nДо сплати: 415.0 грн",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "dollars як int()",
+          "pattern": "dollars\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Змінна rate = 41.5",
+          "pattern": "rate\\s*=\\s*41.5"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Множення через кому",
+          "pattern": "print\\s*\\(.*,\\s*dollars\\s*\\*\\s*rate\\s*,.*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_21",
+      "title": "🎯 Підсумкова 3: Трекер Досвіду",
+      "xp": 300,
+      "kind": "quiz",
+      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Змінні та математика</h2>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Онови статистику гравця після завершення квесту.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови:</b><br>\n            1. Запитай: <code style=\"color: #0ea5e9;\">xp = int(input(\"Поточний XP: \"))</code><br>\n            2. Запитай: <code style=\"color: #0ea5e9;\">gained = int(input(\"Отримано XP: \"))</code><br>\n            3. Збільш <code style=\"color: #0ea5e9;\">xp</code> на <code style=\"color: #0ea5e9;\">gained</code> за допомогою оператора <code style=\"color: #0ea5e9;\">+=</code>.<br>\n            4. Виведи через кому: <code style=\"color: #0ea5e9;\">print(\"Новий XP:\", xp)</code>.\n          </div>\n        ",
+      "hint": "Тобі знадобиться рядок xp += gained між інпутами та принтом.",
+      "expected": "Поточний XP: 100\nОтримано XP: 50\nНовий XP: 150",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Обидва інпути цілі",
+          "pattern": "xp\\s*=\\s*int.*gained\\s*=\\s*int",
+          "flags": "s"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано +=",
+          "pattern": "xp\\s*\\+=\\s*gained",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Друк через кому",
+          "pattern": "print\\s*\\(\\s*['\"]Новий XP:['\"]\\s*,\\s*xp\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "input_1_22",
+      "title": "🐉 БОС (Junior): Торговець Зброєю",
+      "xp": 600,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Інтерактив</h2>\n          <p>Час поєднати введення тексту, цілих чисел, дробових цін та форматування виводу через коми та плюси.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Напиши скрипт для віртуального торговця. Він запитує товар, ціну, кількість і видає фінальний чек із підрахованою сумою.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Запитай назву предмета (текст): <code style=\"color: #0ea5e9;\">item = input(\"Що купуєш? \")</code><br>\n            2. Запитай ціну (дріб!): <code style=\"color: #0ea5e9;\">price = float(input(\"Ціна за штуку: \"))</code><br>\n            3. Запитай кількість (ціле!): <code style=\"color: #0ea5e9;\">amount = int(input(\"Кількість: \"))</code><br>\n            4. Виведи чек у такому форматі, обчисливши суму (<code style=\"color: #0ea5e9;\">price * amount</code>) прямо всередині print():<br>\n            <code style=\"color: #0ea5e9;\">print(\"Ви купили\", amount, \"шт.\", item, \"| Сума:\", price * amount)</code>\n          </div>\n        ",
+      "hint": "Формат фінального рядка: print(\"Ви купили\", amount, \"шт.\", item, \"| Сума:\", price * amount)",
+      "expected": "Що купуєш? Зілля\nЦіна за штуку: 12.5\nКількість: 3\nВи купили 3 шт. Зілля | Сума: 37.5",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід item (str)",
+          "pattern": "item\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ввід price (float)",
+          "pattern": "price\\s*=\\s*float\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ввід amount (int)",
+          "pattern": "amount\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Математика всередині",
+          "pattern": "price\\s*\\*\\s*amount",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід чеку",
+          "pattern": "print\\s*\\(\\s*['\"]Ви купили['\"]\\s*,\\s*amount\\s*,\\s*['\"]шт\\.['\"]\\s*,\\s*item\\s*,\\s*['\"]\\| Сума:['\"]\\s*,\\s*price\\s*\\*\\s*amount\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    }
+  ]
+}

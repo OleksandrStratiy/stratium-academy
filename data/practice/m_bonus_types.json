@@ -1,0 +1,558 @@
+{
+  "id": "m_bonus_types",
+  "title": "Додаткові випробування: Типи даних",
+  "icon": "ri-shapes-fill",
+  "color": "#10b981",
+  "desc": "24 задачі на кастинг, математичні функції, Truthy/Falsy, системи числення та магію пам'яті.",
+  "source": "practice",
+  "tasks": [
+    {
+      "id": "btypes_01",
+      "circle": 1,
+      "title": "🌟 Текст у Число",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Математика з текстом</h2>\n          <p>Щоб зробити математичну дію з числом, яке знаходиться в лапках, його треба пропустити через <code>int()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>База даних повернула кількість золота як текст. Додай до нього 50 монет.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>gold_str = input(\"Золото: \")</code>.<br>\n            Перетвори його на число: <code>gold = int(gold_str)</code>.<br>\n            Виведи результат: <code>print(gold + 50)</code>.\n          </div>\n        ",
+      "hint": "gold = int(gold_str)\nprint(gold + 50)",
+      "expected": "Золото: 100\n150",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як текст",
+          "pattern": "gold_str\\s*=\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Кастинг int",
+          "pattern": "gold\\s*=\\s*int\\s*\\(\\s*gold_str\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Додавання",
+          "pattern": "print\\s*\\(\\s*gold\\s*\\+\\s*50\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_02",
+      "circle": 1,
+      "title": "🌟 Число у Текст",
+      "xp": 100,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Склеювання без ком</h2>\n          <p>Щоб зліпити текст і число через <code>+</code>, число треба перетворити на рядок через <code>str()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Програма формує серійний номер, склеюючи літери та число.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>num = 404</code>.<br>\n            Виведи через ПЛЮС текст <code>\"ID-\"</code> та змінну <code>num</code>, попередньо обгорнувши її у <code>str()</code>.\n          </div>\n        ",
+      "hint": "print(\"ID-\" + str(num))",
+      "expected": "ID-404",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Склеювання з str",
+          "pattern": "print\\s*\\(\\s*['\"]ID-['\"]\\s*\\+\\s*str\\s*\\(\\s*num\\s*\\)\\s*\\)",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "btypes_03",
+      "circle": 1,
+      "title": "🌟 Сокира для Дробу",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Відрубаємо зайве</h2>\n          <p>Функція <code>int()</code>, застосована до дробового числа <code>float</code>, не округлює його, а просто відкидає все після крапки.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>У грі не можна мати \"половину\" життя. Система відкидає дробову частину.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>hp = float(input(\"HP: \"))</code>.<br>\n            Виведи це здоров'я, обгорнувши змінну у функцію <code>int()</code>.\n          </div>\n        ",
+      "hint": "print(int(hp))",
+      "expected": "HP: 99.9\n99",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Кастинг float",
+          "pattern": "float\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано int()",
+          "pattern": "print\\s*\\(\\s*int\\s*\\(\\s*hp\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_04",
+      "circle": 1,
+      "title": "🌟 Створення Дробу",
+      "xp": 110,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Додаємо точність</h2>\n          <p>Функція <code>float()</code> робить з цілого числа дробове, додаючи <code>.0</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Банківська система вимагає, щоб баланс завжди відображався з копійками.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>bal = 150</code>.<br>\n            Перезапиши змінну: <code>bal = float(bal)</code>.<br>\n            Виведи <code>bal</code>.\n          </div>\n        ",
+      "hint": "bal = float(bal)",
+      "expected": "150.0",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Перетворення float",
+          "pattern": "bal\\s*=\\s*float\\s*\\(\\s*bal\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід",
+          "pattern": "print\\s*\\(\\s*bal\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_05",
+      "circle": 1,
+      "title": "🌟 Перевірка сканером",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">type()</h2>\n          <p>Щоб дізнатися \"породу\" даних, використовуємо <code>type()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Доведи, що логічне значення True — це тип bool.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>is_active = True</code>.<br>\n            Виведи ТИП цієї змінної за допомогою <code>print(type(is_active))</code>.\n          </div>\n        ",
+      "hint": "print(type(is_active))",
+      "expected": "<class 'bool'>",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід типу",
+          "value": "<class 'bool'>",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано type",
+          "pattern": "print\\s*\\(\\s*type\\s*\\(\\s*is_active\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_06",
+      "circle": 1,
+      "title": "🌟 Ехо-множення",
+      "xp": 120,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Текст * Число</h2>\n          <p>Рядок можна помножити на ціле число (int), щоб продублювати його.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Бот заїкається і повторює слово 5 разів.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>word = input(\"Слово: \")</code>.<br>\n            Виведи <code>word * 5</code>.\n          </div>\n        ",
+      "hint": "print(word * 5)",
+      "expected": "Слово: О\nООООО",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Множення рядка",
+          "pattern": "print\\s*\\(\\s*word\\s*\\*\\s*5\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_07",
+      "circle": 1,
+      "title": "🌟 Прихована математика",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">True = 1</h2>\n          <p>Логічні значення є просто числами 1 та 0 під капотом.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Додай логічне значення до числа, щоб отримати бонус.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>base = 10</code> та <code>bonus = True</code>.<br>\n            Виведи їхню суму: <code>base + bonus</code>.\n          </div>\n        ",
+      "hint": "print(base + bonus)",
+      "expected": "11",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Математика з True",
+          "value": "11",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Сума",
+          "pattern": "print\\s*\\(\\s*base\\s*\\+\\s*bonus\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_08",
+      "circle": 1,
+      "title": "🐉 БОС (Junior): Подвійний Кастинг",
+      "xp": 300,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Ланцюжок функцій</h2>\n          <p>Щоб перетворити рядок \"9.9\" на ціле число 9, треба пропустити його спочатку через <code>float()</code>, а потім через <code>int()</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>База даних повернула брудний текст із дробом. Зроби з нього чисте ціле число і роздрукуй його ТИП, щоб довести успіх.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>raw = input(\"Дані: \")</code>.<br>\n            Перетвори: <code>clean = int(float(raw))</code>.<br>\n            Виведи <code>clean</code>, а на наступному рядку <code>type(clean)</code>.\n          </div>\n        ",
+      "hint": "clean = int(float(raw))\nprint(clean)\nprint(type(clean))",
+      "expected": "Дані: 5.8\n5\n<class 'int'>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ланцюжок int(float())",
+          "pattern": "clean\\s*=\\s*int\\s*\\(\\s*float\\s*\\(\\s*raw\\s*\\)\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Вивід type",
+          "pattern": "print\\s*\\(\\s*type\\s*\\(\\s*clean\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_09",
+      "circle": 2,
+      "title": "🌟 Правда в числах",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">bool() для int</h2>\n          <p>Функція <code>bool()</code> перетворює будь-які дані на True або False. Для чисел правило просте: Нуль — це False. Усі інші числа (навіть від'ємні) — це True.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір, чи сприймає Python число -50 як True.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>num = int(input(\"Число: \"))</code>.<br>\n            Виведи результат: <code>print(bool(num))</code>.\n          </div>\n        ",
+      "hint": "print(bool(num))",
+      "expected": "Число: -50\nTrue",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Кастинг bool()",
+          "pattern": "print\\s*\\(\\s*bool\\s*\\(\\s*num\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_10",
+      "circle": 2,
+      "title": "🌟 Правда в тексті",
+      "xp": 130,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">bool() для str</h2>\n          <p>Для тексту правило таке: порожній рядок <code>\"\"</code> — це False. Рядок з будь-якими символами (навіть пробілом) — це True.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір логічний стан порожнього рядка.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>empty = \"\"</code>.<br>\n            Виведи <code>print(bool(empty))</code>.\n          </div>\n        ",
+      "hint": "print(bool(empty))",
+      "expected": "False",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід False",
+          "value": "False",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано bool()",
+          "pattern": "print\\s*\\(\\s*bool\\s*\\(\\s*empty\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_11",
+      "circle": 2,
+      "title": "🌟 Народження Дробу (/)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Звичайне ділення</h2>\n          <p>Оператор ділення <code>/</code> ЗАВЖДИ повертає тип <code>float</code>, навіть якщо числа діляться націло.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Доведи, що 10 поділити на 2 дасть число з крапкою.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>res = 10 / 2</code>.<br>\n            Виведи <code>res</code> і <code>type(res)</code> на окремих рядках.\n          </div>\n        ",
+      "hint": "print(res)\nprint(type(res))",
+      "expected": "5.0\n<class 'float'>",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Виведено 5.0 і тип",
+          "value": "5.0\n<class 'float'>",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ділення /",
+          "pattern": "10\\s*/\\s*2"
+        }
+      ]
+    },
+    {
+      "id": "btypes_12",
+      "circle": 2,
+      "title": "🌟 Відсікання (//)",
+      "xp": 140,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Цілочисельне ділення</h2>\n          <p>Оператор <code>//</code> ділить числа і відразу відкидає дробову частину, повертаючи <code>int</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Дізнайся, скільки повних тижнів у 100 днях.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Виведи результат цілочисельного ділення 100 на 7: <code>100 // 7</code>.\n          </div>\n        ",
+      "hint": "print(100 // 7)",
+      "expected": "14",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Виведено 14",
+          "value": "14",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано //",
+          "pattern": "100\\s*//\\s*7"
+        }
+      ]
+    },
+    {
+      "id": "btypes_13",
+      "circle": 2,
+      "title": "🌟 Округлення: round()",
+      "xp": 150,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Математична точність</h2>\n          <p>Функція <code>round()</code> округлює число до найближчого цілого (3.6 стане 4).</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Округли урон від отрути.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>dmg = float(input(\"Урон: \"))</code>.<br>\n            Виведи результат <code>round(dmg)</code>.\n          </div>\n        ",
+      "hint": "print(round(dmg))",
+      "expected": "Урон: 8.7\n9",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як float",
+          "pattern": "dmg\\s*=\\s*float\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано round",
+          "pattern": "print\\s*\\(\\s*round\\s*\\(\\s*dmg\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_14",
+      "circle": 2,
+      "title": "🌟 Модуль: abs()",
+      "xp": 160,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Знищення мінуса</h2>\n          <p>Функція <code>abs()</code> (абсолютне значення) прибирає знак мінус у числа.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Отримай дистанцію між об'єктами без від'ємних значень.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>pos = int(input(\"Позиція: \"))</code>.<br>\n            Виведи <code>abs(pos)</code>.\n          </div>\n        ",
+      "hint": "print(abs(pos))",
+      "expected": "Позиція: -42\n42",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід як int",
+          "pattern": "pos\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано abs",
+          "pattern": "print\\s*\\(\\s*abs\\s*\\(\\s*pos\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_15",
+      "circle": 2,
+      "title": "🌟 Профі-сканер: isinstance()",
+      "xp": 170,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Чи є це типом...</h2>\n          <p><code>isinstance(змінна, тип)</code> повертає True, якщо змінна належить до цього типу.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Перевір, чи є введена змінна текстом (str).</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>data = \"Secret\"</code>.<br>\n            Виведи <code>isinstance(data, str)</code>.\n          </div>\n        ",
+      "hint": "print(isinstance(data, str))",
+      "expected": "True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Перевірка isinstance",
+          "value": "True",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Синтаксис isinstance",
+          "pattern": "print\\s*\\(\\s*isinstance\\s*\\(\\s*data\\s*,\\s*str\\s*\\)\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_16",
+      "circle": 2,
+      "title": "🐉 БОС (Middle): Банкомат",
+      "xp": 400,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Middle</h2>\n          <p>Поєднай парсинг, математику та округлення!</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Система вираховує залишок після комісії.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай баланс: <code>bal_str = input(\"Баланс: \")</code> та комісію: <code>fee_str = input(\"Комісія: \")</code>.<br>\n            Створи <code>total = float(bal_str) - int(fee_str)</code>.<br>\n            Округли <code>total</code> до цілого числа (через <code>round</code>).<br>\n            Виведи f-рядок: <code>\"Залишок: {total}, Статус: {bool(total)}\"</code>.\n          </div>\n        ",
+      "hint": "total = round(float(bal_str) - int(fee_str))\nprint(f\"Залишок: {total}, Статус: {bool(total)}\")",
+      "expected": "Баланс: 100.5\nКомісія: 10\nЗалишок: 90, Статус: True",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Кастинг і математика",
+          "pattern": "float\\s*\\(\\s*bal_str\\s*\\)\\s*-\\s*int\\s*\\(\\s*fee_str\\s*\\)"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Округлення",
+          "pattern": "round\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "bool(total) у f-рядку",
+          "pattern": "\\{\\s*bool\\s*\\(\\s*total\\s*\\)\\s*\\}",
+          "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "btypes_17",
+      "circle": 3,
+      "title": "🌟 Hex -> Int",
+      "xp": 200,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Base 16</h2>\n          <p>Перетворюємо шістнадцятковий рядок на число: <code>int(\"FF\", 16)</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Декодуй колір з Hex у десяткове число.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>hex_code = input(\"Hex: \")</code>.<br>\n            Виведи: <code>int(hex_code, 16)</code>.\n          </div>\n        ",
+      "hint": "print(int(hex_code, 16))",
+      "expected": "Hex: A5\n165",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "int з базою 16",
+          "pattern": "int\\s*\\(\\s*hex_code\\s*,\\s*16\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_18",
+      "circle": 3,
+      "title": "🌟 Binary -> Int",
+      "xp": 210,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Base 2</h2>\n          <p>Перетворюємо двійковий рядок: <code>int(\"1010\", 2)</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Декодуй машинний код.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>bin_code = input(\"Bin: \")</code>.<br>\n            Виведи: <code>int(bin_code, 2)</code>.\n          </div>\n        ",
+      "hint": "print(int(bin_code, 2))",
+      "expected": "Bin: 1101\n13",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "int з базою 2",
+          "pattern": "int\\s*\\(\\s*bin_code\\s*,\\s*2\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_19",
+      "circle": 3,
+      "title": "🌟 Код символу: ord()",
+      "xp": 220,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Таблиця Unicode</h2>\n          <p>Функція <code>ord()</code> повертає числовий код символу.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Дізнайся ідентифікатор літери.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>char = input(\"Символ: \")</code>.<br>\n            Виведи: <code>ord(char)</code>.\n          </div>\n        ",
+      "hint": "print(ord(char))",
+      "expected": "Символ: A\n65",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано ord()",
+          "pattern": "ord\\s*\\(\\s*char\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_20",
+      "circle": 3,
+      "title": "🌟 Число у символ: chr()",
+      "xp": 230,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Зворотна магія</h2>\n          <p>Функція <code>chr()</code> перетворює числовий код назад на літеру.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Декодуй секретне число.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>num = int(input(\"Код: \"))</code>.<br>\n            Виведи: <code>chr(num)</code>.\n          </div>\n        ",
+      "hint": "print(chr(num))",
+      "expected": "Код: 66\nB",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано chr()",
+          "pattern": "chr\\s*\\(\\s*num\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_21",
+      "circle": 3,
+      "title": "🌟 Нескінченність",
+      "xp": 240,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">float(\"inf\")</h2>\n          <p>Створюємо число, більше за будь-яке інше.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Задай босу нескінченне здоров'я і перевір, чи воно більше за мільярд.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>hp = float(\"inf\")</code>.<br>\n            Виведи результат порівняння: <code>print(hp &gt; 1000000000)</code>.\n          </div>\n        ",
+      "hint": "print(hp > 1000000000)",
+      "expected": "True",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Нескінченність працює",
+          "value": "True",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Створено inf",
+          "pattern": "float\\s*\\(\\s*['\"]inf['\"]\\s*\\)"
+        }
+      ]
+    },
+    {
+      "id": "btypes_22",
+      "circle": 3,
+      "title": "🌟 Парадокс (NaN)",
+      "xp": 250,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Not a Number</h2>\n          <p>Віднімання нескінченності від нескінченності дає <code>NaN</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Зламай математику.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>inf = float(\"inf\")</code>.<br>\n            Виведи <code>inf - inf</code>.\n          </div>\n        ",
+      "hint": "print(inf - inf)",
+      "expected": "nan",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Результат nan",
+          "value": "nan",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Віднімання",
+          "pattern": "inf\\s*-\\s*inf"
+        }
+      ]
+    },
+    {
+      "id": "btypes_23",
+      "circle": 3,
+      "title": "🌟 Анотації типів",
+      "xp": 260,
+      "kind": "practice",
+      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Type Hints</h2>\n          <p>Код профі містить підказки: <code>змінна: тип = значення</code>.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Створи змінні з явною вказівкою типів.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>age: int = 25</code> та <code>name: str = \"Max\"</code>.<br>\n            Виведи їх через кому.\n          </div>\n        ",
+      "hint": "print(age, name)",
+      "expected": "25 Max",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід успішний",
+          "value": "25 Max",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Анотація int",
+          "pattern": "age\\s*:\\s*int\\s*=\\s*25"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Анотація str",
+          "pattern": "name\\s*:\\s*str\\s*=\\s*['\"]Max['\"]"
+        }
+      ]
+    },
+    {
+      "id": "btypes_24",
+      "circle": 3,
+      "title": "👑 БОС (Senior): Шифратор Цезаря",
+      "xp": 600,
+      "kind": "boss",
+      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Senior</h2>\n          <p>Поєднуємо ord() та chr() для маніпуляції символами.</p>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Зсунь введений символ на задану кількість кроків по таблиці Unicode.</p>\n          </div>\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code>char = input(\"Символ: \")</code>.<br>\n            Запитай <code>shift = int(input(\"Зсув: \"))</code>.<br>\n            Виведи зашифрований символ: <code>print(chr(ord(char) + shift))</code>.\n          </div>\n        ",
+      "hint": "print(chr(ord(char) + shift))",
+      "expected": "Символ: A\nЗсув: 2\nC",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Ввід символу",
+          "pattern": "char\\s*=\\s*input\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Ввід зсуву",
+          "pattern": "shift\\s*=\\s*int\\s*\\(\\s*input"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Формула шифру",
+          "pattern": "print\\s*\\(\\s*chr\\s*\\(\\s*ord\\s*\\(\\s*char\\s*\\)\\s*\\+\\s*shift\\s*\\)\\s*\\)"
+        }
+      ]
+    }
+  ]
+}

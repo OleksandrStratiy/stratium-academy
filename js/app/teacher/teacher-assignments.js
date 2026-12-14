@@ -3,6 +3,14 @@ window.App = window.App || {};
 window.App.teacherAssignments = (function () {
   "use strict";
 
+  // Стан вікна із запуском коду учня.
+  // Оголошено тут, бо реєстр наповнюється під час рендеру,
+  // який відбувається раніше за решту коду у файлі.
+  let teacherCodeEditor = null;
+
+  /** id здачі -> код учня */
+  const studentCodeRegistry = new Map();
+
   function create(deps) {
     const { $, state, save, toast, supa, onBackToClasses } = deps;
 
@@ -206,8 +214,8 @@ function ensureSelectedIssueAutoTask() {
   const availableIds = new Set();
 
   autoModules.forEach((mod) => {
-    (mod.tasks || []).forEach((_, index) => {
-      availableIds.add(`auto|${mod.courseId}|${mod.id}|${index}`);
+    (mod.tasks || []).forEach((task, index) => {
+      availableIds.add(`auto|${mod.courseId}|${mod.id}|${task.id ?? index}`);
     });
   });
 
@@ -225,10 +233,40 @@ function ensureSelectedIssueAutoTask() {
 }
 
 
-function openTeacherAutoPreview(courseId, moduleId, taskIndex) {
+/**
+ * Розбирає рядок "auto|courseId|moduleId|taskId".
+ * Для сумісності приймає й старий формат, де замість id стояв номер.
+ */
+function parseAutoRef(raw, modules) {
+  const [, courseId, moduleId, taskRef] = String(raw || "").split("|");
+  if (!moduleId) return null;
+
+  const list = modules || getAutoModules();
+  const mod = list.find((m) => String(m.id) === String(moduleId));
+  if (!mod) return null;
+
+  let task = (mod.tasks || []).find((t) => String(t.id) === String(taskRef));
+
+  // старий формат: число замість id
+  if (!task && /^\d+$/.test(String(taskRef))) {
+    task = mod.tasks?.[Number(taskRef)];
+  }
+
+  if (!task) return null;
+
+  return {
+    courseId,
+    moduleId,
+    taskId: task.id ?? String(taskRef),
+    task,
+    mod
+  };
+}
+
+function openTeacherAutoPreview(courseId, moduleId, taskId) {
   const safeCourseId = String(courseId || "practice");
   const safeModuleId = String(moduleId || "");
-  const safeTaskIndex = Number(taskIndex || 0);
+  const safeTaskId = String(taskId || "");
 
   if (!safeModuleId) return;
 
@@ -236,21 +274,22 @@ function openTeacherAutoPreview(courseId, moduleId, taskIndex) {
     sessionStorage.setItem("teacher_auto_preview", JSON.stringify({
       courseId: safeCourseId,
       moduleId: safeModuleId,
-      taskIndex: safeTaskIndex,
+      taskId: safeTaskId,
       at: Date.now()
     }));
   } catch {}
 
-  window.location.hash = `#/lesson/${safeCourseId}/${safeModuleId}/${safeTaskIndex}`;
+  window.location.hash = `#/lesson/${safeCourseId}/${safeModuleId}/${safeTaskId}`;
 }
-function openTeacherAutoLesson(courseId, moduleId, taskIndex) {
+
+function openTeacherAutoLesson(courseId, moduleId, taskId) {
   const safeCourseId = String(courseId || "practice");
   const safeModuleId = String(moduleId || "");
-  const safeTaskIndex = Number(taskIndex || 0);
+  const safeTaskId = String(taskId || "");
 
   if (!safeModuleId) return;
 
-  window.location.hash = `#/lesson/${safeCourseId}/${safeModuleId}/${safeTaskIndex}`;
+  window.location.hash = `#/lesson/${safeCourseId}/${safeModuleId}/${safeTaskId}`;
 }
 
 function getFilteredAssignments() {
@@ -298,9 +337,10 @@ function getFilteredAssignments() {
     let matchesStatus = true;
 
     if (statusFilter !== "all") {
-      if (["submitted", "review", "reviewed", "returned"].includes(statusFilter)) {
+      if (["submitted", "reviewed", "returned"].includes(statusFilter)) {
+        // «здано» вбирає в себе старий стан «на перевірці»
         matchesStatus = relevantSubs.some(
-          (s) => String(s.status || "submitted") === String(statusFilter)
+          (s) => normalizeSubStatus(s.status) === String(statusFilter)
         );
       } else if (statusFilter === "missing") {
         if (studentFilter !== "all") {
@@ -964,7 +1004,9 @@ function renderIssueTab() {
       // --- ДАНІ ДЛЯ АВТО-ПРАКТИКУМІВ ---
       const autoModules = getAutoModules();
 
-      // 1. Фільтр по Рівню (Junior, Middle, Senior)
+      // 1. Фільтр по колу (1 — Основи, 2 — Впевнено, 3 — Глибина).
+      //    Раніше фільтрували по task.difficulty, але тепер складність
+      //    задана модулем (circle), а не окремою задачею.
       const currentAutoLevel = String(ui.issueAutoLevelFilter || "all").toLowerCase();
 
       let levelFilteredModules = autoModules.map(mod => ({
@@ -973,13 +1015,10 @@ function renderIssueTab() {
       }));
 
       if (currentAutoLevel !== "all") {
+        const wanted = { junior: 1, middle: 2, senior: 3 }[currentAutoLevel] || Number(currentAutoLevel);
+
         levelFilteredModules = levelFilteredModules
-          .map(mod => ({
-            ...mod,
-            tasks: (mod.tasks || []).filter(task =>
-              String(task.difficulty || "").toLowerCase() === currentAutoLevel
-            )
-          }))
+          .filter(mod => Number(mod.circle || 1) === wanted)
           .filter(mod => Array.isArray(mod.tasks) && mod.tasks.length > 0);
       }
 
@@ -992,17 +1031,15 @@ function renderIssueTab() {
       // 3. Знаходимо вибрані авто-завдання для сайдбару
       const selectedAutoItems = (ui.selectedAutoTaskIds || [])
         .map((raw) => {
-          const [, courseId, moduleId, taskIndex] = String(raw || "").split("|");
-          const mod = autoModules.find((m) => String(m.id) === String(moduleId));
-          const taskObj = mod?.tasks?.[Number(taskIndex)];
-          if (!mod || !taskObj) return null;
+          const ref = parseAutoRef(raw, autoModules);
+          if (!ref) return null;
 
           return {
-            courseId,
-            moduleId,
-            taskIndex: Number(taskIndex),
-            title: taskObj.title || `Завдання ${Number(taskIndex) + 1}`,
-            moduleTitle: mod.title || "Авто-практикум"
+            courseId: ref.courseId,
+            moduleId: ref.moduleId,
+            taskId: ref.taskId,
+            title: ref.task.title || ref.taskId,
+            moduleTitle: ref.mod.title || "Авто-практикум"
           };
         })
         .filter(Boolean);
@@ -1317,12 +1354,8 @@ function renderIssueTab() {
                       const sourceModule = autoModules.find((m) => String(m.id) === String(mod.id)) || mod;
 
                       return mod.tasks.map((t, i) => {
-                        const originalIndex = Array.isArray(sourceModule.tasks)
-                          ? sourceModule.tasks.findIndex((task) => task === t)
-                          : i;
-
-                        const safeIndex = originalIndex >= 0 ? originalIndex : i;
-                        const val = `auto|${mod.courseId}|${mod.id}|${safeIndex}`;
+                        const taskKey = t.id ?? i;
+                        const val = `auto|${mod.courseId}|${mod.id}|${taskKey}`;
                         const isSelected = (ui.selectedAutoTaskIds || []).includes(val);
 
                         return `
@@ -1341,7 +1374,7 @@ function renderIssueTab() {
 
                                     <div style="min-width:0; flex:1;">
                                       <div style="font-weight:700; font-size:14px; color:${isSelected ? '#fff' : 'var(--text)'}; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:3px;">
-                                        ${escapeHtml(t.title || 'Завдання ' + (safeIndex + 1))}
+                                        ${escapeHtml(t.title || String(taskKey))}
                                       </div>
 
                                       <div style="font-size:10px; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
@@ -1356,7 +1389,7 @@ function renderIssueTab() {
 
                                       <button
                                         type="button"
-                                        data-preview-auto-task="${escapeHtml(`${mod.courseId}|${mod.id}|${safeIndex}`)}"
+                                        data-preview-auto-task="${escapeHtml(`${mod.courseId}|${mod.id}|${taskKey}`)}"
                                         onclick="event.preventDefault(); event.stopPropagation();"
                                         style="height:26px; padding:0 8px; border-radius:7px; border:1px solid rgba(139,92,246,0.28); background:rgba(139,92,246,0.10); color:var(--accent); font-size:11px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;"
                                       >
@@ -1453,23 +1486,77 @@ function renderIssueTab() {
       </div>
       `;
     }
-    function renderSubmissionStatusBadge(status) {
-      const s = String(status || "submitted");
-      let bg = "", color = "", icon = "", lbl = "";
-      
-      if (s === "submitted") { 
-        bg = "rgba(251, 191, 36, 0.15)"; color = "var(--warn)"; icon = "ri-time-line"; lbl = "Очікує перевірки"; 
-      } else if (s === "review") { 
-        bg = "rgba(139, 92, 246, 0.15)"; color = "var(--accent)"; icon = "ri-eye-line"; lbl = "Перевіряється"; 
-      } else if (s === "reviewed") { 
-        bg = "rgba(34, 197, 94, 0.15)"; color = "var(--success)"; icon = "ri-check-double-line"; lbl = "Оцінено"; 
-      } else if (s === "returned") { 
-        bg = "rgba(244, 63, 94, 0.15)"; color = "var(--danger)"; icon = "ri-reply-line"; lbl = "На доопрацюванні"; 
-      }
+    /**
+     * Чотири стани замість семи.
+     *
+     * Було: submitted / review / reviewed / returned / missing / active / closed
+     * Стало:
+     *   не здано  → учень ще нічого не надіслав
+     *   здано     → чекає на перевірку (сюди ж потрапляє «review»)
+     *   оцінено   → бал виставлено
+     *   доробити  → повернуто учневі
+     *
+     * «Перевіряється» прибрано: на практиці воно нічим не відрізнялось
+     * від «здано», а лише додавало ще один клік.
+     */
+    const SUB_STATUS = {
+      none:     { bg: "rgba(148,163,184,.12)", color: "var(--text-dim)", icon: "ri-subtract-line",     label: "Не здано" },
+      submitted:{ bg: "rgba(251,191,36,.15)",  color: "var(--warn)",     icon: "ri-time-line",          label: "Здано" },
+      reviewed: { bg: "rgba(34,197,94,.15)",   color: "var(--success)",  icon: "ri-check-double-line",  label: "Оцінено" },
+      returned: { bg: "rgba(244,63,94,.15)",   color: "var(--danger)",   icon: "ri-reply-line",         label: "Доробити" }
+    };
 
-      return `<span style="display: inline-flex; align-items: center; gap: 4px; background: ${bg}; color: ${color}; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid ${color.replace('var(', 'rgba(').replace(')', ', 0.3)')}">
-        <i class="${icon}"></i> ${escapeHtml(lbl)}
+    function normalizeSubStatus(status) {
+      const s = String(status || "").trim();
+      if (!s) return "none";
+      if (s === "review") return "submitted";      // об'єднуємо зі «здано»
+      if (s === "in_progress") return "submitted";
+      if (SUB_STATUS[s]) return s;
+      return "submitted";
+    }
+
+    function renderSubmissionStatusBadge(status) {
+      const key = normalizeSubStatus(status);
+      const c = SUB_STATUS[key];
+
+      return `<span style="display:inline-flex; align-items:center; gap:5px;
+                           background:${c.bg}; color:${c.color};
+                           padding:4px 10px; border-radius:8px; font-size:11px;
+                           font-weight:800; text-transform:uppercase; letter-spacing:.05em;">
+        <i class="${c.icon}"></i> ${escapeHtml(c.label)}
       </span>`;
+    }
+
+    /**
+     * Для завдань на модуль замість «здав / не здав» показуємо,
+     * скільки обовʼязкових задач закрито і скільки в боргах.
+     */
+    function renderModuleProgressBadge(assignment, submission) {
+      if (assignment.auto_mode !== "module") return "";
+
+      const total = Number(assignment.auto_core_total || 0);
+      if (!total) return "";
+
+      // прогрес відновлюємо з тексту здачі, який пише сервер
+      const text = String(submission?.submission_text || "");
+      const m = text.match(/Закрито\s+(\d+)\s+з\s+(\d+)/i);
+      const done = m ? Number(m[1]) : 0;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const tone = done >= total ? "var(--success)"
+                 : done > 0      ? "var(--warn)"
+                 :                 "var(--text-dim)";
+
+      return `
+        <div style="min-width:130px;">
+          <div style="height:6px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden;">
+            <div style="height:100%; width:${pct}%; background:${tone};"></div>
+          </div>
+          <div style="font-size:11px; color:var(--text-dim); margin-top:4px; font-weight:700;">
+            ${done}/${total} обовʼязкових
+          </div>
+        </div>
+      `;
     }
 
     function renderAssignmentStatusBadge(status) {
@@ -1513,13 +1600,11 @@ function renderIssueTab() {
               </select>
 
 <select id="teacherIssuedStatusFilter" class="teacher-input" style="flex: 1; min-width: 140px; margin: 0; padding: 10px 14px; border-radius: 10px; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.1);">
-  <option value="all" ${String(ui.issuedStatusFilter || "all") === "all" ? "selected" : ""}>🗂 Усі стани</option>
-  <option value="submitted" ${String(ui.issuedStatusFilter) === "submitted" ? "selected" : ""}>⚠️ Очікують перевірки</option>
-  <option value="review" ${String(ui.issuedStatusFilter) === "review" ? "selected" : ""}>🟣 На перевірці</option>
+  <option value="all" ${String(ui.issuedStatusFilter || "all") === "all" ? "selected" : ""}>Усі</option>
+  <option value="submitted" ${String(ui.issuedStatusFilter) === "submitted" ? "selected" : ""}>⏳ Здано — треба перевірити</option>
   <option value="reviewed" ${String(ui.issuedStatusFilter) === "reviewed" ? "selected" : ""}>✅ Оцінено</option>
-  <option value="returned" ${String(ui.issuedStatusFilter) === "returned" ? "selected" : ""}>↩️ Доопрацювати</option>
-  <option value="missing" ${String(ui.issuedStatusFilter) === "missing" ? "selected" : ""}>🟢 Не здано</option>
-  <option value="active" ${String(ui.issuedStatusFilter) === "active" ? "selected" : ""}>📌 Активні</option>
+  <option value="returned" ${String(ui.issuedStatusFilter) === "returned" ? "selected" : ""}>↩️ Доробити</option>
+  <option value="missing" ${String(ui.issuedStatusFilter) === "missing" ? "selected" : ""}>— Не здано</option>
   <option value="closed" ${String(ui.issuedStatusFilter) === "closed" ? "selected" : ""}>🔒 Закриті</option>
 </select>
             </div>
@@ -1638,6 +1723,7 @@ if (!rows || !rows.length) {
                 </div>
                 
                 <div style="display: flex; align-items: center; gap: 12px;">
+                  ${renderModuleProgressBadge(item, submission)}
                   ${renderSubmissionStatusBadge(submission.status)}
                   ${submission.points != null ? `<span style="background: rgba(34,197,94,0.1); color: var(--success); font-weight: 800; font-size: 13px; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(34,197,94,0.2);">${submission.points} б.</span>` : ""}
                   <i class="ri-arrow-down-s-line sub-chevron" style="color: var(--text-dim); transition: transform 0.2s; font-size: 18px;"></i>
@@ -1652,6 +1738,41 @@ if (!rows || !rows.length) {
                     <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.05em;">Відповідь учня</span>
                   </div>
                   <div style="padding: 16px; font-family: var(--mono); font-size: 13px; color: var(--text); white-space: pre-wrap; max-height: 350px; overflow-y: auto; line-height: 1.5;">${submission.submission_text ? escapeHtml(submission.submission_text) : `<span style="color: var(--text-dim); font-style: italic; font-family: var(--font);">Учень нічого не написав.</span>`}</div>
+                  ${(String(item.solution_format_snapshot || "") === "code" && submission.submission_text)
+                      ? (studentCodeRegistry.set(submission.id, submission.submission_text), `
+                    <div style="padding:12px 16px; border-top:1px solid rgba(255,255,255,.07);
+                                display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                      <span style="font-size:12px; color:var(--text-dim); flex:1; min-width:0;">
+                        Можна запустити код, щоб побачити, як він поводиться
+                      </span>
+                      <button type="button" class="teacher-btn teacher-btn--primary teacher-btn--small"
+                              data-run-code="${escapeHtml(submission.id || "")}"
+                              data-student-name="${escapeHtml(submission.student_name || "Учень")}"
+                              data-task-title="${escapeHtml(item.title_snapshot || "")}">
+                        <i class="ri-play-circle-line"></i> Відкрити в редакторі
+                      </button>
+                    </div>
+                  `) : ""}
+
+                  ${submission.file_url ? `
+                    <div style="padding:12px 16px; border-top:1px solid rgba(255,255,255,.07);
+                                display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                      <span style="font-size:18px;">📎</span>
+                      <span style="font-size:13px; font-weight:700; color:var(--text); flex:1; min-width:0;
+                                   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        ${escapeHtml(submission.file_name || "Файл")}
+                      </span>
+                      <button type="button" class="teacher-btn teacher-btn--ghost teacher-btn--small"
+                              data-open-file="${escapeHtml(submission.file_url)}">
+                        <i class="ri-external-link-line"></i> Відкрити
+                      </button>
+                      <button type="button" class="teacher-btn teacher-btn--ghost teacher-btn--small"
+                              data-download-file="${escapeHtml(submission.file_url)}"
+                              data-file-name="${escapeHtml(submission.file_name || "робота")}">
+                        <i class="ri-download-2-line"></i> Завантажити
+                      </button>
+                    </div>
+                  ` : ""}
                 </div>
 
                 <form data-review-submission-form="${escapeHtml(submission.id)}" style="display: flex; flex-direction: column; gap: 12px; background: rgba(255,255,255,0.02); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
@@ -1782,8 +1903,8 @@ async function loadData() {
 
     const availableAutoIds = new Set();
     autoModules.forEach((mod) => {
-      (mod.tasks || []).forEach((_, index) => {
-        availableAutoIds.add(`auto|${mod.courseId}|${mod.id}|${index}`);
+      (mod.tasks || []).forEach((task, index) => {
+        availableAutoIds.add(`auto|${mod.courseId}|${mod.id}|${task.id ?? index}`);
       });
     });
 
@@ -1879,14 +2000,14 @@ if (taskSource === "bank") {
     }
 
     for (const selectedValue of ui.selectedAutoTaskIds) {
-      const [, cId, mId, tIdx] = String(selectedValue).split("|");
-      const autoMod = getAutoModules().find((m) => String(m.id) === String(mId));
-      if (!autoMod) continue;
+      const ref = parseAutoRef(selectedValue);
+      if (!ref) continue;
 
-      const taskObj = autoMod.tasks?.[Number(tIdx)];
-      if (!taskObj) continue;
+      const autoMod = ref.mod;
+      const taskObj = ref.task;
 
-      const safeStarterCode = `auto|${cId}|${mId}|${tIdx}`;
+      // Посилання на задачу тепер стабільне: не залежить від позиції в модулі
+      const safeStarterCode = `auto|${ref.courseId}|${ref.moduleId}|${ref.taskId}`;
 
       let taskToAssign =
         taskBank.find((t) => String(t.starter_code || "").trim() === safeStarterCode) || null;
@@ -2444,15 +2565,397 @@ if (issuedStudentFilter) {
   });
 
 
+// =====================================================
+// Запуск коду учня прямо в кабінеті
+// =====================================================
+
+/**
+ * @param {string} code
+ * @param {Function} askInput — запит вводу в терміналі
+ * @param {Function} onOutput — потоковий вивід
+ */
+async function runStudentCodeForTeacher(code, askInput, onOutput) {
+  if (typeof Sk === "undefined") {
+    return { ok: false, output: "Python-рушій не завантажено. Онови сторінку." };
+  }
+
+  let output = "";
+
+  const outf = (text) => {
+    const chunk = String(text || "");
+    output += chunk;
+    if (onOutput) onOutput(chunk);
+  };
+
+  const builtinRead = (x) => {
+    if (!Sk.builtinFiles || !Sk.builtinFiles["files"] || Sk.builtinFiles["files"][x] === undefined) {
+      throw new Error(`Файл не знайдено: ${x}`);
+    }
+    return Sk.builtinFiles["files"][x];
+  };
+
+  const inputfun = (promptText) => {
+    if (promptText) {
+      output += String(promptText);
+      if (onOutput) onOutput(String(promptText));
+    }
+    return askInput();
+  };
+
+  try {
+    Sk.configure({
+      output: outf,
+      read: builtinRead,
+      inputfun,
+      inputfunTakesPrompt: true,
+      python3: true,
+      __future__: Sk.python3,
+      execLimit: 50000,
+      yieldLimit: 10000
+    });
+
+    await Sk.misceval.asyncToPromise(() =>
+      Sk.importMainWithBody("<stdin>", false, code, true)
+    );
+
+    return { ok: true, output: output || ">>> Програма завершилась без виводу." };
+  } catch (err) {
+    const raw = String(err?.toString?.() || err || "Помилка виконання");
+
+    if (/execution.*timed?\s*out|timeout|too long/i.test(raw)) {
+      return {
+        ok: false,
+        output: (output ? output + "\n\n" : "") +
+          "⏱️ Програма виконувалась надто довго і була зупинена.\n" +
+          "Найімовірніше, в коді нескінченний цикл."
+      };
+    }
+
+    return { ok: false, output: (output ? output + "\n\n" : "") + raw };
+  }
+}
+
+function openStudentCodeRunner({ code, studentName, taskTitle }) {
+  // прибираємо попереднє вікно, якщо було
+  document.getElementById("teacherCodeOverlay")?.remove();
+  teacherCodeEditor = null;
+
+  // Локальні стилі: глобальні правила для .CodeMirror у порталі
+  // розраховані на редактор уроку і "виривали" його з вікна.
+  if (!document.getElementById("teacherCodeStyles")) {
+    const st = document.createElement("style");
+    st.id = "teacherCodeStyles";
+    st.textContent = `
+      #teacherCodeOverlay .cm-host { position:relative; overflow:hidden; }
+      #teacherCodeOverlay .CodeMirror {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: 300px !important;
+        max-height: 300px !important;
+        z-index: 1 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        font-size: 13.5px;
+      }
+      #teacherCodeOverlay .CodeMirror-scroll { max-height: 300px; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  const overlay = document.createElement("div");
+  overlay.id = "teacherCodeOverlay";
+  overlay.style.cssText = `
+    position:fixed; inset:0; z-index:1000; padding:24px;
+    background:rgba(0,0,0,.72); display:flex; align-items:center; justify-content:center;
+  `;
+
+  overlay.innerHTML = `
+    <div style="width:min(980px,100%); max-height:92vh; overflow-y:auto;
+                background:var(--bg-soft,#0f172a); border:1px solid var(--border);
+                border-radius:18px; padding:22px;">
+
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:16px;">
+        <div style="min-width:0;">
+          <div style="font-size:11px; font-weight:800; color:var(--text-dim); text-transform:uppercase;">
+            Код учня
+          </div>
+          <h3 style="margin:4px 0 0; font-size:19px; font-weight:900; color:var(--text);">
+            ${escapeHtml(studentName || "Учень")}
+          </h3>
+          <p style="margin:3px 0 0; font-size:13px; color:var(--text-dim);">
+            ${escapeHtml(taskTitle || "")}
+          </p>
+        </div>
+        <button type="button" class="teacher-btn teacher-btn--ghost teacher-btn--small" id="tcCodeClose">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div style="background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.06);
+                    border-radius:14px; overflow:hidden;">
+          <div style="display:flex; justify-content:space-between; align-items:center;
+                      padding:9px 14px; border-bottom:1px solid rgba(255,255,255,.06);">
+            <span style="font-size:12px; font-weight:800; color:var(--text-dim);">main.py</span>
+            <button type="button" class="teacher-btn teacher-btn--primary teacher-btn--small" id="tcCodeRun">
+              <i class="ri-play-fill"></i> Запустити
+            </button>
+          </div>
+          <div class="cm-host">
+            <textarea id="tcCodeEditor">${escapeHtml(code || "")}</textarea>
+          </div>
+        </div>
+
+        <div style="background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.06);
+                    border-radius:14px; overflow:hidden;">
+          <div style="display:flex; justify-content:space-between; align-items:center;
+                      padding:9px 14px; border-bottom:1px solid rgba(255,255,255,.06);">
+            <span style="font-size:12px; font-weight:800; color:var(--text-dim);">
+              <i class="ri-terminal-box-line"></i> Terminal
+            </span>
+            <span style="font-size:11px; color:var(--text-dim);" id="tcCodeStatus">Готово</span>
+          </div>
+
+          <pre id="tcCodeTerminal" style="margin:0; padding:16px; min-height:150px; max-height:280px;
+                                          overflow:auto; font-family:var(--mono); font-size:13px;
+                                          color:var(--text); white-space:pre-wrap;">&gt;&gt;&gt; Натисни «Запустити», щоб побачити, як працює програма.</pre>
+
+          <div id="tcCodeInputRow"
+               style="display:none; align-items:center; gap:8px; padding:10px 16px;
+                      border-top:1px solid rgba(255,255,255,.06); background:rgba(0,0,0,.2);">
+            <span style="color:var(--primary); font-weight:900; font-family:var(--mono);">&gt;</span>
+            <input id="tcCodeInput" type="text" autocomplete="off"
+                   placeholder="Введи відповідь і натисни Enter"
+                   style="flex:1; background:none; border:none; outline:none; color:var(--text);
+                          font-family:var(--mono); font-size:13.5px; padding:2px 0;">
+          </div>
+        </div>
+
+        <div style="font-size:12px; color:var(--text-dim); line-height:1.5;">
+          Код можна змінювати — це не вплине на роботу учня.
+          Якщо програма щось запитає, введи відповідь прямо в терміналі.
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  // редактор
+  const ta = document.getElementById("tcCodeEditor");
+  if (ta && typeof CodeMirror !== "undefined") {
+    teacherCodeEditor = CodeMirror.fromTextArea(ta, {
+      mode: "python",
+      theme: document.documentElement.getAttribute("data-theme") === "light" ? "default" : "dracula",
+      lineNumbers: true,
+      indentUnit: 4,
+      lineWrapping: true
+    });
+    teacherCodeEditor.setSize("100%", 300);
+  }
+
+  // Оголошуємо тут: на нього спирається і close(), і обробники нижче
+  let resolveInput = null;
+
+  const getCode = () => teacherCodeEditor
+    ? teacherCodeEditor.getValue()
+    : (document.getElementById("tcCodeEditor")?.value || "");
+
+  const close = () => {
+    // якщо програма чекала вводу — звільняємо, інакше запуск зависне
+    if (resolveInput) { const r = resolveInput; resolveInput = null; try { r(""); } catch {} }
+
+    if (teacherCodeEditor) { try { teacherCodeEditor.toTextArea(); } catch {} }
+    teacherCodeEditor = null;
+    overlay.remove();
+  };
+
+  document.getElementById("tcCodeClose").onclick = close;
+  overlay.onclick = (e) => { if (e.target === overlay) close(); };
+
+  const term = document.getElementById("tcCodeTerminal");
+  const status = document.getElementById("tcCodeStatus");
+  const inputRow = document.getElementById("tcCodeInputRow");
+  const inputEl = document.getElementById("tcCodeInput");
+
+  // Такий самий інтерактивний ввід, як в уроці й у завданнях учня
+  const askInput = () => new Promise((resolve) => {
+    resolveInput = resolve;
+
+    if (inputRow) inputRow.style.display = "flex";
+    if (inputEl) { inputEl.value = ""; inputEl.focus(); }
+    if (status) status.textContent = "Чекаю на ввід";
+    if (term) term.scrollTop = term.scrollHeight;
+  });
+
+  if (inputEl) {
+    inputEl.onkeydown = (e) => {
+      if (e.key !== "Enter" || !resolveInput) return;
+      e.preventDefault();
+
+      const value = inputEl.value;
+      const done = resolveInput;
+      resolveInput = null;
+
+      if (term) {
+        term.textContent += `${value}\n`;
+        term.scrollTop = term.scrollHeight;
+      }
+
+      inputEl.value = "";
+      if (inputRow) inputRow.style.display = "none";
+      if (status) status.textContent = "Виконую";
+
+      // скидаємо лічильник часу Skulpt — очікування не має рахуватись
+      try { Sk.execStart = new Date(); } catch {}
+
+      done(value);
+    };
+  }
+
+  const finishMarker = (ok, seconds) => {
+    if (!term) return;
+
+    const time = seconds != null ? ` за ${seconds.toFixed(2)} с` : "";
+    const mark = document.createElement("span");
+    mark.textContent = `\n${ok ? `>>> Програма завершилась${time}` : ">>> Завершено з помилкою"}\n`;
+    mark.style.color = ok ? "var(--success)" : "var(--danger)";
+    mark.style.fontWeight = "800";
+
+    term.appendChild(mark);
+    term.scrollTop = term.scrollHeight;
+  };
+
+  const runBtn = document.getElementById("tcCodeRun");
+  runBtn.onclick = async () => {
+    // якщо попередній запуск чекав вводу — знімаємо очікування
+    if (resolveInput) { const r = resolveInput; resolveInput = null; r(""); }
+    if (inputRow) inputRow.style.display = "none";
+
+    runBtn.disabled = true;
+    if (status) status.textContent = "Виконую";
+    if (term) term.textContent = ">>> Запускаю програму…\n";
+
+    const startedAt = performance.now();
+
+    const result = await runStudentCodeForTeacher(
+      getCode(),
+      askInput,
+      (chunk) => {
+        if (!term) return;
+        term.textContent += chunk;
+        term.scrollTop = term.scrollHeight;
+      }
+    );
+
+    const seconds = (performance.now() - startedAt) / 1000;
+
+    if (!result.ok && term) term.textContent += `\n${result.output}`;
+
+    finishMarker(result.ok, seconds);
+
+    if (inputRow) inputRow.style.display = "none";
+    if (status) status.textContent = result.ok ? "Готово" : "Помилка";
+    runBtn.disabled = false;
+  };
+}
+
+// Робота з прикріпленим файлом: відкрити у вкладці або завантажити на ПК
+async function signSubmissionFile(path, downloadAs) {
+  const { data, error } = await supa.storage
+    .from("submissions")
+    .createSignedUrl(path, 60 * 60, downloadAs ? { download: downloadAs } : undefined);
+
+  if (error || !data?.signedUrl) {
+    console.error("Signed URL error:", error);
+    throw new Error(error?.message || "Немає доступу до файлу");
+  }
+
+  return data.signedUrl;
+}
+
+root.querySelectorAll("[data-run-code]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const subId = btn.getAttribute("data-run-code");
+
+    const code = studentCodeRegistry.get(subId) || "";
+
+    if (!code) {
+      toast("Немає коду для запуску");
+      return;
+    }
+
+    openStudentCodeRunner({
+      code,
+      studentName: btn.getAttribute("data-student-name") || "Учень",
+      taskTitle: btn.getAttribute("data-task-title") || ""
+    });
+  });
+});
+
+root.querySelectorAll("[data-open-file]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const path = btn.getAttribute("data-open-file");
+    if (!path || !supa) return;
+
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<i class="ri-loader-4-line"></i> Відкриваю…`;
+
+    try {
+      const url = await signSubmissionFile(path);
+      window.open(url, "_blank", "noopener");
+    } catch (e) {
+      toast(`❌ ${e.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = original;
+    }
+  });
+});
+
+root.querySelectorAll("[data-download-file]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const path = btn.getAttribute("data-download-file");
+    const name = btn.getAttribute("data-file-name") || "робота";
+    if (!path || !supa) return;
+
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<i class="ri-loader-4-line"></i> Качаю…`;
+
+    try {
+      // download у підписаному посиланні змушує браузер зберегти файл,
+      // а не відкривати його у вкладці
+      const url = await signSubmissionFile(path, name);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      toast("⬇️ Файл завантажується");
+    } catch (e) {
+      toast(`❌ ${e.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = original;
+    }
+  });
+});
+
 root.querySelectorAll("[data-preview-auto-task]").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
 
     const raw = btn.getAttribute("data-preview-auto-task") || "";
-    const [courseId, moduleId, taskIndex] = raw.split("|");
+    const [courseId, moduleId, taskId] = raw.split("|");
 
-    openTeacherAutoLesson(courseId, moduleId, Number(taskIndex || 0));
+    openTeacherAutoLesson(courseId, moduleId, taskId);
   });
 });
 

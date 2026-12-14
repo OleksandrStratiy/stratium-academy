@@ -371,6 +371,10 @@
 
         </div>
       </div>
+<!-- PYTHON REFERENCE VIEW -->
+<div id="view-reference" class="view">
+  <div id="referenceApp"></div>
+</div>
 
       <!-- LEADERBOARD VIEW -->
       <div id="view-leaderboard" class="view">
@@ -484,40 +488,23 @@
 </script>
   
 
-  <script src="js/data/core.js"></script>
 
-  <!-- Python modules -->
-   <script src="js/data/python/m_print.js"></script>
-
-<script src="js/data/python/m_variables.js"></script>
-  <script src="js/data/python/m_types.js"></script>
-<script src="js/data/python/m_input.js"></script>
-<script src="js/data/python/m_strings.js"></script>
-<script src="js/data/python/m_if_else.js"></script>
-<script src="js/data/python/m_while.js"></script>
-<script src="js/data/python/m_for.js"></script>
-<script src="js/data/python/m_lists.js"></script>
-<script src="js/data/python/m_dicts.js"></script>
-<script src="js/data/python/m_functions.js"></script>
-<script src="js/data/python/m_oop.js"></script>
-  <!-- потім додаси так само інші: m_vars.js, m_if.js, ... -->
+<script src="js/data/core.js"></script>
+<script src="js/app/content.js"></script>
 
 
-  <script src="js/data/python/practice/m_practice_print.js"></script>
-<script src="js/data/python/practice/m_practice_input.js"></script>
-<script src="js/data/python/practice/m_practice_if_else.js"></script>
-<script src="js/data/python/practice/m_practice_type.js"></script>
-<script src="js/data/python/practice/m_practice_varible.js"></script>
-<script src="js/data/python/practice/m_practice_while.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/selection/active-line.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
 
 
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/runmode/runmode.min.js"></script>
 
@@ -533,13 +520,16 @@
 <script src="js/app/ui-course.js"></script>
 <script src="js/app/ui-leaderboard.js"></script>
 
+<script src="js/app/teacher/teacher-issue.js"></script>
 
+<script src="js/app/reference-data.js"></script>
+<script src="js/app/ui-reference.js"></script>
 
 <script src="js/app/teacher/teacher-shell.js"></script>
-<script src="js/app/teacher/teacher-dashboard.js"></script>
+
 <script src="js/app/teacher/teacher-assignment-store.js"></script>
 <script src="js/app/teacher/teacher-classes-store.js"></script>
-<script src="js/app/teacher/teacher-classes-render.js"></script>
+
 <script src="js/app/teacher/teacher-classes.js"></script>
 <script src="js/app/teacher/teacher-assignments.js"></script>
 <script src="js/app/teacher/ui-teacher.js"></script>
