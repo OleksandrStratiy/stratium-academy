@@ -267,9 +267,9 @@ window.App.teacherIssue = (function () {
       all.forEach((m) => { counts[Number(m.circle || 1)]++; });
 
       const circleMeta = {
-        1: { label: "Основи",   icon: "🟢" },
-        2: { label: "Впевнено", icon: "🟡" },
-        3: { label: "Глибина",  icon: "🔴" }
+        1: { label: "Junior",   icon: "🟢" },
+        2: { label: "Middle", icon: "🟡" },
+        3: { label: "Senior",  icon: "🔴" }
       };
 
       const circleTabs = [1, 2, 3]
@@ -392,9 +392,9 @@ window.App.teacherIssue = (function () {
       ].join("");
 
       const circleMeta = {
-        1: { label: "Основи",   icon: "🟢" },
-        2: { label: "Впевнено", icon: "🟡" },
-        3: { label: "Глибина",  icon: "🔴" }
+        1: { label: "Junior",   icon: "🟢" },
+        2: { label: "Middle", icon: "🟡" },
+        3: { label: "Senior",  icon: "🔴" }
       };
 
       const circleCounts = { 1: 0, 2: 0, 3: 0 };
@@ -608,7 +608,7 @@ window.App.teacherIssue = (function () {
       }
 
       const q = search.trim().toLowerCase();
-      const circleMeta = { 1: "🟢 Основи", 2: "🟡 Впевнено", 3: "🔴 Глибина" };
+      const circleMeta = { 1: "🟢 Junior", 2: "🟡 Middle", 3: "🔴 Senior" };
 
       const list = mods.map((mod) => {
         const tasks = (mod.tasks || []).filter((t) => {
@@ -1003,7 +1003,7 @@ window.App.teacherIssue = (function () {
               <div style="min-width:0;">
                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
                   ${isReady ? `<span class="ti-pill ti-pill--cat">${escapeHtml(categoryLabel(t.category))}</span>` : ""}
-                  ${t.circle ? `<span class="ti-pill ti-pill--c${t.circle}">Коло ${t.circle}</span>` : ""}
+                  ${t.circle ? `<span class="ti-pill ti-pill--c${t.circle}">${["", "Junior", "Middle", "Senior"][t.circle] || ""}</span>` : ""}
                   <span class="ti-pill ti-pill--auto">${escapeHtml(formatLabel)}</span>
                   <span class="ti-pill ti-pill--cat">до ${score} балів</span>
                 </div>

@@ -92,6 +92,7 @@
     state.user.classTaskAccess = {};
     state.user.classCoreOverride = {};
     state.user.focusModule = null;
+    applyClassStartLevel(1);
     save();
     return;
   }
@@ -111,6 +112,7 @@
   state.user.classTaskAccess = classRow?.task_access || {};
   state.user.classCoreOverride = classRow?.core_override || {};
   state.user.focusModule = classRow?.focus_module || null;
+  applyClassStartLevel(classRow?.core_override?.[window.App.levels.CLASS_KEY]);
   save();
 }
 
@@ -567,15 +569,12 @@ const viewReference = $("view-reference");
     // ===========================
   // Course difficulty (Junior / Middle / Senior)
   // ===========================
-  // Кола спіралі замінили рівні Junior/Middle/Senior.
-  // Коло задане в модулі (circle: 1|2|3), а не обирається учнем.
-  const CIRCLES = [
-    { id: 1, title: "🟢 Основи",   desc: "Базові команди й конструкції" },
-    { id: 2, title: "🟡 Впевнено", desc: "Ті самі теми глибше + нові інструменти" },
-    { id: 3, title: "🔴 Глибина",  desc: "Складні задачі та структури даних" }
-  ];
+  // Рівні Junior / Middle / Senior. Правила відкриття — у levels.js.
+  const CIRCLES = window.App.levels.LIST.map((l) => ({
+    id: l.id, title: `${l.icon} ${l.name}`, desc: l.desc
+  }));
 
-  /** Коло, на якому зараз учень */
+  /** Рівень, на якому зараз учень */
   function getCurrentCircle() {
     return Number(state.user?.circle || 1);
   }
@@ -586,20 +585,15 @@ const viewReference = $("view-reference");
     save();
   }
 
-  /** Чи доступне коло: пройдене, поточне або дозволене вчителем */
   function isCircleAvailable(courseId, circle) {
-    const n = Number(circle) || 1;
-    if (state?.user?.role === "teacher") return true;
+    return levelsApi.isAvailable(courseId, circle);
+  }
 
-    const allowed = state.user?.allowedCircles;
-    if (Array.isArray(allowed) && allowed.length) {
-      return allowed.map(Number).includes(n);
-    }
-
-    if (n <= getCurrentCircle()) return true;
-
-    // наступне коло відкривається, коли попереднє закрите
-    return progressApi.isCircleCompleted(courseId, n - 1);
+  /** Стартовий рівень від учителя: коли змінюється — переводимо учня на нього */
+  function applyClassStartLevel(level) {
+    const start = window.App.levels.get(level).id;
+    if (state.user.classStartLevel !== start) state.user.circle = start;
+    state.user.classStartLevel = start;
   }
 
   /** Ядро модуля, перевизначене вчителем через клас */
@@ -781,6 +775,8 @@ const progressApi = window.App.progress.create({
   getCoreOverride
 });
 
+const levelsApi = window.App.levels.create({ state, progress: progressApi });
+
 const uid = progressApi.uid;
 const completionState = progressApi.completionState;
 const setCompleted = progressApi.setCompleted;
@@ -888,6 +884,7 @@ const uiCourseApi = window.App.uiCourse.create({
   $,
   DB,
   CIRCLES,
+  levelsApi,
   escapeHtml,
   state,
   moduleProgress,
@@ -2504,7 +2501,8 @@ if (!course || !mod) {
 
   // Для practice не відправляємо на /course/practice,
   // бо такого "курсу" в звичайній DB немає
-  if (course && mod && String(courseId) !== "practice" && !canOpenModule(courseId, moduleId)) {
+  if (course && mod && String(courseId) !== "practice" && !canOpenModule(courseId, moduleId)
+      && !(ref && levelsApi.isExamTask(courseId, moduleId, ref.taskId))) {
     toast("🔒 Цей модуль поки заблокований");
     goto(`/course/${courseId}`);
     return;
@@ -2833,6 +2831,7 @@ if (isAssignedAutoTask) {
       btn.innerHTML = `<i class="ri-stop-circle-line"></i> Зупинити`;
 
       const code = myCodeMirror.getValue();
+      const examBefore = levelsApi.exam(course.id);
       setTerminalPromptLabel("", false);
 
       termSet(">>> Запускаю програму…\n");
@@ -3137,6 +3136,12 @@ if (!already) {
     $("btnNext").classList.add("unlocked");
   }
 }
+      // Відкрився новий рівень (іспитом або закритими модулями)
+      if (examBefore && levelsApi.isAvailable(course.id, examBefore.to.id)) {
+        setTimeout(() => fireConfetti(), 300);
+        setTimeout(() => toast(`🎓 Відкрито рівень ${examBefore.to.name}!`), 1800);
+      }
+
       // Ядро модуля закрите — вітаємо і показуємо, що є ще
       const mp = moduleProgress(course.id, mod.id);
 

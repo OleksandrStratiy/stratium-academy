@@ -62,7 +62,7 @@ window.App.progress = (function () {
     bronze: "🥉 Ядро закрито",
     silver: "🥈 Половина модуля",
     gold: "🥇 Модуль пройдено повністю",
-    circle: "🌀 Коло завершено",
+    circle: "🏆 Рівень завершено",
     unbreakable: "🔁 Незламний"
   };
 

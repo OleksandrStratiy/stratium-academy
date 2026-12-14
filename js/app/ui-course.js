@@ -4,7 +4,7 @@ window.App = window.App || {};
  * ui-course.js — сторінка курсу (версія 4)
  *
  * Що змінилось:
- *  • замість вибору складності Junior/Middle/Senior — перемикач кіл;
+ *  • перемикач рівнів Junior/Middle/Senior та іспит на наступний;
  *  • коло не «фільтрує задачі», а показує свій набір модулів;
  *  • наступне коло закрите, поки не пройдене попереднє;
  *  • картки згруповані по розділах (unit);
@@ -18,6 +18,7 @@ window.App.uiCourse = (function () {
       $,
       DB,
       CIRCLES,
+      levelsApi,
       escapeHtml,
       state,
       moduleProgress,
@@ -37,6 +38,34 @@ window.App.uiCourse = (function () {
     // =========================================================
     // ПЕРЕМИКАЧ КІЛ
     // =========================================================
+
+    function renderExam(course) {
+      const exam = levelsApi.exam(course.id);
+      if (!exam) return "";
+
+      const passed = exam.tasks.filter((t) => t.passed).length;
+
+      const items = exam.tasks.map((t) => `
+        <button type="button" class="teacher-btn teacher-btn--ghost"
+                data-exam-task="${escapeHtml(`${t.moduleId}/${t.taskId}`)}">
+          ${t.passed ? "✅" : t.done ? "➖" : "⚔️"}
+          ${escapeHtml(t.moduleTitle)}
+        </button>
+      `).join("");
+
+      return `
+        <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+          <summary style="cursor:pointer; font-weight:800; color:var(--text);">
+            🎓 Іспит на ${escapeHtml(exam.to.name)}: ${passed}/${exam.tasks.length}
+          </summary>
+          <p style="margin:8px 0 10px; font-size:13px; color:var(--text-dim);">
+            Розвʼяжи всіх «босів» рівня ${escapeHtml(exam.from.name)} без перегляду рішення —
+            і ${escapeHtml(exam.to.name)} відкриється одразу.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">${items}</div>
+        </details>
+      `;
+    }
 
     function renderCircleSelector(course, activeCircle) {
       if (!course.hasCircles) return "";
@@ -58,7 +87,7 @@ window.App.uiCourse = (function () {
             <div class="lvl-icon">${available ? icon : "🔒"}</div>
             <div class="lvl-info">
               <div class="lvl-name">${escapeHtml(name)}</div>
-              <div class="lvl-desc">${escapeHtml(available ? (c.desc || "") : "Заверши попереднє коло")}</div>
+              <div class="lvl-desc">${escapeHtml(available ? (c.desc || "") : "Заверши попередній рівень або склади іспит")}</div>
             </div>
           </button>
         `;
@@ -67,19 +96,20 @@ window.App.uiCourse = (function () {
       return `
         <div class="level-selector-inline" id="levelCards">
           <div class="level-selector-header">
-            <span>🌀 Коло навчання</span>
+            <span>🎚️ Твій рівень</span>
             <div class="info-tooltip">
               <i class="ri-question-line"></i>
               <div class="tooltip-text">
-                Кожне коло повертається до тих самих тем глибше й додає нові.
-                Пройдене коло залишається відкритим — до нього можна повернутись
-                для повторення.
+                Кожен рівень повертається до тих самих тем глибше й додає нові.
+                Наступний відкривається, коли закриєш обовʼязкові задачі
+                або складеш іспит. Попередні рівні завжди доступні.
               </div>
             </div>
           </div>
           <div class="level-options">
             ${buttons}
           </div>
+          ${renderExam(course)}
         </div>
       `;
     }
@@ -168,11 +198,15 @@ window.App.uiCourse = (function () {
         ${renderCircleSelector(course, activeCircle)}
       `;
 
-      // --- перемикання кола ---
+      document.querySelectorAll("[data-exam-task]").forEach((btn) => {
+        btn.onclick = () => goto(`/lesson/${course.id}/${btn.getAttribute("data-exam-task")}`);
+      });
+
+      // --- перемикання рівня ---
       document.querySelectorAll("[data-set-circle]").forEach((btn) => {
         btn.onclick = () => {
           if (btn.getAttribute("data-available") !== "1") {
-            toast("🔒 Спочатку заверши попереднє коло");
+            toast("🔒 Спочатку заверши попередній рівень або склади іспит");
             return;
           }
 
@@ -183,7 +217,7 @@ window.App.uiCourse = (function () {
           renderCourseModules(course.id);
 
           const circle = (course.circles || CIRCLES || []).find((c) => Number(c.id) === next);
-          toast(`Коло: ${circle ? circle.title : next}`);
+          toast(`Рівень: ${circle ? circle.title : next}`);
         };
       });
 
@@ -197,7 +231,7 @@ window.App.uiCourse = (function () {
       if (!modules.length) {
         list.innerHTML = `
           <div style="padding:30px; color:var(--text-dim); text-align:center; font-weight:700;">
-            У цьому колі поки немає модулів.
+            На цьому рівні поки немає модулів.
           </div>
         `;
         renderSidebarModulesOnly(courseId);

@@ -200,6 +200,30 @@ window.App.teacherClassesStore = (function () {
       return map;
     }
 
+    /** Стартовий рівень класу (1 Junior, 2 Middle, 3 Senior) */
+    async function setStartLevel(classCode, level) {
+      const userId = await getCurrentUserId();
+      if (!userId || !supa) throw new Error("Teacher not found");
+
+      const { data, error } = await supa
+        .from("classes")
+        .select("core_override")
+        .eq("code", classCode)
+        .eq("teacher_id", userId)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      const map = data?.core_override || {};
+      const key = window.App.levels.CLASS_KEY;
+
+      if (Number(level) > 1) map[key] = Number(level);
+      else delete map[key];
+
+      await updateClassRecord(classCode, { core_override: map });
+      return map;
+    }
+
     // =====================================================
     // УЧНІ
     // =====================================================
@@ -293,6 +317,7 @@ window.App.teacherClassesStore = (function () {
       deleteClassRecord,
       setFocusModule,
       setCoreOverride,
+      setStartLevel,
       fetchStudents,
       fetchStudentsForClasses,
       fetchProgressAlerts,

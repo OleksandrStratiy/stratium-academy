@@ -163,7 +163,7 @@ window.App.sidebar = (function () {
           .sort((a, b) => Number(a) - Number(b))
           .map((circle) => `
             <div style="margin:14px 0 6px; padding:0 10px; color:var(--text-dim); font-size:11px; font-weight:900;">
-              ${circle === "1" ? "🟢 ОСНОВИ" : circle === "2" ? "🟡 ВПЕВНЕНО" : "🔴 ГЛИБИНА"}
+              ${circle === "1" ? "🟢 JUNIOR" : circle === "2" ? "🟡 MIDDLE" : "🔴 SENIOR"}
             </div>
             ${byCircle[circle].map((m) => moduleButton(course, m)).join("")}
           `).join("");

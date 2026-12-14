@@ -952,6 +952,19 @@ window.App.teacherClasses = (function () {
           </div>
 
           <div class="tc-field">
+            <label class="tc-field__label">Стартовий рівень</label>
+            <select class="tc-select" id="tcSetLevel">
+              ${window.App.levels.LIST.map((l) => `
+                <option value="${l.id}" ${l.id === window.App.levels.get(cls.core_override?.[window.App.levels.CLASS_KEY]).id ? "selected" : ""}>
+                  ${l.icon} ${l.name}
+                </option>`).join("")}
+            </select>
+            <p class="tc-toggle__d" style="margin-top:6px;">
+              Учні класу одразу матимуть доступ до цього рівня та всіх нижчих.
+            </p>
+          </div>
+
+          <div class="tc-field">
             <label class="tc-field__label">Що показувати в рейтингу</label>
             ${t("tcSetShowClass", cls.show_class_in_global,
                 "Назву класу в загальному рейтингу",
@@ -1400,7 +1413,9 @@ window.App.teacherClasses = (function () {
           };
 
           try {
+            const level = $("tcSetLevel")?.value || 1;
             await store.updateClassRecord(cls.code, patch);
+            cls.core_override = await store.setStartLevel(cls.code, level);
             Object.assign(cls, patch, { school_name: patch.school_name || "" });
             modal = null;
             toast("✅ Збережено");
