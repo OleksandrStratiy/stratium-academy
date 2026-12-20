@@ -6,11 +6,10 @@
   "title": "Команда print() · рівень 2",
   "icon": "ri-terminal-box-line",
   "color": "#0ea5e9",
-  "desc": "Вивід у консоль: sep, end, математика, escape-символи та форматування.",
+  "desc": "Лапки й екранування, табуляція \\t, шляхи з \\\\, потрійні лапки, множення тексту та f-рядки.",
   "tasks": [
     {
       "id": "print_2_01",
-      "core": true,
       "title": "🛡️ Екранування лапок (\\)",
       "xp": 140,
       "kind": "practice",
@@ -31,11 +30,11 @@
           "value": "\\\"",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_2_02",
-      "core": true,
       "title": "⚔️ Одинарні vs Подвійні лапки",
       "xp": 150,
       "kind": "practice",
@@ -53,40 +52,31 @@
       ]
     },
     {
-      "id": "print_2_03",
-      "core": true,
-      "title": "↩️ Перенос рядка (\\n)",
-      "xp": 150,
+      "id": "print_2_17",
+      "title": "📁 Шлях на Windows (\\\\)",
+      "xp": 160,
       "kind": "practice",
-      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">\\n — невидимий Enter</h2>\n          <p>Щоб вивести кілька рядків тексту, не обов'язково писати кілька команд <code>print()</code>. Можна використати спеціальний спецсимвол <b style=\"color: #ef4444;\">\\n</b> (від англ. <i>new line</i>).</p>\n          <p>Коли Python бачить <code>\\n</code> всередині тексту, він не друкує ці дві літери, а просто <b style=\"color: #3b82f6;\">переводить курсор на новий рядок</b>.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Рядок 1\\nРядок 2\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Рядок 1<br>Рядок 2</div>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Система має вивести стовпчик із трьох слів: \"Один\", \"Два\", \"Три\". Кожне слово має бути на новому рядку.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Використовуючи лише ОДНУ команду <code style=\"color: #0ea5e9;\">print()</code>, напиши ці слова одним суцільним текстом. Замість пробілів між словами встав спецсимвол <code style=\"color: #0ea5e9;\">\\n</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не став пробіл після <code>\\n</code>, інакше друге і третє слово надрукуються зі зсувом праворуч!\n          </div>\n        ",
-      "hint": "Усе має бути в одному рядку коду: print(\"Один\\nДва\\nТри\")",
-      "expected": "Один\nДва\nТри",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">\\\\ — щоб надрукувати \\</h2>\n    <p>Ти вже знаєш, що символ <code>\\</code> (бекслеш) у Python запускає магію (наприклад, <code>\\n</code> або <code>\\t</code>).</p>\n    <p>Тому, якщо ти просто хочеш надрукувати звичайний бекслеш на екрані (наприклад, для шляху до файлу), тобі потрібно написати його <b style=\"color: #ef4444;\">двічі</b>: <code>\\\\</code>. Перший слеш захищає другий!</p>\n    <div class=\"code-box\">print(\"C:\\\\Temp\\\\file.txt\")</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">C:\\Temp\\file.txt</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма має вивести системний шлях до гри на Windows: <code>D:\\Games\\Minecraft</code>.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Пам'ятай, що кожен одинарний зворотний слеш у фінальному результаті вимагає написати подвійний зворотний слеш <code style=\"color: #0ea5e9;\">\\\\</code> у твоєму коді.\n    </div>\n  ",
+      "hint": "Подумай, як записати шлях у лапках так, щоб Python не сприймав зворотний слеш як початок спецсимволу. Кожен бекслеш у результаті треба “захистити” ще одним.",
+      "expected": "D:\\Games\\Minecraft",
       "tests": [
         {
           "type": "stdoutEquals",
-          "name": "Вивід у три рядки",
-          "value": "Один\nДва\nТри",
+          "name": "Шлях виведено",
+          "value": "D:\\Games\\Minecraft",
           "normalize": "strict"
         },
         {
           "type": "codeRegex",
-          "name": "Один print()",
-          "pattern": "print\\s*\\(",
-          "flags": "g",
-          "max": 1
-        },
-        {
-          "type": "codeIncludes",
-          "name": "Використано \\n",
-          "value": "\\n",
+          "name": "Шлях записано з подвійними слешами в коді",
+          "pattern": "D:\\\\\\\\Games\\\\\\\\Minecraft",
           "checkRaw": true
         }
       ]
     },
     {
       "id": "print_2_04",
-      "core": true,
       "title": "📏 Табуляція (\\t)",
       "xp": 160,
       "kind": "practice",
@@ -107,11 +97,11 @@
           "value": "\\t",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_2_05",
-      "core": true,
       "title": "🎮 Практика: Хрестики-нулики",
       "xp": 170,
       "kind": "practice",
@@ -164,9 +154,9 @@
           "normalize": "strict"
         },
         {
-          "type": "codeIncludes",
+          "type": "codeRegex",
           "name": "Є потрійні лапки",
-          "value": "\"\"\"",
+          "pattern": "\"\"\"|'''",
           "checkRaw": true
         }
       ]
@@ -193,7 +183,8 @@
           "pattern": "['\"]#?['\"]\\s*\\*\\s*20",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_2_08",
@@ -223,7 +214,8 @@
           "value": "{",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_2_09",
@@ -283,7 +275,8 @@
           "pattern": "\\{\\s*100\\s*-\\s*20\\s*\\}",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_2_11",
@@ -429,7 +422,8 @@
           "pattern": "\\{\\s*100\\s*-\\s*30\\s*\\}",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_2_15",
@@ -463,8 +457,10 @@
         {
           "type": "codeRegex",
           "name": "Є множення '=' * 20",
-          "pattern": "['\\\"]=['\\\"]",
-          "checkRaw": false
+          "pattern": "['\"]=['\"]\\s*\\*\\s*20",
+          "flags": "g",
+          "min": 2,
+          "checkRaw": true
         }
       ]
     },

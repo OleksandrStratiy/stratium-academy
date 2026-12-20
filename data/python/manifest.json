@@ -1,13 +1,13 @@
 {
   "course": "python_basics",
-  "version": 1,
+  "version": 2,
   "modules": [
     {
       "id": "c1_print",
       "circle": 1,
       "order": 10,
       "file": "c1_print.json",
-      "tasks": 23
+      "tasks": 19
     },
     {
       "id": "c1_input",

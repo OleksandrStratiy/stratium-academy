@@ -54,6 +54,13 @@ window.App.levels = (function () {
       const n = Number(level) || 1;
       if (state.user?.role === "teacher") return true;
       if (n <= startLevel()) return true;
+
+      // На рівні вже є розвʼязані задачі — він залишається відкритим,
+      // навіть якщо згодом змінились обовʼязкові задачі
+      const started = progress.listModules(courseId, { circle: n })
+        .some((m) => progress.moduleProgress(courseId, m.id).allDone > 0);
+      if (started) return true;
+
       return progress.isCircleCompleted(courseId, n - 1) || examPassed(courseId, n - 1);
     }
 

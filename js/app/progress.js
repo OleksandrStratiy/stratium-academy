@@ -370,6 +370,9 @@ window.App.progress = (function () {
             : null;
           const mod = parsed ? getModule(parsed.courseId, parsed.moduleId) : null;
 
+          // задачу прибрали з курсу — борг більше не показуємо
+          if (!task) return null;
+
           return {
             id,
             ...parsed,
@@ -378,6 +381,7 @@ window.App.progress = (function () {
             ...debts[id]
           };
         })
+        .filter(Boolean)
         .sort((a, b) => String(a.since).localeCompare(String(b.since)));
     }
 

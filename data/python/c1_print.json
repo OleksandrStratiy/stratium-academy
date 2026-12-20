@@ -6,11 +6,10 @@
   "title": "Команда print()",
   "icon": "ri-terminal-box-line",
   "color": "#0ea5e9",
-  "desc": "Вивід у консоль: sep, end, математика, escape-символи та форматування.",
+  "desc": "Вивід у консоль: текст, числа, математика, кілька аргументів, sep, end і перенос рядка \\n.",
   "tasks": [
     {
       "id": "print_1_01",
-      "core": true,
       "title": "🚀 Старт: Привіт, світ!",
       "xp": 35,
       "kind": "practice",
@@ -30,16 +29,16 @@
           "name": "Є print()",
           "value": "print("
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_1_02",
-      "core": true,
       "title": "📝 Моє повідомлення",
       "xp": 45,
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Текст у лапках — це святе</h2>\n          <p>Ще раз закріпимо: усе, що знаходиться всередині лапок, друкується <b style=\"color: #10b981;\">точно так само</b>, як ти це написав. Усі пробіли, коми та тире будуть збережені з ідеальною точністю.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"Мені подобається Python\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">Мені подобається Python</div>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Ти створюєш свій профіль розробника. Розкажи системі, хто ти такий.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> За допомогою команди виводу надрукуй текст <code style=\"color: #0ea5e9;\">\"Я — програміст\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Зверни особливу увагу на тире та пробіли навколо нього. Система перевіряє кожен символ, тому пиши уважно.\n          </div>\n        ",
+      "desc": "\n          <div class=\"task-main\">\n            <p>Ти створюєш свій профіль розробника. Розкажи системі, хто ти такий.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> За допомогою команди виводу надрукуй текст <code style=\"color: #0ea5e9;\">\"Я — програміст\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Тире на клавіатурі набрати складно — можна написати звичайний дефіс <code style=\"color: #0ea5e9;\">-</code>. А от пробіли навколо нього обовʼязкові.\n          </div>\n        ",
       "hint": "Використай функцію print() і передай їй текст у лапках: \"Я — програміст\"",
       "expected": "Я — програміст",
       "tests": [
@@ -58,7 +57,6 @@
     },
     {
       "id": "print_1_03",
-      "core": true,
       "title": "🥞 Два рядки (2 print)",
       "xp": 65,
       "kind": "practice",
@@ -84,7 +82,6 @@
     },
     {
       "id": "print_1_04",
-      "core": true,
       "title": "🔢 Числа без лапок",
       "xp": 70,
       "kind": "practice",
@@ -115,7 +112,6 @@
     },
     {
       "id": "print_1_05",
-      "core": true,
       "title": "➕ Математика: додавання",
       "xp": 85,
       "kind": "practice",
@@ -226,6 +222,14 @@
           "type": "codeIncludes",
           "name": "Є коми (кілька аргументів)",
           "value": ","
+        },
+        {
+          "type": "codeRegex",
+          "name": "Три окремі аргументи (дві коми)",
+          "pattern": ",",
+          "flags": "g",
+          "min": 2,
+          "checkRaw": false
         }
       ]
     },
@@ -262,7 +266,8 @@
           "flags": "g",
           "max": 0
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_1_11",
@@ -285,7 +290,8 @@
           "name": "Використано sep",
           "pattern": "sep\\s*="
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_1_12",
@@ -337,7 +343,8 @@
           "name": "Використано end",
           "pattern": "end\\s*="
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_1_14",
@@ -406,117 +413,8 @@
           "min": 2,
           "checkRaw": true
         }
-      ]
-    },
-    {
-      "id": "print_1_16",
-      "title": "📏 Великий стрибок (\\t)",
-      "xp": 140,
-      "kind": "practice",
-      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Створення колонок</h2>\n    <p>Ще один корисний спецсимвол — це <code style=\"color: #f59e0b;\">\\t</code> (від англ. <i>tab</i>). Він робить великий відступ-стрибок, ніби ти натиснув клавішу Tab на клавіатурі.</p>\n    <p>Це швидкий спосіб розсунути слова на широку відстань і зробити рівні колонки.</p>\n    \n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\"><b style=\"color: #10b981;\">print</b>(<code style=\"color: #0ea5e9;\">\"Ім'я\\tВік\"</code>)</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">Ім'я&nbsp;&nbsp;&nbsp;Вік</div>\n  ",
-      "desc": "\n    <div class=\"task-main\">\n      <p>Тобі потрібно створити заголовок для таблиці лідерів з двох слів: \"Гравець\" та \"Бал\".</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Напиши їх в одній команді виводу. Замість пробілу між словами використай спецсимвол табуляції <code style=\"color: #0ea5e9;\">\\t</code>.\n    </div>\n  ",
-      "hint": "Обидва слова мають бути в одному рядку тексту, а між ними треба поставити спеціальний символ табуляції, а не звичайний пробіл.",
-      "expected": "Гравець\t Бал",
-      "tests": [
-        {
-          "type": "stdoutEquals",
-          "name": "Табуляція працює",
-          "value": "Гравець\tБал",
-          "normalize": "strict"
-        },
-        {
-          "type": "codeIncludes",
-          "name": "Використано \\t",
-          "value": "\\t",
-          "checkRaw": true
-        }
-      ]
-    },
-    {
-      "id": "print_1_17",
-      "title": "📋 Міні-таблиця (\\t та \\n)",
-      "xp": 150,
-      "kind": "practice",
-      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Суперкомбо спецсимволів</h2>\n    <p>Що буде, якщо використати і перенос, і табуляцію в одному тексті? Ми отримаємо справжню табличку!</p>\n    \n    <p><b>Приклад коду:</b></p>\n    <div class=\"code-box\">print(\"А\\t1\\nБ\\t2\")</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">А&nbsp;&nbsp;&nbsp;1<br>Б&nbsp;&nbsp;&nbsp;2</div>\n  ",
-      "desc": "\n    <div class=\"task-main\">\n      <p>Створи меню магазину з двох товарів. Перший рядок — Меч (ціна 100). Другий рядок — Лук (ціна 50).</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Використай <b>ОДИН</b> <code style=\"color: #0ea5e9;\">print()</code>. Між назвою та ціною в одному рядку має бути табуляція <code style=\"color: #0ea5e9;\">\\t</code>, а між самими товарами — перенос <code style=\"color: #0ea5e9;\">\\n</code>.\n    </div>\n\n    <div class=\"task-note\">\n      <b>Важливо:</b> Не вставляй звичайні пробіли всередині тексту. Потрібно використати саме спецсимволи <code style=\"color: #0ea5e9;\">\\t</code> і <code style=\"color: #0ea5e9;\">\\n</code>.\n    </div>\n  ",
-      "hint": "Подумай, як записати обидва товари в одному тексті: між назвою і ціною потрібна табуляція, а між першим і другим товаром — перехід на новий рядок.",
-      "expected": "Меч\t100\nЛук\t50",
-      "tests": [
-        {
-          "type": "stdoutEquals",
-          "name": "Таблиця намальована",
-          "value": "Меч\t100\nЛук\t50",
-          "normalize": "strict"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Рівно один print()",
-          "pattern": "print\\s*\\(",
-          "flags": "g",
-          "min": 1,
-          "max": 1
-        },
-        {
-          "type": "codeIncludes",
-          "name": "Є \\t",
-          "value": "\\t",
-          "checkRaw": true
-        },
-        {
-          "type": "codeIncludes",
-          "name": "Є \\n",
-          "value": "\\n",
-          "checkRaw": true
-        }
-      ]
-    },
-    {
-      "id": "print_1_18",
-      "title": "🗣️ Лапки в тексті",
-      "xp": 140,
-      "kind": "practice",
-      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Як вивести лапки всередині рядка?</h2>\n    <p>Якщо ти хочеш надрукувати текст у лапках, Python може заплутатися, де початок тексту, а де його кінець.</p>\n    \n    <p>Є два зручних способи це обійти:</p>\n    \n    <p><b>1. Екранування (захист)</b><br>\n    Постав зворотний слеш <b style=\"color: #ef4444;\"><code>\\</code></b> прямо перед внутрішньою лапкою. Це скаже комп'ютеру: \"Це просто символ тексту, не закривай рядок!\"</p>\n    <div class=\"code-box\">print(\"Він сказав: \\\"Привіт!\\\"\")</div>\n    \n    <p style=\"margin-top: 15px;\"><b>2. Різні лапки (найпростіше)</b><br>\n    Візьми весь текст зовні в <b style=\"color: #3b82f6;\">одинарні</b> лапки <code>' '</code>, тоді всередині можна спокійно писати <b style=\"color: #10b981;\">подвійні</b> <code>\" \"</code> (або навпаки).</p>\n    <div class=\"code-box\">print('Він сказав: \"Привіт!\"')</div>\n  ",
-      "desc": "\n    <div class=\"task-main\">\n      <p>Письменник хоче процитувати персонажа на екрані. Текст має містити подвійні лапки: <code>Вона сказала: \"Так!\"</code>.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Виведи цей рядок. Використай будь-який із двох способів (екранування <code style=\"color: #0ea5e9;\">\\</code> або одинарні лапки <code style=\"color: #0ea5e9;\">''</code> зовні), щоб комп'ютер не видав помилку, а успішно надрукував подвійні лапки.\n    </div>\n  ",
-      "hint": "Подумай, як зробити так, щоб лапки всередині тексту не завершували рядок завчасно. Для цього можна або \"захистити\" внутрішні лапки, або використати різні типи лапок зовні та всередині.",
-      "expected": "Вона сказала: \"Так!\"",
-      "tests": [
-        {
-          "type": "stdoutEquals",
-          "name": "Лапки є у виводі",
-          "value": "Вона сказала: \"Так!\"",
-          "normalize": "strict"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Використано правильний спосіб запису лапок",
-          "pattern": "print\\s*\\(\\s*'(?:[^'\\\\]|\\\\.)*\"(?:[^'\\\\]|\\\\.)*\"(?:[^'\\\\]|\\\\.)*'\\s*\\)|print\\s*\\(\\s*\"(?:[^\"\\\\]|\\\\.)*\\\\\"(?:[^\"\\\\]|\\\\.)*\\\\\"(?:[^\"\\\\]|\\\\.)*\"\\s*\\)",
-          "checkRaw": true
-        }
-      ]
-    },
-    {
-      "id": "print_1_19",
-      "title": "📁 Шлях на Windows (\\\\)",
-      "xp": 160,
-      "kind": "practice",
-      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">\\\\ — щоб надрукувати \\</h2>\n    <p>Ти вже знаєш, що символ <code>\\</code> (бекслеш) у Python запускає магію (наприклад, <code>\\n</code> або <code>\\t</code>).</p>\n    <p>Тому, якщо ти просто хочеш надрукувати звичайний бекслеш на екрані (наприклад, для шляху до файлу), тобі потрібно написати його <b style=\"color: #ef4444;\">двічі</b>: <code>\\\\</code>. Перший слеш захищає другий!</p>\n    <div class=\"code-box\">print(\"C:\\\\Temp\\\\file.txt\")</div>\n    <p><b>Результат у терміналі:</b></p>\n    <div class=\"output-box\">C:\\Temp\\file.txt</div>\n  ",
-      "desc": "\n    <div class=\"task-main\">\n      <p>Програма має вивести системний шлях до гри на Windows: <code>D:\\Games\\Minecraft</code>.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b> Пам'ятай, що кожен одинарний зворотний слеш у фінальному результаті вимагає написати подвійний зворотний слеш <code style=\"color: #0ea5e9;\">\\\\</code> у твоєму коді.\n    </div>\n  ",
-      "hint": "Подумай, як записати шлях у лапках так, щоб Python не сприймав зворотний слеш як початок спецсимволу. Кожен бекслеш у результаті треба “захистити” ще одним.",
-      "expected": "D:\\Games\\Minecraft",
-      "tests": [
-        {
-          "type": "stdoutEquals",
-          "name": "Шлях виведено",
-          "value": "D:\\Games\\Minecraft",
-          "normalize": "strict"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Шлях записано з подвійними слешами в коді",
-          "pattern": "D:\\\\\\\\Games\\\\\\\\Minecraft",
-          "checkRaw": true
-        }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_1_20",
@@ -612,41 +510,51 @@
         },
         {
           "type": "codeRegex",
-          "name": "Перший print друкує Герой: і 50 + 50",
-          "pattern": "print\\s*\\(\\s*['\\\"]Герой:['\\\"]\\s*,\\s*50\\s*\\+\\s*50\\s*,\\s*sep\\s*=\\s*['\\\"]['\\\"]\\s*,\\s*end\\s*=\\s*['\\\"]['\\\"]\\s*\\)",
+          "name": "Текст \"Герой:\" у першому print",
+          "pattern": "['\"]Герой:['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Число 100 обчислено як 50 + 50",
+          "pattern": "50\\s*\\+\\s*50"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep=\"\"",
+          "pattern": "sep\\s*=\\s*['\"]['\"]",
+          "checkRaw": true
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано end=\"\"",
+          "pattern": "end\\s*=\\s*['\"]['\"]",
           "checkRaw": true
         },
         {
           "type": "codeRegex",
           "name": "Другий print друкує HP",
-          "pattern": "print\\s*\\(\\s*['\\\"]HP['\\\"]\\s*\\)",
+          "pattern": "print\\s*\\(\\s*['\"]HP['\"]\\s*\\)",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "print_1_23",
       "title": "🐉 БОС (Junior): Профіль гравця",
       "xp": 500,
       "kind": "boss",
-      "theory": "\n    <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит рівня Junior</h2>\n    <p>Ти вже знаєш усі базові інструменти для виводу тексту. Час поєднати їх в одному складному завданні <b style=\"color: #ef4444;\">без жодних готових підказок</b>!</p>\n    <p>Тут тобі знадобляться:</p>\n    <ul style=\"padding-left: 20px;\">\n      <li>Перенос рядка <code style=\"color: #0ea5e9;\">\\n</code></li>\n      <li>Табуляція <code style=\"color: #0ea5e9;\">\\t</code> (для рівних стовпчиків)</li>\n      <li>Лапки всередині тексту (екранування <code style=\"color: #0ea5e9;\">\\\"</code> або різні лапки)</li>\n      <li>Математика (числа без лапок)</li>\n      <li>Злиття без зайвих пробілів <code style=\"color: #0ea5e9;\">sep=\"\"</code></li>\n    </ul>\n  ",
-      "desc": "\n    <div class=\"task-main\">\n      <p>База даних має вивести профіль адміністратора. Слово Admin має бути в лапках, а між словом Rank: і числом 99 стоїть величезний пробіл (табуляція).</p>\n    </div>\n  \n    <div class=\"task-condition\">\n      <b>Умови місії:</b><br>\n      1) Використай рівно <b>ОДИН</b> <code style=\"color: #0ea5e9;\">print()</code>.<br>\n      2) Слово <code style=\"color: #0ea5e9;\">Admin</code> обов'язково має бути в подвійних лапках.<br>\n      3) Зроби перехід на другий рядок за допомогою <code style=\"color: #0ea5e9;\">\\n</code>.<br>\n      4) Зроби відступ після Rank: за допомогою <code style=\"color: #0ea5e9;\">\\t</code>.<br>\n      5) Число 99 ти маєш отримати як результат додавання <code style=\"color: #0ea5e9;\">90 + 9</code>.<br>\n      6) Використай параметр <code style=\"color: #0ea5e9;\">sep=\"\"</code>, щоб числа і текст склеїлися ідеально рівно.\n    </div>\n  ",
-      "hint": "Тут потрібно в одному print() поєднати текст, спецсимволи і результат обчислення так, щоб вивід повністю збігся із зразком.",
-      "expected": "User: \"Admin\"\nRank:\t99",
+      "theory": "\n    <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит рівня Junior</h2>\n    <p>Ти вже знаєш усі базові інструменти для виводу тексту. Час поєднати їх в одному завданні <b style=\"color: #ef4444;\">без готового зразка коду</b>!</p>\n    <p>Тут тобі знадобляться:</p>\n    <ul style=\"padding-left: 20px;\">\n      <li>Перенос рядка <code style=\"color: #0ea5e9;\">\\n</code></li>\n      <li>Математика (числа без лапок)</li>\n      <li>Кілька аргументів через кому</li>\n      <li>Розділювач <code style=\"color: #0ea5e9;\">sep</code></li>\n      <li>Кінець рядка <code style=\"color: #0ea5e9;\">end</code>, щоб склеїти кілька print()</li>\n    </ul>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Гра має вивести профіль гравця у три рядки — точно як в очікуваному результаті.</p>\n    </div>\n  \n    <div class=\"task-condition\">\n      <b>Умови місії:</b><br>\n      1) Перші два рядки виведи <b>одним</b> <code style=\"color: #0ea5e9;\">print()</code>, перенісши рядок за допомогою <code style=\"color: #0ea5e9;\">\\n</code>.<br>\n      2) Число 99 отримай як результат додавання <code style=\"color: #0ea5e9;\">90 + 9</code>.<br>\n      3) Числа 10, 20 і 30 у третьому рядку передай <b>окремими аргументами</b> і зʼєднай дефісами через <code style=\"color: #0ea5e9;\">sep=\"-\"</code>.<br>\n      4) Використай <code style=\"color: #0ea5e9;\">end</code>, щоб частини третього рядка склеїлися в один рядок.\n    </div>\n  ",
+      "hint": "Третій рядок зручно зібрати з кількох print(): спершу «Рахунок:», потім числа з sep=\"-\". Подумай, що поставити в end, щоб рядок не обривався і щоб у кінці зʼявився знак оклику.",
+      "expected": "Гравець: Admin\nРівень: 99\nРахунок: 10-20-30!",
       "tests": [
         {
           "type": "stdoutEquals",
           "name": "Профіль ідеальний",
-          "value": "User: \"Admin\"\nRank:\t99",
+          "value": "Гравець: Admin\nРівень: 99\nРахунок: 10-20-30!",
           "normalize": "strict"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Рівно один print()",
-          "pattern": "print\\s*\\(",
-          "flags": "g",
-          "min": 1,
-          "max": 1
         },
         {
           "type": "codeIncludes",
@@ -655,22 +563,25 @@
           "checkRaw": true
         },
         {
-          "type": "codeIncludes",
-          "name": "Є \\t",
-          "value": "\\t",
-          "checkRaw": true
-        },
-        {
           "type": "codeRegex",
           "name": "Є саме вираз 90 + 9",
-          "pattern": "90\\s*\\+\\s*9",
+          "pattern": "90\\s*\\+\\s*9"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Числа окремими аргументами",
+          "pattern": "10\\s*,\\s*20\\s*,\\s*30"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано sep=\"-\"",
+          "pattern": "sep\\s*=\\s*['\"]-['\"]",
           "checkRaw": true
         },
         {
           "type": "codeRegex",
-          "name": "Використано sep=\"\"",
-          "pattern": "sep\\s*=\\s*['\"]['\"]",
-          "checkRaw": true
+          "name": "Використано end",
+          "pattern": "end\\s*="
         }
       ]
     }

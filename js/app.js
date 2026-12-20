@@ -646,6 +646,10 @@ function canOpenModule(courseId, moduleId) {
   const classTaskMap = state?.user?.classTaskAccess?.[courseId]?.[moduleId] || {};
   if (Object.values(classTaskMap).some(v => v === "unlocked")) return true;
 
+  // Учень уже працював у модулі — не зачиняємо його знову,
+  // навіть якщо автор чи вчитель згодом змінили обовʼязкові задачі.
+  if (moduleProgress(courseId, moduleId).allDone > 0) return true;
+
   // попередній модуль шукаємо в межах того самого кола
   const prev = progressApi.getPrevModule(courseId, moduleId);
   if (!prev) return true;   // перший модуль кола
@@ -829,8 +833,9 @@ const DEBT_ATTEMPTS = progressApi.DEBT_ATTEMPTS_THRESHOLD;
 
 
   function kindLabel(kind) {
-    if (kind === "quiz") return "Контрольна";
+    if (kind === "quiz") return "Підсумкова";
     if (kind === "final") return "Підсумкова";
+    if (kind === "boss") return "Бос";
     return "Завдання";
   }
   
