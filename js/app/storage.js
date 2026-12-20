@@ -104,6 +104,62 @@ window.App.storage = (function () {
     return safe;
   }
 
+  /**
+   * Обʼєднує прогрес того самого акаунта з двох джерел (пристрій і хмара).
+   * Зараховано все, що виконано хоча б в одному місці, — тому задачі,
+   * розвʼязані без інтернету, не зникають після синхронізації.
+   * Роль, клас, імʼя та доступи беремо з хмари.
+   */
+  function mergeUsers(local, cloud) {
+    if (!local) return cloud;
+    if (!cloud) return local;
+
+    const merged = { ...cloud };
+    const keys = (a, b) => new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+
+    merged.completed = {};
+    keys(local.completed, cloud.completed).forEach((k) => {
+      const a = local.completed?.[k], b = cloud.completed?.[k];
+      merged.completed[k] = a === "xp" || b === "xp" ? "xp" : (a || b);
+    });
+
+    merged.attempts = {};
+    keys(local.attempts, cloud.attempts).forEach((k) => {
+      merged.attempts[k] = Math.max(Number(local.attempts?.[k] || 0), Number(cloud.attempts?.[k] || 0));
+    });
+
+    merged.xp = {};
+    keys(local.xp, cloud.xp).forEach((k) => {
+      merged.xp[k] = Math.max(Number(local.xp?.[k] || 0), Number(cloud.xp?.[k] || 0));
+    });
+
+    merged.spoiled = { ...(cloud.spoiled || {}), ...(local.spoiled || {}) };
+    merged.solutions = { ...(cloud.solutions || {}), ...(local.solutions || {}) };
+    merged.drafts = { ...(cloud.drafts || {}), ...(local.drafts || {}) };
+    merged.errorLogs = local.errorLogs || cloud.errorLogs || {};
+
+    merged.badges = {};
+    keys(local.badges, cloud.badges).forEach((k) => {
+      const dates = [local.badges?.[k], cloud.badges?.[k]].filter(Boolean).sort();
+      merged.badges[k] = dates[0];
+    });
+
+    // борг закритий хоч десь — значить закритий
+    merged.debts = {};
+    keys(local.debts, cloud.debts).forEach((k) => {
+      const a = local.debts?.[k], b = cloud.debts?.[k];
+      merged.debts[k] = (a?.resolvedAt ? a : null) || (b?.resolvedAt ? b : null) || a || b;
+    });
+
+    if (String(local.lastDay || "") > String(cloud.lastDay || "")) {
+      merged.lastDay = local.lastDay;
+      merged.streak = local.streak;
+    }
+
+    merged.circle = local.circle || cloud.circle;
+    return merged;
+  }
+
   function cleanupLegacy() {
     LEGACY_KEYS.forEach((key) => {
       try {
@@ -163,6 +219,7 @@ window.App.storage = (function () {
   cleanupLegacy();
 
   return {
+    mergeUsers,
     KEY,
     defaultState,
     createUser,

@@ -480,8 +480,18 @@ function showAssignedAutoSuccessOverlay(taskTitle, score) {
     } = window.App.storage;
 
 let state = load() || structuredClone(defaultState);
-function replaceState(nextState) {
+/**
+ * @param {string} [authId] — id акаунта Supabase, з якого прийшов стан.
+ *        Якщо на пристрої прогрес того самого акаунта — обʼєднуємо,
+ *        щоб не загубити задачі, розвʼязані без інтернету.
+ */
+function replaceState(nextState, authId = null) {
   let safeState = structuredClone(nextState || defaultState);
+
+  if (authId && safeState.user && state.user?.authId === authId) {
+    safeState.user = window.App.storage.mergeUsers(state.user, safeState.user);
+  }
+  if (authId && safeState.user) safeState.user.authId = authId;
 
   // З хмари приходить урізаний стан (без логів помилок і старих чернеток).
   // Те, що є на цьому пристрої, зберігаємо — інакше учень втратив би
@@ -3646,6 +3656,25 @@ if (btnJoinClass) {
   // ===========================
   bindEvents();
   typingTick();
+
+  window.App.pwa?.watchConnection({
+    toast,
+    onOnline: async () => {
+      if (!state.user || !supa) return;
+      const user = await getSessionUser();
+      if (!user) return;
+
+      // Хмара могла змінитись з іншого пристрою — спершу обʼєднуємо
+      // Обʼєднуємо тільки прогрес того самого акаунта. Інакше просто
+      // відправляємо в хмару те, що є на пристрої, — нічого не губимо.
+      if (state.user.authId === user.id) {
+        const cloud = await cloudLoadState(user.id);
+        if (cloud) replaceState(cloud, user.id);
+      }
+      save(true);
+      renderByRoute();
+    }
+  });
   applyTheme(state.settings.theme || "dark");
 
   // --- 1. Ініціалізація нового модуля авторизації ---
@@ -3664,8 +3693,8 @@ onAuthSuccess: async () => {
     if (user) {
       const cloud = await cloudLoadState(user.id);
       if (cloud) {
-        replaceState(cloud);
-        save();
+        replaceState(cloud, user.id);
+        save(true);
       }
 
       await loadClassAccessForStudent(user.id);
@@ -3711,8 +3740,8 @@ onAuthSuccess: async () => {
         try {
           const cloud = await cloudLoadState(userId);
           if (cloud) {
-            replaceState(cloud);
-            save();
+            replaceState(cloud, userId);
+            save(true);
           } else if (!state.user) {
             const name =
               session.user.user_metadata?.full_name ||
@@ -3720,6 +3749,7 @@ onAuthSuccess: async () => {
               "User";
 
             state.user = createUser({ name, role: "student" });
+            state.user.authId = userId;
             save();
             await cloudSaveState(userId, state);
           }
@@ -3752,14 +3782,23 @@ onAuthSuccess: async () => {
 
     // якщо користувач уже увійшов через Google — підтягуємо прогрес
 
-    if (supa) {
-      const user = await getSessionUser();
+    // Без інтернету хмару не чіпаємо: працюємо з тим, що є на пристрої,
+    // а синхронізуємо, щойно звʼязок повернеться.
+    if (supa && navigator.onLine) {
+      let user = null;
+      try {
+        user = await Promise.race([
+          getSessionUser(),
+          new Promise((resolve) => setTimeout(() => resolve(null), 8000))
+        ]);
+      } catch {}
+
       if (user) {
         try {
           const cloud = await cloudLoadState(user.id);
           if (cloud) {
-            replaceState(cloud);
-            save();
+            replaceState(cloud, user.id);
+            save(true);
           } else {
             // перший вхід: якщо локально вже є user — заливаємо, якщо ні — створимо
             if (!state.user) {
@@ -3770,6 +3809,7 @@ onAuthSuccess: async () => {
 
               state.user = createUser({ name, role: "student" });
             }
+            state.user.authId = user.id;
             save();
             await cloudSaveState(user.id, state);
           }
