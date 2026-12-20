@@ -686,6 +686,9 @@ function canOpenTask(courseId, moduleId, taskId) {
   let currentModule = null;
   let currentTaskIndex = 0;
 
+  // Оновлює кнопку «Далі / Пропустити» поточної задачі (задається в renderLesson)
+  let refreshNextBtn = () => {};
+
   // ===========================
   // User UI
   // ===========================
@@ -2454,6 +2457,7 @@ let myCodeMirror = null;
       if (!confirm("Показати вчителю, що ця задача складна?\n\nТи нічого не втрачаєш — підеш далі, а повернутись зможеш будь-коли.")) return;
 
       addDebt(id, "manual");
+      refreshNextBtn();
       renderDebtButton({ id, ref, course, mod, task });
       toast("📌 Позначено. Можеш іти далі");
 
@@ -2626,6 +2630,8 @@ try {
     const kindBadge = $("badgeKind");
     if (kindBadge && ref.core) {
       kindBadge.textContent = `${kindLabel(task.kind || "practice")} • обовʼязкова`;
+    } else if (kindBadge && String(course.id) !== "practice") {
+      kindBadge.textContent = `${kindLabel(task.kind || "practice")} • додаткова (+XP)`;
     }
 
     // hint
@@ -2817,14 +2823,38 @@ if (isAssignedAutoTask) {
     }
   };
 
+  // Додаткову задачу можна пропустити — одразу до наступної обовʼязкової.
+  // Обовʼязкову — лише розвʼязати або позначити «Не виходить».
+  const isOptional = !ref.core && String(course.id) !== "practice";
+  const isPassed = () => !!completionState(id) || hasActiveDebt(id);
+
+  refreshNextBtn = () => {
+    const btn = $("btnNext");
+    const passed = isPassed();
+    const skip = isOptional && !passed;
+
+    btn.classList.toggle("unlocked", passed || isOptional);
+    btn.textContent = skip ? "Пропустити ➔" : "Далі →";
+    btn.title = skip
+      ? "Це додаткова задача — її можна пропустити й повернутись пізніше"
+      : passed ? "" : "Обовʼязкова задача: розвʼяжи її або натисни «Не виходить»";
+  };
+
   $("btnNext").onclick = () => {
     if (!$("btnNext").classList.contains("unlocked")) return;
-    if (idx < refs.length - 1) goto(`/lesson/${course.id}/${mod.id}/${refs[idx + 1].taskId}`);
+
+    let target = refs[idx + 1] || null;
+
+    if (isOptional && !isPassed()) {
+      const nextCore = refs.slice(idx + 1).find((r) => r.core && !completionState(r.key));
+      if (nextCore) target = nextCore;
+    }
+
+    if (target) goto(`/lesson/${course.id}/${mod.id}/${target.taskId}`);
     else goto(`/course/${course.id}`);
   };
 
-  $("btnNext").classList.remove("unlocked");
-  if (completionState(id)) $("btnNext").classList.add("unlocked");
+  refreshNextBtn();
 }
 
   enableTermInput(false);
@@ -2979,6 +3009,8 @@ if (isAssignedAutoTask) {
         } else {
           toast(failMessage);
         }
+
+        refreshNextBtn();
 
         // Тут ми ПЕРЕРИВАЄМО виконання функції, якщо є помилка, щоб не йти в SUCCESS
         return; 
@@ -3177,6 +3209,8 @@ if (!already) {
 } else {
   renderSidebarModuleTasks(course.id, mod.id, taskId);
 }
+
+      refreshNextBtn();
 
       // Розблоковуємо кнопку після завершення
       btn.dataset.running = "0";
