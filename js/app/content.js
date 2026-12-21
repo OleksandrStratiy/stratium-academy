@@ -24,6 +24,7 @@ window.App.content = (function () {
   "use strict";
 
   const BASE = "data/python/";
+  const EXTRA_COURSES = ["data/web/"];
   const BANK_BASE = "data/";
   const PRACTICE_BASE = "data/practice/";
 
@@ -82,6 +83,19 @@ window.App.content = (function () {
     if (el) el.textContent = "Завантаження завдань…";
 
     try {
+      // Додаткові курси (веб-розробка тощо): якщо папки немає — просто пропускаємо
+      for (const extra of EXTRA_COURSES) {
+        try {
+          const m = await fetchJson(`${extra}manifest.json`, true);
+          const ev = encodeURIComponent(String(m.version ?? "1"));
+          const mods = await Promise.all((m.modules || []).map((entry) =>
+            fetchJson(`${extra}${entry.file}?v=${ev}`).catch(() => null)));
+          mods.forEach((mod) => { if (mod?.id) window.addModule(m.course, mod); });
+        } catch (e) {
+          console.info(`[content] Курс ${extra} не завантажено:`, e?.message || e);
+        }
+      }
+
       // Маніфест маленький — читаємо завжди свіжий, щоб дізнатись версію
       const manifest = await fetchJson(`${BASE}manifest.json`, true);
       const courseId = manifest.course || "python_basics";

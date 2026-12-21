@@ -588,13 +588,18 @@ const viewReference = $("view-reference");
   }));
 
   /** Рівень, на якому зараз учень */
-  function getCurrentCircle() {
-    return Number(state.user?.circle || 1);
+  // Обраний рівень памʼятаємо окремо для кожного курсу
+  function getCurrentCircle(courseId = "python_basics") {
+    const own = state.user?.circleByCourse?.[courseId];
+    if (own) return Number(own);
+    return courseId === "python_basics" ? Number(state.user?.circle || 1) : 1;
   }
 
-  function setCurrentCircle(circle) {
+  function setCurrentCircle(circle, courseId = "python_basics") {
     if (!state.user) return;
-    state.user.circle = Number(circle) || 1;
+    const n = Number(circle) || 1;
+    state.user.circleByCourse = { ...(state.user.circleByCourse || {}), [courseId]: n };
+    if (courseId === "python_basics") state.user.circle = n;
     save();
   }
 
@@ -605,7 +610,10 @@ const viewReference = $("view-reference");
   /** Стартовий рівень від учителя: коли змінюється — переводимо учня на нього */
   function applyClassStartLevel(level) {
     const start = window.App.levels.get(level).id;
-    if (state.user.classStartLevel !== start) state.user.circle = start;
+    if (state.user.classStartLevel !== start) {
+      state.user.circle = start;
+      state.user.circleByCourse = {};
+    }
     state.user.classStartLevel = start;
   }
 
@@ -1326,17 +1334,21 @@ function emptyReportHtml() {
   `;
 }
 
-/** @param {"terminal"|"report"} which */
+/** @param {"terminal"|"report"|"preview"} which */
 function switchTermTab(which) {
-  const terminal = document.getElementById("terminal");
-  const report = document.getElementById("checkReport");
-  const showReport = which === "report";
+  // У веб-курсі замість терміналу — перегляд сторінки
+  if (which === "terminal" && window.App.webRunner?.isWebMode()) which = "preview";
 
-  if (terminal) terminal.style.display = showReport ? "none" : "block";
-  if (report) report.style.display = showReport ? "block" : "none";
+  const panes = {
+    terminal: [document.getElementById("terminal"), document.getElementById("tabTerminal")],
+    report: [document.getElementById("checkReport"), document.getElementById("tabReport")],
+    preview: [document.getElementById("webPreview"), document.getElementById("tabPreview")]
+  };
 
-  document.getElementById("tabTerminal")?.classList.toggle("active", !showReport);
-  document.getElementById("tabReport")?.classList.toggle("active", showReport);
+  Object.entries(panes).forEach(([key, [pane, tab]]) => {
+    if (pane) pane.style.display = key === which ? "block" : "none";
+    tab?.classList.toggle("active", key === which);
+  });
 }
 
 function setReport(html, meta = null) {
@@ -2039,6 +2051,12 @@ async function runTaskTestsSmart(task, code) {
       exec: { ok: true, stdout: "" },
       results: [{ name: "Відповідь", pass, reason: pass ? "OK" : "Неправильна відповідь", want: "", got: answer ?? "" }]
     };
+  }
+
+  // Веб-курс: рендеримо сторінку і перевіряємо її вміст
+  if (currentCourse?.lang === "web" && window.App.webRunner) {
+    window.App.webRunner.showPreview(code);
+    return window.App.webRunner.run(task, code);
   }
 
   const exec = await runPythonSkulpt(code);
@@ -2826,7 +2844,7 @@ try {
 
       // 3. Фарбуємо код
       if (window.CodeMirror && typeof CodeMirror.runMode === "function") {
-        CodeMirror.runMode(codeText, "python", box);
+        CodeMirror.runMode(codeText, course?.lang === "web" ? "htmlmixed" : "python", box);
       } else {
         box.textContent = codeText;
       }
@@ -3010,12 +3028,22 @@ try {
     myCodeMirror.on("change", myCodeMirror._currentChangeHandler);
 
     // 6. Тип задачі: передбач вивід, збери з рядків тощо
+    // 7. Курс: Python чи веб (редактор HTML і перегляд сторінки)
+    window.App.webRunner?.mountLesson({
+      isWeb: course?.lang === "web",
+      task,
+      cm: myCodeMirror,
+      ensureTabs: ensureTerminalTabs,
+      switchTab: switchTermTab
+    });
+
     window.App.taskFormats?.mount({
       task,
       done: !!completionState(id),
       solution: pastSolution,
       cm: myCodeMirror,
       theme: currentTheme,
+      mode: course?.lang === "web" ? "htmlmixed" : "python",
       run: () => $("btnRun").click(),
       saveDraft: (code) => setDraft(id, code)
     });

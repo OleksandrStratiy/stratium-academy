@@ -189,7 +189,7 @@ window.App.uiCourse = (function () {
 
       $("modulesTitle").textContent = course.title;
 
-      const activeCircle = course.hasCircles ? getCurrentCircle() : null;
+      const activeCircle = course.hasCircles ? getCurrentCircle(course.id) : null;
 
       $("modulesDesc").innerHTML = `
         <p style="color:var(--text-dim); margin-bottom:20px; font-size:16px;">
@@ -213,7 +213,7 @@ window.App.uiCourse = (function () {
           const next = Number(btn.getAttribute("data-set-circle"));
           if (next === Number(activeCircle)) return;
 
-          setCurrentCircle(next);
+          setCurrentCircle(next, course.id);
           renderCourseModules(course.id);
 
           const circle = (course.circles || CIRCLES || []).find((c) => Number(c.id) === next);

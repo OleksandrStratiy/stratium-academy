@@ -105,9 +105,9 @@ window.App.taskFormats = (function () {
     return el;
   }
 
-  function highlight(box, code, theme) {
+  function highlight(box, code, theme, mode = "python") {
     box.classList.add(`cm-s-${theme}`);
-    if (window.CodeMirror?.runMode) window.CodeMirror.runMode(code, "python", box);
+    if (window.CodeMirror?.runMode) window.CodeMirror.runMode(code, mode, box);
     else box.textContent = code;
   }
 
@@ -115,7 +115,7 @@ window.App.taskFormats = (function () {
    * Готує урок під тип задачі.
    * @param {{task:object, done:boolean, solution:string|undefined, cm:object, theme:string, run:Function}} ctx
    */
-  function mount({ task, done, solution, cm, theme, run, saveDraft }) {
+  function mount({ task, done, solution, cm, theme, run, saveDraft, mode = "python" }) {
     ensureStyles();
     predictAnswer = null;
 
@@ -131,11 +131,11 @@ window.App.taskFormats = (function () {
     cm.setOption("readOnly", format === "parsons" ? "nocursor" : false);
     setTimeout(() => cm.refresh(), 0);
 
-    if (format === "predict") mountPredict(box, task, done, solution, theme, run, cm);
+    if (format === "predict") mountPredict(box, task, done, solution, theme, run, cm, mode);
     if (format === "parsons") mountParsons(box, task, cm, saveDraft);
   }
 
-  function mountPredict(box, task, done, solution, theme, run, cm) {
+  function mountPredict(box, task, done, solution, theme, run, cm, mode) {
     const options = Array.isArray(task.options) ? task.options : [];
     const answer = String(task.answer ?? "");
     const shown = seededShuffle(options, task.id);
@@ -148,7 +148,7 @@ window.App.taskFormats = (function () {
       </div>
       <div class="tf-note"></div>
     `;
-    highlight(box.querySelector(".tf-code"), String(task.code || ""), theme);
+    highlight(box.querySelector(".tf-code"), String(task.code || ""), theme, mode);
 
     const note = box.querySelector(".tf-note");
     const buttons = [...box.querySelectorAll(".tf-option")];

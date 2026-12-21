@@ -1,0 +1,13 @@
+{
+  "course": "web_basics",
+  "version": 1,
+  "modules": [
+    {
+      "id": "w1_first_page",
+      "circle": 1,
+      "order": 10,
+      "file": "w1_first_page.json",
+      "tasks": 16
+    }
+  ]
+}

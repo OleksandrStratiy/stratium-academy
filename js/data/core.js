@@ -201,6 +201,22 @@
   });
 
   registerCourse({
+    id: "web_basics",
+    title: "Веб-розробка",
+    icon: "🌐",
+    lang: "web",
+    desc: "HTML, CSS і JavaScript: від першої сторінки до власних вебзастосунків. Три рівні: Junior, Middle, Senior.",
+    status: "draft",        // учні побачать курс, коли зміниш на "active"
+    hasCircles: true,
+    circles: [
+      { id: 1, title: "🟢 Junior", desc: "HTML і CSS: перші сторінки" },
+      { id: 2, title: "🟡 Middle", desc: "Сучасна верстка і перший JavaScript" },
+      { id: 3, title: "🔴 Senior", desc: "Вебзастосунки на JavaScript" }
+    ],
+    modules: []
+  });
+
+  registerCourse({
     id: "pygame_intro",
     title: "Pygame",
     icon: "🎮",
