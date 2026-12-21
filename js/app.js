@@ -2973,7 +2973,7 @@ try {
           // Python до цього чутливий
           Tab: (cm) => {
             if (cm.somethingSelected()) cm.indentSelection("add");
-            else cm.replaceSelection("    ", "end");
+            else cm.replaceSelection(" ".repeat(cm.getOption("indentUnit") || 4), "end");
           },
           "Shift-Tab": (cm) => cm.indentSelection("subtract"),
 
@@ -2991,7 +2991,12 @@ try {
 // 1. Формуємо код, який треба показати
     const pastSolution = progressApi.getSolution(id);
     const draft = getDraft(id);
-    const starter = String(task.starter || "");
+    // Наскрізний проєкт: стартовий код — власне рішення з попереднього етапу
+    // (starterFrom: "модуль/завдання" у тому ж курсі)
+    const inherited = task.starterFrom
+      ? progressApi.getSolution(`${course.id}__${String(task.starterFrom).replace("/", "__")}`)
+      : undefined;
+    const starter = String(inherited ?? task.starter ?? "");
     const codeToShow = pastSolution !== undefined ? pastSolution : (draft || starter);
 
     // 2. Якщо вже був обробник автозбереження — правильно його видаляємо!

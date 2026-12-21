@@ -16,6 +16,8 @@ window.App = window.App || {};
  *   title      {value}                        — заголовок вкладки
  *   noText     {value}                        — цього тексту НЕ видно на сторінці
  *   codeRegex  {pattern, flags?, min?, max?}  — шаблон у самому коді
+ *   imgLoaded  {selector}                     — картинка справді завантажилась (шлях правильний)
+ *   anchors    {min}                          — посилання-якорі href="#id", для яких на сторінці є елемент з таким id
  */
 window.App.webRunner = (function () {
   "use strict";
@@ -141,6 +143,23 @@ window.App.webRunner = (function () {
             break;
           }
 
+          case "imgLoaded":
+            if (!el) { r.reason = `На сторінці не знайдено ${t.selector}`; break; }
+            r.pass = el.complete && el.naturalWidth > 0;
+            r.got = el.getAttribute("src") || "(немає src)";
+            if (!r.pass) r.reason = "Картинка не завантажилась — перевір шлях у src";
+            break;
+
+          case "anchors": {
+            const ok = [...doc.querySelectorAll('a[href^="#"]')]
+              .filter((a) => { const id = decodeURIComponent(a.getAttribute("href").slice(1)); return id && doc.getElementById(id); });
+            const min = t.min ?? 1;
+            r.pass = ok.length >= min;
+            r.want = `щонайменше ${min}`; r.got = String(ok.length);
+            if (!r.pass) r.reason = "Бракує посилань #id, які ведуть на існуючий id";
+            break;
+          }
+
           default:
             r.pass = true;
         }
@@ -170,6 +189,33 @@ window.App.webRunner = (function () {
     document.head.appendChild(st);
   }
 
+  /**
+   * Посилання всередині перегляду: якорі (#id) гортають сторінку,
+   * зовнішні адреси відкриваються в новій вкладці — а не підміняють сам перегляд.
+   */
+  function wireLinks(frame) {
+    if (frame.dataset.linksWired) return;
+    frame.dataset.linksWired = "1";
+    frame.addEventListener("load", () => {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      doc.addEventListener("click", (e) => {
+        const a = e.target.closest?.("a[href]");
+        if (!a) return;
+        e.preventDefault();
+        const href = a.getAttribute("href").trim();
+        if (href.startsWith("#")) {
+          const id = decodeURIComponent(href.slice(1));
+          const target = id ? doc.getElementById(id) : null;
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          else if (!id || id === "top") doc.scrollingElement?.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (/^https?:\/\//i.test(href)) {
+          window.open(href, "_blank", "noopener");
+        }
+      });
+    });
+  }
+
   function previewFrame() {
     let frame = document.getElementById("webPreview");
     if (!frame) {
@@ -181,6 +227,7 @@ window.App.webRunner = (function () {
       frame.title = "Перегляд сторінки";
       terminal.parentElement.insertBefore(frame, terminal);
     }
+    wireLinks(frame);
     return frame;
   }
 
@@ -241,7 +288,14 @@ window.App.webRunner = (function () {
           pre.parentElement.insertBefore(sample, pre);
         }
         sample.innerHTML = `<iframe class="web-expected" sandbox="allow-same-origin" title="Зразок"></iframe><div class="web-expected-label">Так має виглядати сторінка (зразок)</div>`;
-        sample.querySelector("iframe").srcdoc = task.expectedHtml;
+        const sampleFrame = sample.querySelector("iframe");
+        wireLinks(sampleFrame);
+        // Висота зразка — під його вміст, щоб не обрізати картинки
+        sampleFrame.addEventListener("load", () => {
+          const h = sampleFrame.contentDocument?.documentElement?.scrollHeight || 0;
+          if (h) sampleFrame.style.height = `${Math.min(Math.max(h + 8, 120), 420)}px`;
+        });
+        sampleFrame.srcdoc = task.expectedHtml;
         sample.style.display = "";
         pre.style.display = "none";
       } else {

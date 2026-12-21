@@ -1,0 +1,881 @@
+{
+  "id": "w1_lists_links",
+  "circle": 1,
+  "order": 20,
+  "unit": "HTML: перші сторінки",
+  "title": "Списки, посилання і картинки",
+  "icon": "ri-links-line",
+  "color": "#0ea5e9",
+  "desc": "Марковані й нумеровані списки, посилання і якорі, картинки — і друга частина сайту-візитки.",
+  "tasks": [
+    {
+      "id": "web_2_01",
+      "title": "🍎 Маркований список",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Список з крапками — ul</h2><p>Перелік без порядку пишуть тегом <code style=\"color: #0ea5e9;\">&lt;ul&gt;</code> (unordered list). Кожен пункт — у своєму <code style=\"color: #0ea5e9;\">&lt;li&gt;</code> (list item).</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;ul&gt;<br>&nbsp;&nbsp;&lt;li&gt;Олівець&lt;/li&gt;<br>&nbsp;&nbsp;&lt;li&gt;Зошит&lt;/li&gt;<br>&nbsp;&nbsp;&lt;li&gt;Лінійка&lt;/li&gt;<br>&lt;/ul&gt;</div><p>Браузер сам ставить крапку перед кожним пунктом. Пункти пишуть з відступом — видно, що вони всередині списку.</p>",
+      "desc": "<div class=\"task-main\"><p>Перелічи улюблені фрукти.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Мої улюблені фрукти</code>.<br>2. Під ним — список <code style=\"color: #0ea5e9;\">&lt;ul&gt;</code> щонайменше з трьох пунктів.</div>",
+      "hint": "Кожен фрукт — окремий <li>…</li> всередині одного <ul>.",
+      "starter": "",
+      "expectedHtml": "<h2>Мої улюблені фрукти</h2>\n<ul>\n  <li>Яблуко</li>\n  <li>Банан</li>\n  <li>Кавун</li>\n</ul>",
+      "tests": [
+        {
+          "type": "domText",
+          "selector": "h2",
+          "value": "Мої улюблені фрукти",
+          "name": "Заголовок",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "ul > li",
+          "name": "У списку щонайменше 3 пункти",
+          "min": 3
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<li\\b[^>]*>\\s*[^<\\s]",
+          "name": "Пункти не порожні",
+          "min": 1
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_02",
+      "title": "🍵 Нумерований список",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Список з номерами — ol</h2><p>Коли важливий <b>порядок</b> (кроки, місця в рейтингу), беруть <code style=\"color: #0ea5e9;\">&lt;ol&gt;</code> (ordered list). Пункти — ті самі <code style=\"color: #0ea5e9;\">&lt;li&gt;</code>, а номери браузер ставить сам.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;ol&gt;<br>&nbsp;&nbsp;&lt;li&gt;Увімкнути комп’ютер&lt;/li&gt;<br>&nbsp;&nbsp;&lt;li&gt;Відкрити браузер&lt;/li&gt;<br>&lt;/ol&gt;</div>",
+      "desc": "<div class=\"task-main\"><p>Інструкція: як заварити чай.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Як заварити чай</code>.<br>2. Нумерований список <code style=\"color: #0ea5e9;\">&lt;ol&gt;</code> щонайменше з 4 кроків.</div>",
+      "hint": "Номери писати не треба — ol поставить їх сам.",
+      "starter": "",
+      "expectedHtml": "<h2>Як заварити чай</h2>\n<ol>\n  <li>Закип’ятити воду</li>\n  <li>Покласти чай у чашку</li>\n  <li>Залити окропом</li>\n  <li>Почекати 3 хвилини</li>\n</ol>",
+      "tests": [
+        {
+          "type": "domText",
+          "selector": "h2",
+          "value": "Як заварити чай",
+          "name": "Заголовок",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "ol > li",
+          "name": "Щонайменше 4 кроки",
+          "min": 4
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<li>\\s*\\d",
+          "name": "Номери не написано вручну",
+          "min": 0,
+          "max": 0
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_03",
+      "title": "🔮 Крапки чи цифри?",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Тег списку визначає, що стоятиме перед пунктами.</p>",
+      "desc": "<div class=\"task-main\"><p>Подивись на код.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Що браузер поставить перед назвами міст?</div>",
+      "code": "<ol>\n  <li>Київ</li>\n  <li>Львів</li>\n  <li>Вінниця</li>\n</ol>",
+      "question": "Що буде перед назвами міст?",
+      "options": [
+        "Цифри 1. 2. 3.",
+        "Крапки",
+        "Нічого",
+        "Літери a. b. c."
+      ],
+      "answer": "Цифри 1. 2. 3.",
+      "explain": "<b>ol</b> — нумерований список, тож браузер ставить <b>1. 2. 3.</b> Крапки дає <b>ul</b>.",
+      "hint": "o — ordered, впорядкований.",
+      "expected": "(обери варіант відповіді)",
+      "tests": [],
+      "kind": "practice"
+    },
+    {
+      "id": "web_2_04",
+      "title": "🪆 Список у списку",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вкладені списки</h2><p>У пункт <code style=\"color: #0ea5e9;\">&lt;li&gt;</code> можна вкласти ще один список — вийде підпункти, як у змісті книжки. Внутрішній список пишуть <b>всередині</b> <code style=\"color: #0ea5e9;\">&lt;li&gt;</code>, перед його закриттям.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;ul&gt;<br>&nbsp;&nbsp;&lt;li&gt;Тварини<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;Кіт&lt;/li&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;Пес&lt;/li&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;<br>&nbsp;&nbsp;&lt;/li&gt;<br>&nbsp;&nbsp;&lt;li&gt;Рослини&lt;/li&gt;<br>&lt;/ul&gt;</div>",
+      "desc": "<div class=\"task-main\"><p>Склади перелік предметів за групами.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Список <code style=\"color: #0ea5e9;\">&lt;ul&gt;</code> з двома пунктами: <code style=\"color: #0ea5e9;\">Природничі</code> і <code style=\"color: #0ea5e9;\">Мови</code>.<br>2. У «Природничі» вклади список: фізика, хімія, біологія.<br>3. У «Мови» вклади список: українська, англійська.</div>",
+      "hint": "Внутрішній <ul> стоїть між словом «Природничі» і </li>.",
+      "starter": "",
+      "expectedHtml": "<ul>\n  <li>Природничі\n    <ul>\n      <li>Фізика</li>\n      <li>Хімія</li>\n      <li>Біологія</li>\n    </ul>\n  </li>\n  <li>Мови\n    <ul>\n      <li>Українська</li>\n      <li>Англійська</li>\n    </ul>\n  </li>\n</ul>",
+      "tests": [
+        {
+          "type": "domCount",
+          "selector": "body > ul > li",
+          "name": "Зовнішній список з 2 пунктів",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "domCount",
+          "selector": "li > ul",
+          "name": "У обох пунктах є вкладений список",
+          "min": 2
+        },
+        {
+          "type": "domText",
+          "selector": "body > ul > li:nth-child(1)",
+          "value": "Природничі",
+          "name": "Перший пункт — «Природничі»",
+          "mode": "contains"
+        },
+        {
+          "type": "domCount",
+          "selector": "body > ul > li:nth-child(1) li",
+          "name": "У «Природничих» 3 предмети",
+          "min": 3,
+          "max": 3
+        },
+        {
+          "type": "domText",
+          "selector": "body > ul > li:nth-child(2)",
+          "value": "Мови",
+          "name": "Другий пункт — «Мови»",
+          "mode": "contains"
+        },
+        {
+          "type": "domCount",
+          "selector": "body > ul > li:nth-child(2) li",
+          "name": "У «Мовах» 2 мови",
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_05",
+      "title": "🛠️ Список злипся",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Без li списку немає</h2><p>Текст просто між <code style=\"color: #0ea5e9;\">&lt;ul&gt;</code> і <code style=\"color: #0ea5e9;\">&lt;/ul&gt;</code> браузер покаже одним рядком — без крапок і переносів.</p>",
+      "desc": "<div class=\"task-main\"><p>Список покупок вийшов одним рядком.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Виправ код, щоб кожна покупка стала окремим пунктом.</div>",
+      "hint": "Кожен рядок обгорни в <li>…</li>.",
+      "starter": "<h2>Купити</h2>\n<ul>\n  Хліб\n  Молоко\n  Яйця\n</ul>",
+      "expectedHtml": "<h2>Купити</h2>\n<ul>\n  <li>Хліб</li>\n  <li>Молоко</li>\n  <li>Яйця</li>\n</ul>",
+      "tests": [
+        {
+          "type": "domCount",
+          "selector": "ul > li",
+          "name": "Три пункти",
+          "min": 3,
+          "max": 3
+        },
+        {
+          "type": "domText",
+          "selector": "ul > li:nth-child(1)",
+          "value": "Хліб",
+          "name": "Перший — Хліб",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "ul > li:nth-child(2)",
+          "value": "Молоко",
+          "name": "Другий — Молоко",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "ul > li:nth-child(3)",
+          "value": "Яйця",
+          "name": "Третій — Яйця",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_06",
+      "title": "🔗 Перше посилання",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Тег a — посилання</h2><p>Посилання робить тег <code style=\"color: #0ea5e9;\">&lt;a&gt;</code>. Куди веде — пишуть в <b>атрибуті</b> <code style=\"color: #0ea5e9;\">href</code>. Атрибут — додаткове налаштування тегу: <code style=\"color: #0ea5e9;\">ім’я=&quot;значення&quot;</code> всередині відкривного тегу.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;p&gt;Новини ліцею — на &lt;a href=&quot;https://example.com&quot;&gt;нашому сайті&lt;/a&gt;.&lt;/p&gt;</div><p>На сторінці видно лише текст між <code style=\"color: #0ea5e9;\">&lt;a&gt;</code> і <code style=\"color: #0ea5e9;\">&lt;/a&gt;</code>. Адреса повинна починатися з <code style=\"color: #0ea5e9;\">https://</code>.</p>",
+      "desc": "<div class=\"task-main\"><p>Додай посилання на Вікіпедію.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Абзац з текстом <code style=\"color: #0ea5e9;\">Відповіді я шукаю у Вікіпедії.</code>.<br>2. Слово <code style=\"color: #0ea5e9;\">Вікіпедії</code> зроби посиланням на <code style=\"color: #0ea5e9;\">https://uk.wikipedia.org</code>.</div>",
+      "hint": "<a href=\"https://uk.wikipedia.org\">Вікіпедії</a> — всередині абзацу.",
+      "starter": "",
+      "expectedHtml": "<p>Відповіді я шукаю у <a href=\"https://uk.wikipedia.org\">Вікіпедії</a>.</p>",
+      "tests": [
+        {
+          "type": "domAttr",
+          "selector": "p a",
+          "attr": "href",
+          "name": "Адреса посилання",
+          "pattern": "^https://uk\\.wikipedia\\.org/?$"
+        },
+        {
+          "type": "domText",
+          "selector": "p a",
+          "value": "Вікіпедії",
+          "name": "Текст посилання",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "p",
+          "value": "Відповіді я шукаю у Вікіпедії.",
+          "name": "Усе речення в абзаці",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_07",
+      "title": "🪟 Відкрити в новій вкладці",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Атрибут target</h2><p>Щоб людина не пішла з твого сайту, зовнішні посилання відкривають у <b>новій вкладці</b>: <code style=\"color: #0ea5e9;\">target=&quot;_blank&quot;</code>.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;a href=&quot;https://www.google.com&quot; target=&quot;_blank&quot;&gt;Google&lt;/a&gt;</div><p>Атрибутів у тегу може бути кілька — їх розділяють пробілом.</p>",
+      "desc": "<div class=\"task-main\"><p>Корисні сайти для навчання.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Корисні сайти</code>.<br>2. Список <code style=\"color: #0ea5e9;\">&lt;ul&gt;</code> з двох пунктів; у кожному — посилання на будь-який сайт (<code style=\"color: #0ea5e9;\">https://…</code>).<br>3. Обидва посилання відкриваються в новій вкладці.</div>",
+      "hint": "Кожне посилання — всередині свого <li>, з href і target.",
+      "starter": "",
+      "expectedHtml": "<h2>Корисні сайти</h2>\n<ul>\n  <li><a href=\"https://uk.wikipedia.org\" target=\"_blank\">Вікіпедія</a></li>\n  <li><a href=\"https://www.python.org\" target=\"_blank\">Python</a></li>\n</ul>",
+      "tests": [
+        {
+          "type": "domText",
+          "selector": "h2",
+          "value": "Корисні сайти",
+          "name": "Заголовок",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "ul > li > a",
+          "name": "Посилання в пунктах списку",
+          "min": 2
+        },
+        {
+          "type": "domCount",
+          "selector": "ul a[href^=\"https://\"]",
+          "name": "Адреси починаються з https://",
+          "min": 2
+        },
+        {
+          "type": "domCount",
+          "selector": "ul a[target=\"_blank\"]",
+          "name": "Відкриваються в новій вкладці",
+          "min": 2
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<a\\b[^>]*>\\s*[^<\\s]",
+          "name": "Текст посилання не порожній",
+          "min": 1
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_08",
+      "title": "🧩 Збери розклад",
+      "xp": 50,
+      "format": "parsons",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Порядок має значення</h2><p>У нумерованому списку номер пункту залежить від того, де він стоїть у коді.</p>",
+      "desc": "<div class=\"task-main\"><p>Рядки розкладу перемішались.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Розклад на понеділок: <b>математика, інформатика, фізкультура</b>. Розстав рядки.</div>",
+      "hint": "Спершу заголовок, потім <ol>, пункти — у порядку уроків, у кінці </ol>.",
+      "lines": [
+        "<h2>Понеділок</h2>",
+        "<ol>",
+        "  <li>Математика</li>",
+        "  <li>Інформатика</li>",
+        "  <li>Фізкультура</li>",
+        "</ol>"
+      ],
+      "expectedHtml": "<h2>Понеділок</h2>\n<ol>\n  <li>Математика</li>\n  <li>Інформатика</li>\n  <li>Фізкультура</li>\n</ol>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "^\\s*<h2>Понеділок</h2>\\s*<ol>",
+          "name": "Заголовок, потім список",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "</li>\\s*</ol>\\s*$",
+          "name": "Список закрито в кінці",
+          "min": 1
+        },
+        {
+          "type": "domText",
+          "selector": "ol > li:nth-child(1)",
+          "value": "Математика",
+          "name": "1 — математика",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "ol > li:nth-child(2)",
+          "value": "Інформатика",
+          "name": "2 — інформатика",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "ol > li:nth-child(3)",
+          "value": "Фізкультура",
+          "name": "3 — фізкультура",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_09",
+      "title": "⚓ Меню по сторінці",
+      "xp": 70,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Якорі: id і href=\"#…\"</h2><p>Посилання може вести не на інший сайт, а на <b>місце на цій же сторінці</b>. Для цього:</p><p>1. Елементу дають назву атрибутом <code style=\"color: #0ea5e9;\">id=&quot;назва&quot;</code> (латиницею, без пробілів, неповторну).<br>2. Посилання пишуть з решіткою: <code style=\"color: #0ea5e9;\">href=&quot;#назва&quot;</code>.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;a href=&quot;#contacts&quot;&gt;Контакти&lt;/a&gt;<br>...<br>&lt;h2 id=&quot;contacts&quot;&gt;Контакти&lt;/h2&gt;</div><p>Натисни таке посилання в перегляді — сторінка перегорнеться до розділу.</p>",
+      "desc": "<div class=\"task-main\"><p>Зроби меню для сторінки про себе.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Зверху — список-меню <code style=\"color: #0ea5e9;\">&lt;ul&gt;</code> з двома посиланнями: <code style=\"color: #0ea5e9;\">Захоплення</code> (<code style=\"color: #0ea5e9;\">#hobby</code>) і <code style=\"color: #0ea5e9;\">Контакти</code> (<code style=\"color: #0ea5e9;\">#contacts</code>).<br>2. Нижче — розділ <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> <code style=\"color: #0ea5e9;\">Захоплення</code> з <code style=\"color: #0ea5e9;\">id=&quot;hobby&quot;</code> і абзацом.<br>3. Розділ <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> <code style=\"color: #0ea5e9;\">Контакти</code> з <code style=\"color: #0ea5e9;\">id=&quot;contacts&quot;</code> і абзацом.</div>",
+      "hint": "id пишуть у відкривному тегу заголовка: <h2 id=\"hobby\">.",
+      "starter": "",
+      "expectedHtml": "<ul>\n  <li><a href=\"#hobby\">Захоплення</a></li>\n  <li><a href=\"#contacts\">Контакти</a></li>\n</ul>\n<h2 id=\"hobby\">Захоплення</h2>\n<p>Футбол, шахи і програмування.</p>\n<h2 id=\"contacts\">Контакти</h2>\n<p>Пиши мені в шкільний чат.</p>",
+      "tests": [
+        {
+          "type": "domAttr",
+          "selector": "a[href=\"#hobby\"]",
+          "attr": "href",
+          "name": "Посилання на #hobby",
+          "value": "#hobby"
+        },
+        {
+          "type": "domAttr",
+          "selector": "a[href=\"#contacts\"]",
+          "attr": "href",
+          "name": "Посилання на #contacts",
+          "value": "#contacts"
+        },
+        {
+          "type": "domText",
+          "selector": "h2#hobby",
+          "value": "Захоплення",
+          "name": "Розділ «Захоплення» з id=\"hobby\"",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "h2#contacts",
+          "value": "Контакти",
+          "name": "Розділ «Контакти» з id=\"contacts\"",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "p",
+          "name": "Абзаци в розділах",
+          "min": 2
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_10",
+      "title": "🚀 Перша картинка",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Тег img</h2><p>Картинку вставляє тег <code style=\"color: #0ea5e9;\">&lt;img&gt;</code>. Він без пари (як <code style=\"color: #0ea5e9;\">&lt;br&gt;</code>). Головні атрибути:</p><p><code style=\"color: #0ea5e9;\">src</code> — шлях до файлу картинки;<br><code style=\"color: #0ea5e9;\">alt</code> — опис словами: його прочитає програма для незрячих, і його видно, якщо картинка не завантажилась.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;img src=&quot;img/web/cat.svg&quot; alt=&quot;Рудий кіт&quot;&gt;</div><p>На порталі є готові картинки: <code style=\"color: #0ea5e9;\">img/web/cat.svg</code>, <code style=\"color: #0ea5e9;\">rocket.svg</code>, <code style=\"color: #0ea5e9;\">tree.svg</code>, <code style=\"color: #0ea5e9;\">mountains.svg</code>, <code style=\"color: #0ea5e9;\">pancakes.svg</code>, <code style=\"color: #0ea5e9;\">avatar.svg</code> — усі в папці <code style=\"color: #0ea5e9;\">img/web/</code>.</p>",
+      "desc": "<div class=\"task-main\"><p>Сторінка про космос.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code>: <code style=\"color: #0ea5e9;\">Космос</code>.<br>2. Картинка <code style=\"color: #0ea5e9;\">img/web/rocket.svg</code> з описом <code style=\"color: #0ea5e9;\">alt</code> (наприклад, «Ракета летить»).</div>",
+      "hint": "<img src=\"img/web/rocket.svg\" alt=\"…\"> — закривати не треба.",
+      "starter": "",
+      "expectedHtml": "<h1>Космос</h1>\n<img src=\"img/web/rocket.svg\" alt=\"Ракета летить\">",
+      "tests": [
+        {
+          "type": "domText",
+          "selector": "h1",
+          "value": "Космос",
+          "name": "Заголовок",
+          "mode": "equals"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "src",
+          "name": "Шлях до ракети",
+          "pattern": "(^|/)img/web/rocket\\.svg$"
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "img",
+          "name": "Картинка завантажилась"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "alt",
+          "name": "Є опис alt",
+          "pattern": "\\S"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_11",
+      "title": "🔮 Картинки немає",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Що буде, якщо в <code style=\"color: #0ea5e9;\">src</code> помилка і файлу не існує?</p>",
+      "desc": "<div class=\"task-main\"><p>Файлу sobaka.png на сайті немає.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Що побачить відвідувач?</div>",
+      "code": "<img src=\"sobaka.png\" alt=\"Мій пес Рекс\">",
+      "question": "Що буде на сторінці?",
+      "options": [
+        "Значок зламаної картинки і текст «Мій пес Рекс»",
+        "Нічого, сторінка порожня",
+        "Помилка, і сторінка не відкриється",
+        "Слово sobaka.png"
+      ],
+      "answer": "Значок зламаної картинки і текст «Мій пес Рекс»",
+      "explain": "Сторінка відкриється, а замість картинки браузер покаже текст з <b>alt</b>. Тому alt — завжди корисний.",
+      "hint": "Для чого потрібен alt?",
+      "expected": "(обери варіант відповіді)",
+      "tests": [],
+      "kind": "practice"
+    },
+    {
+      "id": "web_2_12",
+      "title": "🛠️ Де котик?",
+      "xp": 60,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Шлях і розмір</h2><p>Шлях у <code style=\"color: #0ea5e9;\">src</code> має бути точним до літери. Розмір картинки задають атрибутом <code style=\"color: #0ea5e9;\">width=&quot;150&quot;</code> — ширина в пікселях (висоту браузер підбере сам).</p>",
+      "desc": "<div class=\"task-main\"><p>Картинка не з’являється, а коли з’явиться — буде завеликою.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Знайди і виправ помилку в шляху (файл називається <code style=\"color: #0ea5e9;\">cat.svg</code>).<br>2. Зроби ширину картинки 150 пікселів.</div>",
+      "hint": "Порівняй назву файлу в src з правильною буква за буквою.",
+      "starter": "<h2>Мій кіт</h2>\n<img src=\"img/web/kat.svg\" alt=\"Рудий кіт\">",
+      "expectedHtml": "<h2>Мій кіт</h2>\n<img src=\"img/web/cat.svg\" alt=\"Рудий кіт\" width=\"150\">",
+      "tests": [
+        {
+          "type": "imgLoaded",
+          "selector": "img",
+          "name": "Картинка завантажилась"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "width",
+          "name": "Ширина 150",
+          "value": "150"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "alt",
+          "name": "Опис alt лишився",
+          "pattern": "\\S"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_13",
+      "title": "🏔️ Картинка-посилання",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Натисни на картинку</h2><p>Якщо <code style=\"color: #0ea5e9;\">&lt;img&gt;</code> покласти всередину <code style=\"color: #0ea5e9;\">&lt;a&gt;</code>, то посиланням стане сама картинка.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;a href=&quot;https://example.com&quot; target=&quot;_blank&quot;&gt;<br>&nbsp;&nbsp;&lt;img src=&quot;img/web/tree.svg&quot; alt=&quot;Дерево&quot;&gt;<br>&lt;/a&gt;</div>",
+      "desc": "<div class=\"task-main\"><p>Фото Карпат веде на статтю про них.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Карпати</code>.<br>2. Картинка <code style=\"color: #0ea5e9;\">img/web/mountains.svg</code> з <code style=\"color: #0ea5e9;\">alt</code>.<br>3. Картинка — посилання на <code style=\"color: #0ea5e9;\">https://uk.wikipedia.org/wiki/Карпати</code>, у новій вкладці.</div>",
+      "hint": "Спочатку <a href=… target=…>, всередині <img …>, потім </a>.",
+      "starter": "",
+      "expectedHtml": "<h2>Карпати</h2>\n<a href=\"https://uk.wikipedia.org/wiki/Карпати\" target=\"_blank\">\n  <img src=\"img/web/mountains.svg\" alt=\"Гори Карпати\">\n</a>",
+      "tests": [
+        {
+          "type": "domText",
+          "selector": "h2",
+          "value": "Карпати",
+          "name": "Заголовок",
+          "mode": "equals"
+        },
+        {
+          "type": "domExists",
+          "selector": "a > img",
+          "name": "Картинка всередині посилання"
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "a > img",
+          "name": "Картинка завантажилась"
+        },
+        {
+          "type": "domAttr",
+          "selector": "a",
+          "attr": "href",
+          "name": "Посилання на статтю",
+          "pattern": "^https://uk\\.wikipedia\\.org/wiki/(Карпати|%D0%9A%D0%B0%D1%80%D0%BF%D0%B0%D1%82%D0%B8)$"
+        },
+        {
+          "type": "domAttr",
+          "selector": "a",
+          "attr": "target",
+          "name": "Нова вкладка",
+          "value": "_blank"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "alt",
+          "name": "Є alt",
+          "pattern": "\\S"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_14",
+      "title": "🏆 Мій топ-3",
+      "xp": 80,
+      "format": "make",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Збери все разом</h2><p>Списки, посилання і картинки — тепер у тебе є все для справжнього рейтингу.</p>",
+      "desc": "<div class=\"task-main\"><p>Склади свій топ-3: фільми, ігри, книжки, пісні — що хочеш.</p></div><div class=\"task-condition\"><b>Вимоги:</b><br>1. Повний скелет сторінки з назвою вкладки.<br>2. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — тема рейтингу.<br>3. Нумерований список з трьох місць.<br>4. Хоча б одна картинка з <code style=\"color: #0ea5e9;\">alt</code>.<br>5. Хоча б одне посилання на сайт (<code style=\"color: #0ea5e9;\">https://…</code>), що відкривається в новій вкладці.</div>",
+      "hint": "Картинку і посилання можна покласти прямо в пункт списку.",
+      "starter": "",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Мій топ-3</title>\n</head>\n<body>\n  <h1>Топ-3 мультфільми</h1>\n  <img src=\"img/web/rocket.svg\" alt=\"Ракета\" width=\"120\">\n  <ol>\n    <li>Валл-І</li>\n    <li>Король Лев</li>\n    <li><a href=\"https://uk.wikipedia.org/wiki/Мавка._Лісова_пісня\" target=\"_blank\">Мавка. Лісова пісня</a></li>\n  </ol>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Є заголовок h1",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "ol > li",
+          "name": "Три місця",
+          "min": 3,
+          "max": 3
+        },
+        {
+          "type": "domExists",
+          "selector": "img",
+          "name": "Є картинка"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "alt",
+          "name": "У картинки є alt",
+          "pattern": "\\S"
+        },
+        {
+          "type": "domCount",
+          "selector": "a[href^=\"http\"][target=\"_blank\"]",
+          "name": "Посилання в новій вкладці",
+          "min": 1
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_15",
+      "title": "🎯 Підсумкова 1: Рецепт 2.0",
+      "xp": 200,
+      "kind": "quiz",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевірка: ul, ol, img</h2><p>Пам’ятаєш рецепт з минулого модуля? Тепер його можна зробити по-справжньому.</p>",
+      "desc": "<div class=\"task-main\"><p>Нова версія рецепта млинців.</p></div><div class=\"task-condition\"><b>Умови:</b><br>1. Повний скелет; назва вкладки <code style=\"color: #0ea5e9;\">Рецепт</code>.<br>2. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code>: <code style=\"color: #0ea5e9;\">Млинці</code>.<br>3. Картинка <code style=\"color: #0ea5e9;\">img/web/pancakes.svg</code> з <code style=\"color: #0ea5e9;\">alt</code>, ширина 200.<br>4. Розділ <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> <code style=\"color: #0ea5e9;\">Інгредієнти</code> — маркований список (щонайменше 3).<br>5. Розділ <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> <code style=\"color: #0ea5e9;\">Приготування</code> — нумерований список (щонайменше 3 кроки).</div>",
+      "hint": "Інгредієнтам порядок не важливий (ul), крокам — важливий (ol).",
+      "starter": "",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Рецепт</title>\n</head>\n<body>\n  <h1>Млинці</h1>\n  <img src=\"img/web/pancakes.svg\" alt=\"Стос млинців\" width=\"200\">\n  <h2>Інгредієнти</h2>\n  <ul>\n    <li>Борошно — 1 склянка</li>\n    <li>Молоко — 2 склянки</li>\n    <li>Яйця — 2 шт.</li>\n  </ul>\n  <h2>Приготування</h2>\n  <ol>\n    <li>Збити яйця з молоком</li>\n    <li>Додати борошно</li>\n    <li>Смажити на сковорідці</li>\n  </ol>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "title",
+          "value": "Рецепт",
+          "name": "Назва вкладки"
+        },
+        {
+          "type": "domText",
+          "selector": "h1",
+          "value": "Млинці",
+          "name": "Заголовок",
+          "mode": "equals"
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "img[src$=\"pancakes.svg\"]",
+          "name": "Картинка млинців завантажилась"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "width",
+          "name": "Ширина 200",
+          "value": "200"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "alt",
+          "name": "Є alt",
+          "pattern": "\\S"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "Інгредієнти\\s*</h2>\\s*<ul>",
+          "name": "Під «Інгредієнти» — ul",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "ul > li",
+          "name": "Щонайменше 3 інгредієнти",
+          "min": 3
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "Приготування\\s*</h2>\\s*<ol>",
+          "name": "Під «Приготування» — ol",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "ol > li",
+          "name": "Щонайменше 3 кроки",
+          "min": 3
+        }
+      ],
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_16",
+      "title": "🎯 Підсумкова 2: Путівник",
+      "xp": 250,
+      "kind": "quiz",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевірка: якорі, посилання, картинки</h2><p>Довга сторінка-путівник, по якій зручно ходити через меню.</p>",
+      "desc": "<div class=\"task-main\"><p>Путівник для туристів по Вінниччині (або твоєму краю).</p></div><div class=\"task-condition\"><b>Умови:</b><br>1. Повний скелет; <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — назва путівника.<br>2. Меню <code style=\"color: #0ea5e9;\">&lt;ul&gt;</code> з посиланнями-якорями щонайменше на 2 розділи сторінки.<br>3. Розділи <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> з відповідними <code style=\"color: #0ea5e9;\">id</code>, під кожним — абзац.<br>4. Хоча б одна картинка з <code style=\"color: #0ea5e9;\">alt</code>, яка завантажується.<br>5. Хоча б одне зовнішнє посилання в новій вкладці.</div>",
+      "hint": "Кожному розділу — свій id, і в меню — посилання #той-самий-id.",
+      "starter": "",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Путівник</title>\n</head>\n<body>\n  <h1>Путівник Вінниччиною</h1>\n  <ul>\n    <li><a href=\"#nature\">Природа</a></li>\n    <li><a href=\"#sights\">Пам’ятки</a></li>\n  </ul>\n  <h2 id=\"nature\">Природа</h2>\n  <img src=\"img/web/tree.svg\" alt=\"Дерево\" width=\"120\">\n  <p>Ліси, річка Південний Буг і мальовничі села.</p>\n  <h2 id=\"sights\">Пам’ятки</h2>\n  <p>Фонтан Рошен у <a href=\"https://uk.wikipedia.org/wiki/Вінниця\" target=\"_blank\">Вінниці</a>.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Назва путівника",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "ul a[href^='#']",
+          "name": "Меню з якорями",
+          "min": 2
+        },
+        {
+          "type": "anchors",
+          "min": 2,
+          "name": "Якорі ведуть на існуючі розділи"
+        },
+        {
+          "type": "domCount",
+          "selector": "h2[id]",
+          "name": "Розділи з id",
+          "min": 2
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "img",
+          "name": "Картинка завантажилась"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "alt",
+          "name": "Є alt",
+          "pattern": "\\S"
+        },
+        {
+          "type": "domCount",
+          "selector": "a[href^=\"http\"][target=\"_blank\"]",
+          "name": "Зовнішнє посилання в новій вкладці",
+          "min": 1
+        }
+      ],
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_2_17",
+      "title": "👑 Бос: Візитка 2.0",
+      "xp": 800,
+      "kind": "boss",
+      "starterFrom": "w1_first_page/web_1_16",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Наскрізний проєкт: частина 2</h2><p>У редакторі — <b>твоя візитка з минулого модуля</b> (якщо ти її здав). Не починай заново: доповни її.</p>",
+      "desc": "<div class=\"task-main\"><p>Додай до своєї візитки фото, списки, меню і посилання.</p></div><div class=\"task-condition\"><b>Вимоги:</b><br>1. Під <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — аватар: картинка з <code style=\"color: #0ea5e9;\">alt</code> (можна <code style=\"color: #0ea5e9;\">img/web/avatar.svg</code>), ширина 150.<br>2. Меню з якорями на обидва розділи (<code style=\"color: #0ea5e9;\">id</code> у <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>).<br>3. У «Мої захоплення» — маркований список (щонайменше 3).<br>4. У «Мої мрії» — нумерований список (щонайменше 3).<br>5. Посилання на улюблений сайт у новій вкладці.<br>6. Усе з першої частини лишається: скелет, підпис ©, коментар.</div>",
+      "hint": "Не стирай старе — додавай. Список можна поставити замість абзацу або під ним.",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Оля Коваль</title>\n</head>\n<body>\n  <!-- Шапка сторінки -->\n  <h1>Оля Коваль</h1>\n  <p>Привіт! Я учениця <strong>8 класу</strong> і вчуся робити сайти.</p>\n  <h2>Мої захоплення</h2>\n  <p>Малюю, граю у волейбол і слухаю музику.</p>\n  <h2>Мої мрії</h2>\n  <p>Хочу стати дизайнеркою ігор.</p>\n  <hr>\n  <p>&copy; 2026 Оля Коваль</p>\n</body>\n</html>",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Оля Коваль</title>\n</head>\n<body>\n  <!-- Шапка сторінки -->\n  <h1>Оля Коваль</h1>\n  <img src=\"img/web/avatar.svg\" alt=\"Моє фото\" width=\"150\">\n  <ul>\n    <li><a href=\"#hobby\">Захоплення</a></li>\n    <li><a href=\"#dreams\">Мрії</a></li>\n  </ul>\n  <p>Привіт! Я учениця <strong>8 класу</strong> і вчуся робити сайти.</p>\n  <h2 id=\"hobby\">Мої захоплення</h2>\n  <ul>\n    <li>Малювання</li>\n    <li>Волейбол</li>\n    <li>Музика</li>\n  </ul>\n  <h2 id=\"dreams\">Мої мрії</h2>\n  <ol>\n    <li>Закінчити ліцей з відзнакою</li>\n    <li>Побувати в Карпатах</li>\n    <li>Стати дизайнеркою ігор</li>\n  </ol>\n  <p>Мій улюблений сайт: <a href=\"https://www.behance.net\" target=\"_blank\">Behance</a></p>\n  <hr>\n  <p>&copy; 2026 Оля Коваль</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Ім’я в заголовку",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "</h1>\\s*<img\\b",
+          "name": "Аватар одразу під h1",
+          "min": 1
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "img",
+          "name": "Аватар завантажився"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "alt",
+          "name": "У аватара є alt",
+          "pattern": "\\S"
+        },
+        {
+          "type": "domAttr",
+          "selector": "img",
+          "attr": "width",
+          "name": "Ширина аватара 150",
+          "value": "150"
+        },
+        {
+          "type": "anchors",
+          "min": 2,
+          "name": "Меню з якорями на розділи"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "Мої захоплення\\s*</h2>(?:(?!<h2)[\\s\\S])*?<ul>",
+          "name": "У «Мої захоплення» — ul",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "Мої мрії\\s*</h2>(?:(?!<h2)[\\s\\S])*?<ol>",
+          "name": "У «Мої мрії» — ol",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "h2 ~ ul > li",
+          "name": "Щонайменше 3 захоплення",
+          "min": 3
+        },
+        {
+          "type": "domCount",
+          "selector": "ol > li",
+          "name": "Щонайменше 3 мрії",
+          "min": 3
+        },
+        {
+          "type": "domCount",
+          "selector": "a[href^=\"http\"][target=\"_blank\"]",
+          "name": "Посилання на улюблений сайт у новій вкладці",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "hr",
+          "name": "Лінія лишилася",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "&copy;",
+          "name": "Підпис з © лишився",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<!--[\\s\\S]*?-->",
+          "name": "Коментар лишився",
+          "min": 1
+        }
+      ],
+      "expected": "(зразок сторінки вище)"
+    }
+  ]
+}

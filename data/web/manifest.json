@@ -1,6 +1,6 @@
 {
   "course": "web_basics",
-  "version": 1,
+  "version": 2,
   "modules": [
     {
       "id": "w1_first_page",
@@ -8,6 +8,13 @@
       "order": 10,
       "file": "w1_first_page.json",
       "tasks": 16
+    },
+    {
+      "id": "w1_lists_links",
+      "circle": 1,
+      "order": 20,
+      "file": "w1_lists_links.json",
+      "tasks": 17
     }
   ]
 }
