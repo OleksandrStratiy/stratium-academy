@@ -1410,9 +1410,26 @@ function termSet(text) {
   renderTerminal();
 }
 
+const TERM_MAX_CHARS = 20000;
+let _termRenderQueued = false;
+
 function termAppend(text) {
   _termBuffer += String(text ?? "");
-  renderTerminal();
+
+  // Нескінченний цикл з print() міг роздути термінал до мегабайтів —
+  // тримаємо лише кінець виводу
+  if (_termBuffer.length > TERM_MAX_CHARS) {
+    _termBuffer = "…(початок виводу сховано — його забагато)…\n" +
+      _termBuffer.slice(-Math.floor(TERM_MAX_CHARS * 0.75));
+  }
+
+  // Перемальовуємо не частіше разу на кадр
+  if (_termRenderQueued) return;
+  _termRenderQueued = true;
+  requestAnimationFrame(() => {
+    _termRenderQueued = false;
+    renderTerminal();
+  });
 }
 
 function setTerminalPromptLabel(text = "", active = false) {
@@ -1753,7 +1770,12 @@ function enableTermInput(enable) {
 Sk.configure({
   output: outf,
   read: builtinRead,
-  execLimit: 50000,
+  // 15 с вистачає будь-якій навчальній програмі; нескінченний цикл
+  // зупиниться сам, а «Зупинити» спрацює ще раніше.
+  execLimit: 15000,
+  // Python віддає керування браузеру кожні 100 мс — інакше
+  // нескінченний цикл заморожував вкладку разом із кнопкою «Зупинити».
+  yieldLimit: 100,
   __future__: Sk.python3,
   inputfunTakesPrompt: true,
   inputfun: function (promptMsg) {
@@ -1836,6 +1858,7 @@ Sk.configure({
           return Sk.builtinFiles["files"][x];
         },
         execLimit: timeLimitMs,
+        yieldLimit: 100,
         __future__: Sk.python3,
         inputfunTakesPrompt: true,
         inputfun: () => {
@@ -1847,8 +1870,8 @@ Sk.configure({
 
       Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true))
         .then(
-          () => resolve({ ok: true, stdout: output.replace(/\s+$/g, ""), askedTooMuch }),
-          (err) => resolve({ ok: false, error: String(err), stdout: output.replace(/\s+$/g, ""), askedTooMuch })
+          () => resolve({ ok: true, stdout: output.replace(/\s+$/g, ""), askedTooMuch, unusedInputs: inputs.length - i }),
+          (err) => resolve({ ok: false, error: String(err), stdout: output.replace(/\s+$/g, ""), askedTooMuch, unusedInputs: inputs.length - i })
         );
     });
   }
@@ -2167,10 +2190,13 @@ async function runTaskTestsSmart(task, code) {
         const got = normalizeText(r.stdout, normalize);
         const want = normalizeText(c.output, normalize);
 
+        // Програма має прочитати рівно стільки даних, скільки дав тест:
+        // інакше, наприклад, цикл без повторів пройшов би перевірку
         let reason = "OK";
-        let pass = r.ok && got === want;
+        let pass = r.ok && got === want && !r.askedTooMuch && !r.unusedInputs;
         if (!r.ok) reason = `Помилка виконання: ${explainPythonError(r.error).short}`;
-        else if (!pass && r.askedTooMuch) reason = "Програма просить більше даних, ніж має";
+        else if (r.askedTooMuch) reason = "Програма просить більше даних, ніж має (цикл не зупинився?)";
+        else if (r.unusedInputs) reason = `Програма прочитала не всі дані: лишилось ${r.unusedInputs}`;
         else if (!pass) reason = "Вивід не збігається";
 
         results.push({ name: caseName, pass, reason, want, got: r.ok ? got : r.stdout });

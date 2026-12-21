@@ -6,73 +6,89 @@
   "title": "Логіка: if, elif, else",
   "icon": "ri-git-branch-line",
   "color": "#ef4444",
-  "desc": "Вчимо програму приймати рішення! Умови, оператори порівняння та магія відступів.",
+  "desc": "Вчимо програму приймати рішення: if, elif, else, порівняння, відступи й логічні змінні.",
   "tasks": [
     {
       "id": "ifelse_1_01",
-      "core": true,
       "title": "🚦 Перше рішення (if)",
       "xp": 40,
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Як програми думають?</h2>\n          <p>Досі наші програми виконували всі команди підряд. Але справжня магія починається, коли програма може <b>обирати</b>, що їй робити залежно від вводу користувача!</p>\n          <p>Для цього використовується команда <b style=\"color: #ef4444;\"><code>if</code></b> (з англ. <i>якщо</i>).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">score = int(input(\"Бали: \"))<br><b style=\"color: #ef4444;\">if</b> score &gt; 50<b style=\"color: #ef4444;\">:</b><br>    print(\"Ти переміг!\")</div>\n          <p><b>Результат у терміналі (якщо введено 60):</b></p>\n          <div class=\"output-box\">Бали: 60<br>Ти переміг!</div>\n          \n          <p>Комп'ютер дивиться на умову. Якщо вона правдива (True), він виконує код всередині. Якщо ні — просто ігнорує його і йде далі.</p>\n          \n          <div class=\"theory-alert theory-alert-danger\">\n            🚨 <b style=\"color: #ef4444;\">ВАЖЛИВО:</b> В кінці умови ЗАВЖДИ ставиться двокрапка <code>:</code>. Це сигнал для Python, що далі піде блок коду.\n          </div>\n        ",
       "desc": "\n          <div class=\"task-main\">\n            <p>Симуляція: програма запитує у гравця кількість монет. Якщо їх більше за 500, вона має його привітати з багатством.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">money = int(input(\"Монети: \"))</code>.<br>Напиши перевірку: <code style=\"color: #0ea5e9;\">if money &gt; 500:</code>. Якщо це так, виведи текст <code style=\"color: #0ea5e9;\">\"Ти багатий!\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Не забудь двокрапку <code>:</code> після умови, а перед <code>print()</code> обов'язково зроби відступ (клавіша Tab або 4 пробіли).\n          </div>\n        ",
-      "hint": "Твій код:\nmoney = int(input(\"Монети: \"))\nif money > 500:\n    print(\"Ти багатий!\")",
+      "hint": "Після умови — двокрапка, а print() у наступному рядку з відступом (4 пробіли).",
       "expected": "Монети: 1000\nТи багатий!",
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід як int",
-          "pattern": "money\\s*=\\s*int\\s*\\(\\s*input"
+          "name": "Є умова if",
+          "pattern": "\\bif\\b"
         },
         {
-          "type": "codeRegex",
-          "name": "Правильна умова if",
-          "pattern": "if\\s+money\\s*>\\s*500\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Є відступ і print",
-          "pattern": "\\n\\s+print\\s*\\(\\s*['\"]Ти багатий!['\"]\\s*\\)",
-          "checkRaw": true
+          "type": "cases",
+          "name": "Вітає лише багатих",
+          "cases": [
+            {
+              "input": [
+                "1000"
+              ],
+              "output": "Ти багатий!"
+            },
+            {
+              "input": [
+                "501"
+              ],
+              "output": "Ти багатий!"
+            },
+            {
+              "input": [
+                "500"
+              ],
+              "output": ""
+            },
+            {
+              "input": [
+                "20"
+              ],
+              "output": ""
+            }
+          ]
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "ifelse_1_02",
-      "core": true,
       "title": "📏 Магія відступів (Indentation)",
       "xp": 45,
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Найголовніше правило Python</h2>\n          <p>В інших мовах програмування для виділення блоків коду використовують дужки <code>{}</code>. Але в Python використовують <b style=\"color: #3b82f6;\">ВІДСТУПИ</b>.</p>\n          <p>Усе, що має відступ ПІСЛЯ <code>if</code>, належить до цієї умови. Як тільки відступ зникає — умова закінчилась, і цей код виконається в будь-якому разі!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">lvl = int(input(\"Лвл: \"))<br>if lvl &gt; 5:<br>    print(\"Цей код залежить від if\")<br>print(\"А цей виконається ЗАВЖДИ\")</div>\n        ",
       "desc": "\n          <div class=\"task-main\">\n            <p>Програма перевіряє рівень гравця. Вона видає спеціальний доступ тільки тим, у кого рівень більший за 2. Але в будь-якому разі система має повідомити, що перевірка завершена.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">level = int(input(\"Рівень: \"))</code>.<br>Напиши перевірку <code style=\"color: #0ea5e9;\">if level &gt; 2:</code>. <br>Всередині (з відступом) виведи <code style=\"color: #0ea5e9;\">\"Доступ дозволено\"</code>. <br>Зовні (БЕЗ відступу, на новому рядку) виведи <code style=\"color: #0ea5e9;\">\"Перевірка завершена\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Другий <code>print</code> має починатися з самого краю екрана (без жодного пробілу).\n          </div>\n        ",
-      "hint": "if level > 2:\n    print(\"Доступ дозволено\")\nprint(\"Перевірка завершена\")",
+      "hint": "Перший print() — з відступом під if, другий — від самого лівого краю.",
       "expected": "Рівень: 5\nДоступ дозволено\nПеревірка завершена",
       "tests": [
         {
-          "type": "codeRegex",
-          "name": "Ввід як int",
-          "pattern": "level\\s*=\\s*int\\s*\\(\\s*input"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Правильна умова",
-          "pattern": "if\\s+level\\s*>\\s*2\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Відступ для першого print",
-          "pattern": "if\\s+level\\s*>\\s*2\\s*:\\s*\\n\\s+print\\s*\\(\\s*['\"]Доступ"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Немає відступу для другого",
-          "pattern": "\\nprint\\s*\\(\\s*['\"]Перевірка"
+          "type": "cases",
+          "name": "Відступи працюють",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "Доступ дозволено\nПеревірка завершена"
+            },
+            {
+              "input": [
+                "2"
+              ],
+              "output": "Перевірка завершена"
+            }
+          ]
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "ifelse_1_03",
-      "core": true,
       "title": "⚖️ Точна рівність (==)",
       "xp": 50,
       "kind": "practice",
@@ -83,25 +99,32 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід ПІН як int",
-          "pattern": "pin\\s*=\\s*int\\s*\\(\\s*input"
+          "name": "Використано ==",
+          "pattern": "=="
         },
         {
-          "type": "codeRegex",
-          "name": "Використано подвійне ==",
-          "pattern": "if\\s+pin\\s*==\\s*777\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Наявність print",
-          "pattern": "print\\s*\\(\\s*['\"]Сейф відкрито['\"]\\s*\\)",
-          "checkRaw": true
+          "type": "cases",
+          "name": "Сейф відкривається лише кодом 777",
+          "cases": [
+            {
+              "input": [
+                "777"
+              ],
+              "output": "Сейф відкрито"
+            },
+            {
+              "input": [
+                "123"
+              ],
+              "output": ""
+            }
+          ]
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "ifelse_1_04",
-      "core": true,
       "title": "🚫 Нерівність (!=)",
       "xp": 55,
       "kind": "practice",
@@ -112,25 +135,31 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід як текст",
-          "pattern": "hero\\s*=\\s*input\\s*\\("
+          "name": "Використано !=",
+          "pattern": "!="
         },
         {
-          "type": "codeRegex",
-          "name": "Використано оператор !=",
-          "pattern": "if\\s+hero\\s*!=\\s*['\"]Воїн['\"]\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Наявність print",
-          "pattern": "print\\s*\\(\\s*['\"]Ти не Воїн!['\"]\\s*\\)",
-          "checkRaw": true
+          "type": "cases",
+          "name": "Попереджає не-воїнів",
+          "cases": [
+            {
+              "input": [
+                "Маг"
+              ],
+              "output": "Ти не Воїн!"
+            },
+            {
+              "input": [
+                "Воїн"
+              ],
+              "output": ""
+            }
+          ]
         }
       ]
     },
     {
       "id": "ifelse_1_05",
-      "core": true,
       "title": "📉 Менше та Більше (<, >)",
       "xp": 60,
       "kind": "practice",
@@ -140,20 +169,28 @@
       "expected": "Пальне: 5\nБак майже порожній!",
       "tests": [
         {
-          "type": "codeRegex",
-          "name": "Ввід як число",
-          "pattern": "fuel\\s*=\\s*int\\s*\\(\\s*input"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Оператор <",
-          "pattern": "if\\s+fuel\\s*<\\s*10\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Наявність print",
-          "pattern": "print\\s*\\(\\s*['\"]Бак майже порожній!['\"]\\s*\\)",
-          "checkRaw": true
+          "type": "cases",
+          "name": "Попереджає про мало пального",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "Бак майже порожній!"
+            },
+            {
+              "input": [
+                "10"
+              ],
+              "output": ""
+            },
+            {
+              "input": [
+                "40"
+              ],
+              "output": ""
+            }
+          ]
         }
       ]
     },
@@ -169,19 +206,32 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід температури",
-          "pattern": "temp\\s*=\\s*int\\s*\\(\\s*input"
+          "name": "Використано >=",
+          "pattern": ">="
         },
         {
-          "type": "codeRegex",
-          "name": "Оператор >=",
-          "pattern": "if\\s+temp\\s*>=\\s*100\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Наявність print",
-          "pattern": "print\\s*\\(\\s*['\"]Вода кипить['\"]\\s*\\)",
-          "checkRaw": true
+          "type": "cases",
+          "name": "Фіксує кипіння",
+          "cases": [
+            {
+              "input": [
+                "100"
+              ],
+              "output": "Вода кипить"
+            },
+            {
+              "input": [
+                "120"
+              ],
+              "output": "Вода кипить"
+            },
+            {
+              "input": [
+                "99"
+              ],
+              "output": ""
+            }
+          ]
         }
       ]
     },
@@ -197,27 +247,35 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Запит віку",
-          "pattern": "age\\s*=\\s*int\\s*\\(\\s*input"
+          "name": "Є else",
+          "pattern": "\\belse\\s*:"
         },
         {
-          "type": "codeRegex",
-          "name": "Умова if",
-          "pattern": "if\\s+age\\s*>=\\s*18\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Використано else:",
-          "pattern": "\\nelse\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Принти в обох блоках",
-          "pattern": "print\\s*\\(\\s*['\"]Ласкаво просимо['\"]\\s*\\).*print\\s*\\(\\s*['\"]Вхід заборонено['\"]\\s*\\)",
-          "flags": "s",
-          "checkRaw": true
+          "type": "cases",
+          "name": "Обидві гілки працюють",
+          "cases": [
+            {
+              "input": [
+                "20"
+              ],
+              "output": "Ласкаво просимо"
+            },
+            {
+              "input": [
+                "18"
+              ],
+              "output": "Ласкаво просимо"
+            },
+            {
+              "input": [
+                "15"
+              ],
+              "output": "Вхід заборонено"
+            }
+          ]
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "ifelse_1_08",
@@ -230,21 +288,31 @@
       "expected": "Готівка: 50\nБанк: 100\nКуплено!",
       "tests": [
         {
-          "type": "codeRegex",
-          "name": "Два інпути",
-          "pattern": "int\\s*\\(\\s*input",
-          "flags": "g",
-          "min": 2
-        },
-        {
-          "type": "codeRegex",
-          "name": "Математика в if",
-          "pattern": "if\\s+cash\\s*\\+\\s*bank\\s*>=\\s*150\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Наявність else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Рахує гроші",
+          "cases": [
+            {
+              "input": [
+                "50",
+                "100"
+              ],
+              "output": "Куплено!"
+            },
+            {
+              "input": [
+                "100",
+                "49"
+              ],
+              "output": "Мало грошей"
+            },
+            {
+              "input": [
+                "0",
+                "150"
+              ],
+              "output": "Куплено!"
+            }
+          ]
         }
       ]
     },
@@ -259,20 +327,28 @@
       "expected": "Пароль: qwerty\nПроходь!",
       "tests": [
         {
-          "type": "codeRegex",
-          "name": "Ввід пароля",
-          "pattern": "pwd\\s*=\\s*input\\s*\\(\\s*['\"]Пароль:\\s*['\"]\\s*\\)",
-          "checkRaw": true
-        },
-        {
-          "type": "codeRegex",
-          "name": "Перевірка if",
-          "pattern": "if\\s+pwd\\s*==\\s*['\"]qwerty['\"]\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Наявність else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Пускає лише з паролем",
+          "cases": [
+            {
+              "input": [
+                "qwerty"
+              ],
+              "output": "Проходь!"
+            },
+            {
+              "input": [
+                "Qwerty"
+              ],
+              "output": "Тривога!"
+            },
+            {
+              "input": [
+                "123"
+              ],
+              "output": "Тривога!"
+            }
+          ]
         }
       ]
     },
@@ -288,25 +364,35 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід як int",
-          "pattern": "score\\s*=\\s*int\\s*\\(\\s*input"
+          "name": "Є elif",
+          "pattern": "\\belif\\b"
         },
         {
-          "type": "codeRegex",
-          "name": "Умова if",
-          "pattern": "if\\s+score\\s*==\\s*100\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Використано elif",
-          "pattern": "elif\\s+score\\s*==\\s*80\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Є else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Три варіанти",
+          "cases": [
+            {
+              "input": [
+                "100"
+              ],
+              "output": "Ідеально"
+            },
+            {
+              "input": [
+                "80"
+              ],
+              "output": "Супер!"
+            },
+            {
+              "input": [
+                "90"
+              ],
+              "output": "Треба ще потренуватись"
+            }
+          ]
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "ifelse_1_11",
@@ -315,19 +401,121 @@
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Як працює ліфт?</h2>\n          <p>В одній структурі може бути багато блоків <code>elif</code>. Але пам'ятай: Python перевіряє їх згори донизу. Як тільки він знайде ПЕРШУ умову, яка є <code>True</code>, він виконає її код і <b>пропустить усі інші перевірки</b> нижче!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">x = 10<br>if x &gt; 5:<br>    print(\"Більше 5\")  <span style=\"color:gray;\"># Спрацює це!</span><br>elif x &gt; 8:<br>    print(\"Більше 8\")  <span style=\"color:gray;\"># Сюди код навіть не дійде</span></div>\n        ",
       "desc": "\n          <div class=\"task-main\">\n            <p>Шкільна система оцінювання. Залежно від введеного балу програма ставить оцінку від 5 до 2.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">mark = int(input(\"Бал: \"))</code>.<br>\n            - Якщо <code>mark &gt;= 90</code>: виведи <code style=\"color: #0ea5e9;\">\"Оцінка: 5\"</code>.<br>\n            - Якщо <code>mark &gt;= 70</code>: виведи <code style=\"color: #0ea5e9;\">\"Оцінка: 4\"</code> (це наш elif).<br>\n            - Якщо <code>mark &gt;= 50</code>: виведи <code style=\"color: #0ea5e9;\">\"Оцінка: 3\"</code> (ще один elif).<br>\n            - Інакше (else): виведи <code style=\"color: #0ea5e9;\">\"Оцінка: 2\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Завдяки послідовності перевірок \"згори донизу\" ми можемо не переживати, що оцінка 4 перекриє оцінку 5.\n          </div>\n        ",
-      "hint": "if mark >= 90:\n...\nelif mark >= 70:\n...\nelif mark >= 50:\n...\nelse:\n...",
+      "hint": "Перевіряй від найвищої оцінки до найнижчої.",
       "expected": "Бал: 75\nОцінка: 4",
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Є if та два elif",
-          "pattern": "if\\s+.*elif.*elif",
-          "flags": "s"
+          "name": "Є два elif",
+          "pattern": "\\belif\\b",
+          "flags": "g",
+          "min": 2
         },
         {
-          "type": "codeRegex",
-          "name": "Є else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Оцінка правильна",
+          "cases": [
+            {
+              "input": [
+                "95"
+              ],
+              "output": "Оцінка: 5"
+            },
+            {
+              "input": [
+                "90"
+              ],
+              "output": "Оцінка: 5"
+            },
+            {
+              "input": [
+                "75"
+              ],
+              "output": "Оцінка: 4"
+            },
+            {
+              "input": [
+                "50"
+              ],
+              "output": "Оцінка: 3"
+            },
+            {
+              "input": [
+                "49"
+              ],
+              "output": "Оцінка: 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ifelse_1_20",
+      "title": "🔮 Перша правда перемагає",
+      "xp": 120,
+      "format": "predict",
+      "theory": "\n    <h2 style=\"color: #f59e0b; font-size: 18px; margin-bottom: 10px;\">Хто перший — той і правий</h2>\n    <p>У ланцюжку if / elif / else Python перевіряє умови <b>згори донизу</b> і виконує лише <b>першу</b> правдиву. Решту він навіть не дивиться.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Подивись на програму оцінювання. Бал учня — 85.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Що вона надрукує?\n    </div>\n  ",
+      "code": "score = 85\nif score >= 50:\n    print(\"Оцінка 3\")\nelif score >= 80:\n    print(\"Оцінка 5\")\nelse:\n    print(\"Оцінка 2\")",
+      "question": "Що надрукує програма?",
+      "options": [
+        "Оцінка 3",
+        "Оцінка 5",
+        "Оцінка 3 і Оцінка 5",
+        "Оцінка 2"
+      ],
+      "answer": "Оцінка 3",
+      "explain": "85 >= 50 — правда, і це <b>перша</b> правдива умова. Python виконує її і далі не дивиться, тож до «Оцінка 5» черга не доходить.",
+      "hint": "Яку умову Python перевірить першою?",
+      "expected": "(обери варіант відповіді)",
+      "tests": []
+    },
+    {
+      "id": "ifelse_1_21",
+      "title": "🐞 Оцінки переплутались",
+      "xp": 125,
+      "format": "fix",
+      "theory": "\n    <h2 style=\"color: #f59e0b; font-size: 18px; margin-bottom: 10px;\">Порядок умов</h2>\n    <p>Якщо умови перетинаються (95 більше і за 50, і за 90), важливо, яку з них поставити першою.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Учень набрав 95 балів, а програма поставила йому трійку!</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Знайди, чому так стається, і виправ програму, щоб оцінки ставились правильно.\n    </div>\n  ",
+      "starter": "mark = int(input(\"Бал: \"))\nif mark >= 50:\n    print(\"Оцінка: 3\")\nelif mark >= 70:\n    print(\"Оцінка: 4\")\nelif mark >= 90:\n    print(\"Оцінка: 5\")\nelse:\n    print(\"Оцінка: 2\")",
+      "hint": "Яка умова спрацьовує першою для 95? Можливо, умови варто переставити.",
+      "expected": "Бал: 95\nОцінка: 5",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Оцінки правильні",
+          "cases": [
+            {
+              "input": [
+                "95"
+              ],
+              "output": "Оцінка: 5"
+            },
+            {
+              "input": [
+                "90"
+              ],
+              "output": "Оцінка: 5"
+            },
+            {
+              "input": [
+                "75"
+              ],
+              "output": "Оцінка: 4"
+            },
+            {
+              "input": [
+                "50"
+              ],
+              "output": "Оцінка: 3"
+            },
+            {
+              "input": [
+                "49"
+              ],
+              "output": "Оцінка: 2"
+            }
+          ]
         }
       ]
     },
@@ -343,19 +531,31 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Створення булевої змінної",
-          "pattern": "is_vip\\s*=\\s*input\\s*\\(.*\\)\\s*==\\s*['\"]Так['\"]",
-          "checkRaw": true
+          "name": "Логічна змінна з порівняння",
+          "pattern": "=\\s*input\\s*\\(.*\\)\\s*=="
         },
         {
           "type": "codeRegex",
-          "name": "Елегантний if",
-          "pattern": "if\\s+is_vip\\s*:"
+          "name": "Елегантний if без ==",
+          "pattern": "\\bif\\s+[A-Za-z_]\\w*\\s*:"
         },
         {
-          "type": "codeRegex",
-          "name": "Є else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "VIP-контроль",
+          "cases": [
+            {
+              "input": [
+                "Так"
+              ],
+              "output": "Вхід до VIP-зони"
+            },
+            {
+              "input": [
+                "Ні"
+              ],
+              "output": "Відмовлено"
+            }
+          ]
         }
       ]
     },
@@ -371,24 +571,38 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід як текст",
-          "pattern": "pwd\\s*=\\s*input"
+          "name": "Використано len()",
+          "pattern": "len\\s*\\("
         },
         {
-          "type": "codeRegex",
-          "name": "Перевірка довжини",
-          "pattern": "if\\s+len\\s*\\(\\s*pwd\\s*\\)\\s*>=\\s*5\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Є else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Перевіряє довжину",
+          "cases": [
+            {
+              "input": [
+                "12345"
+              ],
+              "output": "Надійний пароль"
+            },
+            {
+              "input": [
+                "1234"
+              ],
+              "output": "Слабкий пароль"
+            },
+            {
+              "input": [
+                "абвгдеє"
+              ],
+              "output": "Надійний пароль"
+            }
+          ]
         }
       ]
     },
     {
       "id": "ifelse_1_14",
-      "title": "חל Парні та непарні (%)",
+      "title": "🔢 Парні та непарні (%)",
       "xp": 145,
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Класичний трюк</h2>\n          <p>Як комп'ютер розуміє, чи число парне (2, 4, 100)? Дуже просто: він ділить його на 2 і дивиться на <b style=\"color: #3b82f6;\">остачу (<code>%</code>)</b>.</p>\n          <p>Якщо остача від ділення на 2 дорівнює нулю (<code>num % 2 == 0</code>), значить число ділиться націло — воно парне!</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">if 10 % 2 == 0:<br>    print(\"Парне\")</div>\n        ",
@@ -398,18 +612,32 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід як int",
-          "pattern": "num\\s*=\\s*int\\s*\\(\\s*input"
+          "name": "Використано %",
+          "pattern": "%\\s*2"
         },
         {
-          "type": "codeRegex",
-          "name": "Умова парності",
-          "pattern": "if\\s+num\\s*%\\s*2\\s*==\\s*0\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Є else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Визначає парність",
+          "cases": [
+            {
+              "input": [
+                "8"
+              ],
+              "output": "Парне"
+            },
+            {
+              "input": [
+                "7"
+              ],
+              "output": "Непарне"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "Парне"
+            }
+          ]
         }
       ]
     },
@@ -425,25 +653,92 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід як int",
-          "pattern": "lvl\\s*=\\s*int\\s*\\(\\s*input"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Перший if",
-          "pattern": "if\\s+lvl\\s*>=\\s*5\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Другий if (без elif)",
-          "pattern": "\\nif\\s+lvl\\s*>=\\s*10\\s*:"
+          "name": "Два окремі if",
+          "pattern": "(^|\\n)if\\b",
+          "flags": "g",
+          "min": 2
         },
         {
           "type": "codeRegex",
           "name": "Без elif та else",
-          "pattern": "elif|else",
+          "pattern": "\\b(elif|else)\\b",
           "flags": "g",
           "max": 0
+        },
+        {
+          "type": "cases",
+          "name": "Нагороди правильні",
+          "cases": [
+            {
+              "input": [
+                "10"
+              ],
+              "output": "Меч\nЩит"
+            },
+            {
+              "input": [
+                "5"
+              ],
+              "output": "Меч"
+            },
+            {
+              "input": [
+                "3"
+              ],
+              "output": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ifelse_1_22",
+      "title": "🧩 Збери прогноз погоди",
+      "xp": 160,
+      "format": "parsons",
+      "theory": "\n    <h2 style=\"color: #f59e0b; font-size: 18px; margin-bottom: 10px;\">Блоки і відступи</h2>\n    <p>Кожен <code>print()</code> з відступом належить до умови над ним. Якщо переставити рядки, порада «приклеїться» не до тієї погоди.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма радить, що вдягти, залежно від температури. Рядки перемішались.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Вище 25° — «Шорти», вище 10° — «Куртка», інакше — «Пуховик».<br>\n      Розстав рядки в правильному порядку.\n    </div>\n  ",
+      "lines": [
+        "temp = int(input(\"Температура: \"))",
+        "if temp > 25:",
+        "    print(\"Шорти\")",
+        "elif temp > 10:",
+        "    print(\"Куртка\")",
+        "else:",
+        "    print(\"Пуховик\")"
+      ],
+      "hint": "Спершу ввід, далі if, а під кожною умовою — її print().",
+      "expected": "Температура: 30\nШорти",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Порада правильна",
+          "cases": [
+            {
+              "input": [
+                "30"
+              ],
+              "output": "Шорти"
+            },
+            {
+              "input": [
+                "15"
+              ],
+              "output": "Куртка"
+            },
+            {
+              "input": [
+                "25"
+              ],
+              "output": "Куртка"
+            },
+            {
+              "input": [
+                "-5"
+              ],
+              "output": "Пуховик"
+            }
+          ]
         }
       ]
     },
@@ -453,29 +748,33 @@
       "xp": 250,
       "kind": "quiz",
       "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: if, elif, else</h2>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Класичний світлофор. Водій повинен знати, що робити залежно від кольору.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">color = input(\"Колір: \")</code>.<br>\n            - Якщо <code style=\"color: #0ea5e9;\">color == \"Червоний\"</code>, виведи <code>\"Стій\"</code>.<br>\n            - <b>elif</b> <code style=\"color: #0ea5e9;\">color == \"Жовтий\"</code>, виведи <code>\"Чекай\"</code>.<br>\n            - <b>else</b>, виведи <code>\"Йди!\"</code>.\n          </div>\n        ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Класичний світлофор: водій вводить колір і отримує підказку.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови:</b><br>\n      Червоний → «Стій», Жовтий → «Чекай», будь-який інший колір → «Йди!».\n    </div>\n  ",
       "hint": "Не забудь двокрапки після кожного if, elif та else.",
       "expected": "Колір: Зелений\nЙди!",
       "tests": [
         {
-          "type": "codeRegex",
-          "name": "Ввід кольору",
-          "pattern": "color\\s*=\\s*input\\s*\\("
-        },
-        {
-          "type": "codeRegex",
-          "name": "Умова Червоний",
-          "pattern": "if\\s+color\\s*==\\s*['\"]Червоний['\"]\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Умова Жовтий (elif)",
-          "pattern": "elif\\s+color\\s*==\\s*['\"]Жовтий['\"]\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Умова else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Світлофор працює",
+          "cases": [
+            {
+              "input": [
+                "Червоний"
+              ],
+              "output": "Стій"
+            },
+            {
+              "input": [
+                "Жовтий"
+              ],
+              "output": "Чекай"
+            },
+            {
+              "input": [
+                "Зелений"
+              ],
+              "output": "Йди!"
+            }
+          ]
         }
       ]
     },
@@ -485,24 +784,27 @@
       "xp": 300,
       "kind": "quiz",
       "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Парність (%) та Input</h2>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Автоматичний паркомат пропускає лише автомобілі з парними номерами.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">car_id = int(input(\"Номер авто: \"))</code>.<br>Якщо номер <b>парний</b> (<code style=\"color: #0ea5e9;\">% 2 == 0</code>), виведи <code>\"Проїзд дозволено\"</code>. Інакше виведи <code>\"В'їзд заборонено\"</code>.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Обов'язково перетвори ввід на <code>int</code>, інакше математика з <code>%</code> видасть помилку TypeError.\n          </div>\n        ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Автоматичний паркомат пропускає лише авто з парними номерами.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови:</b><br>\n      Програма питає номер авто (ціле число): парний — «Проїзд дозволено», непарний — «В'їзд заборонено».\n    </div>\n  ",
       "hint": "if car_id % 2 == 0:",
       "expected": "Номер авто: 44\nПроїзд дозволено",
       "tests": [
         {
-          "type": "codeRegex",
-          "name": "Ввід як число",
-          "pattern": "int\\s*\\(\\s*input"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Перевірка парності",
-          "pattern": "if\\s+car_id\\s*%\\s*2\\s*==\\s*0\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Є else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Паркомат працює",
+          "cases": [
+            {
+              "input": [
+                "44"
+              ],
+              "output": "Проїзд дозволено"
+            },
+            {
+              "input": [
+                "7"
+              ],
+              "output": "В'їзд заборонено"
+            }
+          ]
         }
       ]
     },
@@ -512,31 +814,36 @@
       "xp": 350,
       "kind": "quiz",
       "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: <, >, ==</h2>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Математичний аналізатор визначає знак числа (чи воно додатне, від'ємне, чи нуль).</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай <code style=\"color: #0ea5e9;\">num = int(input(\"Число: \"))</code>.<br>\n            - Якщо <code style=\"color: #0ea5e9;\">num &gt; 0</code>, виведи <code>\"Додатне\"</code>.<br>\n            - <b>elif</b> <code style=\"color: #0ea5e9;\">num &lt; 0</code>, виведи <code>\"Від'ємне\"</code>.<br>\n            - <b>else</b>, виведи <code>\"Нуль\"</code>.\n          </div>\n        ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Математичний аналізатор визначає знак числа.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови:</b><br>\n      Програма питає ціле число і друкує «Додатне», «Від'ємне» або «Нуль».\n    </div>\n  ",
       "hint": "if num > 0:\n...\nelif num < 0:\n...",
       "expected": "Число: -5\nВід'ємне",
       "tests": [
         {
-          "type": "codeRegex",
-          "name": "Ввід як int",
-          "pattern": "int\\s*\\(\\s*input"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Умова > 0",
-          "pattern": "if\\s+num\\s*>\\s*0\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Умова < 0",
-          "pattern": "elif\\s+num\\s*<\\s*0\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Є else",
-          "pattern": "else\\s*:"
+          "type": "cases",
+          "name": "Знак визначено",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "Додатне"
+            },
+            {
+              "input": [
+                "-5"
+              ],
+              "output": "Від'ємне"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "Нуль"
+            }
+          ]
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "ifelse_1_19",
@@ -544,39 +851,50 @@
       "xp": 800,
       "kind": "boss",
       "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Логіка гри</h2>\n          <p>Напиши класичний класифікатор здобичі без жодних вкладених умов!</p>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Після битви герой отримує бали здобичі. Залежно від суми він отримує певний ранг.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Запитай: <code style=\"color: #0ea5e9;\">gold = int(input(\"Золото: \"))</code>.<br>\n            2. Запитай: <code style=\"color: #0ea5e9;\">xp = int(input(\"Досвід: \"))</code>.<br>\n            3. Створи змінну <code style=\"color: #0ea5e9;\">score</code>, яка дорівнює сумі золота та досвіду.<br>\n            4. Виведи текст <code style=\"color: #0ea5e9;\">\"Твій бал:\"</code> та змінну <code style=\"color: #0ea5e9;\">score</code> (через кому).<br>\n            5. Напиши ланцюг <code>if / elif / else</code> для змінної <code>score</code>:<br>\n               - Якщо <code>score &gt;= 100</code>, виведи <code>\"Ранг: S\"</code>.<br>\n               - Якщо <code>score &gt;= 50</code>, виведи <code>\"Ранг: A\"</code>.<br>\n               - Інакше виведи <code>\"Ранг: B\"</code>.\n          </div>\n        ",
-      "hint": "gold = int(input...)\nxp = int(input...)\nscore = gold + xp\nprint(\"Твій бал:\", score)\nif score >= 100:\n...",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Після битви герой отримує золото й досвід. Сума визначає його ранг.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови місії:</b><br>\n      1. Запитай золото й досвід (цілі числа).<br>\n      2. Порахуй бал — суму золота й досвіду — і виведи його: Твій бал: N.<br>\n      3. Ранг S — якщо бал 100 або більше, ранг A — 50 або більше, інакше ранг B. Виведи Ранг: X.<br>\n      4. Жодних вкладених умов — лише один ланцюжок if / elif / else.\n    </div>\n  ",
+      "hint": "Спершу порахуй бал і надрукуй його, а вже потім один ланцюжок умов.",
       "expected": "Золото: 60\nДосвід: 50\nТвій бал: 110\nРанг: S",
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Змінні gold та xp",
-          "pattern": "gold\\s*=\\s*int.*xp\\s*=\\s*int",
-          "flags": "s"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Обчислення score",
-          "pattern": "score\\s*=\\s*gold\\s*\\+\\s*xp"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Вивід score через кому",
-          "pattern": "print\\s*\\(\\s*['\"]Твій бал:['\"]\\s*,\\s*score\\s*\\)",
-          "checkRaw": true
-        },
-        {
-          "type": "codeRegex",
-          "name": "Структура if/elif/else",
-          "pattern": "if\\s+score\\s*>=\\s*100\\s*:.*elif\\s+score\\s*>=\\s*50\\s*:.*else\\s*:",
-          "flags": "s"
-        },
-        {
-          "type": "codeRegex",
           "name": "Жодних вкладених умов",
-          "pattern": "\\n\\s{4,}if\\s+",
+          "pattern": "\\n[ \\t]+if\\s+",
           "flags": "g",
           "max": 0
+        },
+        {
+          "type": "cases",
+          "name": "Ранг правильний",
+          "cases": [
+            {
+              "input": [
+                "60",
+                "50"
+              ],
+              "output": "Твій бал: 110\nРанг: S"
+            },
+            {
+              "input": [
+                "100",
+                "0"
+              ],
+              "output": "Твій бал: 100\nРанг: S"
+            },
+            {
+              "input": [
+                "30",
+                "20"
+              ],
+              "output": "Твій бал: 50\nРанг: A"
+            },
+            {
+              "input": [
+                "49",
+                "0"
+              ],
+              "output": "Твій бал: 49\nРанг: B"
+            }
+          ]
         }
       ]
     }

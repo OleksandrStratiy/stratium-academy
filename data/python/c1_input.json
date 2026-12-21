@@ -1,8 +1,8 @@
 {
   "id": "c1_input",
   "circle": 1,
-  "order": 20,
-  "unit": "Вивід і ввід",
+  "order": 30,
+  "unit": "Ввід і типи даних",
   "title": "Ввід даних: input()",
   "icon": "ri-keyboard-line",
   "color": "#f59e0b",
@@ -486,7 +486,7 @@
         {
           "type": "codeRegex",
           "name": "Використано int()",
-          "pattern": "int\\s*\\("
+          "pattern": "\\bint\\s*\\("
         },
         {
           "type": "cases",
@@ -521,7 +521,7 @@
         {
           "type": "codeRegex",
           "name": "Ввід огорнуто в int()",
-          "pattern": "int\\s*\\(\\s*input\\s*\\("
+          "pattern": "\\bint\\s*\\(\\s*input\\s*\\("
         },
         {
           "type": "cases",
@@ -874,7 +874,7 @@
         {
           "type": "codeRegex",
           "name": "Кількість через int()",
-          "pattern": "int\\s*\\("
+          "pattern": "\\bint\\s*\\("
         },
         {
           "type": "cases",

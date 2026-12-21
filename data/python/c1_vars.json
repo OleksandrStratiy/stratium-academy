@@ -1,16 +1,15 @@
 {
   "id": "c1_vars",
   "circle": 1,
-  "order": 30,
-  "unit": "Змінні та типи",
+  "order": 20,
+  "unit": "Вивід і змінні",
   "title": "Змінні та Коментарі",
   "icon": "ri-box-3-line",
   "color": "#8b5cf6",
-  "desc": "Створюємо коробки для даних, вчимося їх змінювати та керувати кодом за допомогою коментарів.",
+  "desc": "Змінні-коробки: створення, перезапис, копіювання, математика зі змінними, += і коментарі.",
   "tasks": [
     {
       "id": "vars_1_01",
-      "core": true,
       "title": "📦 Перша змінна (Текст)",
       "xp": 40,
       "kind": "practice",
@@ -36,11 +35,11 @@
           "name": "Змінну виведено без лапок",
           "pattern": "print\\s*\\(\\s*hero\\s*\\)"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "vars_1_02",
-      "core": true,
       "title": "🔢 Змінна для чисел",
       "xp": 45,
       "kind": "practice",
@@ -69,36 +68,27 @@
     },
     {
       "id": "vars_1_03",
-      "core": true,
-      "title": "🪤 Пастка новачків: Лапки",
+      "title": "🪤 Пастка новачків: лапки",
       "xp": 50,
-      "kind": "practice",
-      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ім'я чи вміст?</h2>\n          <p>Це найголовніше правило, яке треба запам'ятати назавжди!</p>\n          <ul style=\"padding-left: 20px;\">\n            <li>Якщо ти пишеш слово <b style=\"color: #ef4444;\">в лапках</b> — Python думає, що це просто малюнок слова (текст) і друкує його як є.</li>\n            <li>Якщо ти пишеш слово <b style=\"color: #10b981;\">без лапок</b> — Python шукає коробку (змінну) з таким ім'ям і дістає те, що лежить всередині.</li>\n          </ul>\n          \n          <p><b>Приклад пастки:</b></p>\n          <div class=\"code-box\">gold = 99<br>print(\"gold\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">gold  <span style=\"color:gray;\"># Вивело слово \"gold\", а не число 99!</span></div>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>У сейфі лежить секретний код. Програма має дістати з сейфа число, а не просто надрукувати слово \"secret\".</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> У тебе є змінна <code style=\"color: #0ea5e9;\">secret = 777</code>. Напиши <code style=\"color: #0ea5e9;\">print()</code> правильно, щоб вивести вміст цієї змінної.\n          </div>\n        ",
-      "hint": "Не використовуй лапки всередині print, інакше виведеться слово secret замість числа!",
-      "expected": "777",
-      "tests": [
-        {
-          "type": "stdoutEquals",
-          "name": "Вміст дістали правильно",
-          "value": "777",
-          "normalize": "soft"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Змінна secret створена",
-          "pattern": "secret\\s*=\\s*777"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Друк без лапок",
-          "pattern": "print\\s*\\(\\s*secret\\s*\\)"
-        }
-      ]
+      "format": "predict",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Імʼя чи вміст?</h2>\n    <p>Це правило треба запамʼятати назавжди:</p><ul style=\"padding-left:20px;\"><li>слово <b>в лапках</b> — це просто текст, Python друкує його як є;</li><li>слово <b>без лапок</b> — Python шукає коробку (змінну) з таким імʼям і дістає її вміст.</li></ul>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Подивись на програму і подумай, що побачить гравець.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Обери, що надрукує програма.\n    </div>\n  ",
+      "code": "gold = 99\nprint(\"gold\")",
+      "question": "Що надрукує програма?",
+      "options": [
+        "gold",
+        "99",
+        "\"gold\"",
+        "Помилка"
+      ],
+      "answer": "gold",
+      "explain": "У лапках — просто текст, тому друкується слово <b>gold</b>. Щоб дістати 99, імʼя змінної пишуть без лапок: <code>print(gold)</code>.",
+      "hint": "Подивись уважно: всередині print() стоять лапки чи ні?",
+      "expected": "(обери варіант відповіді)",
+      "tests": []
     },
     {
       "id": "vars_1_04",
-      "core": true,
       "title": "🤝 Текст + Змінна",
       "xp": 60,
       "kind": "practice",
@@ -119,11 +109,11 @@
           "pattern": "print\\s*\\(\\s*['\"]Зібрано\\s+монет:\\s*['\"]\\s*,\\s*coins\\s*\\)",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "vars_1_05",
-      "core": true,
       "title": "📏 Правило пробілів (Коми)",
       "xp": 65,
       "kind": "practice",
@@ -175,7 +165,8 @@
           "flags": "s",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "vars_1_07",
@@ -225,6 +216,27 @@
       ]
     },
     {
+      "id": "vars_1_21",
+      "title": "🔮 Хто скопіювався?",
+      "xp": 90,
+      "format": "predict",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Копія — це знімок</h2>\n    <p>Коли ти пишеш <code>b = a</code>, у коробку <b>b</b> кладеться <b>копія</b> того, що лежить в <b>a</b> саме в цю мить.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма копіює одну змінну в іншу, а потім змінює оригінал.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Що надрукує останній рядок?\n    </div>\n  ",
+      "code": "a = 5\nb = a\na = 10\nprint(b)",
+      "question": "Що надрукує print(b)?",
+      "options": [
+        "5",
+        "10",
+        "a",
+        "Помилка"
+      ],
+      "answer": "5",
+      "explain": "У мить <code>b = a</code> в a лежало 5 — саме цю копію отримала b. Пізніша зміна a на b вже не впливає.",
+      "hint": "Що лежало в a в той момент, коли виконувався рядок b = a?",
+      "expected": "(обери варіант відповіді)",
+      "tests": []
+    },
+    {
       "id": "vars_1_09",
       "title": "🅰️ Чутливість до регістру",
       "xp": 90,
@@ -269,6 +281,144 @@
           "pattern": "info\\s*=\\s*404.*info\\s*=\\s*['\"]Помилка['\"]",
           "flags": "s",
           "checkRaw": true
+        }
+      ]
+    },
+    {
+      "id": "vars_1_22",
+      "title": "🧮 Математика зі змінними",
+      "xp": 100,
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рахуємо коробками</h2>\n    <p>Змінні можна використовувати в обчисленнях так само, як числа: Python сам підставить їхній вміст.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">width = 5<br>height = 3<br>area = width * height<br>print(area)</div><p><b>Результат у терміналі:</b></p><div class=\"output-box\">15</div><p>Перевага в тому, що коли зміниться ширина, досить поміняти одне число — площа перерахується сама.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Кафе рахує замовлення: піца коштує 120 грн, взяли 3 штуки.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи змінну для ціни (120) і змінну для кількості (3).<br>\n      2. У третій змінній порахуй суму, перемноживши перші дві.<br>\n      3. Виведи: <code style=\"color: #0ea5e9;\">До сплати: 360</code>.\n    </div>\n  ",
+      "hint": "Суму не пиши числом 360 — нехай Python порахує її сам із двох змінних.",
+      "expected": "До сплати: 360",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "До сплати: 360",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Сума рахується зі змінних",
+          "pattern": "=\\s*[A-Za-z_]\\w*\\s*\\*\\s*[A-Za-z_]\\w*"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Число 360 не написано вручну",
+          "pattern": "\\b360\\b",
+          "flags": "g",
+          "max": 0
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "vars_1_23",
+      "title": "📈 Змінна змінює саму себе",
+      "xp": 105,
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">x = x + 1 — це не помилка</h2>\n    <p>У математиці <code>x = x + 1</code> неможливе, а в програмуванні це звичайна справа! Знак <code>=</code> тут означає не «дорівнює», а «поклади в коробку».</p><p>Python спершу рахує праву частину (бере <b>старе</b> значення і додає), а потім кладе результат назад у ту саму змінну.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">lives = 3<br>lives = lives - 1<br>print(lives)</div><p><b>Результат у терміналі:</b></p><div class=\"output-box\">2</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>У гравця було 100 золотих, і він знайшов скарб на 50.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи <code style=\"color: #0ea5e9;\">gold = 100</code>.<br>\n      2. Збільш gold на 50, записавши <code style=\"color: #0ea5e9;\">gold = gold + 50</code>.<br>\n      3. Виведи gold.\n    </div>\n  ",
+      "hint": "Праворуч від = стоїть сама змінна gold і ще 50.",
+      "expected": "150",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "150",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "gold змінює сама себе",
+          "pattern": "gold\\s*=\\s*gold\\s*\\+\\s*50"
+        }
+      ]
+    },
+    {
+      "id": "vars_1_24",
+      "title": "➕ Скорочення += та -=",
+      "xp": 110,
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Пишемо коротше</h2>\n    <p>Програмісти так часто змінюють змінні, що придумали скорочення:</p><ul style=\"padding-left:20px;\"><li><code>gold += 50</code> — те саме, що <code>gold = gold + 50</code></li><li><code>hp -= 10</code> — те саме, що <code>hp = hp - 10</code></li><li><code>power *= 2</code> — те саме, що <code>power = power * 2</code></li></ul><p>Ці скорочення знадобляться тобі в циклах.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Бій: у героя 100 HP. Ворог ударив на 30, а потім герой випив зілля, що лікує на 10.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Створи змінну здоровʼя зі значенням 100.<br>\n      2. Відніми 30 за допомогою <code style=\"color: #0ea5e9;\">-=</code>.<br>\n      3. Додай 10 за допомогою <code style=\"color: #0ea5e9;\">+=</code>.<br>\n      4. Виведи <code style=\"color: #0ea5e9;\">HP: 80</code>.\n    </div>\n  ",
+      "hint": "Між змінною і числом — знак -= або +=. Пробіли довкола не обовʼязкові, але так читабельніше.",
+      "expected": "HP: 80",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "HP: 80",
+          "normalize": "soft"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано -= 30",
+          "pattern": "-=\\s*30"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано += 10",
+          "pattern": "\\+=\\s*10"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Число 80 не написано вручну",
+          "pattern": "\\b80\\b",
+          "flags": "g",
+          "max": 0
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "vars_1_25",
+      "title": "🔮 Ланцюжок змін",
+      "xp": 115,
+      "format": "predict",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Читаємо згори донизу</h2>\n    <p>Щоб знати, що лежить у змінній, треба «прожити» програму рядок за рядком: кожен рядок бере те, що залишив попередній.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Змінна x змінюється кілька разів підряд.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Що надрукує програма?\n    </div>\n  ",
+      "code": "x = 3\nx = x * 2\nx += 1\nprint(x)",
+      "question": "Що надрукує print(x)?",
+      "options": [
+        "7",
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": "7",
+      "explain": "x = 3 → x * 2 = 6 → 6 + 1 = <b>7</b>.",
+      "hint": "Запиши на папірці значення x після кожного рядка.",
+      "expected": "(обери варіант відповіді)",
+      "tests": []
+    },
+    {
+      "id": "vars_1_26",
+      "title": "🧩 Обмін місцями",
+      "xp": 120,
+      "format": "parsons",
+      "theory": "\n    <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Як поміняти вміст двох коробок?</h2>\n    <p>Якщо одразу написати <code>left = right</code>, старий вміст left зникне назавжди. Тому потрібна <b>третя, тимчасова</b> коробка — її часто називають <code>temp</code>.</p><p>Спершу ховаємо одне значення в temp, потім перекладаємо, а наприкінці дістаємо сховане.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>У лівій руці героя Лук, у правій — Меч. Рядки програми, що міняє їх місцями, перемішались.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Розстав рядки так, щоб програма надрукувала Меч Лук.\n    </div>\n  ",
+      "lines": [
+        "left = \"Лук\"",
+        "right = \"Меч\"",
+        "temp = left",
+        "left = right",
+        "right = temp",
+        "print(left, right)"
+      ],
+      "hint": "Перш ніж щось перезаписати, збережи це в temp.",
+      "expected": "Меч Лук",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Обмін працює",
+          "cases": [
+            {
+              "input": [],
+              "output": "Меч Лук"
+            }
+          ]
         }
       ]
     },
@@ -326,8 +476,8 @@
       "xp": 120,
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Магія дебагінгу</h2>\n          <p>Це улюблений трюк програмістів! Що робити, якщо частина коду видає помилку, але ти не хочеш її видаляти назавжди?</p>\n          <p>Ти можеш просто її <b style=\"color: #3b82f6;\">\"закоментувати\"</b>. Постав <code>#</code> на самому початку рядка з кодом, і Python перестане його виконувати (ніби він став просто текстом).</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">print(\"1\")<br><span style=\"color:gray;\"># print(\"2\")</span><br>print(\"3\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">1<br>3</div>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>У коді є зайве повідомлення про помилку, яке лякає користувачів. Вимкни його за допомогою коментаря.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши три команди <code style=\"color: #0ea5e9;\">print</code>: перша виводить <code style=\"color: #0ea5e9;\">\"Старт\"</code>, друга <code style=\"color: #0ea5e9;\">\"Помилка!\"</code>, третя <code style=\"color: #0ea5e9;\">\"Фініш\"</code>.<br>\n            Закоментуй другий рядок (постав перед ним <code style=\"color: #0ea5e9;\">#</code>), щоб слово \"Помилка!\" комп'ютер проігнорував.\n          </div>\n        ",
-      "hint": "У тебе має бути 3 рядки з print(), але перед другим print() має стояти символ решітки #.",
+      "desc": "\n    <div class=\"task-main\">\n      <p>У програмі є зайве повідомлення про помилку, яке лякає користувачів.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Вимкни другий рядок коментарем (постав перед ним #). Видаляти рядок не можна — раптом він ще знадобиться.\n    </div>\n  ",
+      "hint": "Символ # на початку рядка — і Python його не бачить.",
       "expected": "Старт\nФініш",
       "tests": [
         {
@@ -342,7 +492,9 @@
           "pattern": "#\\s*print\\s*\\(\\s*['\"]Помилка!['\"]\\s*\\)",
           "checkRaw": true
         }
-      ]
+      ],
+      "format": "fix",
+      "starter": "print(\"Старт\")\nprint(\"Помилка!\")\nprint(\"Фініш\")"
     },
     {
       "id": "vars_1_14",
@@ -350,8 +502,8 @@
       "xp": 130,
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Вимикаємо зламані дані</h2>\n          <p>Коментарі часто використовують, щоб швидко перемикати значення змінних під час тестування гри. Якщо код перезаписує правильну змінну неправильними даними, ми можемо тимчасово \"вимкнути\" цей перезапис.</p>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Хакер додав у код рядок, який перезаписує правильний сейф-код (123) на хибний (999). Знайди його і знешкодь.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши код:<br>\n            <code style=\"color: #0ea5e9;\">code = 123</code><br>\n            <code style=\"color: #0ea5e9;\">code = 999</code><br>\n            <code style=\"color: #0ea5e9;\">print(code)</code><br>\n            Закоментуй той рядок, який робить код <b>неправильним</b>, щоб вивелося число 123.\n          </div>\n        ",
-      "hint": "Другий рядок перезаписує code на неправильний (999). Постав решітку # перед code = 999.",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Хакер додав у код рядок, який перезаписує правильний код сейфа (123) на хибний (999).</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Знайди цей рядок і знешкодь його коментарем, щоб програма надрукувала 123.\n    </div>\n  ",
+      "hint": "Який рядок псує правильне значення? Його й треба закоментувати.",
       "expected": "123",
       "tests": [
         {
@@ -366,55 +518,9 @@
           "pattern": "#\\s*code\\s*=\\s*999",
           "checkRaw": true
         }
-      ]
-    },
-    {
-      "id": "vars_1_15",
-      "title": "🔗 Змінні та sep",
-      "xp": 140,
-      "kind": "practice",
-      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Налаштування друку</h2>\n          <p>Змінні чудово працюють з параметром <code>sep</code>, який ми вчили раніше. Він просто вставляє свій символ між коробками.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\">x = 5<br>y = 10<br>print(x, y, sep=\":\")</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">5:10</div>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Система формує календарну дату (день і місяць), розділяючи їх косою рискою.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи дві змінні: <code style=\"color: #0ea5e9;\">day = 15</code> та <code style=\"color: #0ea5e9;\">month = 8</code>. Роздрукуй їх через кому, а в кінці <code style=\"color: #0ea5e9;\">print()</code> додай параметр <code style=\"color: #0ea5e9;\">sep=\"/\"</code>.\n          </div>\n        ",
-      "hint": "print(day, month, sep=\"/\")",
-      "expected": "15/8",
-      "tests": [
-        {
-          "type": "stdoutEquals",
-          "name": "Формат дати правильний",
-          "value": "15/8",
-          "normalize": "soft"
-        },
-        {
-          "type": "codeRegex",
-          "name": "print використовує sep",
-          "pattern": "print\\s*\\([^)]*sep\\s*=\\s*['\"]\\/['\"][^)]*\\)",
-          "checkRaw": true
-        }
-      ]
-    },
-    {
-      "id": "vars_1_16",
-      "title": "🛑 Змінні та end",
-      "xp": 150,
-      "kind": "practice",
-      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Скасування переносу</h2>\n          <p>Так само зі змінними працює і параметр <code>end</code>, який \"приклеює\" наступний <code>print()</code> до поточного.</p>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Екран завантаження склеює текст із попередньої змінної з новими крапками в один рядок.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи змінну <code style=\"color: #0ea5e9;\">loading = \"Завантаження\"</code>. У першому <code style=\"color: #0ea5e9;\">print(loading, end=\"\")</code> виведи її без переносу рядка. На наступному рядку другим принтом виведи текст <code style=\"color: #0ea5e9;\">\"...\"</code>.\n          </div>\n        ",
-      "hint": "Не забудь передати параметр end=\"\" в першу команду виводу після змінної.",
-      "expected": "Завантаження...",
-      "tests": [
-        {
-          "type": "stdoutEquals",
-          "name": "Текст склеєно",
-          "value": "Завантаження...",
-          "normalize": "soft"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Використано end",
-          "pattern": "end\\s*=\\s*['\"]\\s*['\"]",
-          "checkRaw": true
-        }
-      ]
+      ],
+      "format": "fix",
+      "starter": "code = 123\ncode = 999\nprint(code)"
     },
     {
       "id": "vars_1_17",
@@ -442,34 +548,39 @@
     },
     {
       "id": "vars_1_18",
-      "title": "🎯 Підсумкова 2: Зміна зброї",
+      "title": "🎯 Підсумкова 2: Гаманець героя",
       "xp": 250,
       "kind": "quiz",
-      "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Перезапис та потік</h2>\n          <p>Згадай, що змінні можуть змінюватись у часі. Що було останнім — те й правда!</p>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Продемонструй зміну зброї у гравця з Лука на Меч.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b><br>\n            1. Створи <code style=\"color: #0ea5e9;\">weapon = \"Лук\"</code>.<br>\n            2. Виведи <code style=\"color: #0ea5e9;\">weapon</code>.<br>\n            3. Перезапиши: <code style=\"color: #0ea5e9;\">weapon = \"Меч\"</code>.<br>\n            4. Виведи <code style=\"color: #0ea5e9;\">weapon</code> ще раз.\n          </div>\n        ",
-      "hint": "Тут має бути 4 окремих рядки коду. Створення -> Друк -> Перезапис -> Друк.",
-      "expected": "Лук\nМеч",
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: змінна змінює себе</h2>\n    <p>Згадай скорочення <code>+=</code> і <code>-=</code>.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>У героя 100 золотих. Він купив меч за 30, а потім знайшов у скрині ще 15.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови:</b><br>\n      1. Створи змінну для золота.<br>\n      2. Зміни її двічі: покупку врахуй через <code style=\"color: #0ea5e9;\">-=</code>, знахідку — через <code style=\"color: #0ea5e9;\">+=</code>.<br>\n      3. Виведи <code style=\"color: #0ea5e9;\">Золото: 85</code>.\n    </div>\n  ",
+      "hint": "Результат 85 має порахувати Python, а не ти.",
+      "expected": "Золото: 85",
       "tests": [
         {
           "type": "stdoutEquals",
-          "name": "Зміна зброї відстежена",
-          "value": "Лук\nМеч",
+          "name": "Вивід правильний",
+          "value": "Золото: 85",
           "normalize": "soft"
         },
         {
           "type": "codeRegex",
-          "name": "Перезапис",
-          "pattern": "weapon\\s*=\\s*['\"]Лук['\"].*weapon\\s*=\\s*['\"]Меч['\"]",
-          "flags": "s",
-          "checkRaw": true
+          "name": "Є -=",
+          "pattern": "-="
         },
         {
           "type": "codeRegex",
-          "name": "Два принти",
-          "pattern": "print\\s*\\(.*print\\s*\\(",
-          "flags": "s"
+          "name": "Є +=",
+          "pattern": "\\+="
+        },
+        {
+          "type": "codeRegex",
+          "name": "Число 85 не написано вручну",
+          "pattern": "\\b85\\b",
+          "flags": "g",
+          "max": 0
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "vars_1_19",
@@ -477,8 +588,8 @@
       "xp": 300,
       "kind": "quiz",
       "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: Коментарі</h2>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Колега написав баг, через який бали перезаписуються помилкою. Вимкни поганий рядок!</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Скопіюй цей код:<br>\n            <code style=\"color: #0ea5e9;\">score = 50</code><br>\n            <code style=\"color: #0ea5e9;\">score = \"Помилка сервера!\"</code><br>\n            <code style=\"color: #0ea5e9;\">print(\"Бали:\", score)</code><br><br>\n            Використай <b>решітку (#)</b>, щоб \"вимкнути\" середній рядок у коді, який псує результат.\n          </div>\n        ",
-      "hint": "Постав # перед рядком, де score перезаписується текстом.",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Колега написав баг, через який бали перезаписуються текстом помилки.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Вимкни поганий рядок коментарем, щоб програма надрукувала Бали: 50.\n    </div>\n  ",
+      "hint": "Знайди рядок, де score отримує текст замість числа.",
       "expected": "Бали: 50",
       "tests": [
         {
@@ -493,40 +604,56 @@
           "pattern": "#\\s*score\\s*=\\s*['\"]Помилка сервера!['\"]",
           "checkRaw": true
         }
-      ]
+      ],
+      "format": "fix",
+      "starter": "score = 50\nscore = \"Помилка сервера!\"\nprint(\"Бали:\", score)"
     },
     {
       "id": "vars_1_20",
       "title": "🐉 БОС (Junior): Профіль Героя",
       "xp": 500,
       "kind": "boss",
-      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: Архітектор даних</h2>\n          <p>Створи змінні для гри, додай до них професійні коментарі та виведи фінальний звіт про персонажа!</p>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>База даних генерує профіль гравця на основі збережених змінних: <code>Гравець: Лицар [ 10 ]</code>.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Створи змінну <code style=\"color: #0ea5e9;\">hero</code> зі значенням <code style=\"color: #0ea5e9;\">\"Лицар\"</code>. В кінці цього ж рядка додай коментар <code style=\"color: #0ea5e9;\"># Клас</code>.<br>\n            2. Створи змінну <code style=\"color: #0ea5e9;\">LvL</code> зі значенням <code style=\"color: #0ea5e9;\">10</code>. В кінці цього ж рядка додай коментар <code style=\"color: #0ea5e9;\"># Рівень</code>.<br>\n            3. <b>ОДНИМ принтом</b> виведи фінальний текст <code>Гравець: Лицар [ 10 ]</code>, де слова \"Лицар\" і \"10\" будуть братися з твоїх змінних.\n          </div>\n\n          <div class=\"task-note\">\n            <b>Важливо:</b> Для фінального виводу скористайся комами, щоб поєднати текст і змінні.\n          </div>\n        ",
-      "hint": "Для виводу передай 5 аргументів через кому: текст \"Гравець:\", змінна hero, текст \"[\", змінна LvL, і текст \"]\". Наприклад: print(\"Гравець:\", hero, \"[\", LvL, \"]\") — Python сам поставить пробіли.",
-      "expected": "Гравець: Лицар [ 10 ]",
+      "theory": "\n    <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит: архітектор даних</h2>\n    <p>Тут знадобиться все: змінні, коментарі, зміна значень через <code>+=</code> і вивід кількох значень через кому. <b>Без готового зразка коду!</b></p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Гра оновлює профіль героя після квесту.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови місії:</b><br>\n      1. Створи змінну класу героя зі значенням \"Лицар\" і в кінці рядка допиши коментар <code style=\"color: #0ea5e9;\"># Клас</code>.<br>\n      2. Створи змінну рівня зі значенням 10 і коментарем <code style=\"color: #0ea5e9;\"># Рівень</code>.<br>\n      3. Створи змінну золота зі значенням 50.<br>\n      4. Після квесту герой отримує +1 рівень і два мішки по 25 золотих. Зміни змінні через <code style=\"color: #0ea5e9;\">+=</code> (золото додай як <code style=\"color: #0ea5e9;\">25 * 2</code>).<br>\n      5. Одним print() через коми виведи: <code style=\"color: #0ea5e9;\">Гравець: Лицар | Рівень: 11 | Золото: 100</code>\n    </div>\n  ",
+      "hint": "Спершу три змінні з коментарями, потім два рядки з +=, і лише в кінці один print() з кількома аргументами.",
+      "expected": "Гравець: Лицар | Рівень: 11 | Золото: 100",
       "tests": [
         {
           "type": "stdoutEquals",
           "name": "Профіль зібрано",
-          "value": "Гравець: Лицар [ 10 ]",
+          "value": "Гравець: Лицар | Рівень: 11 | Золото: 100",
           "normalize": "soft"
         },
         {
           "type": "codeRegex",
-          "name": "hero створено з коментарем",
-          "pattern": "hero\\s*=\\s*['\"]Лицар['\"]\\s*#\\s*Клас",
+          "name": "Коментар # Клас",
+          "pattern": "#\\s*Клас",
           "checkRaw": true
         },
         {
           "type": "codeRegex",
-          "name": "LvL створено з коментарем",
-          "pattern": "LvL\\s*=\\s*10\\s*#\\s*Рівень",
+          "name": "Коментар # Рівень",
+          "pattern": "#\\s*Рівень",
           "checkRaw": true
         },
         {
           "type": "codeRegex",
-          "name": "print використовує hero і LvL",
-          "pattern": "print\\s*\\([^)]*hero[^)]*LvL[^)]*\\)"
+          "name": "Два рази +=",
+          "pattern": "\\+=",
+          "flags": "g",
+          "min": 2
+        },
+        {
+          "type": "codeRegex",
+          "name": "Золото додано як 25 * 2",
+          "pattern": "25\\s*\\*\\s*2"
+        },
+        {
+          "type": "codeRegex",
+          "name": "11 і 100 порахував Python",
+          "pattern": "\\b(11|100)\\b",
+          "flags": "g",
+          "max": 0
         }
       ]
     }

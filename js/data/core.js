@@ -189,7 +189,7 @@
     id: "python_basics",
     title: "Основи Python",
     icon: "🐍",
-    desc: "Від print() до циклів і списків. Три рівні: Junior, Middle, Senior.",
+    desc: "Від print() до умов і циклів. Три рівні: Junior, Middle, Senior.",
     status: "active",
     hasCircles: true,
     circles: [

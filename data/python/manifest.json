@@ -1,55 +1,55 @@
 {
   "course": "python_basics",
-  "version": 3,
+  "version": 4,
   "modules": [
     {
       "id": "c1_print",
       "circle": 1,
       "order": 10,
       "file": "c1_print.json",
-      "tasks": 19
-    },
-    {
-      "id": "c1_input",
-      "circle": 1,
-      "order": 20,
-      "file": "c1_input.json",
-      "tasks": 25
+      "tasks": 21
     },
     {
       "id": "c1_vars",
       "circle": 1,
-      "order": 30,
+      "order": 20,
       "file": "c1_vars.json",
-      "tasks": 20
+      "tasks": 24
+    },
+    {
+      "id": "c1_input",
+      "circle": 1,
+      "order": 30,
+      "file": "c1_input.json",
+      "tasks": 25
     },
     {
       "id": "c1_types",
       "circle": 1,
       "order": 40,
       "file": "c1_types.json",
-      "tasks": 19
+      "tasks": 20
     },
     {
       "id": "c1_ifelse",
       "circle": 1,
       "order": 50,
       "file": "c1_ifelse.json",
-      "tasks": 19
+      "tasks": 22
     },
     {
       "id": "c1_while",
       "circle": 1,
       "order": 60,
       "file": "c1_while.json",
-      "tasks": 16
+      "tasks": 19
     },
     {
       "id": "c1_forloop",
       "circle": 1,
       "order": 70,
       "file": "c1_forloop.json",
-      "tasks": 19
+      "tasks": 23
     },
     {
       "id": "c2_print",

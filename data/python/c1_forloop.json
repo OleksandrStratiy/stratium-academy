@@ -10,7 +10,6 @@
   "tasks": [
     {
       "id": "forloop_1_01",
-      "core": true,
       "title": "🔁 Повторення: range()",
       "xp": 40,
       "kind": "practice",
@@ -36,11 +35,11 @@
           "pattern": "\\n\\s+print\\s*\\(\\s*['\"]Тук!['\"]\\s*\\)",
           "checkRaw": true
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "forloop_1_02",
-      "core": true,
       "title": "👻 Змінна-пустушка (_)",
       "xp": 45,
       "kind": "practice",
@@ -64,37 +63,29 @@
     },
     {
       "id": "forloop_1_03",
-      "core": true,
       "title": "🔢 Таємниця лічильника i",
       "xp": 50,
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Програмісти рахують з нуля</h2>\n          <p>Що лежить усередині змінної <code>i</code>? Якщо ти її роздрукуєш, побачиш цікаву річ: <b style=\"color: #10b981;\">range</b>(<code style=\"color: #f59e0b;\">3</code>) створює числа <b style=\"color: #ef4444;\">0, 1, 2</b>!</p>\n          <p>У програмуванні всі відліки починаються з нуля. Оскільки чисел рівно 3 (нуль, один, два), цикл виконується 3 рази.</p>\n          \n          <p><b>Приклад коду:</b></p>\n          <div class=\"code-box\"><b style=\"color: #3b82f6;\">for</b> i <b style=\"color: #3b82f6;\">in</b> <b style=\"color: #10b981;\">range</b>(<code style=\"color: #f59e0b;\">3</code>):<br>    <b style=\"color: #10b981;\">print</b>(i)</div>\n          <p><b>Результат у терміналі:</b></p>\n          <div class=\"output-box\">0<br>1<br>2</div>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Програма виводить технічні індекси для 5 порожніх комірок інвентарю.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Напиши цикл: <code style=\"color: #3b82f6;\">for</code> <code>i</code> <code style=\"color: #3b82f6;\">in</code> <code style=\"color: #10b981;\">range</code>(<code style=\"color: #f59e0b;\">5</code>):<br>\n            Всередині виведи f-рядок: <code style=\"color: #10b981;\">print</code>(<code style=\"color: #0ea5e9;\">f\"Слот: {i}\"</code>).\n          </div>\n        ",
-      "hint": "for i in range(5):\n    print(f\"Слот: {i}\")",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма виводить номери 5 порожніх комірок інвентарю.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      Напиши цикл <code style=\"color: #0ea5e9;\">for i in range(5):</code> і всередині виведи <code style=\"color: #0ea5e9;\">print(&quot;Слот:&quot;, i)</code>.\n    </div>\n  ",
+      "hint": "Текст і змінну i передай у print() через кому.",
       "expected": "Слот: 0\nСлот: 1\nСлот: 2\nСлот: 3\nСлот: 4",
       "tests": [
         {
           "type": "stdoutEquals",
-          "name": "Індекси виведено (з нуля)",
+          "name": "Номери виведено (з нуля)",
           "value": "Слот: 0\nСлот: 1\nСлот: 2\nСлот: 3\nСлот: 4",
           "normalize": "strict"
         },
         {
           "type": "codeRegex",
           "name": "Використано range(5)",
-          "pattern": "for\\s+i\\s+in\\s+range\\s*\\(\\s*5\\s*\\)\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Використано f-рядок",
-          "pattern": "print\\s*\\(\\s*f['\"]Слот:\\s*\\{\\s*i\\s*\\}['\"]\\s*\\)",
-          "checkRaw": true
+          "pattern": "range\\s*\\(\\s*5\\s*\\)"
         }
       ]
     },
     {
       "id": "forloop_1_04",
-      "core": true,
       "title": "🏁 Старт і Стоп",
       "xp": 60,
       "kind": "practice",
@@ -119,11 +110,11 @@
           "name": "Вивід level",
           "pattern": "print\\s*\\(\\s*level\\s*\\)"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "forloop_1_05",
-      "core": true,
       "title": "🧮 Множення в циклі",
       "xp": 70,
       "kind": "practice",
@@ -166,7 +157,8 @@
           "name": "Використано 3 аргументи",
           "pattern": "for\\s+i\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*10\\s*,\\s*2\\s*\\)\\s*:"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "forloop_1_07",
@@ -198,6 +190,51 @@
       ]
     },
     {
+      "id": "forloop_1_20",
+      "title": "🔮 Які числа вийдуть?",
+      "xp": 95,
+      "format": "predict",
+      "theory": "\n    <h2 style=\"color: #22c55e; font-size: 18px; margin-bottom: 10px;\">Старт, стоп, крок</h2>\n    <p><code>range(старт, стоп, крок)</code>: починаємо зі старту, щоразу додаємо крок і зупиняємось <b>до</b> стопу (сам стоп не входить).</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Цикл перебирає числа з кроком 3.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Обери, які числа надрукує програма.\n    </div>\n  ",
+      "code": "for i in range(1, 10, 3):\n    print(i)",
+      "question": "Які числа надрукує програма?",
+      "options": [
+        "1, 4, 7",
+        "1, 4, 7, 10",
+        "1, 3, 5, 7, 9",
+        "3, 6, 9"
+      ],
+      "answer": "1, 4, 7",
+      "explain": "Старт 1, крок 3: 1 → 4 → 7. Наступне було б 10, але стоп (10) не входить.",
+      "hint": "Почни з 1 і додавай по 3. Памʼятай про стоп.",
+      "expected": "(обери варіант відповіді)",
+      "tests": []
+    },
+    {
+      "id": "forloop_1_21",
+      "title": "🐞 Де десятка?",
+      "xp": 98,
+      "format": "fix",
+      "theory": "\n    <h2 style=\"color: #22c55e; font-size: 18px; margin-bottom: 10px;\">Стоп не входить</h2>\n    <p>Найчастіша помилка з range() — забути, що стоп не включається. Щоб дійти до N, стоп має бути N + 1.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма мала надрукувати числа від 1 до 10, але десятка загубилась.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Виправ програму.\n    </div>\n  ",
+      "starter": "for i in range(1, 10):\n    print(i)",
+      "hint": "Яке число стоїть на місці стопу? Чи входить воно в результат?",
+      "expected": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Числа від 1 до 10",
+          "value": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+          "normalize": "strict"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
+        }
+      ]
+    },
+    {
       "id": "forloop_1_08",
       "title": "🎤 Інпут у циклі",
       "xp": 100,
@@ -209,42 +246,64 @@
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Цикл на 3",
-          "pattern": "for\\s+_\\s+in\\s+range\\s*\\(\\s*3\\s*\\)\\s*:"
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
         },
         {
-          "type": "codeRegex",
-          "name": "Ввід в циклі",
-          "pattern": "\\n\\s+item\\s*=\\s*input"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Друк змінної",
-          "pattern": "\\n\\s+print\\s*\\(\\s*item\\s*\\)"
+          "type": "cases",
+          "name": "Друкує кожен предмет",
+          "cases": [
+            {
+              "input": [
+                "Меч",
+                "Лук",
+                "Зілля"
+              ],
+              "output": "Меч\nЛук\nЗілля"
+            }
+          ]
         }
       ]
     },
     {
       "id": "forloop_1_09",
-      "title": "💰 Копилка (Акумулятор)",
+      "title": "💰 Скарбничка (акумулятор)",
       "xp": 110,
       "kind": "practice",
       "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Збір вводу</h2>\n          <p>Об'єднуємо цикл та <b style=\"color: #10b981;\">input()</b>! Ми можемо просити числа у користувача і відразу додавати їх до загальної суми (акумулятора).</p>\n        ",
       "desc": "\n          <div class=\"task-main\">\n            <p>Скарбничка приймає рівно 3 пожертви і виводить загальну суму.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>total = 0</code>.<br>\n            Напиши <code style=\"color: #3b82f6;\">for</code> <code>_</code> <code style=\"color: #3b82f6;\">in</code> <code style=\"color: #10b981;\">range</code>(<code style=\"color: #f59e0b;\">3</code>):<br>\n            Всередині: <code>total += </code><code style=\"color: #10b981;\">int</code>(<code style=\"color: #10b981;\">input</code>(<code style=\"color: #0ea5e9;\">\"Монети: \"</code>)).<br>\n            Зовні циклу виведи <code>total</code>.\n          </div>\n        ",
-      "hint": "total += int(input(\"Монети: \"))",
+      "hint": "Перед циклом total = 0, всередині — додавання введеного числа, після циклу — друк.",
       "expected": "Монети: 10\nМонети: 20\nМонети: 30\n60",
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Акумулятор + input",
-          "pattern": "total\\s*\\+\\s*=\\s*int\\s*\\(\\s*input"
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
         },
         {
-          "type": "codeRegex",
-          "name": "Друк суми зовні",
-          "pattern": "\\nprint\\s*\\(\\s*total\\s*\\)"
+          "type": "cases",
+          "name": "Рахує суму",
+          "cases": [
+            {
+              "input": [
+                "10",
+                "20",
+                "30"
+              ],
+              "output": "60"
+            },
+            {
+              "input": [
+                "0",
+                "0",
+                "5"
+              ],
+              "output": "5"
+            }
+          ]
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "forloop_1_10",
@@ -314,7 +373,8 @@
           "name": "Умова парності",
           "pattern": "if\\s+i\\s*%\\s*2\\s*==\\s*0\\s*:"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "forloop_1_13",
@@ -344,48 +404,150 @@
       "title": "🗣️ Відлуння літер",
       "xp": 160,
       "kind": "practice",
-      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Динамічний текст</h2>\n          <p>Тимчасову змінну циклу <code>char</code> можна легко вставляти у фігурні дужки <b>f-рядків</b> для створення красивого виводу.</p>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Програма отримує слово від користувача і проговорює кожну його літеру окремо.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Запитай: <code>word = </code><code style=\"color: #10b981;\">input</code>(<code style=\"color: #0ea5e9;\">\"Слово: \"</code>).<br>\n            Напиши цикл: <code style=\"color: #3b82f6;\">for</code> <code>char</code> <code style=\"color: #3b82f6;\">in</code> <code>word</code>:<br>\n            Всередині виведи f-рядок: <code style=\"color: #10b981;\">print</code>(<code style=\"color: #0ea5e9;\">f\"Літера: {char}\"</code>).\n          </div>\n        ",
-      "hint": "for char in word:\n    print(f\"Літера: {char}\")",
+      "theory": "\n    <h2 style=\"color: #22c55e; font-size: 18px; margin-bottom: 10px;\">Динамічний текст</h2>\n    <p>Змінну циклу <code>char</code> можна друкувати разом із текстом через кому, як будь-яку іншу змінну.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма отримує слово від користувача і проговорює кожну його літеру окремо.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      Запитай слово: <code style=\"color: #0ea5e9;\">word = input(&quot;Слово: &quot;)</code>.<br>\n      Напиши цикл <code style=\"color: #0ea5e9;\">for char in word:</code>.<br>\n      Всередині виведи <code style=\"color: #0ea5e9;\">print(&quot;Літера:&quot;, char)</code>.\n    </div>\n  ",
+      "hint": "Текст «Літера:» і змінну char передай у print() через кому.",
       "expected": "Слово: Бот\nЛітера: Б\nЛітера: о\nЛітера: т",
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід слова",
-          "pattern": "word\\s*=\\s*input\\s*\\("
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
         },
         {
-          "type": "codeRegex",
-          "name": "Цикл по змінній",
-          "pattern": "for\\s+char\\s+in\\s+word\\s*:"
-        },
-        {
-          "type": "codeRegex",
-          "name": "f-рядок з літерою",
-          "pattern": "print\\s*\\(\\s*f['\"]Літера:\\s*\\{\\s*char\\s*\\}['\"]\\s*\\)",
-          "checkRaw": true
+          "type": "cases",
+          "name": "Літери по черзі",
+          "cases": [
+            {
+              "input": [
+                "Бот"
+              ],
+              "output": "Літера: Б\nЛітера: о\nЛітера: т"
+            },
+            {
+              "input": [
+                "Ок"
+              ],
+              "output": "Літера: О\nЛітера: к"
+            }
+          ]
         }
       ]
     },
     {
       "id": "forloop_1_15",
-      "title": "📦 Текстовий акумулятор",
+      "title": "📦 Подвоєні літери",
       "xp": 170,
       "kind": "practice",
-      "theory": "\n          <h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Будівник рядків</h2>\n          <p>Як і числа, ми можемо накопичувати літери! Створи порожній рядок <code>\"\"</code> і додавай туди літери через <code>+=</code>.</p>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Скопіюй кожну літеру слова, яке введе користувач, і зліпи його заново.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>copy = \"\"</code>.<br>\n            Запитай <code>word = </code><code style=\"color: #10b981;\">input</code>(<code style=\"color: #0ea5e9;\">\"Ввід: \"</code>).<br>\n            Напиши <code style=\"color: #3b82f6;\">for</code> <code>char</code> <code style=\"color: #3b82f6;\">in</code> <code>word</code>:<br>\n            Всередині циклу: <code>copy += char</code>.<br>\n            Зовні циклу виведи <code>copy</code>.\n          </div>\n        ",
-      "hint": "copy += char",
-      "expected": "Ввід: Кіт\nКіт",
+      "theory": "\n    <h2 style=\"color: #22c55e; font-size: 18px; margin-bottom: 10px;\">Будівник рядків</h2>\n    <p>Як і числа, можна накопичувати текст! Створи порожній рядок <code>\"\"</code> і додавай до нього шматочки через <code>+=</code>.</p><div class=\"code-box\">result = &quot;&quot;<br>for char in &quot;ab&quot;:<br>    result += char + &quot;-&quot;<br>print(result)</div><div class=\"output-box\">a-b-</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Шифрувальник подвоює кожну літеру слова: «Кіт» стає «ККіітт».</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Що має робити програма:</b><br>\n      1. Створи порожній рядок для результату.<br>\n      2. Запитай слово.<br>\n      3. У циклі по літерах додавай до результату кожну літеру двічі.<br>\n      4. Після циклу виведи результат.\n    </div>\n  ",
+      "hint": "Згадай: текст можна множити на число. char * 2 — це літера двічі.",
+      "expected": "Ввід: Кіт\nККіітт",
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Ввід слова",
-          "pattern": "word\\s*=\\s*input"
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
         },
         {
           "type": "codeRegex",
-          "name": "Склеювання рядка",
-          "pattern": "copy\\s*\\+\\s*=\\s*char"
+          "name": "Текстовий акумулятор +=",
+          "pattern": "\\+="
+        },
+        {
+          "type": "cases",
+          "name": "Подвоює літери",
+          "cases": [
+            {
+              "input": [
+                "Кіт"
+              ],
+              "output": "ККіітт"
+            },
+            {
+              "input": [
+                "Ок"
+              ],
+              "output": "ООкк"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forloop_1_22",
+      "title": "🧩 Збери таблицю множення",
+      "xp": 175,
+      "format": "parsons",
+      "theory": "\n    <h2 style=\"color: #22c55e; font-size: 18px; margin-bottom: 10px;\">Ввід перед циклом</h2>\n    <p>Дані, потрібні циклу, запитують <b>до</b> нього. Усе з відступом повторюється, а рядок без відступу виконується один раз наприкінці.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма питає число і друкує для нього три рядки таблиці множення, а потім «Готово!». Рядки перемішались.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Розстав їх у правильному порядку.\n    </div>\n  ",
+      "lines": [
+        "n = int(input(\"Число: \"))",
+        "for i in range(1, 4):",
+        "    print(n, \"x\", i, \"=\", n * i)",
+        "print(\"Готово!\")"
+      ],
+      "hint": "Що має бути відомо ще до початку циклу?",
+      "expected": "Число: 5\n5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\nГотово!",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Таблиця правильна",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\nГотово!"
+            },
+            {
+              "input": [
+                "2"
+              ],
+              "output": "2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\nГотово!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forloop_1_23",
+      "title": "🛠️ Сума від 1 до N",
+      "xp": 190,
+      "format": "make",
+      "theory": "\n    <h2 style=\"color: #22c55e; font-size: 18px; margin-bottom: 10px;\">Твоя перша справжня задача на цикл</h2>\n    <p>Тут немає готового шаблону — лише опис того, що має робити програма. Згадай акумулятор і range().</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма питає число N і друкує суму всіх чисел від 1 до N.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Що має робити програма:</b><br>\n      Наприклад, для 5: 1 + 2 + 3 + 4 + 5 = 15. Надрукувати треба лише одне число — суму.\n    </div>\n  ",
+      "hint": "Акумулятор = 0 перед циклом, а range має дійти саме до N включно.",
+      "expected": "N: 5\n15",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Сума правильна",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "15"
+            },
+            {
+              "input": [
+                "10"
+              ],
+              "output": "55"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "1"
+            }
+          ]
         }
       ]
     },
@@ -408,7 +570,7 @@
         {
           "type": "codeRegex",
           "name": "Правильний range",
-          "pattern": "for\\s+year\\s+in\\s+range\\s*\\(\\s*2020\\s*,\\s*2024\\s*\\)\\s*:"
+          "pattern": "range\\s*\\(\\s*2020\\s*,\\s*2024\\s*\\)"
         }
       ]
     },
@@ -433,7 +595,8 @@
           "name": "Складний range",
           "pattern": "range\\s*\\(\\s*10\\s*,\\s*0\\s*,\\s*-2\\s*\\)"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "forloop_1_18",
@@ -441,19 +604,36 @@
       "xp": 250,
       "kind": "quiz",
       "theory": "\n          <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: String builder</h2>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Програма просить ввести 3 літери і зліплює їх в одне слово.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умова:</b> Створи <code>word = \"\"</code>.<br>\n            Зроби <code style=\"color: #3b82f6;\">for</code> <code>_</code> <code style=\"color: #3b82f6;\">in</code> <code style=\"color: #10b981;\">range</code>(<code style=\"color: #f59e0b;\">3</code>):<br>\n            Всередині: <code>word += </code><code style=\"color: #10b981;\">input</code>(<code style=\"color: #0ea5e9;\">\"Літера: \"</code>).<br>\n            Зовні виведи <code>word</code>.\n          </div>\n        ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма просить ввести 3 літери по черзі і зліплює їх в одне слово.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови:</b><br>\n      Збери слово в текстовому акумуляторі і виведи його після циклу.\n    </div>\n  ",
       "hint": "word += input(\"Літера: \")",
       "expected": "Літера: К\nЛітера: і\nЛітера: т\nКіт",
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Текстовий акумулятор",
-          "pattern": "word\\s*\\+\\s*=\\s*input\\s*\\("
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
         },
         {
-          "type": "codeRegex",
-          "name": "Цикл на 3",
-          "pattern": "for\\s+_\\s+in\\s+range\\s*\\(\\s*3\\s*\\)\\s*:"
+          "type": "cases",
+          "name": "Слово зібрано",
+          "cases": [
+            {
+              "input": [
+                "К",
+                "і",
+                "т"
+              ],
+              "output": "Кіт"
+            },
+            {
+              "input": [
+                "О",
+                "К",
+                "!"
+              ],
+              "output": "ОК!"
+            }
+          ]
         }
       ]
     },
@@ -462,31 +642,45 @@
       "title": "🐉 БОС (Junior): Тренувальний табір",
       "xp": 600,
       "kind": "boss",
-      "theory": "\n          <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Junior</h2>\n          <p>Поєднай генерацію чисел, математичні обчислення та красивий вивід у f-рядок.</p>\n        ",
-      "desc": "\n          <div class=\"task-main\">\n            <p>Герой тренується 3 дні. Кожен день його сила множиться на 2, а потім до неї додається бонус, який він отримує з клавіатури.</p>\n          </div>\n\n          <div class=\"task-condition\">\n            <b>Умови місії:</b><br>\n            1. Створи <code>power = 10</code>.<br>\n            2. Напиши <code style=\"color: #3b82f6;\">for</code> <code>day</code> <code style=\"color: #3b82f6;\">in</code> <code style=\"color: #10b981;\">range</code>(<code style=\"color: #f59e0b;\">1</code>, <code style=\"color: #f59e0b;\">4</code>): (від 1 до 3 включно).<br>\n            3. Всередині: <code>power *= 2</code>.<br>\n            4. Всередині: <code>power += </code><code style=\"color: #10b981;\">int</code>(<code style=\"color: #10b981;\">input</code>(<code style=\"color: #0ea5e9;\">\"Бонус: \"</code>)).<br>\n            5. Після циклу виведи: <code style=\"color: #10b981;\">print</code>(<code style=\"color: #0ea5e9;\">f\"Фінальна сила: {power}\"</code>).\n          </div>\n        ",
-      "hint": "power *= 2\npower += int(input(\"Бонус: \"))",
+      "theory": "\n    <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Junior</h2>\n    <p>Поєднай range(), акумулятор, множення і ввід у циклі.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Герой тренується 3 дні. Щодня його сила спершу подвоюється, а потім до неї додається бонус, який вводять з клавіатури.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови місії:</b><br>\n      1. Початкова сила — 10.<br>\n      2. Цикл на 3 дні.<br>\n      3. Щодня: сила × 2, потім + бонус (ціле число з input()).<br>\n      4. Після циклу виведи <code style=\"color: #0ea5e9;\">Фінальна сила:</code> і силу через кому.\n    </div>\n  ",
+      "hint": "Порядок усередині циклу важливий: спершу множення, потім бонус.",
       "expected": "Бонус: 5\nБонус: 10\nБонус: 0\nФінальна сила: 120",
       "tests": [
         {
           "type": "codeRegex",
-          "name": "Цикл 1-3",
-          "pattern": "for\\s+day\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*4\\s*\\)\\s*:"
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
         },
         {
-          "type": "codeRegex",
-          "name": "Множення на 2",
-          "pattern": "power\\s*\\*\\s*=\\s*2"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Додавання інпуту",
-          "pattern": "power\\s*\\+\\s*=\\s*int\\s*\\(\\s*input"
-        },
-        {
-          "type": "codeRegex",
-          "name": "Вивід f-рядком",
-          "pattern": "print\\s*\\(\\s*f['\"]Фінальна сила:\\s*\\{\\s*power\\s*\\}['\"]\\s*\\)",
-          "checkRaw": true
+          "type": "cases",
+          "name": "Сила правильна",
+          "cases": [
+            {
+              "input": [
+                "5",
+                "10",
+                "0"
+              ],
+              "output": "Фінальна сила: 120"
+            },
+            {
+              "input": [
+                "0",
+                "0",
+                "0"
+              ],
+              "output": "Фінальна сила: 80"
+            },
+            {
+              "input": [
+                "1",
+                "1",
+                "1"
+              ],
+              "output": "Фінальна сила: 87"
+            }
+          ]
         }
       ]
     }
