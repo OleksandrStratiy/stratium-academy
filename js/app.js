@@ -403,7 +403,7 @@ function showAssignedAutoSuccessOverlay(taskTitle, score) {
   // Toast
   // ===========================
   function toast(msg) {
-    // Важливе каже помічник Байт, дрібниці — звичайне сповіщення
+    // Важливе каже помічник Біт, дрібниці — звичайне сповіщення
     if (window.App.mascot?.handleToast(msg)) return;
 
     const el = $("toast");
@@ -3128,7 +3128,7 @@ if (isAssignedAutoTask) {
 
         const alreadyDone = !!completionState(id);
 
-        // Байт пояснює помилку простими словами; без нього — звичайне сповіщення
+        // Біт пояснює помилку простими словами; без нього — звичайне сповіщення
         const coach = () => {
           const m = window.App.mascot;
           if (runtimeFriendly && m?.say(`${runtimeFriendly.short} ${runtimeFriendly.tip}`, { mood: "worried" })) return;
@@ -3150,7 +3150,7 @@ if (isAssignedAutoTask) {
             toast(`🧩 Рішення стало доступним після ${DEBT_ATTEMPTS} спроб`);
           } else if (ref.core && n === DEBT_BUTTON_MIN_ATTEMPTS &&
                      window.App.mascot?.say("Застряг? Відкрий 💡 Підказку або натисни «Не виходить» — підеш далі, а сюди повернешся пізніше.", { mood: "think" })) {
-            // Байт підказав, що робити
+            // Біт підказав, що робити
           } else {
             coach();
           }
