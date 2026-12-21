@@ -16,12 +16,18 @@ window.App.pwa = (function () {
         const reg = await navigator.serviceWorker.ready;
 
         // Усе, що сторінка вже завантажила, теж кладемо в кеш —
-        // інакше після першого візиту офлайн не працював би
-        const urls = performance.getEntriesByType("resource")
-          .map((e) => e.name)
-          .concat(location.href.split("#")[0]);
+        // інакше після першого візиту офлайн не працював би.
+        // Другий раз — через кілька секунд: частина задач (практикум)
+        // підвантажується вже після події load.
+        const sendList = () => {
+          const urls = performance.getEntriesByType("resource")
+            .map((e) => e.name)
+            .concat(location.href.split("#")[0]);
+          (navigator.serviceWorker.controller || reg.active)?.postMessage({ type: "precache", urls });
+        };
 
-        reg.active?.postMessage({ type: "precache", urls });
+        sendList();
+        setTimeout(sendList, 6000);
       } catch (e) {
         console.warn("[pwa] Service worker не зареєстровано:", e);
       }

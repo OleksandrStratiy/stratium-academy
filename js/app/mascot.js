@@ -1,0 +1,298 @@
+window.App = window.App || {};
+
+/**
+ * mascot.js — помічник Пайко (змійка-пітон у кольорах Stratium).
+ *
+ * Говорить лише важливе: пояснення помилок, нові рівні, закриті модулі,
+ * зниклий інтернет. Дрібниці («Збережено») лишаються звичайними сповіщеннями.
+ * Вимикається в Налаштуваннях; у кабінеті вчителя не показується.
+ */
+window.App.mascot = (function () {
+  "use strict";
+
+  let state = null;
+  let save = () => {};
+  let root = null;
+  let bubble = null;
+  let textEl = null;
+  let hideTimer = null;
+  let moodTimer = null;
+  let lastText = "";
+
+  const NAME = "Пайко";
+
+  const TIPS = [
+    "Ctrl + Enter запускає програму — швидше, ніж мишкою.",
+    "Помилка — це підказка від Python, а не вирок. Читай, у якому рядку.",
+    "Застряг? Натисни 💡 Підказку — XP за це не забирають.",
+    "Додаткові задачі можна пропустити, але за них дають більше XP 😉",
+    "Назви змінних пиши латиницею: name, age, score.",
+    "Ctrl + / закоментовує рядок — зручно, щоб щось тимчасово вимкнути."
+  ];
+
+  // Дрібниці, які не варто «озвучувати»
+  const TRIVIAL = /Збережено|Очищено|Скасовано|Копійовано|Скопійовано/i;
+
+  const SVG = `
+    <svg viewBox="0 0 120 120" class="pk-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="pkBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#22d3ee"/>
+          <stop offset="1" stop-color="#8b5cf6"/>
+        </linearGradient>
+        <linearGradient id="pkBelly" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e0f2fe"/>
+          <stop offset="1" stop-color="#c4b5fd"/>
+        </linearGradient>
+      </defs>
+      <ellipse class="pk-shadow" cx="60" cy="113" rx="38" ry="5"/>
+      <g class="pk-body">
+        <ellipse cx="60" cy="100" rx="40" ry="12" fill="url(#pkBody)"/>
+        <ellipse cx="60" cy="88" rx="31" ry="11" fill="url(#pkBody)"/>
+        <path d="M86 98 q 18 -2 20 -12 q 1 -6 -5 -6" fill="none" stroke="url(#pkBody)" stroke-width="7" stroke-linecap="round"/>
+        <rect x="47" y="52" width="26" height="40" rx="13" fill="url(#pkBody)"/>
+        <rect x="53" y="60" width="14" height="30" rx="7" fill="url(#pkBelly)" opacity=".85"/>
+      </g>
+      <g class="pk-head">
+        <ellipse cx="60" cy="44" rx="31" ry="25" fill="url(#pkBody)"/>
+        <ellipse cx="60" cy="54" rx="18" ry="10" fill="url(#pkBelly)" opacity=".55"/>
+        <g class="pk-brows">
+          <path d="M40 24 q 7 -4 13 0" />
+          <path d="M67 24 q 6 -4 13 0" />
+        </g>
+        <g class="pk-eyes">
+          <ellipse cx="47" cy="38" rx="8.5" ry="9.5" fill="#fff"/>
+          <ellipse cx="73" cy="38" rx="8.5" ry="9.5" fill="#fff"/>
+          <g class="pk-pupils">
+            <circle cx="48" cy="39" r="4.6" fill="#0f172a"/>
+            <circle cx="74" cy="39" r="4.6" fill="#0f172a"/>
+            <circle cx="49.6" cy="37.2" r="1.5" fill="#fff"/>
+            <circle cx="75.6" cy="37.2" r="1.5" fill="#fff"/>
+          </g>
+        </g>
+        <circle cx="38" cy="52" r="4.5" fill="#f472b6" opacity=".45"/>
+        <circle cx="82" cy="52" r="4.5" fill="#f472b6" opacity=".45"/>
+        <path class="pk-mouth pk-m-idle" d="M52 55 q 8 6 16 0" />
+        <path class="pk-mouth pk-m-happy" d="M50 53 q 10 12 20 0 z" />
+        <path class="pk-mouth pk-m-worried" d="M52 58 q 4 -3 8 0 q 4 3 8 0" />
+        <ellipse class="pk-mouth pk-m-think" cx="63" cy="57" rx="3" ry="2.4" />
+        <path class="pk-tongue" d="M60 60 v 9 l -3 4 M60 69 l 3 4" />
+      </g>
+      <g class="pk-dots">
+        <circle cx="96" cy="20" r="3"/><circle cx="104" cy="12" r="3.6"/><circle cx="113" cy="5" r="4.2"/>
+      </g>
+      <path class="pk-sweat" d="M88 26 q 4 7 0 9 q -4 -2 0 -9 z"/>
+    </svg>
+  `;
+
+  function ensureStyles() {
+    if (document.getElementById("mascotStyles")) return;
+    const st = document.createElement("style");
+    st.id = "mascotStyles";
+    st.textContent = `
+      .pk { position: fixed; right: 16px; bottom: 14px; z-index: 90;
+            display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
+      .pk[hidden] { display: none; }
+      .pk-avatar { width: 78px; height: 78px; cursor: pointer; pointer-events: auto;
+                   background: none; border: 0; padding: 0; position: relative; }
+      .pk-svg { width: 100%; height: 100%; overflow: visible; animation: pkIdle 3.2s ease-in-out infinite; }
+      .pk-shadow { fill: rgba(0,0,0,.25); }
+      .pk-brows path { fill: none; stroke: #0f172a; stroke-width: 2.6; stroke-linecap: round; opacity: 0; transition: .2s; }
+      .pk-eyes { transform-origin: 60px 38px; animation: pkBlink 4.6s infinite; }
+      .pk-pupils { transition: transform .25s; }
+      .pk-mouth { fill: none; stroke: #0f172a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; display: none; }
+      .pk-m-happy { fill: #0f172a; }
+      .pk-m-think { fill: #0f172a; stroke: none; }
+      .pk-tongue { fill: none; stroke: #f43f5e; stroke-width: 2.4; stroke-linecap: round;
+                   transform-origin: 60px 60px; transform: scaleY(0); animation: pkTongue 7s infinite; }
+      .pk-dots circle { fill: rgba(148,163,184,.85); }
+      .pk-dots, .pk-sweat { opacity: 0; transition: opacity .2s; }
+      .pk-sweat { fill: #7dd3fc; }
+
+      .pk.mood-idle .pk-m-idle, .pk.mood-happy .pk-m-happy, .pk.mood-celebrate .pk-m-happy,
+      .pk.mood-worried .pk-m-worried, .pk.mood-think .pk-m-think { display: inline; }
+      .pk.mood-worried .pk-brows path { opacity: 1; }
+      .pk.mood-worried .pk-brows path:first-child { transform: rotate(-14deg); transform-origin: 46px 24px; }
+      .pk.mood-worried .pk-brows path:last-child { transform: rotate(14deg); transform-origin: 74px 24px; }
+      .pk.mood-worried .pk-sweat { opacity: 1; }
+      .pk.mood-worried .pk-svg { animation: pkShake .5s ease-in-out 2, pkIdle 3.2s ease-in-out 1s infinite; }
+      .pk.mood-think .pk-pupils { transform: translate(2px, -3px); }
+      .pk.mood-think .pk-dots { opacity: 1; }
+      .pk.mood-think .pk-head { transform: rotate(-6deg); transform-origin: 60px 70px; transition: transform .3s; }
+      .pk.mood-happy .pk-svg { animation: pkHop .55s ease-out 2, pkIdle 3.2s ease-in-out 1.1s infinite; }
+      .pk.mood-celebrate .pk-svg { animation: pkSpin .9s ease-out 1, pkIdle 3.2s ease-in-out .9s infinite; }
+
+      .pk-bubble { pointer-events: auto; position: relative; max-width: min(300px, calc(100vw - 120px));
+        margin-bottom: 52px; padding: 11px 30px 11px 13px; border-radius: 16px 16px 4px 16px;
+        background: var(--bg2, #111827); color: var(--text, #e5e7eb);
+        border: 1px solid rgba(139,92,246,.45); box-shadow: 0 12px 30px rgba(0,0,0,.35);
+        font-size: 13.5px; line-height: 1.45; font-weight: 600;
+        opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom right;
+        transition: opacity .18s, transform .18s; }
+      .pk-bubble.show { opacity: 1; transform: none; }
+      .pk-bubble[hidden] { display: none; }
+      .pk-name { display: block; font-size: 11px; font-weight: 900; letter-spacing: .06em;
+                 text-transform: uppercase; color: #a78bfa; margin-bottom: 3px; }
+      .pk-close { position: absolute; top: 6px; right: 7px; width: 20px; height: 20px; border: 0;
+                  border-radius: 6px; background: transparent; color: var(--text-dim, #94a3b8);
+                  cursor: pointer; font-size: 15px; line-height: 1; }
+      .pk-close:hover { background: rgba(255,255,255,.08); }
+
+      body.teacher-mode .pk { display: none; }
+      .main-content { padding-bottom: 96px; }
+
+      @media (max-width: 720px) {
+        .pk { right: 8px; bottom: 8px; }
+        .pk-avatar { width: 58px; height: 58px; }
+        .pk-bubble { margin-bottom: 40px; font-size: 13px; }
+      }
+
+      @keyframes pkIdle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+      @keyframes pkBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+      @keyframes pkTongue { 0%, 88%, 100% { transform: scaleY(0); } 91%, 95% { transform: scaleY(1); } 93% { transform: scaleY(.6); } }
+      @keyframes pkHop { 0% { transform: translateY(0); } 40% { transform: translateY(-14px) rotate(-4deg); } 100% { transform: translateY(0); } }
+      @keyframes pkShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+      @keyframes pkSpin { 0% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(180deg); } 100% { transform: translateY(0) rotate(360deg); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pk-svg, .pk-eyes, .pk-tongue { animation: none !important; }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function build() {
+    if (root) return;
+    ensureStyles();
+
+    root = document.createElement("div");
+    root.className = "pk mood-idle";
+    root.innerHTML = `
+      <div class="pk-bubble" role="status" aria-live="polite" hidden>
+        <span class="pk-name">${NAME}</span>
+        <span class="pk-text"></span>
+        <button type="button" class="pk-close" aria-label="Закрити">×</button>
+      </div>
+      <button type="button" class="pk-avatar" aria-label="Помічник ${NAME}" title="${NAME} — твій помічник">${SVG}</button>
+    `;
+    document.body.appendChild(root);
+
+    bubble = root.querySelector(".pk-bubble");
+    textEl = root.querySelector(".pk-text");
+
+    root.querySelector(".pk-close").onclick = hide;
+    root.querySelector(".pk-avatar").onclick = () => {
+      if (bubble.classList.contains("show")) return hide();
+      const tip = TIPS[Math.floor(Math.random() * TIPS.length)];
+      say(lastText && Math.random() < 0.4 ? lastText : tip, { mood: "think", force: true });
+    };
+
+    refresh();
+  }
+
+  function enabled() {
+    return !!state?.user && state?.settings?.mascot !== false;
+  }
+
+  /** Показати / сховати залежно від налаштувань */
+  function refresh() {
+    if (!root) return;
+    root.hidden = !enabled();
+    if (root.hidden) hide();
+  }
+
+  function setMood(mood) {
+    if (!root) return;
+    root.className = `pk mood-${mood || "idle"}`;
+    clearTimeout(moodTimer);
+    if (mood && mood !== "idle") {
+      moodTimer = setTimeout(() => { root.className = "pk mood-idle"; }, 4500);
+    }
+  }
+
+  function hide() {
+    if (!bubble) return;
+    clearTimeout(hideTimer);
+    bubble.classList.remove("show");
+    setTimeout(() => { if (!bubble.classList.contains("show")) bubble.hidden = true; }, 200);
+  }
+
+  /**
+   * @param {string} text
+   * @param {{mood?:string, duration?:number, force?:boolean}} [opts]
+   * @returns {boolean} true — повідомлення показав Пайко
+   */
+  function say(text, opts = {}) {
+    if (!root || !enabled() || document.body.classList.contains("teacher-mode")) return false;
+
+    const clean = String(text ?? "").trim();
+    if (!clean) return false;
+
+    lastText = clean;
+    textEl.textContent = clean;
+    bubble.hidden = false;
+    requestAnimationFrame(() => bubble.classList.add("show"));
+    setMood(opts.mood || "idle");
+
+    clearTimeout(hideTimer);
+    const ms = opts.duration || Math.min(12000, 3500 + clean.length * 45);
+    hideTimer = setTimeout(hide, ms);
+    return true;
+  }
+
+  /** Настрій за емодзі на початку повідомлення */
+  function moodOf(msg) {
+    if (/^(❌|⛔|📴|⚠️)/u.test(msg)) return "worried";
+    if (/^(🔒|📌|🧩|🎚️|👀)/u.test(msg)) return "think";
+    if (/^(🎓|🏆|🏅)/u.test(msg)) return "celebrate";
+    if (/^(🎉|✅|🌐|🎯|⭐)/u.test(msg)) return "happy";
+    return "idle";
+  }
+
+  /**
+   * Перехоплює звичайні сповіщення порталу.
+   * @returns {boolean} true — Пайко озвучив, звичайний toast не потрібен
+   */
+  function handleToast(msg) {
+    const text = String(msg ?? "");
+    if (TRIVIAL.test(text)) return false;
+    return say(text, { mood: moodOf(text) });
+  }
+
+  /** Привітання раз на день */
+  function greet() {
+    if (!enabled()) return;
+    const today = new Date().toISOString().slice(0, 10);
+    try {
+      if (localStorage.getItem("mascot_greeted") === today) return;
+      localStorage.setItem("mascot_greeted", today);
+    } catch {}
+
+    const name = String(state.user?.name || "").split(" ")[0];
+    const streak = Number(state.user?.streak || 1);
+    const days = (n) => (n % 10 === 1 && n % 100 !== 11) ? "день"
+      : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) ? "дні" : "днів";
+
+    const line = streak > 1
+      ? `Ти кодиш уже ${streak} ${days(streak)} поспіль 🔥 Продовжимо?`
+      : "Я Пайко, і я допомагатиму тобі з Python. Почнемо?";
+
+    setTimeout(() => say(`Привіт${name ? ", " + name : ""}! ${line}`, { mood: "happy" }), 700);
+  }
+
+  function init(deps) {
+    state = deps.state;
+    save = deps.save || save;
+    build();
+  }
+
+  function setEnabled(on) {
+    if (!state) return;
+    state.settings.mascot = !!on;
+    save();
+    refresh();
+    if (on) say("Я знову з тобою! 🐍", { mood: "happy" });
+  }
+
+  return { init, say, handleToast, greet, refresh, setEnabled, enabled, NAME };
+})();

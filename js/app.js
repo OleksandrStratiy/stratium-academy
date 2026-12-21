@@ -403,6 +403,9 @@ function showAssignedAutoSuccessOverlay(taskTitle, score) {
   // Toast
   // ===========================
   function toast(msg) {
+    // Важливе каже помічник Пайко, дрібниці — звичайне сповіщення
+    if (window.App.mascot?.handleToast(msg)) return;
+
     const el = $("toast");
     if (!el) return;
     el.textContent = msg;
@@ -2210,6 +2213,38 @@ function explainPythonError(rawError = "") {
     };
   }
 
+  if (/ZeroDivisionError|division by zero/i.test(error)) {
+    return {
+      short: "Ділення на нуль.",
+      help: "На нуль ділити не можна — навіть Python цього не вміє.",
+      tip: "Перевір, що стоїть після / або // у рядку з помилкою."
+    };
+  }
+
+  if (/TypeError/i.test(error) && /str/i.test(error) && /int|float/i.test(error)) {
+    return {
+      short: "Текст і число не можна просто додати.",
+      help: "Схоже, ти поєднуєш текст із числом. Памʼятай: input() завжди повертає текст.",
+      tip: "Перетвори текст на число через int() або float() — або число на текст через str()."
+    };
+  }
+
+  if (/ValueError/i.test(error) && /invalid literal|could not convert/i.test(error)) {
+    return {
+      short: "Це не схоже на число.",
+      help: "int() чи float() отримали текст, який не можна перетворити на число (наприклад, «abc», а для int() — і «3.5»).",
+      tip: "Введи число. Для дробових чисел використовуй float(), а не int()."
+    };
+  }
+
+  if (/TypeError/i.test(error)) {
+    return {
+      short: "Ця дія не підходить для такого типу даних.",
+      help: "Python не може виконати операцію з цими значеннями.",
+      tip: "Подивись на рядок з помилкою: які там типи — текст, число, список?"
+    };
+  }
+
   if (/RecursionError|maximum recursion/i.test(error)) {
     return {
       short: "Забагато вкладених викликів.",
@@ -3093,6 +3128,15 @@ if (isAssignedAutoTask) {
 
         const alreadyDone = !!completionState(id);
 
+        // Пайко пояснює помилку простими словами; без нього — звичайне сповіщення
+        const coach = () => {
+          const m = window.App.mascot;
+          if (runtimeFriendly && m?.say(`${runtimeFriendly.short} ${runtimeFriendly.tip}`, { mood: "worried" })) return;
+          if (!runtimeFriendly && task.format !== "predict" &&
+              m?.say("Майже! Відкрий вкладку «Результат» — там видно, яка перевірка не пройшла.", { mood: "think" })) return;
+          toast(failMessage);
+        };
+
         if (!alreadyDone) {
           const n = incAttempts(id);
           $("badgeAttempts").textContent = `Спроби: ${Math.min(n, DEBT_ATTEMPTS)}/${DEBT_ATTEMPTS}`;
@@ -3104,8 +3148,11 @@ if (isAssignedAutoTask) {
               if (btnShowSol) btnShowSol.style.display = "inline-flex";
             }
             toast(`🧩 Рішення стало доступним після ${DEBT_ATTEMPTS} спроб`);
+          } else if (ref.core && n === DEBT_BUTTON_MIN_ATTEMPTS &&
+                     window.App.mascot?.say("Застряг? Відкрий 💡 Підказку або натисни «Не виходить» — підеш далі, а сюди повернешся пізніше.", { mood: "think" })) {
+            // Пайко підказав, що робити
           } else {
-            toast(failMessage);
+            coach();
           }
 
           // Автоматичний борг: обовʼязкова задача не далась після N спроб.
@@ -3119,7 +3166,7 @@ if (isAssignedAutoTask) {
           // після DEBT_BUTTON_MIN_ATTEMPTS спроб.
           renderDebtButton({ id, ref, course, mod, task });
         } else {
-          toast(failMessage);
+          coach();
         }
 
         refreshNextBtn();
@@ -3436,6 +3483,9 @@ function renderByRoute() {
     const parts = routeParse();
     const root = parts[0] || "home";
 
+    window.App.mascot?.refresh();
+    if (root === "home") window.App.mascot?.greet();
+
     // Якщо учень пішов з уроку, поки програма чекала вводу —
     // звільняємо термінал, інакше він лишається заблокованим.
     if (root !== "lesson") abortPendingRun();
@@ -3562,6 +3612,20 @@ if (root === "teacher") return renderTeacher();
     // --- ОБРОБНИКИ ПОДІЙ ---
     $("btnCloseSettings").onclick = () => overlay.classList.remove("active");
     
+    const btnMascot = $("btnSettingsMascot");
+    if (btnMascot) {
+      const paint = () => {
+        const on = state.settings.mascot !== false;
+        btnMascot.innerHTML = on ? `<i class="ri-toggle-fill"></i> Увімкнено` : `<i class="ri-toggle-line"></i> Вимкнено`;
+        btnMascot.style.color = on ? "var(--success)" : "var(--text-dim)";
+      };
+      paint();
+      btnMascot.onclick = () => {
+        window.App.mascot?.setEnabled(state.settings.mascot === false);
+        paint();
+      };
+    }
+
 $("btnSettingsTheme").onclick = () => {
   if (window.App.theme) window.App.theme.toggleTheme(state, myCodeMirror, save, toast);
 };
@@ -3807,6 +3871,7 @@ if (btnJoinClass) {
   // ===========================
   bindEvents();
   typingTick();
+  window.App.mascot?.init({ state, save });
 
   window.App.pwa?.watchConnection({
     toast,
