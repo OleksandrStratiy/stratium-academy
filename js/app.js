@@ -1813,6 +1813,43 @@ Sk.configure({
     });
   }
 
+  /**
+   * Тихий запуск для тестових випадків: вводи підставляються автоматично,
+   * у термінал нічого не пишеться. Підказки input() у вивід НЕ потрапляють —
+   * порівнюється лише те, що надрукував print().
+   */
+  function runPythonSilent(code, inputs = [], timeLimitMs = 3000) {
+    return new Promise((resolve) => {
+      let output = "";
+      let i = 0;
+      let askedTooMuch = false;
+
+      Sk.configure({
+        output: (text) => { output += String(text ?? ""); },
+        read: (x) => {
+          if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined) {
+            throw "File not found: '" + x + "'";
+          }
+          return Sk.builtinFiles["files"][x];
+        },
+        execLimit: timeLimitMs,
+        __future__: Sk.python3,
+        inputfunTakesPrompt: true,
+        inputfun: () => {
+          if (i < inputs.length) return String(inputs[i++]);
+          askedTooMuch = true;
+          return "";
+        }
+      });
+
+      Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true))
+        .then(
+          () => resolve({ ok: true, stdout: output.replace(/\s+$/g, ""), askedTooMuch }),
+          (err) => resolve({ ok: false, error: String(err), stdout: output.replace(/\s+$/g, ""), askedTooMuch })
+        );
+    });
+  }
+
   // ===========================
   // Smart checker — normalization
   // ===========================
@@ -1911,7 +1948,26 @@ Sk.configure({
   }
 
 async function runTaskTestsSmart(task, code) {
+  // «Передбач вивід»: програму не запускаємо, перевіряємо вибір
+  if (task.format === "predict") {
+    const answer = window.App.taskFormats?.currentAnswer();
+    const pass = answer != null && String(answer) === String(task.answer ?? "");
+    return {
+      allPass: pass,
+      exec: { ok: true, stdout: "" },
+      results: [{ name: "Відповідь", pass, reason: pass ? "OK" : "Неправильна відповідь", want: "", got: answer ?? "" }]
+    };
+  }
+
   const exec = await runPythonSkulpt(code);
+
+  // Python у браузері не розуміє імен змінних кирилицею — пояснюємо це прямо,
+  // бо стандартне «SyntaxError» тут нічого дитині не скаже
+  if (!exec.ok && /SyntaxError/i.test(exec.error || "") &&
+      /[\u0400-\u04FF]/.test(stripStringsAndComments(code))) {
+    exec.error = `CyrillicName: ${exec.error}`;
+  }
+
   const results = [];
   const tests = task.tests || [];
   const rawStdout = String(exec.stdout ?? "");
@@ -2092,8 +2148,40 @@ async function runTaskTestsSmart(task, code) {
       continue;
     }
 
+    // ---------- cases: запуск з різними вводами ----------
+    if (type === "cases") {
+      const cases = Array.isArray(t.cases) ? t.cases : [];
+      const normalize = t.normalize || "friendly";
+
+      for (const c of cases) {
+        if (_stopRequested) break;
+
+        const inputs = Array.isArray(c.input) ? c.input : (c.input == null ? [] : [c.input]);
+        const shownInput = inputs.length ? inputs.map((v) => v === "" ? "Enter" : v).join(", ") : "";
+        const caseName = c.name || (shownInput ? `${name}: ввід ${shownInput}` : name);
+
+        const r = await runPythonSilent(code, inputs);
+        const got = normalizeText(r.stdout, normalize);
+        const want = normalizeText(c.output, normalize);
+
+        let reason = "OK";
+        let pass = r.ok && got === want;
+        if (!r.ok) reason = `Помилка виконання: ${explainPythonError(r.error).short}`;
+        else if (!pass && r.askedTooMuch) reason = "Програма просить більше даних, ніж має";
+        else if (!pass) reason = "Вивід не збігається";
+
+        results.push({ name: caseName, pass, reason, want, got: r.ok ? got : r.stdout });
+      }
+      continue;
+    }
+
     // default
     results.push({ name, pass: true, reason: "OK", want: "", got: "" });
+  }
+
+  // «Допиши код»: усі пропуски мають бути заповнені
+  if (task.format === "fill" && /___/.test(code)) {
+    results.unshift({ name: "Усі пропуски ___ заповнено", pass: false, reason: "У коді ще є ___", want: "", got: "" });
   }
 
   const allPass = results.length ? results.every(r => r.pass) : true;
@@ -2103,6 +2191,14 @@ async function runTaskTestsSmart(task, code) {
 
 function explainPythonError(rawError = "") {
   const error = String(rawError || "");
+
+  if (/^CyrillicName/.test(error)) {
+    return {
+      short: "Назва змінної написана українськими літерами.",
+      help: "Python у цьому порталі розуміє назви змінних лише латиницею.",
+      tip: "Перейменуй змінну англійськими літерами: імʼя → name, вік → age. Текст у лапках може бути будь-яким."
+    };
+  }
 
   // Зациклення — найпоширеніша причина зупинки програми на уроці.
   // Skulpt повідомляє про це технічно, тому перекладаємо першою чергою.
@@ -2246,8 +2342,8 @@ if (!exec.ok) {
         // Якщо тест впав, показуємо деталі з відступом
         html += `<div style="margin-left: 24px; margin-top: 6px; font-size: 13px; color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 8px;">`;
         if (r.reason) html += `<div style="margin-bottom:4px;"><span style="color:var(--danger); font-weight:700;">Помилка:</span> ${escapeHtml(r.reason)}</div>`;
-        if (r.want !== undefined && String(r.want) !== "") html += `<div style="margin-bottom:2px;"><span style="color:var(--text-dim);">Очікувалось:</span> <code style="color:var(--success); font-weight:900;">${escapeHtml(String(r.want))}</code></div>`;
-        if (r.got !== undefined && String(r.got) !== "") html += `<div><span style="color:var(--text-dim);">Отримано:</span> <code style="color:var(--danger); font-weight:900;">${escapeHtml(String(r.got))}</code></div>`;
+        if (r.want !== undefined && String(r.want) !== "") html += `<div style="margin-bottom:2px;"><span style="color:var(--text-dim);">Очікувалось:</span> <code style="color:var(--success); font-weight:900; white-space:pre-wrap;">${escapeHtml(String(r.want))}</code></div>`;
+        if (r.got !== undefined && String(r.got) !== "") html += `<div><span style="color:var(--text-dim);">Отримано:</span> <code style="color:var(--danger); font-weight:900; white-space:pre-wrap;">${escapeHtml(String(r.got))}</code></div>`;
 
         // Розумні підказки (якщо є проблеми з пробілами чи апострофами)
         const hints = r.meta?.hints || [];
@@ -2618,7 +2714,9 @@ try {
     $("lessonExpected").textContent = task.expected || "(немає)";
 
     const kind = task.kind || "practice";
-    $("badgeKind").textContent = kindLabel(kind);
+    const formatLabel = window.App.taskFormats?.label(task);
+    const kindText = formatLabel && kind === "practice" ? formatLabel : kindLabel(kind);
+    $("badgeKind").textContent = kindText;
 
     const id = uid(course.id, mod.id, taskId);
     const tries = getAttempts(id);
@@ -2629,9 +2727,9 @@ try {
     // Позначка "обовʼязкова задача" в заголовку
     const kindBadge = $("badgeKind");
     if (kindBadge && ref.core) {
-      kindBadge.textContent = `${kindLabel(task.kind || "practice")} • обовʼязкова`;
+      kindBadge.textContent = `${kindText} • обовʼязкова`;
     } else if (kindBadge && String(course.id) !== "practice") {
-      kindBadge.textContent = `${kindLabel(task.kind || "practice")} • додаткова (+XP)`;
+      kindBadge.textContent = `${kindText} • додаткова (+XP)`;
     }
 
     // hint
@@ -2754,7 +2852,8 @@ try {
 // 1. Формуємо код, який треба показати
     const pastSolution = progressApi.getSolution(id);
     const draft = getDraft(id);
-    const codeToShow = pastSolution !== undefined ? pastSolution : (draft || "");
+    const starter = String(task.starter || "");
+    const codeToShow = pastSolution !== undefined ? pastSolution : (draft || starter);
 
     // 2. Якщо вже був обробник автозбереження — правильно його видаляємо!
     if (myCodeMirror._currentChangeHandler) {
@@ -2789,10 +2888,21 @@ try {
     // 5. Вішаємо новий правильний обробник
     myCodeMirror.on("change", myCodeMirror._currentChangeHandler);
 
+    // 6. Тип задачі: передбач вивід, збери з рядків тощо
+    window.App.taskFormats?.mount({
+      task,
+      done: !!completionState(id),
+      solution: pastSolution,
+      cm: myCodeMirror,
+      theme: currentTheme,
+      run: () => $("btnRun").click(),
+      saveDraft: (code) => setDraft(id, code)
+    });
+
     // buttons
     $("btnClear").onclick = () => {
-      if (!confirm("Очистити редактор?")) return;
-      myCodeMirror.setValue(""); // Замість editor.value = ""
+      if (!confirm(starter ? "Повернути початковий код задачі?" : "Очистити редактор?")) return;
+      myCodeMirror.setValue(starter);
       setDraft(id, "");
       if (savedBadge) savedBadge.textContent = "Не збережено";
       termSet(">>> Редактор очищено.");
@@ -2977,7 +3087,9 @@ if (isAssignedAutoTask) {
 
         const failMessage = runtimeFriendly
           ? `❌ ${runtimeFriendly.short}`
-          : "❌ Не всі тести пройдені";
+          : task.format === "predict"
+            ? "❌ Не та відповідь — спробуй ще"
+            : "❌ Не всі тести пройдені";
 
         const alreadyDone = !!completionState(id);
 

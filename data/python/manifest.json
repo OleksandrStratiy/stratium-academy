@@ -1,6 +1,6 @@
 {
   "course": "python_basics",
-  "version": 2,
+  "version": 3,
   "modules": [
     {
       "id": "c1_print",
@@ -14,7 +14,7 @@
       "circle": 1,
       "order": 20,
       "file": "c1_input.json",
-      "tasks": 22
+      "tasks": 25
     },
     {
       "id": "c1_vars",
