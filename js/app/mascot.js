@@ -1,7 +1,7 @@
 window.App = window.App || {};
 
 /**
- * mascot.js — помічник Пайко (змійка-пітон у кольорах Stratium).
+ * mascot.js — помічник Байт: мультяшний учитель в окулярах і картатому піджаку.
  *
  * Говорить лише важливе: пояснення помилок, нові рівні, закриті модулі,
  * зниклий інтернет. Дрібниці («Збережено») лишаються звичайними сповіщеннями.
@@ -19,7 +19,7 @@ window.App.mascot = (function () {
   let moodTimer = null;
   let lastText = "";
 
-  const NAME = "Пайко";
+  const NAME = "Байт";
 
   const TIPS = [
     "Ctrl + Enter запускає програму — швидше, ніж мишкою.",
@@ -34,54 +34,96 @@ window.App.mascot = (function () {
   const TRIVIAL = /Збережено|Очищено|Скасовано|Копійовано|Скопійовано/i;
 
   const SVG = `
-    <svg viewBox="0 0 120 120" class="pk-svg" aria-hidden="true">
+    <svg viewBox="0 0 120 130" class="pk-svg" aria-hidden="true">
       <defs>
-        <linearGradient id="pkBody" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#22d3ee"/>
-          <stop offset="1" stop-color="#8b5cf6"/>
+        <linearGradient id="pkJacket" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7d9fcf"/>
+          <stop offset="1" stop-color="#4f6f9f"/>
         </linearGradient>
-        <linearGradient id="pkBelly" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#e0f2fe"/>
-          <stop offset="1" stop-color="#c4b5fd"/>
-        </linearGradient>
+        <pattern id="pkPlaid" width="9" height="9" patternUnits="userSpaceOnUse">
+          <path d="M0 4.5 H9 M4.5 0 V9" stroke="#e8f0fb" stroke-width=".7" opacity=".55"/>
+          <path d="M0 1 H9" stroke="#d98b8b" stroke-width=".5" opacity=".45"/>
+        </pattern>
+        <radialGradient id="pkSkin" cx=".45" cy=".4" r=".7">
+          <stop offset="0" stop-color="#ffdcc4"/>
+          <stop offset="1" stop-color="#efbd9b"/>
+        </radialGradient>
+        <clipPath id="pkJacketClip">
+          <path d="M12 130 C12 108 27 99 44 95 L60 113 L76 95 C93 99 108 108 108 130 Z"/>
+        </clipPath>
       </defs>
-      <ellipse class="pk-shadow" cx="60" cy="113" rx="38" ry="5"/>
+
+      <ellipse class="pk-shadow" cx="60" cy="127" rx="40" ry="3.5"/>
+
       <g class="pk-body">
-        <ellipse cx="60" cy="100" rx="40" ry="12" fill="url(#pkBody)"/>
-        <ellipse cx="60" cy="88" rx="31" ry="11" fill="url(#pkBody)"/>
-        <path d="M86 98 q 18 -2 20 -12 q 1 -6 -5 -6" fill="none" stroke="url(#pkBody)" stroke-width="7" stroke-linecap="round"/>
-        <rect x="47" y="52" width="26" height="40" rx="13" fill="url(#pkBody)"/>
-        <rect x="53" y="60" width="14" height="30" rx="7" fill="url(#pkBelly)" opacity=".85"/>
+        <rect x="52" y="80" width="16" height="18" rx="6" fill="#e8b493"/>
+        <path d="M44 95 L60 113 L76 95 L71 90 Q60 96 49 90 Z" fill="#14161c"/>
+        <path d="M49 90 Q60 96 71 90 L70 87 Q60 92 50 87 Z" fill="#1f232c"/>
+        <g clip-path="url(#pkJacketClip)">
+          <path d="M12 130 C12 108 27 99 44 95 L60 113 L76 95 C93 99 108 108 108 130 Z" fill="url(#pkJacket)"/>
+          <rect x="0" y="90" width="120" height="40" fill="url(#pkPlaid)"/>
+        </g>
+        <path d="M44 95 L53 116 L48 118 L41 99 Z" fill="#6a8cbf" stroke="#3f5c88" stroke-width=".8"/>
+        <path d="M76 95 L67 116 L72 118 L79 99 Z" fill="#6a8cbf" stroke="#3f5c88" stroke-width=".8"/>
+        <path d="M60 113 L60 130" stroke="#14161c" stroke-width="7"/>
+        <circle cx="60" cy="119" r="1.1" fill="#3a3f4a"/><circle cx="60" cy="126" r="1.1" fill="#3a3f4a"/>
+        <path d="M82 110 l7 -2 l-1.5 5 z" fill="#d6334a"/>
+        <path d="M81 111 h10" stroke="#3f5c88" stroke-width="1" stroke-linecap="round"/>
       </g>
+
       <g class="pk-head">
-        <ellipse cx="60" cy="44" rx="31" ry="25" fill="url(#pkBody)"/>
-        <ellipse cx="60" cy="54" rx="18" ry="10" fill="url(#pkBelly)" opacity=".55"/>
+        <ellipse cx="33.5" cy="56" rx="4.5" ry="6.5" fill="#efbd9b"/>
+        <ellipse cx="86.5" cy="56" rx="4.5" ry="6.5" fill="#efbd9b"/>
+        <ellipse cx="60" cy="54" rx="26.5" ry="29" fill="url(#pkSkin)"/>
+        <path d="M34 50 C32 30 43 21 60 21 C77 21 88 30 86 50 C84 43 82 39 79 37 C72 33 66 34 60 34 C52 34 46 33 41 37 C38 39 35.5 44 34 50 Z" fill="#4a3528"/>
+        <path d="M44 33 q4 -6 10 -7 M55 30 q5 -6 11 -5 M66 31 q5 -4 10 -2" stroke="#3a281e" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>
+
         <g class="pk-brows">
-          <path d="M40 24 q 7 -4 13 0" />
-          <path d="M67 24 q 6 -4 13 0" />
+          <path d="M41 43 q6 -2.5 12 -0.5"/>
+          <path d="M67 42.5 q6 -2 12 0.5"/>
         </g>
+
         <g class="pk-eyes">
-          <ellipse cx="47" cy="38" rx="8.5" ry="9.5" fill="#fff"/>
-          <ellipse cx="73" cy="38" rx="8.5" ry="9.5" fill="#fff"/>
-          <g class="pk-pupils">
-            <circle cx="48" cy="39" r="4.6" fill="#0f172a"/>
-            <circle cx="74" cy="39" r="4.6" fill="#0f172a"/>
-            <circle cx="49.6" cy="37.2" r="1.5" fill="#fff"/>
-            <circle cx="75.6" cy="37.2" r="1.5" fill="#fff"/>
-          </g>
+          <ellipse cx="47.5" cy="52" rx="2.7" ry="3.1" fill="#2a1f1b"/>
+          <ellipse cx="72.5" cy="52" rx="2.7" ry="3.1" fill="#2a1f1b"/>
+          <circle cx="48.5" cy="50.8" r=".9" fill="#fff"/>
+          <circle cx="73.5" cy="50.8" r=".9" fill="#fff"/>
         </g>
-        <circle cx="38" cy="52" r="4.5" fill="#f472b6" opacity=".45"/>
-        <circle cx="82" cy="52" r="4.5" fill="#f472b6" opacity=".45"/>
-        <path class="pk-mouth pk-m-idle" d="M52 55 q 8 6 16 0" />
-        <path class="pk-mouth pk-m-happy" d="M50 53 q 10 12 20 0 z" />
-        <path class="pk-mouth pk-m-worried" d="M52 58 q 4 -3 8 0 q 4 3 8 0" />
-        <ellipse class="pk-mouth pk-m-think" cx="63" cy="57" rx="3" ry="2.4" />
-        <path class="pk-tongue" d="M60 60 v 9 l -3 4 M60 69 l 3 4" />
+
+        <g class="pk-glasses" fill="rgba(200,225,255,.18)" stroke="#2b211d" stroke-width="2.6">
+          <rect x="37.5" y="45.5" width="20" height="13" rx="3"/>
+          <rect x="62.5" y="45.5" width="20" height="13" rx="3"/>
+          <path d="M57.5 50 q2.5 -1.6 5 0" fill="none"/>
+          <path d="M37.5 49 L30.5 48" fill="none"/>
+          <path d="M82.5 49 L89.5 48" fill="none"/>
+        </g>
+
+        <path d="M60 56 q-2 6 1 7" stroke="#d99d7c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="42" cy="64" r="3.6" fill="#f29a92" opacity=".3"/>
+        <circle cx="78" cy="64" r="3.6" fill="#f29a92" opacity=".3"/>
+
+        <path class="pk-mouth pk-m-idle" d="M53 69 q7 4.5 14 0"/>
+        <path class="pk-mouth pk-m-happy" d="M51.5 67.5 q8.5 10 17 0 z"/>
+        <path class="pk-mouth pk-m-worried" d="M53 71 q3.5 -2.5 7 0 q3.5 2.5 7 0"/>
+        <ellipse class="pk-mouth pk-m-think" cx="63" cy="70" rx="2.6" ry="2.1"/>
       </g>
+
+      <g class="pk-wave">
+        <path d="M99 128 L103 100" stroke="#5f80b2" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="103.5" cy="95" r="6" fill="#efbd9b"/>
+        <path d="M100 90 v-5 M103.5 89 v-6 M107 90 v-5" stroke="#efbd9b" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="pk-chin">
+        <path d="M72 131 Q73 108 67 92" stroke="#5f80b2" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M72 131 Q73 108 67 92" stroke="url(#pkPlaid)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <ellipse cx="65.5" cy="85.5" rx="6.5" ry="5.5" fill="#efbd9b"/>
+        <path d="M60.5 84 q4 -2.5 9 -1" stroke="#d99d7c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </g>
+
       <g class="pk-dots">
-        <circle cx="96" cy="20" r="3"/><circle cx="104" cy="12" r="3.6"/><circle cx="113" cy="5" r="4.2"/>
+        <circle cx="94" cy="24" r="2.6"/><circle cx="101" cy="16" r="3.2"/><circle cx="109" cy="8" r="3.9"/>
       </g>
-      <path class="pk-sweat" d="M88 26 q 4 7 0 9 q -4 -2 0 -9 z"/>
+      <path class="pk-sweat" d="M86 36 q4 7 0 9 q-4 -2 0 -9 z"/>
     </svg>
   `;
 
@@ -97,42 +139,43 @@ window.App.mascot = (function () {
                    background: none; border: 0; padding: 0; position: relative; }
       .pk-svg { width: 100%; height: 100%; overflow: visible; animation: pkIdle 3.2s ease-in-out infinite; }
       .pk-shadow { fill: rgba(0,0,0,.25); }
-      .pk-brows path { fill: none; stroke: #0f172a; stroke-width: 2.6; stroke-linecap: round; opacity: 0; transition: .2s; }
-      .pk-eyes { transform-origin: 60px 38px; animation: pkBlink 4.6s infinite; }
-      .pk-pupils { transition: transform .25s; }
-      .pk-mouth { fill: none; stroke: #0f172a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; display: none; }
-      .pk-m-happy { fill: #0f172a; }
-      .pk-m-think { fill: #0f172a; stroke: none; }
-      .pk-tongue { fill: none; stroke: #f43f5e; stroke-width: 2.4; stroke-linecap: round;
-                   transform-origin: 60px 60px; transform: scaleY(0); animation: pkTongue 7s infinite; }
+      .pk-brows path { fill: none; stroke: #3a281e; stroke-width: 2.4; stroke-linecap: round; transition: transform .2s; }
+      .pk-eyes { transform-origin: 60px 52px; animation: pkBlink 4.6s infinite; transition: transform .25s; }
+      .pk-mouth { fill: none; stroke: #5a2e24; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; display: none; }
+      .pk-m-happy { fill: #7a2e2a; }
+      .pk-m-think { fill: #5a2e24; stroke: none; }
+      .pk-wave, .pk-chin { display: none; }
       .pk-dots circle { fill: rgba(148,163,184,.85); }
       .pk-dots, .pk-sweat { opacity: 0; transition: opacity .2s; }
       .pk-sweat { fill: #7dd3fc; }
 
       .pk.mood-idle .pk-m-idle, .pk.mood-happy .pk-m-happy, .pk.mood-celebrate .pk-m-happy,
       .pk.mood-worried .pk-m-worried, .pk.mood-think .pk-m-think { display: inline; }
-      .pk.mood-worried .pk-brows path { opacity: 1; }
-      .pk.mood-worried .pk-brows path:first-child { transform: rotate(-14deg); transform-origin: 46px 24px; }
-      .pk.mood-worried .pk-brows path:last-child { transform: rotate(14deg); transform-origin: 74px 24px; }
+      .pk.mood-worried .pk-brows path:first-child { transform: rotate(-12deg); transform-origin: 53px 43px; }
+      .pk.mood-worried .pk-brows path:last-child { transform: rotate(12deg); transform-origin: 67px 43px; }
       .pk.mood-worried .pk-sweat { opacity: 1; }
       .pk.mood-worried .pk-svg { animation: pkShake .5s ease-in-out 2, pkIdle 3.2s ease-in-out 1s infinite; }
-      .pk.mood-think .pk-pupils { transform: translate(2px, -3px); }
+      .pk.mood-think .pk-eyes { transform: translate(1.5px, -2px); }
+      .pk.mood-think .pk-chin { display: inline; }
+      .pk.mood-happy .pk-wave, .pk.mood-celebrate .pk-wave { display: inline; }
+      .pk-wave { transform-origin: 101px 126px; animation: pkWave .6s ease-in-out 3; }
+      .pk.mood-happy .pk-brows, .pk.mood-celebrate .pk-brows { transform: translateY(-2px); }
       .pk.mood-think .pk-dots { opacity: 1; }
-      .pk.mood-think .pk-head { transform: rotate(-6deg); transform-origin: 60px 70px; transition: transform .3s; }
+      .pk.mood-think .pk-head { transform: rotate(-4deg); transform-origin: 60px 80px; transition: transform .3s; }
       .pk.mood-happy .pk-svg { animation: pkHop .55s ease-out 2, pkIdle 3.2s ease-in-out 1.1s infinite; }
       .pk.mood-celebrate .pk-svg { animation: pkSpin .9s ease-out 1, pkIdle 3.2s ease-in-out .9s infinite; }
 
       .pk-bubble { pointer-events: auto; position: relative; max-width: min(300px, calc(100vw - 120px));
         margin-bottom: 52px; padding: 11px 30px 11px 13px; border-radius: 16px 16px 4px 16px;
         background: var(--bg2, #111827); color: var(--text, #e5e7eb);
-        border: 1px solid rgba(139,92,246,.45); box-shadow: 0 12px 30px rgba(0,0,0,.35);
+        border: 1px solid rgba(125,159,207,.55); box-shadow: 0 12px 30px rgba(0,0,0,.35);
         font-size: 13.5px; line-height: 1.45; font-weight: 600;
         opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom right;
         transition: opacity .18s, transform .18s; }
       .pk-bubble.show { opacity: 1; transform: none; }
       .pk-bubble[hidden] { display: none; }
       .pk-name { display: block; font-size: 11px; font-weight: 900; letter-spacing: .06em;
-                 text-transform: uppercase; color: #a78bfa; margin-bottom: 3px; }
+                 text-transform: uppercase; color: #7dd3fc; margin-bottom: 3px; }
       .pk-close { position: absolute; top: 6px; right: 7px; width: 20px; height: 20px; border: 0;
                   border-radius: 6px; background: transparent; color: var(--text-dim, #94a3b8);
                   cursor: pointer; font-size: 15px; line-height: 1; }
@@ -149,13 +192,13 @@ window.App.mascot = (function () {
 
       @keyframes pkIdle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
       @keyframes pkBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-      @keyframes pkTongue { 0%, 88%, 100% { transform: scaleY(0); } 91%, 95% { transform: scaleY(1); } 93% { transform: scaleY(.6); } }
+      @keyframes pkWave { 0%,100% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
       @keyframes pkHop { 0% { transform: translateY(0); } 40% { transform: translateY(-14px) rotate(-4deg); } 100% { transform: translateY(0); } }
       @keyframes pkShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
       @keyframes pkSpin { 0% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(180deg); } 100% { transform: translateY(0) rotate(360deg); } }
 
       @media (prefers-reduced-motion: reduce) {
-        .pk-svg, .pk-eyes, .pk-tongue { animation: none !important; }
+        .pk-svg, .pk-eyes, .pk-wave { animation: none !important; }
       }
     `;
     document.head.appendChild(st);
@@ -220,7 +263,7 @@ window.App.mascot = (function () {
   /**
    * @param {string} text
    * @param {{mood?:string, duration?:number, force?:boolean}} [opts]
-   * @returns {boolean} true — повідомлення показав Пайко
+   * @returns {boolean} true — повідомлення показав Байт
    */
   function say(text, opts = {}) {
     if (!root || !enabled() || document.body.classList.contains("teacher-mode")) return false;
@@ -251,7 +294,7 @@ window.App.mascot = (function () {
 
   /**
    * Перехоплює звичайні сповіщення порталу.
-   * @returns {boolean} true — Пайко озвучив, звичайний toast не потрібен
+   * @returns {boolean} true — Байт озвучив, звичайний toast не потрібен
    */
   function handleToast(msg) {
     const text = String(msg ?? "");
@@ -275,7 +318,7 @@ window.App.mascot = (function () {
 
     const line = streak > 1
       ? `Ти кодиш уже ${streak} ${days(streak)} поспіль 🔥 Продовжимо?`
-      : "Я Пайко, і я допомагатиму тобі з Python. Почнемо?";
+      : "Я Байт, і я допомагатиму тобі з Python. Почнемо?";
 
     setTimeout(() => say(`Привіт${name ? ", " + name : ""}! ${line}`, { mood: "happy" }), 700);
 
@@ -302,7 +345,7 @@ window.App.mascot = (function () {
     state.settings.mascot = !!on;
     save();
     refresh();
-    if (on) say("Я знову з тобою! 🐍", { mood: "happy" });
+    if (on) say("Я знову з тобою! 👋", { mood: "happy" });
   }
 
   return { init, say, handleToast, greet, refresh, setEnabled, enabled, NAME };

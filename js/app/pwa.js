@@ -105,7 +105,7 @@ window.App.pwa = (function () {
     deferredPrompt = null;
     installedNow = true;
     paintInstall();
-    window.App.mascot?.say("Ура, тепер я живу у тебе на робочому столі! 🐍", { mood: "celebrate" });
+    window.App.mascot?.say("Ура, тепер я живу у тебе на робочому столі! 🎉", { mood: "celebrate" });
   });
 
   document.addEventListener("DOMContentLoaded", () => {
