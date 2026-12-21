@@ -278,6 +278,17 @@ window.App.mascot = (function () {
       : "Я Пайко, і я допомагатиму тобі з Python. Почнемо?";
 
     setTimeout(() => say(`Привіт${name ? ", " + name : ""}! ${line}`, { mood: "happy" }), 700);
+
+    // Один раз підказуємо, що портал можна встановити як програму
+    setTimeout(() => {
+      const status = window.App.pwa?.installStatus?.();
+      if (status !== "ready" && status !== "ios") return;
+      try {
+        if (localStorage.getItem("mascot_install_tip")) return;
+        localStorage.setItem("mascot_install_tip", "1");
+      } catch { return; }
+      say("Порада: мене можна встановити як програму — ярлик на робочому столі й робота без інтернету. Шукай у ⚙️ Налаштуваннях.", { mood: "think" });
+    }, 9000);
   }
 
   function init(deps) {

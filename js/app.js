@@ -3626,6 +3626,8 @@ if (root === "teacher") return renderTeacher();
       };
     }
 
+    window.App.pwa?.paintInstall?.();
+
 $("btnSettingsTheme").onclick = () => {
   if (window.App.theme) window.App.theme.toggleTheme(state, myCodeMirror, save, toast);
 };
