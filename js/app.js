@@ -795,7 +795,7 @@ const progressApi = window.App.progress.create({
   getCoreOverride
 });
 
-const levelsApi = window.App.levels.create({ state, progress: progressApi });
+const levelsApi = window.App.levels.create({ state, progress: progressApi, save });
 
 const uid = progressApi.uid;
 const completionState = progressApi.completionState;
@@ -1747,6 +1747,7 @@ function enableTermInput(enable) {
   }
 
   function runPythonSkulpt(code) {
+    forgetModule("random");   // після перевірки — знову справжня випадковість
     
     return new Promise((resolve) => {
       let output = "";
@@ -1843,15 +1844,63 @@ Sk.configure({
    * у термінал нічого не пишеться. Підказки input() у вивід НЕ потрапляють —
    * порівнюється лише те, що надрукував print().
    */
-  function runPythonSilent(code, inputs = [], timeLimitMs = 3000) {
+  /**
+   * Керована «випадковість» для перевірки ігор: замість справжнього
+   * модуля random програма учня отримує заздалегідь задані числа.
+   * randint() ще й перевіряє, чи число входить у межі, які написав учень.
+   */
+  const FAKE_RANDOM_PY = `
+_q = [__QUEUE__]
+def _next():
+    if not _q:
+        raise RuntimeError("FakeRandom: забагато випадкових чисел")
+    return _q.pop(0)
+def randint(a, b):
+    v = _next()
+    if v < a or v > b:
+        raise ValueError("FakeRandom: randint(" + str(a) + ", " + str(b) + ") не могло дати " + str(v))
+    return v
+def choice(seq):
+    return seq[_next() % len(seq)]
+def random():
+    return _next() / 100
+def randrange(a, b=None, step=1):
+    return _next()
+def shuffle(seq):
+    pass
+def seed(x=None):
+    pass
+`;
+
+  function forgetModule(name) {
+    try { Sk.sysmodules.mp$del_subscript(new Sk.builtin.str(name)); } catch {}
+  }
+
+  function leftoverRandom() {
+    try {
+      const mod = Sk.sysmodules.mp$subscript(new Sk.builtin.str("random"));
+      return mod?.$d?._q?.v?.length || 0;
+    } catch { return 0; }
+  }
+
+  function runPythonSilent(code, inputs = [], timeLimitMs = 3000, randomQueue = null) {
     return new Promise((resolve) => {
       let output = "";
       let i = 0;
       let askedTooMuch = false;
+      const fakeRandom = Array.isArray(randomQueue);
+
+      forgetModule("random");
 
       Sk.configure({
         output: (text) => { output += String(text ?? ""); },
         read: (x) => {
+          if (fakeRandom && /(^|\/)random(\/__init__)?\.(js|py)$/.test(x)) {
+            if (/src\/lib\/random\.py$/.test(x)) {
+              return FAKE_RANDOM_PY.replace("__QUEUE__", randomQueue.map(Number).join(", "));
+            }
+            throw "File not found: '" + x + "'";
+          }
           if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined) {
             throw "File not found: '" + x + "'";
           }
@@ -1870,8 +1919,15 @@ Sk.configure({
 
       Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true))
         .then(
-          () => resolve({ ok: true, stdout: output.replace(/\s+$/g, ""), askedTooMuch, unusedInputs: inputs.length - i }),
-          (err) => resolve({ ok: false, error: String(err), stdout: output.replace(/\s+$/g, ""), askedTooMuch, unusedInputs: inputs.length - i })
+          () => {
+            const unusedRandom = fakeRandom ? leftoverRandom() : 0;
+            forgetModule("random");
+            resolve({ ok: true, stdout: output.replace(/\s+$/g, ""), askedTooMuch, unusedInputs: inputs.length - i, unusedRandom });
+          },
+          (err) => {
+            forgetModule("random");
+            resolve({ ok: false, error: String(err), stdout: output.replace(/\s+$/g, ""), askedTooMuch, unusedInputs: inputs.length - i, unusedRandom: 0 });
+          }
         );
     });
   }
@@ -2184,17 +2240,21 @@ async function runTaskTestsSmart(task, code) {
 
         const inputs = Array.isArray(c.input) ? c.input : (c.input == null ? [] : [c.input]);
         const shownInput = inputs.length ? inputs.map((v) => v === "" ? "Enter" : v).join(", ") : "";
-        const caseName = c.name || (shownInput ? `${name}: ввід ${shownInput}` : name);
+        const shownRandom = Array.isArray(c.random) && c.random.length ? `🎲 ${c.random.join(", ")}` : "";
+        const caseName = c.name || [name, [shownInput && `ввід ${shownInput}`, shownRandom].filter(Boolean).join(" · ")].filter(Boolean).join(": ");
 
-        const r = await runPythonSilent(code, inputs);
+        const r = await runPythonSilent(code, inputs, 3000, Array.isArray(c.random) ? c.random : null);
         const got = normalizeText(r.stdout, normalize);
         const want = normalizeText(c.output, normalize);
 
         // Програма має прочитати рівно стільки даних, скільки дав тест:
         // інакше, наприклад, цикл без повторів пройшов би перевірку
         let reason = "OK";
-        let pass = r.ok && got === want && !r.askedTooMuch && !r.unusedInputs;
-        if (!r.ok) reason = `Помилка виконання: ${explainPythonError(r.error).short}`;
+        let pass = r.ok && got === want && !r.askedTooMuch && !r.unusedInputs && !r.unusedRandom;
+        if (!r.ok && /FakeRandom: randint/.test(r.error)) reason = "Випадкове число вийшло за межі: перевір межі в randint()";
+        else if (!r.ok && /FakeRandom: забагато/.test(r.error)) reason = "Програма бере більше випадкових чисел, ніж потрібно";
+        else if (!r.ok) reason = `Помилка виконання: ${explainPythonError(r.error).short}`;
+        else if (r.unusedRandom) reason = "Програма бере менше випадкових чисел, ніж потрібно (кидок поза циклом?)";
         else if (r.askedTooMuch) reason = "Програма просить більше даних, ніж має (цикл не зупинився?)";
         else if (r.unusedInputs) reason = `Програма прочитала не всі дані: лишилось ${r.unusedInputs}`;
         else if (!pass) reason = "Вивід не збігається";

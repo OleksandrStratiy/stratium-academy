@@ -1,6 +1,6 @@
 {
   "course": "python_basics",
-  "version": 4,
+  "version": 5,
   "modules": [
     {
       "id": "c1_print",
@@ -50,6 +50,13 @@
       "order": 70,
       "file": "c1_forloop.json",
       "tasks": 23
+    },
+    {
+      "id": "c1_random",
+      "circle": 1,
+      "order": 80,
+      "file": "c1_random.json",
+      "tasks": 19
     },
     {
       "id": "c2_print",

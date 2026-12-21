@@ -1,0 +1,858 @@
+{
+  "id": "c1_random",
+  "circle": 1,
+  "order": 80,
+  "unit": "Фінал: міні-ігри",
+  "title": "Випадковість і міні-ігри",
+  "icon": "ri-gamepad-line",
+  "color": "#a855f7",
+  "desc": "Модуль random: кубики, монетки, вгадай число, тренажери й битва з драконом — усе вивчене в справжніх іграх.",
+  "tasks": [
+    {
+      "id": "random_1_01",
+      "title": "🎲 Кидаємо кубик",
+      "xp": 40,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Комп’ютер теж уміє вгадувати</h2>\n    <p>У Python є готовий модуль <code>random</code> — «скринька випадковостей». Щоб ним користуватись, його спершу треба <b>підключити</b> командою <code>import random</code> на самому початку програми.</p><p>Функція <code>random.randint(a, b)</code> дає випадкове ціле число від <b>a</b> до <b>b</b> — <b>обидва краї входять!</b></p><p><b>Приклад коду:</b></p><div class=\"code-box\">import random<br>x = random.randint(1, 6)<br>print(&quot;Випало:&quot;, x)</div><p><b>Результат у терміналі (щоразу інший!):</b></p><div class=\"output-box\">Випало: 4</div><p>Запусти програму кілька разів — і побачиш різні числа.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Зроби цифровий кубик для настільної гри.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Підключи модуль: <code style=\"color: #0ea5e9;\">import random</code>.<br>\n      2. Отримай випадкове число від 1 до 6: <code style=\"color: #0ea5e9;\">x = random.randint(1, 6)</code>.<br>\n      3. Виведи <code style=\"color: #0ea5e9;\">Випало:</code> і число через кому.\n    </div>\n  ",
+      "hint": "import random пишуть один раз на самому початку програми.",
+      "expected": "Випало: 4",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Кубик працює",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                4
+              ],
+              "output": "Випало: 4"
+            },
+            {
+              "input": [],
+              "random": [
+                6
+              ],
+              "output": "Випало: 6"
+            },
+            {
+              "input": [],
+              "random": [
+                1
+              ],
+              "output": "Випало: 1"
+            }
+          ]
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "random_1_02",
+      "title": "📏 Межі включно",
+      "xp": 45,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Від і до — разом із краями</h2>\n    <p>Запамʼятай різницю, бо на ній помиляються навіть дорослі програмісти:</p><ul style=\"padding-left:20px;\"><li><code>range(1, 10)</code> — від 1 до 9 (стоп <b>не входить</b>)</li><li><code>random.randint(1, 10)</code> — від 1 до 10 (<b>обидва краї входять</b>)</li></ul>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Лотерея розігрує квитки з номерами від 10 до 20 включно.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      Виведи <code style=\"color: #0ea5e9;\">Квиток №</code> і випадковий номер від 10 до 20 через кому.\n    </div>\n  ",
+      "hint": "Обидва краї randint() входять у результат.",
+      "expected": "Квиток № 17",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Можуть випасти і 10, і 20",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                10
+              ],
+              "output": "Квиток № 10"
+            },
+            {
+              "input": [],
+              "random": [
+                20
+              ],
+              "output": "Квиток № 20"
+            },
+            {
+              "input": [],
+              "random": [
+                15
+              ],
+              "output": "Квиток № 15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random_1_03",
+      "title": "🔮 Які числа можливі?",
+      "xp": 50,
+      "format": "predict",
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2>\n    <p>randint() не схожий на range(): тут обидва краї входять.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма викликає randint з маленькими межами.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Обери всі числа, які може надрукувати програма.\n    </div>\n  ",
+      "code": "import random\nprint(random.randint(1, 3))",
+      "question": "Які числа може надрукувати програма?",
+      "options": [
+        "1, 2, 3",
+        "1, 2",
+        "0, 1, 2",
+        "0, 1, 2, 3"
+      ],
+      "answer": "1, 2, 3",
+      "explain": "randint(1, 3) включає обидва краї: можуть випасти <b>1, 2 або 3</b>.",
+      "hint": "Чи входить 3? А 0?",
+      "expected": "(обери варіант відповіді)",
+      "tests": []
+    },
+    {
+      "id": "random_1_04",
+      "title": "🗡️ Випадкова зброя",
+      "xp": 55,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Обираємо з варіантів</h2>\n    <p>Функція <code>random.choice(...)</code> навмання обирає один варіант із переліку. Варіанти пишуть у <b>квадратних дужках</b> через кому — це <b>список</b> (детальніше про списки буде згодом).</p><p><b>Приклад коду:</b></p><div class=\"code-box\">import random<br>fruit = random.choice([&quot;Яблуко&quot;, &quot;Груша&quot;, &quot;Слива&quot;])<br>print(fruit)</div><p>Обрати можна і з тексту: <code>random.choice(\"АБВ\")</code> дасть одну з трьох літер.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Скриня видає герою випадкову зброю: Меч, Лук або Посох.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      Обери зброю за допомогою <code style=\"color: #0ea5e9;\">random.choice()</code> і виведи <code style=\"color: #0ea5e9;\">Твоя зброя:</code> і зброю через кому.\n    </div>\n  ",
+      "hint": "Варіанти в квадратних дужках мають іти саме в такому порядку: Меч, Лук, Посох.",
+      "expected": "Твоя зброя: Лук",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано choice()",
+          "pattern": "\\bchoice\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Скриня видає зброю",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                0
+              ],
+              "output": "Твоя зброя: Меч"
+            },
+            {
+              "input": [],
+              "random": [
+                1
+              ],
+              "output": "Твоя зброя: Лук"
+            },
+            {
+              "input": [],
+              "random": [
+                2
+              ],
+              "output": "Твоя зброя: Посох"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random_1_05",
+      "title": "🪙 Орел чи решка",
+      "xp": 60,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Випадковість + умова</h2>\n    <p>Випадкове число можна перевірити умовою — і програма щоразу поводитиметься по-різному!</p><div class=\"code-box\">import random<br>weather = random.randint(1, 2)<br>if weather == 1:<br>    print(&quot;Сонце&quot;)<br>else:<br>    print(&quot;Дощ&quot;)</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Підкинь монетку.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Що має робити програма:</b><br>\n      1. Отримай випадкове число 0 або 1.<br>\n      2. Якщо випало 1 — виведи «Орел», інакше — «Решка».\n    </div>\n  ",
+      "hint": "randint(0, 1) дає лише два варіанти. Далі — звичайний if / else.",
+      "expected": "Орел",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Монетка падає на обидва боки",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                1
+              ],
+              "output": "Орел"
+            },
+            {
+              "input": [],
+              "random": [
+                0
+              ],
+              "output": "Решка"
+            }
+          ]
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "random_1_06",
+      "title": "🎲🎲 Два кубики",
+      "xp": 65,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Кожен виклик — нове число</h2>\n    <p>Кожен виклик <code>random.randint()</code> дає <b>нове</b> випадкове число. Щоб кинути два кубики, треба викликати функцію двічі й зберегти результати в різні змінні.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Гра в нарди: кидаємо два кубики.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Кинь два кубики (дві змінні, кожна від 1 до 6).<br>\n      2. Виведи <code style=\"color: #0ea5e9;\">Кубики:</code> і обидва числа через кому.<br>\n      3. Наступним рядком виведи <code style=\"color: #0ea5e9;\">Сума:</code> і суму.\n    </div>\n  ",
+      "hint": "Два рази randint — дві різні змінні.",
+      "expected": "Кубики: 3 5\nСума: 8",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Кидає два кубики",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                3,
+                5
+              ],
+              "output": "Кубики: 3 5\nСума: 8"
+            },
+            {
+              "input": [],
+              "random": [
+                6,
+                6
+              ],
+              "output": "Кубики: 6 6\nСума: 12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random_1_07",
+      "title": "🎰 Дубль!",
+      "xp": 70,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Порівнюємо випадкові числа</h2>\n    <p>Випадкові числа — звичайні числа, їх можна порівнювати між собою через <code>==</code>.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>У грі «Дубль» гравець виграє, якщо на обох кубиках однакові числа.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Що має робити програма:</b><br>\n      1. Кинь два кубики і виведи їх, як у попередній задачі: Кубики: a b.<br>\n      2. Якщо числа однакові — виведи «Дубль!», інакше — «Не пощастило».\n    </div>\n  ",
+      "hint": "Спершу два кидки і друк, потім if з ==.",
+      "expected": "Кубики: 4 4\nДубль!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Перевіряє дубль",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                4,
+                4
+              ],
+              "output": "Кубики: 4 4\nДубль!"
+            },
+            {
+              "input": [],
+              "random": [
+                2,
+                5
+              ],
+              "output": "Кубики: 2 5\nНе пощастило"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random_1_08",
+      "title": "🔁 Кидаємо 5 разів",
+      "xp": 80,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Випадковість у циклі</h2>\n    <p>Якщо поставити <code>randint()</code> <b>всередину</b> циклу, на кожному колі буде нове число.</p><div class=\"code-box\">import random<br>for _ in range(3):<br>    print(random.randint(1, 100))</div>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Гравець кидає кубик 5 разів поспіль.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Що має робити програма:</b><br>\n      Виведи результат кожного кидка з нового рядка (числа від 1 до 6).\n    </div>\n  ",
+      "hint": "randint має стояти всередині циклу.",
+      "expected": "2\n6\n1\n4\n4",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано цикл",
+          "pattern": "\\b(for|while)\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Пʼять різних кидків",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                2,
+                6,
+                1,
+                4,
+                4
+              ],
+              "output": "2\n6\n1\n4\n4"
+            },
+            {
+              "input": [],
+              "random": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "output": "1\n2\n3\n4\n5"
+            }
+          ]
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "random_1_09",
+      "title": "🐞 Заклинило кубик",
+      "xp": 85,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Де стоїть кидок?</h2>\n    <p>Якщо число отримати <b>до</b> циклу, у змінній лежатиме одне й те саме значення — і цикл просто повторюватиме його.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Програма мала кинути кубик тричі, але щоразу друкує одне й те саме число.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Виправ програму, щоб кожен кидок був новим.\n    </div>\n  ",
+      "hint": "Скільки разів у програмі викликається randint()? А скільки треба?",
+      "expected": "2\n5\n6",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Три різні кидки",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                2,
+                5,
+                6
+              ],
+              "output": "2\n5\n6"
+            },
+            {
+              "input": [],
+              "random": [
+                6,
+                6,
+                1
+              ],
+              "output": "6\n6\n1"
+            }
+          ]
+        }
+      ],
+      "format": "fix",
+      "starter": "import random\nx = random.randint(1, 6)\nfor _ in range(3):\n    print(x)"
+    },
+    {
+      "id": "random_1_10",
+      "title": "📊 Сума трьох кидків",
+      "xp": 90,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Акумулятор + випадковість</h2>\n    <p>Згадай акумулятор: змінна, у яку на кожному колі циклу щось додають.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Гравець кидає кубик тричі, а гра рахує загальну суму очок.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Тричі кинь кубик у циклі і виведи кожен кидок.<br>\n      2. Після циклу виведи <code style=\"color: #0ea5e9;\">Разом:</code> і суму.\n    </div>\n  ",
+      "hint": "Акумулятор = 0 перед циклом; у циклі — кидок, друк і додавання.",
+      "expected": "6\n2\n5\nРазом: 13",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Рахує суму",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                6,
+                2,
+                5
+              ],
+              "output": "6\n2\n5\nРазом: 13"
+            },
+            {
+              "input": [],
+              "random": [
+                1,
+                1,
+                1
+              ],
+              "output": "1\n1\n1\nРазом: 3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random_1_15",
+      "title": "🔮 Випадковість без вибору",
+      "xp": 95,
+      "format": "predict",
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Хитрі межі</h2>\n    <p>Що буде, якщо обидва краї randint() однакові?</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Подивись на межі randint().</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Що надрукує програма?\n    </div>\n  ",
+      "code": "import random\nx = random.randint(5, 5)\nprint(x * 2)",
+      "question": "Що надрукує програма?",
+      "options": [
+        "10",
+        "Будь-яке число",
+        "5",
+        "Помилка"
+      ],
+      "answer": "10",
+      "explain": "Від 5 до 5 є лише одне число — 5. Тож результат завжди <b>10</b>.",
+      "hint": "Які числа лежать між 5 і 5?",
+      "expected": "(обери варіант відповіді)",
+      "tests": []
+    },
+    {
+      "id": "random_1_16",
+      "title": "💥 Критичний удар",
+      "xp": 100,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Шанс у відсотках</h2>\n    <p>Як зробити подію з шансом 20%? Береш випадкове число від 1 до 100 і перевіряєш, чи воно не більше 20 — таких чисел рівно 20 зі 100.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>У грі удар героя з шансом 20% стає критичним і завдає подвійної шкоди.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умова:</b><br>\n      1. Отримай випадкове число від 1 до 100.<br>\n      2. Якщо воно 20 або менше — виведи <code style=\"color: #0ea5e9;\">Критичний удар! Шкода: 100</code>, інакше — <code style=\"color: #0ea5e9;\">Удар. Шкода: 50</code>.<br>\n      3. Подвійну шкоду порахуй як 50 * 2.\n    </div>\n  ",
+      "hint": "Межа 20 входить у «критичний» шанс — подумай, який знак порівняння потрібен.",
+      "expected": "Критичний удар! Шкода: 100",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Шкода рахується як 50 * 2",
+          "pattern": "50\\s*\\*\\s*2"
+        },
+        {
+          "type": "cases",
+          "name": "Шанс 20%",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                20
+              ],
+              "output": "Критичний удар! Шкода: 100"
+            },
+            {
+              "input": [],
+              "random": [
+                1
+              ],
+              "output": "Критичний удар! Шкода: 100"
+            },
+            {
+              "input": [],
+              "random": [
+                21
+              ],
+              "output": "Удар. Шкода: 50"
+            },
+            {
+              "input": [],
+              "random": [
+                100
+              ],
+              "output": "Удар. Шкода: 50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random_1_11",
+      "title": "🧮 Генератор прикладів",
+      "xp": 110,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Програма-вчитель</h2>\n    <p>Поєднаємо випадковість і ввід: програма сама придумує приклад, а учень відповідає!</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Тренажер додавання.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Що має робити програма:</b><br>\n      1. Отримай два випадкові числа від 1 до 10.<br>\n      2. Виведи приклад: <code style=\"color: #0ea5e9;\">3 + 4 = ?</code> (числа, «+», «= ?» через кому).<br>\n      3. Запитай відповідь (ціле число).<br>\n      4. Якщо правильно — <code style=\"color: #0ea5e9;\">Правильно!</code>, інакше — <code style=\"color: #0ea5e9;\">Помилка, відповідь:</code> і правильна сума через кому.\n    </div>\n  ",
+      "hint": "Спершу два randint, потім print прикладу, потім input і if.",
+      "expected": "3 + 4 = ?\nВідповідь: 7\nПравильно!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Перевіряє відповідь",
+          "cases": [
+            {
+              "input": [
+                "7"
+              ],
+              "random": [
+                3,
+                4
+              ],
+              "output": "3 + 4 = ?\nПравильно!"
+            },
+            {
+              "input": [
+                "10"
+              ],
+              "random": [
+                2,
+                9
+              ],
+              "output": "2 + 9 = ?\nПомилка, відповідь: 11"
+            }
+          ]
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "random_1_12",
+      "title": "🧩 Збери гру «Більше-менше»",
+      "xp": 120,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Ігрова логіка</h2>\n    <p>Комп’ютер загадує число, а гравець пробує вгадати. Програма підказує: треба більше чи менше.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Рядки гри перемішались.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Завдання:</b><br>\n      Розстав їх: спершу підключення, потім загадане число, ввід і перевірка.\n    </div>\n  ",
+      "hint": "import — завжди першим. Число треба загадати до того, як гравець його вгадує.",
+      "expected": "Твоє число: 7\nМенше",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Гра працює",
+          "cases": [
+            {
+              "input": [
+                "7"
+              ],
+              "random": [
+                5
+              ],
+              "output": "Менше"
+            },
+            {
+              "input": [
+                "3"
+              ],
+              "random": [
+                5
+              ],
+              "output": "Більше"
+            },
+            {
+              "input": [
+                "5"
+              ],
+              "random": [
+                5
+              ],
+              "output": "Вгадав!"
+            }
+          ]
+        }
+      ],
+      "format": "parsons",
+      "lines": [
+        "import random",
+        "secret = random.randint(1, 10)",
+        "guess = int(input(\"Твоє число: \"))",
+        "if guess > secret:",
+        "    print(\"Менше\")",
+        "elif guess < secret:",
+        "    print(\"Більше\")",
+        "else:",
+        "    print(\"Вгадав!\")"
+      ]
+    },
+    {
+      "id": "random_1_13",
+      "title": "🎯 Вгадай за 3 спроби",
+      "xp": 130,
+      "theory": "\n    <h2 style=\"color: #a855f7; font-size: 18px; margin-bottom: 10px;\">Обмежені спроби</h2>\n    <p>Цикл <code>for</code> дає рівно стільки спроб, скільки треба. Загадане число отримуємо <b>до</b> циклу — інакше воно мінялося б щоразу!</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Компʼютер загадує число від 1 до 10, у гравця рівно 3 спроби.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Що має робити програма:</b><br>\n      1. Загадай число до циклу.<br>\n      2. У циклі на 3 кола питай число: якщо вгадав — «Вгадав!», інакше — «Ні».<br>\n      3. Після циклу виведи <code style=\"color: #0ea5e9;\">Число було:</code> і загадане число.\n    </div>\n  ",
+      "hint": "Тут потрібно рівно одне випадкове число — і воно не має змінюватися всередині циклу.",
+      "expected": "Спроба: 1\nНі\nСпроба: 4\nВгадав!\nСпроба: 9\nНі\nЧисло було: 4",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано for",
+          "pattern": "\\bfor\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Три спроби",
+          "cases": [
+            {
+              "input": [
+                "1",
+                "4",
+                "9"
+              ],
+              "random": [
+                4
+              ],
+              "output": "Ні\nВгадав!\nНі\nЧисло було: 4"
+            },
+            {
+              "input": [
+                "2",
+                "3",
+                "5"
+              ],
+              "random": [
+                7
+              ],
+              "output": "Ні\nНі\nНі\nЧисло було: 7"
+            }
+          ]
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "random_1_17",
+      "title": "🎯 Підсумкова 1: Тренажер множення",
+      "xp": 200,
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: random + for + input</h2>\n    <p>Поєднай цикл, випадковість, ввід і лічильник правильних відповідей.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Тренажер дає 3 приклади на множення і рахує правильні відповіді.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови:</b><br>\n      1. На кожному колі циклу — два випадкові числа від 2 до 9.<br>\n      2. Виведи приклад: <code style=\"color: #0ea5e9;\">4 x 7 = ?</code> (через кому) і запитай відповідь.<br>\n      3. Якщо відповідь правильна — збільш лічильник.<br>\n      4. Після циклу виведи <code style=\"color: #0ea5e9;\">Правильних: N з 3</code>.\n    </div>\n  ",
+      "hint": "Лічильник правильних — перед циклом. Нові числа — всередині циклу.",
+      "expected": "2 x 3 = ?\nВідповідь: 6\n4 x 5 = ?\nВідповідь: 21\n6 x 7 = ?\nВідповідь: 42\nПравильних: 2 з 3",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Рахує правильні",
+          "cases": [
+            {
+              "input": [
+                "6",
+                "21",
+                "42"
+              ],
+              "random": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "output": "2 x 3 = ?\n4 x 5 = ?\n6 x 7 = ?\nПравильних: 2 з 3"
+            },
+            {
+              "input": [
+                "9",
+                "9",
+                "9"
+              ],
+              "random": [
+                3,
+                3,
+                9,
+                9,
+                2,
+                2
+              ],
+              "output": "3 x 3 = ?\n9 x 9 = ?\n2 x 2 = ?\nПравильних: 1 з 3"
+            }
+          ]
+        }
+      ],
+      "kind": "quiz"
+    },
+    {
+      "id": "random_1_14",
+      "title": "🎯 Підсумкова 2: Вгадай число",
+      "xp": 250,
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: класична гра</h2>\n    <p>Цикл <code>while</code> працює, доки гравець не вгадає. Лічильник рахує спроби.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Компʼютер загадує число від 1 до 100. Гравець вгадує, доки не влучить.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови:</b><br>\n      1. Після кожної невдалої спроби підказуй: «Більше» або «Менше».<br>\n      2. Коли гравець вгадав, виведи <code style=\"color: #0ea5e9;\">Вгадав! Спроб:</code> і кількість спроб через кому.\n    </div>\n  ",
+      "hint": "Перед циклом потрібні: загадане число, змінна для спроби гравця і лічильник.",
+      "expected": "Твоє число: 50\nМенше\nТвоє число: 25\nБільше\nТвоє число: 42\nВгадав! Спроб: 3",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Використано while",
+          "pattern": "\\bwhile\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Гра працює",
+          "cases": [
+            {
+              "input": [
+                "50",
+                "25",
+                "42"
+              ],
+              "random": [
+                42
+              ],
+              "output": "Менше\nБільше\nВгадав! Спроб: 3"
+            },
+            {
+              "input": [
+                "7"
+              ],
+              "random": [
+                7
+              ],
+              "output": "Вгадав! Спроб: 1"
+            },
+            {
+              "input": [
+                "1",
+                "100",
+                "99"
+              ],
+              "random": [
+                99
+              ],
+              "output": "Більше\nМенше\nВгадав! Спроб: 3"
+            }
+          ]
+        }
+      ],
+      "kind": "quiz",
+      "core": true
+    },
+    {
+      "id": "random_1_18",
+      "title": "🎯 Підсумкова 3: Лотерея",
+      "xp": 280,
+      "theory": "\n    <h2 style=\"color: #8b5cf6; font-size: 18px; margin-bottom: 10px;\">Перевірка: random + if / elif / else</h2>\n    <p>Три кубики й таблиця призів.</p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>У лотереї кидають три кубики.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови:</b><br>\n      1. Виведи <code style=\"color: #0ea5e9;\">Кубики:</code> і три числа через кому, а наступним рядком — <code style=\"color: #0ea5e9;\">Сума:</code> і суму.<br>\n      2. Сума 15 або більше — «Джекпот!», 10 або більше — «Виграш», інакше — «Спробуй ще».\n    </div>\n  ",
+      "hint": "Межі «15 або більше» і «10 або більше» входять — знак >=.",
+      "expected": "Кубики: 6 6 4\nСума: 16\nДжекпот!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Призи правильні",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                6,
+                6,
+                4
+              ],
+              "output": "Кубики: 6 6 4\nСума: 16\nДжекпот!"
+            },
+            {
+              "input": [],
+              "random": [
+                5,
+                5,
+                5
+              ],
+              "output": "Кубики: 5 5 5\nСума: 15\nДжекпот!"
+            },
+            {
+              "input": [],
+              "random": [
+                3,
+                3,
+                4
+              ],
+              "output": "Кубики: 3 3 4\nСума: 10\nВиграш"
+            },
+            {
+              "input": [],
+              "random": [
+                1,
+                2,
+                3
+              ],
+              "output": "Кубики: 1 2 3\nСума: 6\nСпробуй ще"
+            }
+          ]
+        }
+      ],
+      "kind": "quiz"
+    },
+    {
+      "id": "random_1_19",
+      "title": "🐉 БОС (Junior): Битва з драконом",
+      "xp": 600,
+      "theory": "\n    <h2 style=\"color: #ef4444; font-size: 18px; margin-bottom: 10px;\">Фінальний іспит Junior</h2>\n    <p>Справжня покрокова гра! Тут знадобиться все: змінні, випадковість, цикл за прапорцем, умови і вивід. <b>Без готового зразка коду.</b></p>\n  ",
+      "desc": "\n    <div class=\"task-main\">\n      <p>Герой (30 HP) бʼється з драконом (40 HP). Бій іде по черзі, доки хтось не впаде.</p>\n    </div>\n\n    <div class=\"task-condition\">\n      <b>Умови місії:</b><br>\n      1. Цикл працює за прапорцем.<br>\n      2. Хід героя: удар від 5 до 15. Відніми від HP дракона і виведи: Ти вдарив на N | Дракон: HP (через кому, з «|»).<br>\n      3. Якщо HP дракона 0 або менше — виведи «Перемога!» і зупини бій.<br>\n      4. Інакше хід дракона: укус від 3 до 10, виведи: Дракон вдарив на N | Ти: HP.<br>\n      5. Якщо HP героя 0 або менше — виведи «Поразка...» і зупини бій.\n    </div>\n  ",
+      "hint": "Перевірку на перемогу роби одразу після удару героя — дракон, що впав, уже не кусає.",
+      "expected": "Ти вдарив на 15 | Дракон: 25\nДракон вдарив на 10 | Ти: 20\nТи вдарив на 15 | Дракон: 10\nДракон вдарив на 3 | Ти: 17\nТи вдарив на 15 | Дракон: -5\nПеремога!",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Підключено random",
+          "pattern": "\\bimport\\s+random\\b|\\bfrom\\s+random\\s+import\\b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Цикл за прапорцем або while",
+          "pattern": "\\bwhile\\b"
+        },
+        {
+          "type": "cases",
+          "name": "Бій іде за правилами",
+          "cases": [
+            {
+              "input": [],
+              "random": [
+                15,
+                10,
+                15,
+                3,
+                15
+              ],
+              "output": "Ти вдарив на 15 | Дракон: 25\nДракон вдарив на 10 | Ти: 20\nТи вдарив на 15 | Дракон: 10\nДракон вдарив на 3 | Ти: 17\nТи вдарив на 15 | Дракон: -5\nПеремога!"
+            },
+            {
+              "input": [],
+              "random": [
+                5,
+                10,
+                5,
+                10,
+                5,
+                10
+              ],
+              "output": "Ти вдарив на 5 | Дракон: 35\nДракон вдарив на 10 | Ти: 20\nТи вдарив на 5 | Дракон: 30\nДракон вдарив на 10 | Ти: 10\nТи вдарив на 5 | Дракон: 25\nДракон вдарив на 10 | Ти: 0\nПоразка..."
+            }
+          ]
+        }
+      ],
+      "kind": "boss"
+    }
+  ]
+}

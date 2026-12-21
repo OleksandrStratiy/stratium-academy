@@ -25,7 +25,7 @@ window.App.levels = (function () {
     return LIST.find((l) => l.id === Number(id)) || LIST[0];
   }
 
-  function create({ state, progress }) {
+  function create({ state, progress, save = () => {} }) {
     const startLevel = () => get(state.user?.classStartLevel).id;
 
     function bossTasks(courseId, level) {
@@ -50,10 +50,21 @@ window.App.levels = (function () {
       return bosses.length > 0 && bosses.every((b) => b.passed);
     }
 
+    /** Відкритий рівень запамʼятовуємо: нові задачі в курсі не мають його зачиняти */
+    function remember(courseId, n) {
+      if (!state.user) return;
+      const map = state.user.levelsUnlocked || (state.user.levelsUnlocked = {});
+      if ((map[courseId] || 0) < n) {
+        map[courseId] = n;
+        save();
+      }
+    }
+
     function isAvailable(courseId, level) {
       const n = Number(level) || 1;
       if (state.user?.role === "teacher") return true;
       if (n <= startLevel()) return true;
+      if (n <= Number(state.user?.levelsUnlocked?.[courseId] || 0)) return true;
 
       // На рівні вже є розвʼязані задачі — він залишається відкритим,
       // навіть якщо згодом змінились обовʼязкові задачі
@@ -61,7 +72,9 @@ window.App.levels = (function () {
         .some((m) => progress.moduleProgress(courseId, m.id).allDone > 0);
       if (started) return true;
 
-      return progress.isCircleCompleted(courseId, n - 1) || examPassed(courseId, n - 1);
+      const open = progress.isCircleCompleted(courseId, n - 1) || examPassed(courseId, n - 1);
+      if (open) remember(courseId, n);
+      return open;
     }
 
     /** Іспит, доступний зараз: з найвищого відкритого рівня на наступний */
