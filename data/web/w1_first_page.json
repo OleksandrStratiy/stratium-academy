@@ -142,7 +142,7 @@
       "id": "web_1_05",
       "title": "🏗️ Скелет сторінки",
       "xp": 60,
-      "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Повна структура HTML-документа</h2><p>Справжня сторінка має обов’язковий «скелет»:</p><div class=\"code-box\">&lt;!DOCTYPE html&gt;<br>&lt;html lang=&quot;uk&quot;&gt;<br>&lt;head&gt;<br>&nbsp;&nbsp;&lt;meta charset=&quot;UTF-8&quot;&gt;<br>&nbsp;&nbsp;&lt;title&gt;Моя сторінка&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>&nbsp;&nbsp;&lt;h1&gt;Привіт!&lt;/h1&gt;<br>&lt;/body&gt;<br>&lt;/html&gt;</div><p><code style=\"color: #0ea5e9;\">&lt;!DOCTYPE html&gt;</code> — каже браузеру, що це сучасний HTML.<br><code style=\"color: #0ea5e9;\">&lt;html lang=&quot;uk&quot;&gt;</code> — уся сторінка, мова — українська.<br><code style=\"color: #0ea5e9;\">&lt;head&gt;</code> — службова частина (її не видно): кодування <code style=\"color: #0ea5e9;\">&lt;meta charset=&quot;UTF-8&quot;&gt;</code> і назва вкладки <code style=\"color: #0ea5e9;\">&lt;title&gt;</code>.<br><code style=\"color: #0ea5e9;\">&lt;body&gt;</code> — усе, що видно на сторінці.</p><p>Теги всередині інших пишуть з відступом — так легше бачити, що в чому лежить.</p>",
+      "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Повна структура HTML-документа</h2><p>Справжня сторінка має обов’язковий «скелет»:</p><div class=\"code-box\">&lt;!DOCTYPE html&gt;<br>&lt;html lang=&quot;uk&quot;&gt;<br>&lt;head&gt;<br>&nbsp;&nbsp;&lt;meta charset=&quot;UTF-8&quot;&gt;<br>&nbsp;&nbsp;&lt;title&gt;Моя сторінка&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>&nbsp;&nbsp;&lt;h1&gt;Привіт!&lt;/h1&gt;<br>&lt;/body&gt;<br>&lt;/html&gt;</div><p><code style=\"color: #0ea5e9;\">&lt;!DOCTYPE html&gt;</code> — каже браузеру, що це сучасний HTML.<br><code style=\"color: #0ea5e9;\">&lt;html lang=&quot;uk&quot;&gt;</code> — уся сторінка, мова — українська.<br><code style=\"color: #0ea5e9;\">&lt;head&gt;</code> — службова частина (її не видно): кодування <code style=\"color: #0ea5e9;\">&lt;meta charset=&quot;UTF-8&quot;&gt;</code> і назва вкладки <code style=\"color: #0ea5e9;\">&lt;title&gt;</code>.<br><code style=\"color: #0ea5e9;\">&lt;body&gt;</code> — усе, що видно на сторінці.</p><p>Теги всередині інших пишуть з відступом — так легше бачити, що в чому лежить.</p><p>💡 <b>Секрет розробників:</b> у порожньому рядку надрукуй <code style=\"color: #0ea5e9;\">!</code> і натисни <b>Tab</b> — скелет з’явиться сам (так працює і VS Code). Але спершу напиши його руками хоча б раз, щоб знати, з чого він складається.</p><p>Далі в усіх завданнях сторінки будуть повними: у звичайних скелет уже чекатиме в редакторі, а в підсумкових і босах ти напишеш його сам.</p>",
       "desc": "<div class=\"task-main\"><p>Збудуй повну сторінку.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Додай <code style=\"color: #0ea5e9;\">&lt;!DOCTYPE html&gt;</code> і <code style=\"color: #0ea5e9;\">&lt;html lang=&quot;uk&quot;&gt;</code>.<br>2. У <code style=\"color: #0ea5e9;\">&lt;head&gt;</code> — <code style=\"color: #0ea5e9;\">&lt;meta charset=&quot;UTF-8&quot;&gt;</code> і <code style=\"color: #0ea5e9;\">&lt;title&gt;</code> з текстом <code style=\"color: #0ea5e9;\">Моя сторінка</code>.<br>3. У <code style=\"color: #0ea5e9;\">&lt;body&gt;</code> — заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> з будь-яким текстом.</div>",
       "hint": "Назву вкладки видно не на сторінці, а вгорі браузера. Її пишуть у <title> всередині <head>.",
       "starter": "",
@@ -248,11 +248,42 @@
       "title": "✂️ Новий рядок і лінія",
       "xp": 50,
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Теги без пари: br і hr</h2><p>Браузер <b>не зважає</b> на Enter у коді — текст абзацу він пише суцільно. Щоб перенести рядок, ставлять тег <code style=\"color: #0ea5e9;\">&lt;br&gt;</code>.</p><p>Тег <code style=\"color: #0ea5e9;\">&lt;hr&gt;</code> малює горизонтальну лінію — нею відокремлюють частини сторінки.</p><p>У них немає закривного тегу: усередину нічого не кладуть.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;p&gt;Рядок перший&lt;br&gt;<br>Рядок другий&lt;/p&gt;<br>&lt;hr&gt;<br>&lt;p&gt;Інша частина&lt;/p&gt;</div>",
-      "desc": "<div class=\"task-main\"><p>Оформи адресу ліцею.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Контакти</code>.<br>2. Один абзац, у якому три рядки: вулиця, село, телефон — розділи їх <code style=\"color: #0ea5e9;\">&lt;br&gt;</code>.<br>3. Під абзацом — лінія <code style=\"color: #0ea5e9;\">&lt;hr&gt;</code>.</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Оформи адресу ліцею.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Контакти</code>.<br>2. Один абзац, у якому три рядки: вулиця, село, телефон — розділи їх <code style=\"color: #0ea5e9;\">&lt;br&gt;</code>.<br>3. Під абзацом — лінія <code style=\"color: #0ea5e9;\">&lt;hr&gt;</code>.</div>",
       "hint": "Усі три рядки — в одному <p>, між ними два <br>.",
-      "starter": "",
-      "expectedHtml": "<h2>Контакти</h2>\n<p>вул. Шкільна, 1<br>\nс. Слобода-Шаргородська<br>\nтел. 0123-45-67</p>\n<hr>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Контакти</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Контакти</title>\n</head>\n<body>\n  <h2>Контакти</h2>\n  <p>вул. Шкільна, 1<br>\n  с. Слобода-Шаргородська<br>\n  тел. 0123-45-67</p>\n  <hr>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "domText",
           "selector": "h2",
@@ -288,11 +319,42 @@
       "xp": 50,
       "format": "fix",
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Незакритий тег</h2><p>Якщо забути закрити тег, браузер вважає, що він триває далі — і весь текст після нього стає, наприклад, заголовком.</p>",
-      "desc": "<div class=\"task-main\"><p>Тут лише одне слово мало бути заголовком, а великим став увесь текст.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Знайди і виправ помилку.</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Тут лише одне слово мало бути заголовком, а великим став увесь текст.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Знайди і виправ помилку.</div>",
       "hint": "Подивись уважно на кінець першого рядка.",
-      "starter": "<h1>Новини\n<p>Сьогодні в ліцеї свято.</p>\n<p>Початок о 10:00.</p>",
-      "expectedHtml": "<h1>Новини</h1>\n<p>Сьогодні в ліцеї свято.</p>\n<p>Початок о 10:00.</p>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Новини</title>\n</head>\n<body>\n  <h1>Новини\n  <p>Сьогодні в ліцеї свято.</p>\n  <p>Початок о 10:00.</p>\n</body>\n</html>",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Новини</title>\n</head>\n<body>\n  <h1>Новини</h1>\n  <p>Сьогодні в ліцеї свято.</p>\n  <p>Початок о 10:00.</p>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "domText",
           "selector": "h1",
@@ -322,11 +384,42 @@
       "title": "💬 Коментар для себе",
       "xp": 50,
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Коментарі в HTML</h2><p>Коментар — нотатка для людей, які читають код. Браузер його <b>не показує</b>.</p><div class=\"code-box\">&lt;!-- Тут потім буде фото --&gt;<br>&lt;h1&gt;Мій пес&lt;/h1&gt;</div><p>Коментарем також «вимикають» шматок сторінки, не стираючи його.</p>",
-      "desc": "<div class=\"task-main\"><p>Нотатка розробника випадково видна на сторінці.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Перетвори абзац з нагадуванням на коментар <code style=\"color: #0ea5e9;\">&lt;!-- ... --&gt;</code>.<br>2. Заголовок і решта тексту мають лишитися видимими.</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Нотатка розробника випадково видна на сторінці.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Перетвори абзац з нагадуванням на коментар <code style=\"color: #0ea5e9;\">&lt;!-- ... --&gt;</code>.<br>2. Заголовок і решта тексту мають лишитися видимими.</div>",
       "hint": "Обгорни зайвий рядок: <!-- на початку, --> у кінці.",
-      "starter": "<h1>Мій пес</h1>\n<p>НАГАДУВАННЯ: додати фото</p>\n<p>Його звати Бобік.</p>",
-      "expectedHtml": "<h1>Мій пес</h1>\n<!-- <p>НАГАДУВАННЯ: додати фото</p> -->\n<p>Його звати Бобік.</p>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Мій пес</title>\n</head>\n<body>\n  <h1>Мій пес</h1>\n  <p>НАГАДУВАННЯ: додати фото</p>\n  <p>Його звати Бобік.</p>\n</body>\n</html>",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Мій пес</title>\n</head>\n<body>\n  <h1>Мій пес</h1>\n  <!-- <p>НАГАДУВАННЯ: додати фото</p> -->\n  <p>Його звати Бобік.</p>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "noText",
           "value": "НАГАДУВАННЯ",
@@ -361,11 +454,42 @@
       "title": "💪 Жирний і курсив",
       "xp": 50,
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Важливе і наголос</h2><p><code style=\"color: #0ea5e9;\">&lt;strong&gt;</code> — <b>важливий</b> текст (жирний). <code style=\"color: #0ea5e9;\">&lt;em&gt;</code> — <i>наголос</i> (курсив). Їх ставлять <b>усередині</b> абзацу, навколо окремих слів.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;p&gt;Домашнє завдання &lt;strong&gt;обов’язкове&lt;/strong&gt;, а читати &lt;em&gt;цікаво&lt;/em&gt;.&lt;/p&gt;</div>",
-      "desc": "<div class=\"task-main\"><p>Виділи головне в реченні.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Напиши абзац: <code style=\"color: #0ea5e9;\">HTML — це мова розмітки, а Python — мова програмування.</code><br>2. Слова <code style=\"color: #0ea5e9;\">мова розмітки</code> зроби <code style=\"color: #0ea5e9;\">&lt;strong&gt;</code>.<br>3. Слова <code style=\"color: #0ea5e9;\">мова програмування</code> зроби <code style=\"color: #0ea5e9;\">&lt;em&gt;</code>.</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Виділи головне в реченні.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Напиши абзац: <code style=\"color: #0ea5e9;\">HTML — це мова розмітки, а Python — мова програмування.</code><br>2. Слова <code style=\"color: #0ea5e9;\">мова розмітки</code> зроби <code style=\"color: #0ea5e9;\">&lt;strong&gt;</code>.<br>3. Слова <code style=\"color: #0ea5e9;\">мова програмування</code> зроби <code style=\"color: #0ea5e9;\">&lt;em&gt;</code>.</div>",
       "hint": "<p>HTML — це <strong>мова розмітки</strong>, а …</p>",
-      "starter": "",
-      "expectedHtml": "<p>HTML — це <strong>мова розмітки</strong>, а Python — <em>мова програмування</em>.</p>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>HTML і Python</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>HTML і Python</title>\n</head>\n<body>\n  <p>HTML — це <strong>мова розмітки</strong>, а Python — <em>мова програмування</em>.</p>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "domText",
           "selector": "p strong",
@@ -417,11 +541,42 @@
       "title": "© Особливі символи",
       "xp": 60,
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Як показати &lt; і ©</h2><p>Знаки <code style=\"color: #0ea5e9;\">&lt;</code> і <code style=\"color: #0ea5e9;\">&gt;</code> браузер сприймає як початок тегу. Щоб їх просто показати, пишуть <b>спецсимволи</b>:</p><p><code style=\"color: #0ea5e9;\">&amp;lt;</code> → &lt; &nbsp; <code style=\"color: #0ea5e9;\">&amp;gt;</code> → &gt; &nbsp; <code style=\"color: #0ea5e9;\">&amp;copy;</code> → © &nbsp; <code style=\"color: #0ea5e9;\">&amp;amp;</code> → &amp;</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;p&gt;Тег &amp;lt;p&amp;gt; — це абзац.&lt;/p&gt;<br>&lt;p&gt;&amp;copy; 2026 Мій сайт&lt;/p&gt;</div>",
-      "desc": "<div class=\"task-main\"><p>Підпиши шпаргалку.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Абзац, у якому на сторінці видно: <code style=\"color: #0ea5e9;\">Тег &lt;h1&gt; — головний заголовок</code>.<br>2. Абзац-підпис: <code style=\"color: #0ea5e9;\">© 2026</code> і твоє ім’я. Знак © — через <code style=\"color: #0ea5e9;\">&amp;copy;</code>.</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Підпиши шпаргалку.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Абзац, у якому на сторінці видно: <code style=\"color: #0ea5e9;\">Тег &lt;h1&gt; — головний заголовок</code>.<br>2. Абзац-підпис: <code style=\"color: #0ea5e9;\">© 2026</code> і твоє ім’я. Знак © — через <code style=\"color: #0ea5e9;\">&amp;copy;</code>.</div>",
       "hint": "Замість < пиши &lt;, замість > — &gt;.",
-      "starter": "",
-      "expectedHtml": "<p>Тег &lt;h1&gt; — головний заголовок</p>\n<p>&copy; 2026 Олександр</p>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Шпаргалка</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Шпаргалка</title>\n</head>\n<body>\n  <p>Тег &lt;h1&gt; — головний заголовок</p>\n  <p>&copy; 2026 Олександр</p>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "domText",
           "selector": "body",
@@ -460,10 +615,16 @@
       "format": "make",
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Збери все разом</h2><p>Тепер ти вмієш зробити справжню сторінку: скелет, заголовки, абзаци, виділення.</p>",
       "desc": "<div class=\"task-main\"><p>Розкажи про гру (комп’ютерну, настільну чи спортивну), яка тобі подобається.</p></div><div class=\"task-condition\"><b>Вимоги:</b><br>1. Повний скелет сторінки; у <code style=\"color: #0ea5e9;\">&lt;title&gt;</code> — назва гри.<br>2. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — назва гри.<br>3. Два розділи <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Про гру</code> і <code style=\"color: #0ea5e9;\">Чому мені подобається</code>, під кожним — абзац.<br>4. Хоча б одне слово виділи <code style=\"color: #0ea5e9;\">&lt;strong&gt;</code>.</div>",
-      "hint": "Почни зі скелета з завдання «Скелет сторінки», а тоді наповнюй body.",
+      "hint": "Почни зі скелета з завдання «Скелет сторінки», а тоді наповнюй body. Порада: надрукуй ! і натисни Tab — скелет з’явиться сам.",
       "starter": "",
       "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Minecraft</title>\n</head>\n<body>\n  <h1>Minecraft</h1>\n  <h2>Про гру</h2>\n  <p>Світ з кубиків, де можна будувати що завгодно.</p>\n  <h2>Чому мені подобається</h2>\n  <p>Бо тут можна <strong>створювати</strong> разом з друзями.</p>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "codeRegex",
           "pattern": "<!DOCTYPE\\s+html>",
@@ -539,10 +700,22 @@
       "kind": "quiz",
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Перевірка: заголовки, абзаци, br</h2><p>Оформи рецепт так, щоб ним було зручно користуватись на кухні.</p>",
       "desc": "<div class=\"task-main\"><p>Сторінка з рецептом млинців.</p></div><div class=\"task-condition\"><b>Умови:</b><br>1. Повний скелет; назва вкладки <code style=\"color: #0ea5e9;\">Рецепт</code>.<br>2. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code>: <code style=\"color: #0ea5e9;\">Млинці</code>.<br>3. Розділ <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> <code style=\"color: #0ea5e9;\">Інгредієнти</code>: один абзац, де кожен інгредієнт з нового рядка (щонайменше 3).<br>4. Розділ <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> <code style=\"color: #0ea5e9;\">Приготування</code> з абзацом.<br>5. Слово <code style=\"color: #0ea5e9;\">Смачного!</code> в останньому абзаці — <code style=\"color: #0ea5e9;\">&lt;strong&gt;</code>.</div>",
-      "hint": "Інгредієнти: <p>Борошно<br>Молоко<br>Яйця</p> — три рядки, два br.",
+      "hint": "Інгредієнти: <p>Борошно<br>Молоко<br>Яйця</p> — три рядки, два br. Порада: надрукуй ! і натисни Tab — скелет з’явиться сам.",
       "starter": "",
       "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Рецепт</title>\n</head>\n<body>\n  <h1>Млинці</h1>\n  <h2>Інгредієнти</h2>\n  <p>Борошно — 1 склянка<br>Молоко — 2 склянки<br>Яйця — 2 шт.</p>\n  <h2>Приготування</h2>\n  <p>Змішати все і смажити на сковорідці.</p>\n  <p><strong>Смачного!</strong></p>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "codeRegex",
           "pattern": "<!DOCTYPE\\s+html>",
@@ -611,10 +784,22 @@
       "kind": "quiz",
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Перевірка: усе разом</h2><p>Шкільне оголошення: має бути видно головне, а нотатки для себе — сховані.</p>",
       "desc": "<div class=\"task-main\"><p>Оголошення про шкільний захід (вигадай який).</p></div><div class=\"task-condition\"><b>Умови:</b><br>1. Повний скелет; назва вкладки — <code style=\"color: #0ea5e9;\">Оголошення</code>.<br>2. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — назва заходу.<br>3. Абзац з датою, де сама дата виділена <code style=\"color: #0ea5e9;\">&lt;strong&gt;</code>.<br>4. Абзац з подробицями, де щось виділено <code style=\"color: #0ea5e9;\">&lt;em&gt;</code>.<br>5. Лінія <code style=\"color: #0ea5e9;\">&lt;hr&gt;</code>, а під нею — абзац <code style=\"color: #0ea5e9;\">© 2026</code> і назва класу.<br>6. Десь у коді — коментар для себе (його не має бути видно).</div>",
-      "hint": "© пишеться як &copy;. Коментар: <!-- … -->.",
+      "hint": "© пишеться як &copy;. Коментар: <!-- … -->. Порада: надрукуй ! і натисни Tab — скелет з’явиться сам.",
       "starter": "",
       "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Оголошення</title>\n</head>\n<body>\n  <!-- Не забути: узгодити з директором -->\n  <h1>Шкільний ярмарок</h1>\n  <p>Коли: <strong>15 травня о 12:00</strong></p>\n  <p>Будуть <em>смаколики</em> та ігри.</p>\n  <hr>\n  <p>&copy; 2026 8-А клас</p>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "codeRegex",
           "pattern": "<!DOCTYPE\\s+html>",
@@ -685,10 +870,22 @@
       "kind": "boss",
       "theory": "<h2 style=\"color: #f97316; font-size: 18px; margin-bottom: 10px;\">Твоя перша справжня сторінка</h2><p>Це перша частина твого <b>наскрізного проєкту</b> — особистого сайту. У наступних модулях ти додаси до нього списки, посилання, фото й красиве оформлення.</p>",
       "desc": "<div class=\"task-main\"><p>Створи сторінку-візитку про себе.</p></div><div class=\"task-condition\"><b>Вимоги:</b><br>1. Повний скелет сторінки; у <code style=\"color: #0ea5e9;\">&lt;title&gt;</code> — твоє ім’я.<br>2. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — твоє ім’я.<br>3. Вступний абзац: хто ти, з якого класу; щось важливе — <code style=\"color: #0ea5e9;\">&lt;strong&gt;</code>.<br>4. Розділи <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> <code style=\"color: #0ea5e9;\">Мої захоплення</code> і <code style=\"color: #0ea5e9;\">Мої мрії</code> — під кожним абзац.<br>5. Лінія <code style=\"color: #0ea5e9;\">&lt;hr&gt;</code> і підпис <code style=\"color: #0ea5e9;\">© 2026</code> з твоїм ім’ям.<br>6. Хоча б один коментар у коді.</div>",
-      "hint": "Збери все, що робив у модулі. Перевір: один h1, два h2, лінія і підпис унизу.",
+      "hint": "Збери все, що робив у модулі. Перевір: один h1, два h2, лінія і підпис унизу. Порада: надрукуй ! і натисни Tab — скелет з’явиться сам.",
       "starter": "",
       "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Оля Коваль</title>\n</head>\n<body>\n  <!-- Шапка сторінки -->\n  <h1>Оля Коваль</h1>\n  <p>Привіт! Я учениця <strong>8 класу</strong> і вчуся робити сайти.</p>\n  <h2>Мої захоплення</h2>\n  <p>Малюю, граю у волейбол і слухаю музику.</p>\n  <h2>Мої мрії</h2>\n  <p>Хочу стати дизайнеркою ігор.</p>\n  <hr>\n  <p>&copy; 2026 Оля Коваль</p>\n</body>\n</html>",
       "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
         {
           "type": "codeRegex",
           "pattern": "<!DOCTYPE\\s+html>",

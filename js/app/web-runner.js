@@ -254,14 +254,58 @@ window.App.webRunner = (function () {
    * Налаштовує урок під курс: для вебу — редактор HTML і живий перегляд.
    * @param {{isWeb:boolean, task:object, cm:object, ensureTabs:Function, switchTab:Function}} ctx
    */
+  const SKELETON_LINES = [
+    "<!DOCTYPE html>",
+    '<html lang="uk">',
+    "<head>",
+    '  <meta charset="UTF-8">',
+    "  <title></title>",
+    "</head>",
+    "<body>",
+    "  ",
+    "</body>",
+    "</html>"
+  ];
+
+  /**
+   * Скорочення як у VS Code (Emmet): «!» + Tab → скелет сторінки.
+   * @returns {boolean} true, якщо скорочення спрацювало
+   */
+  function expandAbbr(cm) {
+    if (!webMode || cm.somethingSelected()) return false;
+    const cur = cm.getCursor();
+    const line = cm.getLine(cur.line);
+    if (line.trim() !== "!" || cur.ch !== line.length) return false;
+    cm.replaceRange(SKELETON_LINES.join("\n"), { line: cur.line, ch: 0 }, { line: cur.line, ch: line.length });
+    cm.setCursor({ line: cur.line + 4, ch: 9 }); // всередину <title></title>
+    return true;
+  }
+
+  /** Курсор — у порожнє тіло сторінки, щоб одразу писати вміст. */
+  function focusBody(cm) {
+    const lines = cm.getValue().split("\n");
+    const open = lines.findIndex((l) => /<body[^>]*>\s*$/i.test(l));
+    const close = lines.findIndex((l) => /^\s*<\/body>/i.test(l));
+    if (open < 0 || close !== open + 2 || lines[open + 1].trim() !== "") return;
+    cm.setCursor({ line: open + 1, ch: lines[open + 1].length });
+  }
+
   function mountLesson({ isWeb, task, cm, ensureTabs, switchTab }) {
     ensureStyles();
     const wasWeb = webMode;
     webMode = !!isWeb;
 
     cm.setOption("mode", isWeb ? "htmlmixed" : "python");
-    cm.setOption("autoCloseTags", !!isWeb);
+    // Закривний тег дописуємо одразу; на окремі рядки розносимо лише «контейнери»,
+    // а заголовки, абзаци й пункти лишаються в одному рядку: <h2>|</h2>
+    cm.setOption("autoCloseTags", isWeb ? {
+      whenOpening: true,
+      whenClosing: true,
+      indentTags: ["html", "head", "body", "ul", "ol", "table", "tr", "div", "nav", "header", "main", "section", "footer", "form", "select"]
+    } : false);
     cm.setOption("indentUnit", isWeb ? 2 : 4);
+
+    if (isWeb) focusBody(cm);
 
     const fileLabel = document.querySelector(".editor-head > span");
     if (fileLabel) fileLabel.textContent = isWeb ? "index.html" : "main.py";
@@ -321,5 +365,5 @@ window.App.webRunner = (function () {
     cm.on("change", changeHandler);
   }
 
-  return { run, render, mountLesson, showPreview, isWebMode: () => webMode };
+  return { run, render, mountLesson, showPreview, expandAbbr, isWebMode: () => webMode };
 })();

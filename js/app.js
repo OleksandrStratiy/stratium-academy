@@ -2972,6 +2972,7 @@ try {
           // Tab вставляє 4 пробіли, а не символ табуляції —
           // Python до цього чутливий
           Tab: (cm) => {
+            if (window.App.webRunner?.expandAbbr(cm)) return;
             if (cm.somethingSelected()) cm.indentSelection("add");
             else cm.replaceSelection(" ".repeat(cm.getOption("indentUnit") || 4), "end");
           },
