@@ -282,7 +282,9 @@ async function runManualStudentCode(code, inputSource = "", onOutput = null) {
 
     function updateHeaderStats() {
       if (!state?.user || state.user.role !== "student") return;
-      const xp = state.user.xp || 0;
+      // xp зберігається як { total, <курс>: … } — у шапці показуємо загальну суму
+      const rawXp = state.user.xp;
+      const xp = Number((rawXp && typeof rawXp === "object") ? rawXp.total : rawXp) || 0;
       const streak = state.user.streak || 0;
       let rank = "Beginner";
       if (xp >= 1000) rank = "Middle";

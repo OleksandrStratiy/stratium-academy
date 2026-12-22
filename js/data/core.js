@@ -206,7 +206,7 @@
     icon: "🌐",
     lang: "web",
     desc: "HTML, CSS і JavaScript: від першої сторінки до власних вебзастосунків. Три рівні: Junior, Middle, Senior.",
-    status: "draft",        // учні побачать курс, коли зміниш на "active"
+    status: "active",
     hasCircles: true,
     circles: [
       { id: 1, title: "🟢 Junior", desc: "HTML і CSS: перші сторінки" },
