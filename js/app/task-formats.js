@@ -59,7 +59,8 @@ window.App.taskFormats = (function () {
     const st = document.createElement("style");
     st.id = "taskFormatStyles";
     st.textContent = `
-      #taskExtra { margin-top: 14px; }
+      #taskExtra { margin-top: 14px; padding: 0 14px 14px; }
+      #taskExtra:empty { display: none; }
       .tf-code {
         margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
         background: rgba(0,0,0,.28); border: 1px solid var(--border);
@@ -147,6 +148,7 @@ window.App.taskFormats = (function () {
         ${shown.map((o) => `<button type="button" class="tf-option" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}
       </div>
       <div class="tf-note"></div>
+      <div class="tf-page" style="margin-top:12px"></div>
     `;
     highlight(box.querySelector(".tf-code"), String(task.code || ""), theme, mode);
 
@@ -156,6 +158,8 @@ window.App.taskFormats = (function () {
     const showRight = () => {
       buttons.forEach((b) => b.classList.toggle("right", b.dataset.opt === answer));
       if (task.explain) note.innerHTML = `💡 ${task.explain}`;
+      // У веб-курсі показуємо й саму сторінку: ось що зробив браузер
+      if (mode !== "python") window.App.webRunner?.showSample(box.querySelector(".tf-page"), String(task.code || ""), "Ось що показує браузер");
     };
 
     if (done) showRight();
@@ -170,7 +174,7 @@ window.App.taskFormats = (function () {
           showRight();
         } else {
           btn.classList.add("wrong");
-          note.textContent = "Ні, не так. Прочитай код рядок за рядком, ніби ти — Python.";
+          note.textContent = `Ні, не так. Прочитай код рядок за рядком, ніби ти — ${mode === "python" ? "Python" : "браузер"}.`;
         }
         run();
       };

@@ -12,7 +12,13 @@ window.App = window.App || {};
  *   domCount   {selector, min?, max?}         — скільки таких елементів
  *   domText    {selector, value, mode?}       — текст елемента: equals (типово) | contains
  *   domAttr    {selector, attr, value?, pattern?} — атрибут є / дорівнює / за шаблоном
- *   cssProp    {selector, prop, value}        — обчислений стиль (колір можна писати як red чи #f00)
+ *   cssProp    {selector, prop, value|pattern, all?, not?} — обчислений стиль (колір можна писати як red чи #f00);
+ *                                               all — у всіх таких елементів, not — навпаки, має відрізнятися
+ *   cssNum     {selector, prop, min?, max?}   — розмір у px у межах
+ *   cssRule    {selector, prop?, pattern?}    — у <style> є правило з таким селектором (і властивістю)
+ *   contrast   {selector, min?}               — текст видно на своєму фоні (типово 3; елементи без власного тексту пропускаємо)
+ *   ownClass   {min?, except?}               — учень сам вигадав клас: є правило в CSS і мітка щонайменше на min елементах
+ *   tableGrid  {selector?, rows?, minRows?, cols?} — у кожному рядку таблиці однаково клітинок (з colspan і rowspan)
  *   title      {value}                        — заголовок вкладки
  *   noText     {value}                        — цього тексту НЕ видно на сторінці
  *   codeRegex  {pattern, flags?, min?, max?}  — шаблон у самому коді
@@ -25,6 +31,7 @@ window.App.webRunner = (function () {
   let webMode = false;
   let changeHandler = null;
   let previewTimer = null;
+  let dotsOn = false, dotsDraw = null;
 
   const norm = (s) => String(s ?? "").replace(/\u00A0/g, " ").replace(/\s+/g, " ").trim();
 
@@ -56,6 +63,46 @@ window.App.webRunner = (function () {
     const v = win.getComputedStyle(probe).getPropertyValue(prop);
     probe.remove();
     return v;
+  }
+
+  const rgbList = (s) => [...String(s).matchAll(/rgba?\(([^)]+)\)/g)].map((m) => m[1].split(/[\s,/]+/).filter(Boolean).map(Number));
+  function luminance([r, g, b]) {
+    const [x, y, z] = [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * x + 0.7152 * y + 0.0722 * z;
+  }
+  /** Контраст тексту з тим фоном, на якому він справді стоїть; у градієнта беремо найгірший колір */
+  function contrastOf(win, el) {
+    const text = luminance(rgbList(win.getComputedStyle(el).color)[0]);
+    let backs = null;
+    for (let e = el; e && !backs; e = e.parentElement) {
+      const st = win.getComputedStyle(e), grad = rgbList(st.backgroundImage), c = rgbList(st.backgroundColor)[0];
+      if (grad.length) backs = grad;
+      else if (c && (c[3] ?? 1) > 0.5) backs = [c];
+    }
+    return Math.min(...(backs || [[255, 255, 255]]).map((b) => {
+      const l = luminance(b);
+      return (Math.max(l, text) + 0.05) / (Math.min(l, text) + 0.05);
+    }));
+  }
+
+  const sameSelector = (s) => s.replace(/\s+/g, " ").replace(/\s*([,>])\s*/g, "$1").trim();
+  /** Правила з <style>, у переліку селекторів яких є всі названі */
+  function rulesFor(doc, selector) {
+    const want = sameSelector(selector).split(",");
+    return [...doc.styleSheets].flatMap((sh) => [...sh.cssRules]).filter((r) => r.selectorText && want.every((w) => sameSelector(r.selectorText).split(",").includes(w)));
+  }
+
+  /** Скільки клітинок займає кожен рядок, з урахуванням colspan і rowspan */
+  function gridOf(table) {
+    const down = [];
+    return [...table.rows].map((row) => {
+      let n = down.shift() || 0;
+      [...row.cells].forEach((c) => {
+        n += c.colSpan;
+        for (let k = 0; k < c.rowSpan - 1; k++) down[k] = (down[k] || 0) + c.colSpan;
+      });
+      return n;
+    });
   }
 
   function regexCount(code, pattern, flags) {
@@ -112,11 +159,71 @@ window.App.webRunner = (function () {
 
           case "cssProp": {
             if (!el) { r.reason = `На сторінці не знайдено ${t.selector}`; break; }
-            const got = win.getComputedStyle(el).getPropertyValue(t.prop).trim();
-            const want = computedOf(doc, win, t.prop, t.value).trim();
-            r.pass = got === want;
-            r.want = `${t.prop}: ${t.value}`; r.got = `${t.prop}: ${got}`;
-            if (!r.pass) r.reason = "Стиль не той";
+            const els = t.all ? [...doc.querySelectorAll(t.selector)] : [el];
+            const want = t.pattern ? "" : computedOf(doc, win, t.prop, t.value).trim();
+            const fits = (e) => {
+              const v = win.getComputedStyle(e).getPropertyValue(t.prop).trim();
+              return (t.pattern ? new RegExp(t.pattern, "i").test(v) : v === want) !== !!t.not;
+            };
+            const wrong = els.find((e) => !fits(e));
+            r.pass = !wrong;
+            if (wrong) {
+              r.want = t.want || (t.pattern ? "" : `${t.prop}: ${t.not ? "інше значення" : t.value}`);
+              r.got = `${t.prop}: ${win.getComputedStyle(wrong).getPropertyValue(t.prop).trim()}`;
+              r.reason = t.not ? "Тут стиль мав лишитися іншим" : `Стиль елемента ${t.selector} не той`;
+            }
+            break;
+          }
+
+          case "cssNum": {
+            if (!el) { r.reason = `На сторінці не знайдено ${t.selector}`; break; }
+            const n = parseFloat(win.getComputedStyle(el).getPropertyValue(t.prop)) || 0;
+            const min = t.min ?? -Infinity, max = t.max ?? Infinity;
+            r.pass = n >= min && n <= max;
+            r.want = `${t.prop}: ${max === Infinity ? `щонайменше ${min}px` : min === -Infinity ? `щонайбільше ${max}px` : `від ${min}px до ${max}px`}`;
+            r.got = `${Math.round(n * 10) / 10}px`;
+            if (!r.pass) r.reason = "Розмір не той";
+            break;
+          }
+
+          case "cssRule": {
+            const rules = rulesFor(doc, t.selector);
+            const vals = t.prop ? rules.map((x) => x.style.getPropertyValue(t.prop).trim()).filter(Boolean) : rules;
+            r.pass = vals.length > 0 && (!t.pattern || vals.some((v) => new RegExp(t.pattern, "i").test(v)));
+            r.want = `${t.selector} { ${t.prop ? `${t.prop}: …;` : "…"} }`;
+            if (!r.pass) r.reason = !rules.length ? `У <style> немає правила для ${t.selector}` : !vals.length ? `У правилі для ${t.selector} немає ${t.prop}` : `Значення ${t.prop} не те`;
+            break;
+          }
+
+          case "contrast": {
+            if (!el) { r.reason = `На сторінці не знайдено ${t.selector}`; break; }
+            const ownText = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && norm(n.data));
+            const bad = [...doc.querySelectorAll(t.selector)].find((e) => ownText(e) && contrastOf(win, e) < (t.min ?? 3));
+            r.pass = !bad;
+            if (bad) r.reason = `Текст «${norm(bad.textContent).slice(0, 30)}» погано видно: колір літер і фон надто схожі`;
+            break;
+          }
+
+          case "ownClass": {
+            const names = [...new Set([...doc.styleSheets].flatMap((sh) => [...sh.cssRules]).filter((x) => x.selectorText && x.style?.length)
+              .flatMap((x) => (x.selectorText.match(/\.[^\s.#:,>+~[()]+/g) || []).map((c) => c.slice(1))))].filter((c) => c !== t.except);
+            const used = names.map((c) => [c, doc.getElementsByClassName(c).length]).sort((a, b) => b[1] - a[1])[0];
+            r.pass = !!used && used[1] >= (t.min ?? 1);
+            if (!used) r.reason = "У стилях немає правила для класу. Клас пишуть із крапкою: .назва { … }";
+            else if (!r.pass) r.reason = used[1] ? `Клас ${used[0]} стоїть лише на ${used[1]}, а треба на ${t.min}` : `Правило .${used[0]} є, а жоден тег не має class="${used[0]}"`;
+            break;
+          }
+
+          case "tableGrid": {
+            const table = doc.querySelector(t.selector || "table");
+            if (!table) { r.reason = "На сторінці немає таблиці <table>"; break; }
+            const grid = gridOf(table), cols = t.cols ?? grid[0] ?? 0, k = grid.findIndex((n) => n !== cols);
+            r.got = `рядків ${grid.length}, клітинок у них: ${grid.join(", ") || 0}`;
+            if (!grid.length || !cols) r.reason = "Таблиця порожня";
+            else if (k >= 0) r.reason = `У рядку ${k + 1} клітинок ${grid[k]}, а треба ${cols}`;
+            else if (t.rows != null && grid.length !== t.rows) r.reason = `Рядків має бути ${t.rows}`;
+            else if (grid.length < (t.minRows ?? 1)) r.reason = `Рядків має бути щонайменше ${t.minRows}`;
+            else { r.pass = true; r.got = ""; }
             break;
           }
 
@@ -170,6 +277,15 @@ window.App.webRunner = (function () {
       results.push(r);
     }
 
+    // CSS не каже про помилки — підказуємо самі, але лише коли щось не зійшлося
+    if (doc && results.some((x) => !x.pass)) {
+      try {
+        (window.App.cssLint?.check(String(code), doc) || []).slice(0, 2).reverse()
+          .forEach((e) => results.unshift({ name: `Рядок ${e.line} не працює`, pass: false, reason: e.text, want: "", got: "" }));
+      } catch (e) { console.warn("css-lint:", e); }
+    }
+
+    results.sort((a, b) => a.pass - b.pass); // що не так — нагорі звіту
     cleanup();
     return { allPass: results.every((x) => x.pass), results, exec: { ok: true, stdout: "" } };
   }
@@ -184,6 +300,10 @@ window.App.webRunner = (function () {
     st.textContent = `
       #webPreview { display:none; width:100%; min-height:300px; height:340px; border:0; border-radius:10px; background:#fff; }
       .web-expected { width:100%; height:170px; border:1px solid var(--border); border-radius:10px; background:#fff; }
+      .cm-color-dot { width:13px; height:13px; margin:0 5px 0 0; padding:0; border:1.5px solid var(--text); border-radius:3px; background:none; vertical-align:-1px; cursor:pointer; -webkit-appearance:none; appearance:none; }
+      .cm-color-dot::-webkit-color-swatch-wrapper { padding:0; }
+      .cm-color-dot::-webkit-color-swatch { border:0; border-radius:1px; }
+      #lessonContent a { color:var(--text); font-weight:700; text-underline-offset:3px; }
       .web-expected-label { font-size:11px; color:var(--text-dim); margin:4px 0 6px; }
     `;
     document.head.appendChild(st);
@@ -281,13 +401,24 @@ window.App.webRunner = (function () {
     return true;
   }
 
-  /** Курсор — у порожнє тіло сторінки, щоб одразу писати вміст. */
+  /** Курсор — у порожнє місце, яке чекає на код: у стилях або в тілі сторінки. */
   function focusBody(cm) {
     const lines = cm.getValue().split("\n");
-    const open = lines.findIndex((l) => /<body[^>]*>\s*$/i.test(l));
-    const close = lines.findIndex((l) => /^\s*<\/body>/i.test(l));
-    if (open < 0 || close !== open + 2 || lines[open + 1].trim() !== "") return;
-    cm.setCursor({ line: open + 1, ch: lines[open + 1].length });
+    const k = ["style", "body"].map((tag) => lines.findIndex((l, i) => new RegExp(`<${tag}[^>]*>\\s*$`, "i").test(l) && !lines[i + 1]?.trim() && new RegExp(`^\\s*</${tag}>`, "i").test(lines[i + 2] || ""))).find((i) => i >= 0);
+    if (k === undefined) return;
+    cm.setSelection({ line: k + 1, ch: lines[k + 1].length }, undefined, { scroll: false }); // без прокрутки: спершу учень читає пояснення
+  }
+
+  /** Готова сторінка з підписом; висота — під вміст, щоб не обрізати картинки */
+  function showSample(box, html, label) {
+    box.innerHTML = `<iframe class="web-expected" sandbox="allow-same-origin" title="Зразок"></iframe><div class="web-expected-label">${label}</div>`;
+    const frame = box.querySelector("iframe");
+    wireLinks(frame);
+    frame.addEventListener("load", () => {
+      const h = frame.contentDocument?.documentElement?.scrollHeight || 0;
+      if (h) frame.style.height = `${Math.min(Math.max(h + 8, 120), 420)}px`;
+    });
+    frame.srcdoc = html;
   }
 
   function mountLesson({ isWeb, task, cm, ensureTabs, switchTab }) {
@@ -301,7 +432,7 @@ window.App.webRunner = (function () {
     cm.setOption("autoCloseTags", isWeb ? {
       whenOpening: true,
       whenClosing: true,
-      indentTags: ["html", "head", "body", "ul", "ol", "table", "tr", "div", "nav", "header", "main", "section", "footer", "form", "select"]
+      indentTags: ["html", "head", "body", "ul", "ol", "table", "tr", "div", "nav", "header", "main", "section", "footer", "form", "select", "style"]
     } : false);
     cm.setOption("indentUnit", isWeb ? 2 : 4);
 
@@ -311,6 +442,9 @@ window.App.webRunner = (function () {
     if (fileLabel) fileLabel.textContent = isWeb ? "index.html" : "main.py";
 
     if (changeHandler) { cm.off("change", changeHandler); changeHandler = null; }
+    dotsOn = !!isWeb && !["predict", "parsons"].includes(task.format);
+    if (!dotsDraw) dotsDraw = window.App.colorDots?.attach(cm, { enabled: () => dotsOn, className: "cm-color-dot" });
+    dotsDraw?.();
 
     ensureTabs();
     const tabTerminal = document.getElementById("tabTerminal");
@@ -331,15 +465,7 @@ window.App.webRunner = (function () {
           sample.id = "webExpected";
           pre.parentElement.insertBefore(sample, pre);
         }
-        sample.innerHTML = `<iframe class="web-expected" sandbox="allow-same-origin" title="Зразок"></iframe><div class="web-expected-label">Так має виглядати сторінка (зразок)</div>`;
-        const sampleFrame = sample.querySelector("iframe");
-        wireLinks(sampleFrame);
-        // Висота зразка — під його вміст, щоб не обрізати картинки
-        sampleFrame.addEventListener("load", () => {
-          const h = sampleFrame.contentDocument?.documentElement?.scrollHeight || 0;
-          if (h) sampleFrame.style.height = `${Math.min(Math.max(h + 8, 120), 420)}px`;
-        });
-        sampleFrame.srcdoc = task.expectedHtml;
+        showSample(sample, task.expectedHtml, "Так має виглядати сторінка (зразок)");
         sample.style.display = "";
         pre.style.display = "none";
       } else {
@@ -365,5 +491,5 @@ window.App.webRunner = (function () {
     cm.on("change", changeHandler);
   }
 
-  return { run, render, mountLesson, showPreview, expandAbbr, isWebMode: () => webMode };
+  return { run, render, mountLesson, showPreview, showSample, expandAbbr, isWebMode: () => webMode };
 })();

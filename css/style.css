@@ -5463,3 +5463,14 @@ body.teacher-mode .teacher-shell > *{
   border: 2px solid transparent;
   background-clip: padding-box;
 }
+
+/* Звіт перевірки писали кольорами для темного тла — у світлій темі лишаємо його темним, інакше помилок не видно */
+html[data-theme="light"] #checkReport{
+  background:#1b2338;
+  color:#e6ecf8;
+  --text:#e6ecf8;
+  --text-dim:#a9b7d0;
+  --border:rgba(255,255,255,.14);
+}
+html[data-theme="light"] #taskExtra .tf-code{ background:rgba(15,23,42,.05); }
+html[data-theme="light"] .term-tab.has-errors, html[data-theme="light"] .term-tab.has-errors .term-tab__count{ color:#be123c; }

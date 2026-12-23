@@ -1,0 +1,1562 @@
+{
+  "id": "w1_tables",
+  "circle": 1,
+  "order": 30,
+  "unit": "HTML: перші сторінки",
+  "title": "Таблиці",
+  "icon": "ri-table-line",
+  "color": "#3b82f6",
+  "desc": "Рядки, клітинки й шапка, об’єднані клітинки, розклад уроків і турнірна таблиця — і третя частина сайту-візитки.",
+  "tasks": [
+    {
+      "id": "web_3_01",
+      "title": "🧱 Перша таблиця",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Рядок, а в ньому клітинки</h2><p>Таблицю <code style=\"color: #0ea5e9;\">&lt;table&gt;</code> складають рядок за рядком. Рядок — це <code style=\"color: #0ea5e9;\">&lt;tr&gt;</code>, клітинка в ньому — <code style=\"color: #0ea5e9;\">&lt;td&gt;</code>.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;table&gt;<br>&nbsp;&nbsp;&lt;tr&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Аня&lt;/td&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;14 років&lt;/td&gt;<br>&nbsp;&nbsp;&lt;/tr&gt;<br>&nbsp;&nbsp;&lt;tr&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Марко&lt;/td&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;13 років&lt;/td&gt;<br>&nbsp;&nbsp;&lt;/tr&gt;<br>&lt;/table&gt;</div><p>Відкрили рядок, поклали клітинки, закрили рядок. І так само наступний.</p><p>📖 <a href=\"#/reference/web/tables/cells\">Більше в «Теорії»: Рядки й клітинки</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Меню шкільної їдальні.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Меню</code>.<br>2. Таблиця з двох рядків. У першому — <code style=\"color: #0ea5e9;\">Борщ</code> і <code style=\"color: #0ea5e9;\">30 грн</code>.<br>3. У другому — <code style=\"color: #0ea5e9;\">Компот</code> і <code style=\"color: #0ea5e9;\">12 грн</code>.</div>",
+      "hint": "Два рядки <tr>, у кожному по дві клітинки <td>.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Меню</title>\n</head>\n<body>\n  <h2>Меню</h2>\n  <table>\n    <tr>\n      <td>Борщ</td>\n      <td>30 грн</td>\n    </tr>\n    <tr>\n      <td>Компот</td>\n      <td>12 грн</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Меню</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "domText",
+          "selector": "h2",
+          "value": "Меню",
+          "name": "Заголовок",
+          "mode": "equals"
+        },
+        {
+          "type": "tableGrid",
+          "name": "Два рядки по дві клітинки",
+          "rows": 2,
+          "cols": 2
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(1)",
+          "value": "Борщ",
+          "name": "Рядок 1: «Борщ»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(2)",
+          "value": "30 грн",
+          "name": "Рядок 1: «30 грн»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "Компот",
+          "name": "Рядок 2: «Компот»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "12 грн",
+          "name": "Рядок 2: «12 грн»",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_02",
+      "title": "🪟 Лінії та новий рядок",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Де ж лінії?</h2><p>Сама таблиця ліній не малює. Щоб побачити клітинки, додай у тег <code style=\"color: #0ea5e9;\">&lt;table&gt;</code> налаштування <code style=\"color: #0ea5e9;\">border=&quot;1&quot;</code>.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;table border=&quot;1&quot;&gt;<br>&nbsp;&nbsp;&lt;tr&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Аня&lt;/td&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;14 років&lt;/td&gt;<br>&nbsp;&nbsp;&lt;/tr&gt;<br>&lt;/table&gt;</div><p>Новий рядок таблиці — це ще один <code style=\"color: #0ea5e9;\">&lt;tr&gt;</code> перед <code style=\"color: #0ea5e9;\">&lt;/table&gt;</code>.</p><p>📖 <a href=\"#/reference/web/tables/lines\">Більше в «Теорії»: Лінії між клітинками</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Меню з минулого завдання вже в редакторі. Доробимо його.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Додай таблиці лінії: <code style=\"color: #0ea5e9;\">border=&quot;1&quot;</code>.<br>2. Допиши внизу третій рядок: <code style=\"color: #0ea5e9;\">Вареники</code> і <code style=\"color: #0ea5e9;\">45 грн</code>.</div>",
+      "hint": "Скопіюй останній <tr>…</tr>, встав його нижче і зміни слова.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Меню</title>\n</head>\n<body>\n  <h2>Меню</h2>\n  <table border=\"1\">\n    <tr>\n      <td>Борщ</td>\n      <td>30 грн</td>\n    </tr>\n    <tr>\n      <td>Компот</td>\n      <td>12 грн</td>\n    </tr>\n    <tr>\n      <td>Вареники</td>\n      <td>45 грн</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Меню</title>\n</head>\n<body>\n  <h2>Меню</h2>\n  <table>\n    <tr>\n      <td>Борщ</td>\n      <td>30 грн</td>\n    </tr>\n    <tr>\n      <td>Компот</td>\n      <td>12 грн</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "table",
+          "attr": "border",
+          "name": "У таблиці є лінії",
+          "pattern": "^[1-9]"
+        },
+        {
+          "type": "tableGrid",
+          "name": "Три рядки по дві клітинки",
+          "rows": 3,
+          "cols": 2
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(1)",
+          "value": "Борщ",
+          "name": "Рядок 1: «Борщ»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(1)",
+          "value": "Вареники",
+          "name": "Рядок 3: «Вареники»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(2)",
+          "value": "45 грн",
+          "name": "Рядок 3: «45 грн»",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_03",
+      "title": "🔮 Порахуй клітинки",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Рахуй теги, а не слова: кожен <code style=\"color: #0ea5e9;\">&lt;tr&gt;</code> — рядок, кожен <code style=\"color: #0ea5e9;\">&lt;td&gt;</code> — клітинка.</p><p>📖 <a href=\"#/reference/web/tables/build\">Більше в «Теорії»: Будуємо розклад</a></p>",
+      "desc": "<div class=\"task-main\"><p>Подивись на код.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Скільки всього клітинок у цій таблиці?</div>",
+      "hint": "Порахуй клітинки в одному рядку й помнож на кількість рядків.",
+      "code": "<table border=\"1\">\n  <tr>\n    <td>Хімія</td>\n    <td>8:30</td>\n  </tr>\n  <tr>\n    <td>Фізика</td>\n    <td>9:25</td>\n  </tr>\n  <tr>\n    <td>Музика</td>\n    <td>10:20</td>\n  </tr>\n</table>",
+      "question": "Скільки клітинок у таблиці?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": "6",
+      "explain": "Три рядки <b>tr</b>, у кожному дві клітинки <b>td</b>: 3 × 2 = 6.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "web_3_04",
+      "title": "👑 Шапка таблиці",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Перший рядок пояснює</h2><p>«Соколи, 12». Що таке 12? Без назв стовпців незрозуміло. Для клітинок шапки є тег <code style=\"color: #0ea5e9;\">&lt;th&gt;</code>: браузер робить його жирним і ставить посередині.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;table border=&quot;1&quot;&gt;<br>&nbsp;&nbsp;&lt;tr&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Ім’я&lt;/th&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Вік&lt;/th&gt;<br>&nbsp;&nbsp;&lt;/tr&gt;<br>&nbsp;&nbsp;&lt;tr&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Аня&lt;/td&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;14&lt;/td&gt;<br>&nbsp;&nbsp;&lt;/tr&gt;<br>&lt;/table&gt;</div><p>📖 <a href=\"#/reference/web/tables/th\">Більше в «Теорії»: Шапка таблиці</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Таблиця шкільного турніру.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>: <code style=\"color: #0ea5e9;\">Турнір</code>.<br>2. Таблиця з лініями. Шапка: <code style=\"color: #0ea5e9;\">Команда</code> та <code style=\"color: #0ea5e9;\">Очки</code>.<br>3. Два рядки: <code style=\"color: #0ea5e9;\">Соколи</code> — <code style=\"color: #0ea5e9;\">12</code>, <code style=\"color: #0ea5e9;\">Барси</code> — <code style=\"color: #0ea5e9;\">9</code>.</div>",
+      "hint": "Перший <tr> — з двома <th>, решта — з <td>.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Турнір</title>\n</head>\n<body>\n  <h2>Турнір</h2>\n  <table border=\"1\">\n    <tr>\n      <th>Команда</th>\n      <th>Очки</th>\n    </tr>\n    <tr>\n      <td>Соколи</td>\n      <td>12</td>\n    </tr>\n    <tr>\n      <td>Барси</td>\n      <td>9</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Турнір</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "domText",
+          "selector": "h2",
+          "value": "Турнір",
+          "name": "Заголовок",
+          "mode": "equals"
+        },
+        {
+          "type": "domAttr",
+          "selector": "table",
+          "attr": "border",
+          "name": "У таблиці є лінії",
+          "pattern": "^[1-9]"
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "У шапці два th",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(1)",
+          "value": "Команда",
+          "name": "Рядок 1: «Команда»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(2)",
+          "value": "Очки",
+          "name": "Рядок 1: «Очки»",
+          "mode": "equals"
+        },
+        {
+          "type": "tableGrid",
+          "name": "Три рядки по дві клітинки",
+          "rows": 3,
+          "cols": 2
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "Соколи",
+          "name": "Рядок 2: «Соколи»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "12",
+          "name": "Рядок 2: «12»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(1)",
+          "value": "Барси",
+          "name": "Рядок 3: «Барси»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(2)",
+          "value": "9",
+          "name": "Рядок 3: «9»",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:not(:first-child) > td",
+          "name": "Дані — у td",
+          "min": 4,
+          "max": 4
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_05",
+      "title": "🧩 Збери таблицю",
+      "xp": 50,
+      "format": "parsons",
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Матрьошка</h2><p>Клітинки лежать у рядку, рядки — в таблиці. Закриваємо зсередини назовні.</p><p>📖 <a href=\"#/reference/web/tables/build\">Більше в «Теорії»: Будуємо розклад</a></p>",
+      "desc": "<div class=\"task-main\"><p>Рядки коду перемішались.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Збери таблицю: спершу шапка <code style=\"color: #0ea5e9;\">День</code> | <code style=\"color: #0ea5e9;\">Гурток</code>, під нею <code style=\"color: #0ea5e9;\">Середа</code> | <code style=\"color: #0ea5e9;\">Шахи</code>.</div>",
+      "hint": "Починай з <table>, закінчуй </table>. У шапці стоять <th>.",
+      "lines": [
+        "<table border=\"1\">",
+        "  <tr>",
+        "    <th>День</th>",
+        "    <th>Гурток</th>",
+        "  </tr>",
+        "  <tr>",
+        "    <td>Середа</td>",
+        "    <td>Шахи</td>",
+        "  </tr>",
+        "</table>"
+      ],
+      "expectedHtml": "<table border=\"1\">\n  <tr>\n    <th>День</th>\n    <th>Гурток</th>\n  </tr>\n  <tr>\n    <td>Середа</td>\n    <td>Шахи</td>\n  </tr>\n</table>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "^\\s*<table[^>]*>\\s*<tr>\\s*<th>[^<]*</th>\\s*<th>[^<]*</th>\\s*</tr>\\s*<tr>\\s*<td>[^<]*</td>\\s*<td>[^<]*</td>\\s*</tr>\\s*</table>\\s*$",
+          "name": "Рядки й клітинки вкладено правильно",
+          "min": 1
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(1)",
+          "value": "День",
+          "name": "Рядок 1: «День»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(2)",
+          "value": "Гурток",
+          "name": "Рядок 1: «Гурток»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "Середа",
+          "name": "Рядок 2: «Середа»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "Шахи",
+          "name": "Рядок 2: «Шахи»",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_06",
+      "title": "🛠️ Дірка в таблиці",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Усі рядки однакові</h2><p>Скільки клітинок у першому рядку, стільки має бути в кожному. Забудеш одну — і решта з’їде ліворуч, а в кінці буде дірка.</p><p>📖 <a href=\"#/reference/web/tables/same\">Більше в «Теорії»: Усі рядки однакові</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>У розкладі щось не так: кабінет 12 опинився не під своїм стовпцем.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Порівняй рядки й знайди, якої клітинки бракує.<br>2. Додай її. Фізика починається о <code style=\"color: #0ea5e9;\">9:25</code>.</div>",
+      "hint": "Рахуй <td> у кожному рядку: має бути по три. Нова клітинка стоїть між назвою і кабінетом.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Розклад</title>\n</head>\n<body>\n  <h2>Розклад</h2>\n  <table border=\"1\">\n    <tr>\n      <th>Урок</th>\n      <th>Початок</th>\n      <th>Кабінет</th>\n    </tr>\n    <tr>\n      <td>Хімія</td>\n      <td>8:30</td>\n      <td>21</td>\n    </tr>\n    <tr>\n      <td>Фізика</td>\n      <td>9:25</td>\n      <td>12</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Розклад</title>\n</head>\n<body>\n  <h2>Розклад</h2>\n  <table border=\"1\">\n    <tr>\n      <th>Урок</th>\n      <th>Початок</th>\n      <th>Кабінет</th>\n    </tr>\n    <tr>\n      <td>Хімія</td>\n      <td>8:30</td>\n      <td>21</td>\n    </tr>\n    <tr>\n      <td>Фізика</td>\n      <td>12</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "tableGrid",
+          "name": "У кожному рядку по три клітинки",
+          "rows": 3,
+          "cols": 3
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(1)",
+          "value": "Фізика",
+          "name": "Рядок 3: «Фізика»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(2)",
+          "value": "9:25",
+          "name": "Час — у стовпці «Початок»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(3)",
+          "value": "12",
+          "name": "Кабінет — у стовпці «Кабінет»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(3)",
+          "value": "21",
+          "name": "Рядок хімії не змінився",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_07",
+      "title": "🛠️ Усе в одному рядку",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Новий рядок — новий tr</h2><p>Клітинки в одному <code style=\"color: #0ea5e9;\">&lt;tr&gt;</code> завжди стають поруч, скільки б їх не було. Щоб перейти нижче, рядок треба закрити й відкрити новий.</p><p>📖 <a href=\"#/reference/web/tables/cells\">Більше в «Теорії»: Рядки й клітинки</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Хтось поклав усіх тварин в один рядок.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Розклади їх на <code style=\"color: #0ea5e9;\">три рядки</code>: тварина та її голос.<br>2. Жодної клітинки не загуби.</div>",
+      "hint": "Після «няв» та після «гав» додай </tr> і <tr>.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Хто як говорить</title>\n</head>\n<body>\n  <h2>Хто як говорить</h2>\n  <table border=\"1\">\n    <tr>\n      <td>Кіт</td>\n      <td>няв</td>\n    </tr>\n    <tr>\n      <td>Пес</td>\n      <td>гав</td>\n    </tr>\n    <tr>\n      <td>Корова</td>\n      <td>му</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Хто як говорить</title>\n</head>\n<body>\n  <h2>Хто як говорить</h2>\n  <table border=\"1\">\n    <tr>\n      <td>Кіт</td>\n      <td>няв</td>\n      <td>Пес</td>\n      <td>гав</td>\n      <td>Корова</td>\n      <td>му</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "tableGrid",
+          "name": "Три рядки по дві клітинки",
+          "rows": 3,
+          "cols": 2
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(1)",
+          "value": "Кіт",
+          "name": "Рядок 1: «Кіт»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(2)",
+          "value": "няв",
+          "name": "Рядок 1: «няв»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "Пес",
+          "name": "Рядок 2: «Пес»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "гав",
+          "name": "Рядок 2: «гав»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(1)",
+          "value": "Корова",
+          "name": "Рядок 3: «Корова»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(2)",
+          "value": "му",
+          "name": "Рядок 3: «му»",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_08",
+      "title": "✏️ Допиши теги",
+      "xp": 50,
+      "format": "fill",
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Впізнай тег за місцем</h2><p>Подивись на сусідів. Якщо поруч <code style=\"color: #0ea5e9;\">&lt;th&gt;</code> — це шапка. Якщо всередині лежать клітинки — це рядок.</p><p>📖 <a href=\"#/reference/web/tables/th\">Більше в «Теорії»: Шапка таблиці</a></p>",
+      "desc": "<div class=\"task-main\"><p>З коду зникли назви тегів.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Заміни кожне <code style=\"color: #0ea5e9;\">___</code> на правильну назву: <code style=\"color: #0ea5e9;\">tr</code>, <code style=\"color: #0ea5e9;\">th</code> або <code style=\"color: #0ea5e9;\">td</code>.</div>",
+      "hint": "Перше і друге — шапка. Третє та останнє — початок і кінець рядка.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Рекорди</title>\n</head>\n<body>\n  <h2>Рекорди</h2>\n  <table border=\"1\">\n    <tr>\n      <th>Гравець</th>\n      <th>Очки</th>\n    </tr>\n    <tr>\n      <td>Іра</td>\n      <td>980</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Рекорди</title>\n</head>\n<body>\n  <h2>Рекорди</h2>\n  <table border=\"1\">\n    <tr>\n      <___>Гравець</___>\n      <th>Очки</th>\n    </tr>\n    <___>\n      <td>Іра</td>\n      <___>980</td>\n    </___>\n  </table>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "___",
+          "name": "Усі пропуски ___ заповнено",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "Шапка — у th",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "tableGrid",
+          "name": "Два рядки по дві клітинки",
+          "rows": 2,
+          "cols": 2
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:nth-child(2) > td",
+          "name": "Дані — у td",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "Іра",
+          "name": "Рядок 2: «Іра»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "980",
+          "name": "Рядок 2: «980»",
+          "mode": "equals"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<tr>\\s*<td>Іра",
+          "name": "Рядок починається з tr",
+          "min": 1
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_09",
+      "title": "↔️ Велика перерва",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Одна клітинка на місці двох</h2><p>Налаштування <code style=\"color: #0ea5e9;\">colspan</code> розтягує клітинку на кілька стовпців. Число каже, скільки місць вона займе.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;tr&gt;<br>&nbsp;&nbsp;&lt;td colspan=&quot;2&quot;&gt;Обід&lt;/td&gt;<br>&lt;/tr&gt;</div><p>Клітинка одна, але займає два місця. Тому більше в цьому рядку нічого не треба.</p><p>📖 <a href=\"#/reference/web/tables/span\">Більше в «Теорії»: Одна клітинка на місці двох</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Розклад із великою перервою на всю ширину.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Таблиця з лініями, три рядки.<br>2. Перший: <code style=\"color: #0ea5e9;\">Хімія</code> | <code style=\"color: #0ea5e9;\">8:30</code>.<br>3. Другий — одна клітинка на два стовпці: <code style=\"color: #0ea5e9;\">Велика перерва</code>.<br>4. Третій: <code style=\"color: #0ea5e9;\">Фізика</code> | <code style=\"color: #0ea5e9;\">10:35</code>.</div>",
+      "hint": "У другому рядку лише одна клітинка: <td colspan=\"2\">.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Дзвінки</title>\n</head>\n<body>\n  <table border=\"1\">\n    <tr>\n      <td>Хімія</td>\n      <td>8:30</td>\n    </tr>\n    <tr>\n      <td colspan=\"2\">Велика перерва</td>\n    </tr>\n    <tr>\n      <td>Фізика</td>\n      <td>10:35</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Дзвінки</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "table",
+          "attr": "border",
+          "name": "У таблиці є лінії",
+          "pattern": "^[1-9]"
+        },
+        {
+          "type": "domAttr",
+          "selector": "tr:nth-child(2) > td",
+          "attr": "colspan",
+          "name": "Перерва займає два місця",
+          "value": "2"
+        },
+        {
+          "type": "tableGrid",
+          "name": "Рядки рівні, їх три",
+          "rows": 3,
+          "cols": 2
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(1)",
+          "value": "Хімія",
+          "name": "Рядок 1: «Хімія»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(2)",
+          "value": "8:30",
+          "name": "Рядок 1: «8:30»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "Велика перерва",
+          "name": "Рядок 2: «Велика перерва»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(1)",
+          "value": "Фізика",
+          "name": "Рядок 3: «Фізика»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(2)",
+          "value": "10:35",
+          "name": "Рядок 3: «10:35»",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_10",
+      "title": "🔮 Третій рядок",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Рахуємо з colspan</h2><p>Клітинка з <code style=\"color: #0ea5e9;\">colspan=&quot;2&quot;</code> рахується за дві. Без нього — за одну.</p><p>📖 <a href=\"#/reference/web/tables/span\">Більше в «Теорії»: Одна клітинка на місці двох</a></p>",
+      "desc": "<div class=\"task-main\"><p>Подивись на код.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Що буде в третьому рядку таблиці?</div>",
+      "hint": "Чи є colspan у клітинки «Кіно»?",
+      "code": "<table border=\"1\">\n  <tr>\n    <td>Субота</td>\n    <td>Неділя</td>\n  </tr>\n  <tr>\n    <td colspan=\"2\">Вихідні</td>\n  </tr>\n  <tr>\n    <td>Кіно</td>\n  </tr>\n</table>",
+      "question": "Що буде в третьому рядку?",
+      "options": [
+        "«Кіно», а праворуч порожнє місце",
+        "«Кіно» на всю ширину",
+        "Слово «Кіно» двічі",
+        "Нічого: рядок зникне"
+      ],
+      "answer": "«Кіно», а праворуч порожнє місце",
+      "explain": "«Вихідні» мають colspan, тому заповнили обидва місця. «Кіно» — звичайна клітинка: зайняла одне місце, а друге лишилось порожнім.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "web_3_11",
+      "title": "⬇️ Одна клітинка на два рядки",
+      "xp": 70,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">А тепер униз</h2><p><code style=\"color: #0ea5e9;\">colspan</code> тягне клітинку вбік, а <code style=\"color: #0ea5e9;\">rowspan</code> — униз.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;tr&gt;<br>&nbsp;&nbsp;&lt;td rowspan=&quot;2&quot;&gt;Аня&lt;/td&gt;<br>&nbsp;&nbsp;&lt;td&gt;Гітара&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;tr&gt;<br>&nbsp;&nbsp;&lt;td&gt;Малювання&lt;/td&gt;<br>&lt;/tr&gt;</div><p>У другому рядку на одну клітинку менше: її місце вже зайняла Аня.</p><p>📖 <a href=\"#/reference/web/tables/span\">Більше в «Теорії»: Одна клітинка на місці двох</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>У середу два гуртки. Не пишімо «Середа» двічі.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Шапка: <code style=\"color: #0ea5e9;\">День</code> | <code style=\"color: #0ea5e9;\">Гурток</code>.<br>2. Клітинка <code style=\"color: #0ea5e9;\">Середа</code> — на два рядки.<br>3. Поруч із нею <code style=\"color: #0ea5e9;\">Шахи</code>, а в наступному рядку <code style=\"color: #0ea5e9;\">Танці</code>.</div>",
+      "hint": "<td rowspan=\"2\">Середа</td> стоїть у рядку з шахами. У рядку з танцями — лише одна клітинка.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Гуртки</title>\n</head>\n<body>\n  <table border=\"1\">\n    <tr>\n      <th>День</th>\n      <th>Гурток</th>\n    </tr>\n    <tr>\n      <td rowspan=\"2\">Середа</td>\n      <td>Шахи</td>\n    </tr>\n    <tr>\n      <td>Танці</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Гуртки</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "Шапка з двох th",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "domAttr",
+          "selector": "tr:nth-child(2) > td",
+          "attr": "rowspan",
+          "name": "«Середа» займає два рядки",
+          "value": "2"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "Середа",
+          "name": "Рядок 2: «Середа»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "Шахи",
+          "name": "Рядок 2: «Шахи»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > td",
+          "value": "Танці",
+          "name": "У третьому рядку — танці",
+          "mode": "equals"
+        },
+        {
+          "type": "tableGrid",
+          "name": "Рядки рівні, їх три",
+          "rows": 3,
+          "cols": 2
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_12",
+      "title": "🐱 Картинки в таблиці",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">У клітинці може бути що завгодно</h2><p>Не лише текст: картинка, посилання, навіть список. Тег просто кладемо між <code style=\"color: #0ea5e9;\">&lt;td&gt;</code> і <code style=\"color: #0ea5e9;\">&lt;/td&gt;</code>.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;td&gt;&lt;img src=&quot;img/web/tree.svg&quot; alt=&quot;Дерево&quot; width=&quot;80&quot;&gt;&lt;/td&gt;</div><p>📖 <a href=\"#/reference/web/images/width\">Більше в «Теорії»: Змінюємо розмір</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Маленька галерея: картинка і її назва.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Таблиця з лініями, шапка: <code style=\"color: #0ea5e9;\">Малюнок</code> | <code style=\"color: #0ea5e9;\">Назва</code>.<br>2. Рядок із картинкою <code style=\"color: #0ea5e9;\">img/web/cat.svg</code> і словом <code style=\"color: #0ea5e9;\">Кіт</code>.<br>3. Рядок із картинкою <code style=\"color: #0ea5e9;\">img/web/rocket.svg</code> і словом <code style=\"color: #0ea5e9;\">Ракета</code>.<br>4. Кожна картинка має <code style=\"color: #0ea5e9;\">alt</code> і ширину <code style=\"color: #0ea5e9;\">80</code>.</div>",
+      "hint": "У першій клітинці рядка — <img …>, у другій — слово.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Галерея</title>\n</head>\n<body>\n  <table border=\"1\">\n    <tr>\n      <th>Малюнок</th>\n      <th>Назва</th>\n    </tr>\n    <tr>\n      <td><img src=\"img/web/cat.svg\" alt=\"Рудий кіт\" width=\"80\"></td>\n      <td>Кіт</td>\n    </tr>\n    <tr>\n      <td><img src=\"img/web/rocket.svg\" alt=\"Ракета летить\" width=\"80\"></td>\n      <td>Ракета</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Галерея</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "Шапка з двох th",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "tableGrid",
+          "name": "Три рядки по дві клітинки",
+          "rows": 3,
+          "cols": 2
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "td > img[src$=\"cat.svg\"]",
+          "name": "Кіт завантажився"
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "td > img[src$=\"rocket.svg\"]",
+          "name": "Ракета завантажилась"
+        },
+        {
+          "type": "domCount",
+          "selector": "td > img[alt]:not([alt=\"\"])",
+          "name": "У картинок є alt",
+          "min": 2
+        },
+        {
+          "type": "domCount",
+          "selector": "td > img[width=\"80\"]",
+          "name": "Ширина 80",
+          "min": 2
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "Кіт",
+          "name": "Рядок 2: «Кіт»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(2)",
+          "value": "Ракета",
+          "name": "Рядок 3: «Ракета»",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_13",
+      "title": "🏅 Турнірна таблиця",
+      "xp": 80,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Від тексту до таблиці</h2><p>Часто дані приходять звичайним текстом. Спершу виріши, які будуть стовпці, потім — у якому порядку рядки.</p><p>📖 <a href=\"#/reference/web/tables/which\">Більше в «Теорії»: Таблиця чи список?</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Суддя прислав повідомлення: «Барси набрали 9, Вовки 15, Леви 4, а Соколи 12».</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Таблиця з лініями, шапка: <code style=\"color: #0ea5e9;\">Місце</code> | <code style=\"color: #0ea5e9;\">Команда</code> | <code style=\"color: #0ea5e9;\">Очки</code>.<br>2. Чотири команди. На першому місці — та, в кого найбільше очок, і далі за спаданням.</div>",
+      "hint": "Спершу розстав команди на папері: 15, 12, 9, 4.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Турнір</title>\n</head>\n<body>\n  <table border=\"1\">\n    <tr>\n      <th>Місце</th>\n      <th>Команда</th>\n      <th>Очки</th>\n    </tr>\n    <tr>\n      <td>1</td>\n      <td>Вовки</td>\n      <td>15</td>\n    </tr>\n    <tr>\n      <td>2</td>\n      <td>Соколи</td>\n      <td>12</td>\n    </tr>\n    <tr>\n      <td>3</td>\n      <td>Барси</td>\n      <td>9</td>\n    </tr>\n    <tr>\n      <td>4</td>\n      <td>Леви</td>\n      <td>4</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Турнір</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "Шапка з трьох th",
+          "min": 3,
+          "max": 3
+        },
+        {
+          "type": "tableGrid",
+          "name": "П’ять рядків по три клітинки",
+          "rows": 5,
+          "cols": 3
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "Вовки",
+          "name": "1 місце: Вовки",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(2)",
+          "value": "Соколи",
+          "name": "2 місце: Соколи",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(4) > :nth-child(2)",
+          "value": "Барси",
+          "name": "3 місце: Барси",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(5) > :nth-child(2)",
+          "value": "Леви",
+          "name": "4 місце: Леви",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(3)",
+          "value": "15",
+          "name": "Очки: 15",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(3)",
+          "value": "12",
+          "name": "Очки: 12",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(4) > :nth-child(3)",
+          "value": "9",
+          "name": "Очки: 9",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(5) > :nth-child(3)",
+          "value": "4",
+          "name": "Очки: 4",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "1",
+          "name": "Місця пронумеровано",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(5) > :nth-child(1)",
+          "value": "4",
+          "name": "Останнє місце — 4",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_14",
+      "title": "🎮 Моя таблиця",
+      "xp": 80,
+      "format": "make",
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Тепер сам</h2><p>Придумай таблицю про те, що тобі цікаво: ігри, книжки, тварини, футболісти. Головне, щоб про кожного було кілька відомостей.</p><p>📖 <a href=\"#/reference/web/tables/which\">Більше в «Теорії»: Таблиця чи список?</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши всередині <code>&lt;body&gt;</code>.</div><div class=\"task-main\"><p>Зроби власну таблицю на будь-яку тему.</p></div><div class=\"task-condition\"><b>Вимоги:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — про що таблиця.<br>2. Шапка щонайменше з трьох <code style=\"color: #0ea5e9;\">&lt;th&gt;</code>.<br>3. Під шапкою щонайменше три рядки з даними.<br>4. У кожному рядку однаково клітинок, порожніх немає.</div>",
+      "hint": "Почни з шапки. Потім скопіюй один рядок потрібну кількість разів і зміни дані.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Моя таблиця</title>\n</head>\n<body>\n  <h1>Мої улюблені ігри</h1>\n  <table border=\"1\">\n    <tr>\n      <th>Гра</th>\n      <th>Жанр</th>\n      <th>Моя оцінка</th>\n    </tr>\n    <tr>\n      <td>Minecraft</td>\n      <td>пригоди</td>\n      <td>10</td>\n    </tr>\n    <tr>\n      <td>Шахи</td>\n      <td>логіка</td>\n      <td>9</td>\n    </tr>\n    <tr>\n      <td>Тетріс</td>\n      <td>аркада</td>\n      <td>8</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Моя таблиця</title>\n</head>\n<body>\n  \n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Є заголовок h1",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "У шапці щонайменше 3 th",
+          "min": 3
+        },
+        {
+          "type": "tableGrid",
+          "name": "Рядки рівні, їх щонайменше чотири",
+          "minRows": 4
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<t[dh][^>]*>\\s*</t[dh]>",
+          "name": "Порожніх клітинок немає",
+          "min": 0,
+          "max": 0
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_15",
+      "title": "🎯 Підсумкова 1: Розклад уроків",
+      "xp": 200,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Перевірка: рядки, шапка, colspan</h2><p>Усе, що потрібно, ти вже робив. Тепер — на одній сторінці й без готового скелета.</p>",
+      "desc": "<div class=\"task-main\"><p>Справжній розклад на один день.</p></div><div class=\"task-condition\"><b>Умови:</b><br>1. Повний скелет; назва вкладки <code style=\"color: #0ea5e9;\">Розклад</code>.<br>2. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — день тижня.<br>3. Таблиця з лініями, шапка: <code style=\"color: #0ea5e9;\">№</code> | <code style=\"color: #0ea5e9;\">Урок</code> | <code style=\"color: #0ea5e9;\">Кабінет</code>.<br>4. Щонайменше чотири уроки.<br>5. Між уроками — рядок <code style=\"color: #0ea5e9;\">Велика перерва</code> на всю ширину.</div>",
+      "hint": "Рядок перерви має одну клітинку: <td colspan=\"3\">. Порада: надрукуй ! і натисни Tab — скелет з’явиться сам.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Розклад</title>\n</head>\n<body>\n  <h1>Понеділок</h1>\n  <table border=\"1\">\n    <tr>\n      <th>№</th>\n      <th>Урок</th>\n      <th>Кабінет</th>\n    </tr>\n    <tr>\n      <td>1</td>\n      <td>Алгебра</td>\n      <td>14</td>\n    </tr>\n    <tr>\n      <td>2</td>\n      <td>Історія</td>\n      <td>8</td>\n    </tr>\n    <tr>\n      <td colspan=\"3\">Велика перерва</td>\n    </tr>\n    <tr>\n      <td>3</td>\n      <td>Інформатика</td>\n      <td>22</td>\n    </tr>\n    <tr>\n      <td>4</td>\n      <td>Фізкультура</td>\n      <td>спортзал</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "title",
+          "value": "Розклад",
+          "name": "Назва вкладки"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Є день тижня",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "table",
+          "attr": "border",
+          "name": "У таблиці є лінії",
+          "pattern": "^[1-9]"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(1)",
+          "value": "№",
+          "name": "Рядок 1: «№»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(2)",
+          "value": "Урок",
+          "name": "Рядок 1: «Урок»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(3)",
+          "value": "Кабінет",
+          "name": "Рядок 1: «Кабінет»",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "Шапка з трьох th",
+          "min": 3,
+          "max": 3
+        },
+        {
+          "type": "domText",
+          "selector": "td[colspan=\"3\"]",
+          "value": "Велика перерва",
+          "name": "Перерва на всю ширину",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "tr > td:nth-child(3)",
+          "name": "Щонайменше чотири уроки",
+          "min": 4
+        },
+        {
+          "type": "tableGrid",
+          "name": "Усі рядки рівні",
+          "cols": 3,
+          "minRows": 6
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<t[dh][^>]*>\\s*</t[dh]>",
+          "name": "Порожніх клітинок немає",
+          "min": 0,
+          "max": 0
+        }
+      ],
+      "kind": "quiz",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_16",
+      "title": "🎯 Підсумкова 2: Чек із магазину",
+      "xp": 250,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Перевірка: порахуй і розклади</h2><p>У чеку мають зійтися і клітинки, і гроші.</p>",
+      "desc": "<div class=\"task-main\"><p>Покупки: 4 зошити по 15 грн, 2 ручки по 12 грн і 1 коробка фарб за 95 грн.</p></div><div class=\"task-condition\"><b>Умови:</b><br>1. Повний скелет і заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code>.<br>2. Таблиця, шапка: <code style=\"color: #0ea5e9;\">Товар</code> | <code style=\"color: #0ea5e9;\">Скільки</code> | <code style=\"color: #0ea5e9;\">Сума</code>.<br>3. По рядку на кожен товар: <code style=\"color: #0ea5e9;\">Зошит</code>, <code style=\"color: #0ea5e9;\">Ручка</code>, <code style=\"color: #0ea5e9;\">Фарби</code>. Суму пиши так: <code style=\"color: #0ea5e9;\">60 грн</code>.<br>4. Останній рядок: <code style=\"color: #0ea5e9;\">Разом</code> на два стовпці та загальна сума.</div>",
+      "hint": "Сума = скільки × ціна. А «Разом» — це всі три суми. Порада: надрукуй ! і натисни Tab — скелет з’явиться сам.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Чек</title>\n</head>\n<body>\n  <h1>Чек</h1>\n  <table border=\"1\">\n    <tr>\n      <th>Товар</th>\n      <th>Скільки</th>\n      <th>Сума</th>\n    </tr>\n    <tr>\n      <td>Зошит</td>\n      <td>4</td>\n      <td>60 грн</td>\n    </tr>\n    <tr>\n      <td>Ручка</td>\n      <td>2</td>\n      <td>24 грн</td>\n    </tr>\n    <tr>\n      <td>Фарби</td>\n      <td>1</td>\n      <td>95 грн</td>\n    </tr>\n    <tr>\n      <td colspan=\"2\">Разом</td>\n      <td>179 грн</td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "starter": "",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Є заголовок",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "Шапка з трьох th",
+          "min": 3,
+          "max": 3
+        },
+        {
+          "type": "tableGrid",
+          "name": "П’ять рівних рядків",
+          "rows": 5,
+          "cols": 3
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(1)",
+          "value": "Зошит",
+          "name": "Зошит: назва",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(2)",
+          "value": "4",
+          "name": "Зошит: кількість",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(2) > :nth-child(3)",
+          "value": "60 грн",
+          "name": "Зошит: сума",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(1)",
+          "value": "Ручка",
+          "name": "Ручка: назва",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(2)",
+          "value": "2",
+          "name": "Ручка: кількість",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(3) > :nth-child(3)",
+          "value": "24 грн",
+          "name": "Ручка: сума",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(4) > :nth-child(1)",
+          "value": "Фарби",
+          "name": "Фарби: назва",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(4) > :nth-child(2)",
+          "value": "1",
+          "name": "Фарби: кількість",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(4) > :nth-child(3)",
+          "value": "95 грн",
+          "name": "Фарби: сума",
+          "mode": "equals"
+        },
+        {
+          "type": "domAttr",
+          "selector": "tr:nth-child(5) > td",
+          "attr": "colspan",
+          "name": "«Разом» на два стовпці",
+          "value": "2"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(5) > :nth-child(1)",
+          "value": "Разом",
+          "name": "Рядок 5: «Разом»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(5) > td:nth-child(2)",
+          "value": "179 грн",
+          "name": "Загальна сума",
+          "mode": "equals"
+        }
+      ],
+      "kind": "quiz",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_3_17",
+      "title": "👑 Бос: Мій тиждень",
+      "xp": 800,
+      "theory": "<h2 style=\"color: #60a5fa; font-size: 18px; margin-bottom: 10px;\">Наскрізний проєкт: частина 3</h2><p>У редакторі — <b>твоя візитка з минулого модуля</b> (якщо ти її здав). Додамо до неї розклад твого тижня.</p>",
+      "desc": "<div class=\"task-main\"><p>Нехай відвідувачі знають, чим ти зайнятий.</p></div><div class=\"task-condition\"><b>Вимоги:</b><br>1. Новий розділ <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> <code style=\"color: #0ea5e9;\">Мій тиждень</code> зі своїм <code style=\"color: #0ea5e9;\">id</code>.<br>2. Під ним — таблиця з лініями, шапка: <code style=\"color: #0ea5e9;\">День</code> | <code style=\"color: #0ea5e9;\">Що роблю</code> | <code style=\"color: #0ea5e9;\">Коли</code>.<br>3. Щонайменше чотири рядки про твої справи.<br>4. У меню — третє посилання, на цей розділ.<br>5. Усе з минулої частини лишається: фото, списки, посилання, підпис ©, коментар.</div>",
+      "hint": "Не стирай старе. Розділ постав перед лінією <hr>, а в меню скопіюй один <li> і зміни адресу.",
+      "starterFrom": "w1_lists_links/web_2_17",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Оля Коваль</title>\n</head>\n<body>\n  <!-- Шапка сторінки -->\n  <h1>Оля Коваль</h1>\n  <img src=\"img/web/avatar.svg\" alt=\"Моє фото\" width=\"150\">\n  <ul>\n    <li><a href=\"#hobby\">Захоплення</a></li>\n    <li><a href=\"#dreams\">Мрії</a></li>\n    <li><a href=\"#week\">Мій тиждень</a></li>\n  </ul>\n  <p>Привіт! Я учениця <strong>8 класу</strong> і вчуся робити сайти.</p>\n  <h2 id=\"hobby\">Мої захоплення</h2>\n  <ul>\n    <li>Малювання</li>\n    <li>Волейбол</li>\n    <li>Музика</li>\n  </ul>\n  <h2 id=\"dreams\">Мої мрії</h2>\n  <ol>\n    <li>Закінчити ліцей з відзнакою</li>\n    <li>Побувати в Карпатах</li>\n    <li>Стати дизайнеркою ігор</li>\n  </ol>\n  <h2 id=\"week\">Мій тиждень</h2>\n  <table border=\"1\">\n    <tr>\n      <th>День</th>\n      <th>Що роблю</th>\n      <th>Коли</th>\n    </tr>\n    <tr>\n      <td>Понеділок</td>\n      <td>Волейбол</td>\n      <td>16:00</td>\n    </tr>\n    <tr>\n      <td>Середа</td>\n      <td>Малювання</td>\n      <td>15:30</td>\n    </tr>\n    <tr>\n      <td>П’ятниця</td>\n      <td>Робототехніка</td>\n      <td>16:00</td>\n    </tr>\n    <tr>\n      <td>Субота</td>\n      <td>Прогулянка з друзями</td>\n      <td>12:00</td>\n    </tr>\n  </table>\n  <p>Мій улюблений сайт: <a href=\"https://www.behance.net\" target=\"_blank\">Behance</a></p>\n  <hr>\n  <p>&copy; 2026 Оля Коваль</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Оля Коваль</title>\n</head>\n<body>\n  <!-- Шапка сторінки -->\n  <h1>Оля Коваль</h1>\n  <img src=\"img/web/avatar.svg\" alt=\"Моє фото\" width=\"150\">\n  <ul>\n    <li><a href=\"#hobby\">Захоплення</a></li>\n    <li><a href=\"#dreams\">Мрії</a></li>\n  </ul>\n  <p>Привіт! Я учениця <strong>8 класу</strong> і вчуся робити сайти.</p>\n  <h2 id=\"hobby\">Мої захоплення</h2>\n  <ul>\n    <li>Малювання</li>\n    <li>Волейбол</li>\n    <li>Музика</li>\n  </ul>\n  <h2 id=\"dreams\">Мої мрії</h2>\n  <ol>\n    <li>Закінчити ліцей з відзнакою</li>\n    <li>Побувати в Карпатах</li>\n    <li>Стати дизайнеркою ігор</li>\n  </ol>\n  <p>Мій улюблений сайт: <a href=\"https://www.behance.net\" target=\"_blank\">Behance</a></p>\n  <hr>\n  <p>&copy; 2026 Оля Коваль</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Ім’я в заголовку",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h2[^>]*\\bid\\s*=[^>]*>\\s*Мій тиждень\\s*</h2>\\s*<table",
+          "name": "Таблиця одразу під «Мій тиждень», а в розділу є id",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "table",
+          "attr": "border",
+          "name": "У таблиці є лінії",
+          "pattern": "^[1-9]"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(1)",
+          "value": "День",
+          "name": "Рядок 1: «День»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(2)",
+          "value": "Що роблю",
+          "name": "Рядок 1: «Що роблю»",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "tr:nth-child(1) > :nth-child(3)",
+          "value": "Коли",
+          "name": "Рядок 1: «Коли»",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "tr:first-child > th",
+          "name": "Шапка з трьох th",
+          "min": 3,
+          "max": 3
+        },
+        {
+          "type": "tableGrid",
+          "name": "Рядки рівні, їх щонайменше п’ять",
+          "cols": 3,
+          "minRows": 5
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<t[dh][^>]*>\\s*</t[dh]>",
+          "name": "Порожніх клітинок немає",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "type": "anchors",
+          "min": 3,
+          "name": "Меню веде на три розділи"
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "img",
+          "name": "Фото лишилось"
+        },
+        {
+          "type": "domCount",
+          "selector": "ul > li",
+          "name": "Захоплення й меню лишились",
+          "min": 6
+        },
+        {
+          "type": "domCount",
+          "selector": "ol > li",
+          "name": "Мрії лишились",
+          "min": 3
+        },
+        {
+          "type": "domCount",
+          "selector": "a[href^=\"http\"][target=\"_blank\"]",
+          "name": "Посилання на сайт лишилось",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "&copy;|©",
+          "name": "Підпис з © лишився",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<!--[\\s\\S]*?-->",
+          "name": "Коментар лишився",
+          "min": 1
+        }
+      ],
+      "kind": "boss",
+      "expected": "(зразок сторінки вище)"
+    }
+  ]
+}

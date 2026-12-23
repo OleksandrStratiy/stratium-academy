@@ -1,0 +1,1913 @@
+{
+  "id": "w1_css",
+  "circle": 1,
+  "order": 40,
+  "unit": "CSS: перші стилі",
+  "title": "Перші стилі",
+  "icon": "ri-palette-line",
+  "color": "#8b5cf6",
+  "desc": "Правила CSS, кольори й фон, шрифти, класи та id, наведення мишки — і твоя візитка вдягається.",
+  "tasks": [
+    {
+      "id": "web_4_01",
+      "title": "🎨 Перше правило",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Кому, що й на що</h2><p>CSS змінює вигляд сторінки. Правила складають у тег <code style=\"color: #0ea5e9;\">&lt;style&gt;</code>, а він живе в <code style=\"color: #0ea5e9;\">&lt;head&gt;</code>.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;style&gt;<br>&nbsp;&nbsp;p {<br>&nbsp;&nbsp;&nbsp;&nbsp;color: green;<br>&nbsp;&nbsp;}<br>&lt;/style&gt;</div><p>Читай так: абзаци (<code style=\"color: #0ea5e9;\">p</code>), змініть колір (<code style=\"color: #0ea5e9;\">color</code>) на зелений (<code style=\"color: #0ea5e9;\">green</code>).</p><p>📖 <a href=\"#/reference/web/css/rule\">Більше в «Теорії»: Правило з трьох частин</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — додай їй стиль.</div><div class=\"task-main\"><p>Пофарбуй заголовок про кота.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. У <code style=\"color: #0ea5e9;\">&lt;head&gt;</code>, одразу під <code style=\"color: #0ea5e9;\">&lt;title&gt;</code>, додай тег <code style=\"color: #0ea5e9;\">&lt;style&gt;</code>.<br>2. У ньому — правило: колір <code style=\"color: #0ea5e9;\">h1</code> стає <code style=\"color: #0ea5e9;\">tomato</code>.<br>3. Абзац не чіпай.</div>",
+      "hint": "h1 { color: tomato; } — двокрапка після color, крапка з комою в кінці.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Кіт Рижик</title>\n  <style>\n    h1 {\n      color: tomato;\n    }\n  </style>\n</head>\n<body>\n  <h1>Кіт Рижик</h1>\n  <p>Любить рибу й сонце.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Кіт Рижик</title>\n</head>\n<body>\n  <h1>Кіт Рижик</h1>\n  <p>Любить рибу й сонце.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "tomato",
+          "name": "Заголовок кольору tomato"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p",
+          "prop": "color",
+          "value": "tomato",
+          "name": "Абзац лишився як був",
+          "not": true
+        },
+        {
+          "type": "domText",
+          "selector": "h1",
+          "value": "Кіт Рижик",
+          "name": "Текст не змінився",
+          "mode": "equals"
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_02",
+      "title": "🖌️ Три зміни одразу",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Багато рядків в одному правилі</h2><p>В одному правилі може бути кілька змін. Кожна — у своєму рядку й із крапкою з комою в кінці.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">p {<br>&nbsp;&nbsp;color: navy;<br>&nbsp;&nbsp;background: gold;<br>&nbsp;&nbsp;text-align: right;<br>}</div><p><code style=\"color: #0ea5e9;\">background</code> — фон, <code style=\"color: #0ea5e9;\">text-align</code> — де стоїть текст: left, center, right.</p><p>📖 <a href=\"#/reference/web/css/many\">Більше в «Теорії»: Кілька змін одразу</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Зроби яскраве оголошення.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">h1</code>: літери <code style=\"color: #0ea5e9;\">white</code>.<br>2. Його фон — <code style=\"color: #0ea5e9;\">seagreen</code>.<br>3. Його текст — посередині (<code style=\"color: #0ea5e9;\">center</code>).</div>",
+      "hint": "Одне правило h1 { }, у ньому три рядки: color, background, text-align.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Ярмарок</title>\n  <style>\n    h1 {\n      color: white;\n      background: seagreen;\n      text-align: center;\n    }\n  </style>\n</head>\n<body>\n  <h1>Шкільний ярмарок</h1>\n  <p>Субота, 10:00, подвір’я школи.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Ярмарок</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h1>Шкільний ярмарок</h1>\n  <p>Субота, 10:00, подвір’я школи.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "white",
+          "name": "Літери білі"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "background-color",
+          "value": "seagreen",
+          "name": "Фон seagreen"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "text-align",
+          "value": "center",
+          "name": "Текст посередині"
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_03",
+      "title": "🔮 Хто стане зеленим?",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Селектор — це «кому»</h2><p>Те, що стоїть перед дужкою, обирає елементи. Назва тега обирає <b>всі</b> такі теги.</p><p>📖 <a href=\"#/reference/web/selectors/tag\">Більше в «Теорії»: Тег — це всі такі теги</a></p>",
+      "desc": "<div class=\"task-main\"><p>Подивись на код.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Кого зафарбує це правило?</div>",
+      "hint": "На сторінці два теги <p>.",
+      "code": "<style>\n  p {\n    color: green;\n  }\n</style>\n<h1>Ліс</h1>\n<p>Дуб</p>\n<p>Клен</p>",
+      "question": "Що стане зеленим?",
+      "options": [
+        "Обидва абзаци",
+        "Лише «Дуб»",
+        "Лише заголовок",
+        "Уся сторінка"
+      ],
+      "answer": "Обидва абзаци",
+      "explain": "Селектор <b>p</b> — це всі абзаци сторінки. Заголовок лишиться чорним.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "web_4_04",
+      "title": "🛠️ CSS мовчить",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Помилок не видно</h2><p>Помилився в CSS — браузер нічого не скаже. Зіпсований рядок просто не спрацює. Найчастіше винні: крапка з комою, двокрапка, описка в назві.</p><p>📖 <a href=\"#/reference/web/css/quiet\">Більше в «Теорії»: CSS теж мовчить</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Сторінка мала бути кольоровою, але щось не діє.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Заголовок має бути кольору <code style=\"color: #0ea5e9;\">crimson</code>.<br>2. Абзац — білий на фоні <code style=\"color: #0ea5e9;\">navy</code>.<br>3. Знайди дві помилки й виправ їх.</div>",
+      "hint": "Перша помилка — у назві властивості. Друга — в кінці рядка.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Гра</title>\n  <style>\n    h1 {\n      color: crimson;\n    }\n    p {\n      color: white;\n      background: navy;\n    }\n  </style>\n</head>\n<body>\n  <h1>Морський бій</h1>\n  <p>Гра для двох.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Гра</title>\n  <style>\n    h1 {\n      colour: crimson;\n    }\n    p {\n      color: white\n      background: navy;\n    }\n  </style>\n</head>\n<body>\n  <h1>Морський бій</h1>\n  <p>Гра для двох.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "crimson",
+          "name": "Заголовок crimson"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p",
+          "prop": "color",
+          "value": "white",
+          "name": "Літери абзацу білі"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p",
+          "prop": "background-color",
+          "value": "navy",
+          "name": "Фон абзацу navy"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_05",
+      "title": "👥 Спільне й особливе",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Правило для всіх і для кількох</h2><p>Правило для <code style=\"color: #0ea5e9;\">body</code> дістається всім, хто всередині. А через <b>кому</b> можна перелічити кілька тегів, щоб не писати те саме двічі.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">body {<br>&nbsp;&nbsp;color: navy;<br>}<br>ul, ol {<br>&nbsp;&nbsp;color: gray;<br>}</div><p>📖 <a href=\"#/reference/web/css/group\">Більше в «Теорії»: Одне правило на кількох</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Сторінка про місто.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Увесь текст — <code style=\"color: #0ea5e9;\">darkslategray</code> (правило для <code style=\"color: #0ea5e9;\">body</code>).<br>2. Обидва заголовки — <code style=\"color: #0ea5e9;\">crimson</code>. Зроби це <b>одним</b> правилом для <code style=\"color: #0ea5e9;\">h1, h2</code>.</div>",
+      "hint": "Два правила: body { … } і h1, h2 { … }.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Шаргород</title>\n  <style>\n    body {\n      color: darkslategray;\n    }\n    h1, h2 {\n      color: crimson;\n    }\n  </style>\n</head>\n<body>\n  <h1>Шаргород</h1>\n  <p>Місто на Поділлі.</p>\n  <h2>Що подивитися</h2>\n  <p>Старі вулички та монастир.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Шаргород</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h1>Шаргород</h1>\n  <p>Місто на Поділлі.</p>\n  <h2>Що подивитися</h2>\n  <p>Старі вулички та монастир.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "p",
+          "prop": "color",
+          "value": "darkslategray",
+          "name": "Абзаци darkslategray",
+          "all": true
+        },
+        {
+          "type": "cssRule",
+          "selector": "body",
+          "name": "Є правило для body",
+          "prop": "color"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "crimson",
+          "name": "h1 — crimson"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h2",
+          "prop": "color",
+          "value": "crimson",
+          "name": "h2 — crimson"
+        },
+        {
+          "type": "cssRule",
+          "selector": "h1, h2",
+          "name": "Одне правило на двох",
+          "prop": "color"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_06",
+      "title": "🧩 Збери стиль",
+      "xp": 50,
+      "format": "parsons",
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Порядок рядків</h2><p>Спершу <code style=\"color: #0ea5e9;\">&lt;style&gt;</code>, у ньому селектор і дужка, всередині — зміни, потім дужка закривається.</p><p>📖 <a href=\"#/reference/web/css/where\">Більше в «Теорії»: Куди писати CSS</a></p>",
+      "desc": "<div class=\"task-main\"><p>Рядки перемішались.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Збери правило, щоб заголовок став золотим на чорному. Сам заголовок стоїть після стилів.</div>",
+      "hint": "Між { та } — два рядки зі змінами.",
+      "lines": [
+        "<style>",
+        "  h1 {",
+        "    color: gold;",
+        "    background: black;",
+        "  }",
+        "</style>",
+        "<h1>Нічний кінотеатр</h1>"
+      ],
+      "expectedHtml": "<style>\n  h1 {\n    color: gold;\n    background: black;\n  }\n</style>\n<h1>Нічний кінотеатр</h1>",
+      "tests": [
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "gold",
+          "name": "Літери gold"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "background-color",
+          "value": "black",
+          "name": "Фон black"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "</style>\\s*<h1>[^<]*</h1>\\s*$",
+          "name": "Заголовок стоїть після стилів",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "^\\s*<style>\\s*h1\\s*\\{",
+          "name": "Спершу style і селектор",
+          "min": 1
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_07",
+      "title": "🌈 Колір за кодом",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Не лише імена</h2><p>Колір можна змішати з трьох лампочок: <code style=\"color: #0ea5e9;\">rgb(255, 120, 40)</code> — червона, зелена, синя, від 0 до 255. Або взяти код із палітри: <code style=\"color: #0ea5e9;\">#ff7828</code>.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">p {<br>&nbsp;&nbsp;color: rgb(0, 100, 0);<br>&nbsp;&nbsp;background: #e0ffe0;<br>}</div><p>💡 Клацни на кольоровий квадратик у редакторі — відкриється палітра.</p><p>📖 <a href=\"#/reference/web/colors/hex\">Більше в «Теорії»: Код кольору з решіткою</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Теплі кольори для рецепта.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Фон усієї сторінки (<code style=\"color: #0ea5e9;\">body</code>): <code style=\"color: #0ea5e9;\">#fff3c4</code>.<br>2. Заголовок: колір <code style=\"color: #0ea5e9;\">rgb(180, 60, 20)</code>.<br>3. Абзац — будь-який колір, записаний кодом із решіткою. Аби його було видно.</div>",
+      "hint": "Три правила: body, h1 і p. Решітку перед кодом не забудь.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Млинці</title>\n  <style>\n    body {\n      background: #fff3c4;\n    }\n    h1 {\n      color: rgb(180, 60, 20);\n    }\n    p {\n      color: #5b3a1a;\n    }\n  </style>\n</head>\n<body>\n  <h1>Млинці бабусі</h1>\n  <p>Тонкі, рум’яні й дуже смачні.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Млинці</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h1>Млинці бабусі</h1>\n  <p>Тонкі, рум’яні й дуже смачні.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "body",
+          "prop": "background-color",
+          "value": "#fff3c4",
+          "name": "Фон сторінки #fff3c4"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "rgb(180, 60, 20)",
+          "name": "Колір заголовка"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "\\bp\\s*\\{[^}]*(?<!-)color\\s*:\\s*#([0-9a-f]{3}|[0-9a-f]{6})\\b",
+          "name": "Колір абзацу записано кодом із #",
+          "min": 1
+        },
+        {
+          "type": "contrast",
+          "selector": "p",
+          "name": "Абзац добре видно"
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_08",
+      "title": "👓 Нічого не видно",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Одне темне, друге світле</h2><p>Гарний колір — той, на якому текст легко прочитати. Примруж очі: якщо літери зникли, кольори надто схожі.</p><p>📖 <a href=\"#/reference/web/colors/contrast\">Більше в «Теорії»: Щоб було видно</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Гарне темне небо, але хто це прочитає?</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Фон сторінки лиши як є.<br>2. Зміни кольори <code style=\"color: #0ea5e9;\">h1</code> і <code style=\"color: #0ea5e9;\">p</code> так, щоб текст було добре видно.</div>",
+      "hint": "Фон темний — отже, літери мають бути світлі: white, gold, lightblue…",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Небо</title>\n  <style>\n    body {\n      background: #1e1b4b;\n    }\n    h1 {\n      color: gold;\n    }\n    p {\n      color: white;\n    }\n  </style>\n</head>\n<body>\n  <h1>Нічне небо</h1>\n  <p>Сьогодні видно Юпітер і Венеру.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Небо</title>\n  <style>\n    body {\n      background: #1e1b4b;\n    }\n    h1 {\n      color: #4338ca;\n    }\n    p {\n      color: #312e81;\n    }\n  </style>\n</head>\n<body>\n  <h1>Нічне небо</h1>\n  <p>Сьогодні видно Юпітер і Венеру.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "body",
+          "prop": "background-color",
+          "value": "#1e1b4b",
+          "name": "Фон лишився темним"
+        },
+        {
+          "type": "contrast",
+          "selector": "h1",
+          "name": "Заголовок добре видно"
+        },
+        {
+          "type": "contrast",
+          "selector": "p",
+          "name": "Абзац добре видно"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_09",
+      "title": "🌅 Захід сонця",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Плавний перехід</h2><p>Фон може перетікати з одного кольору в інший. Це градієнт. У дужках: спершу кут, потім кольори через кому.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">p {<br>&nbsp;&nbsp;background: linear-gradient(45deg, lightgreen, skyblue);<br>}</div><p>📖 <a href=\"#/reference/web/colors/gradient\">Більше в «Теорії»: Плавний перехід</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Заголовок кольору вечірнього неба.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Фон <code style=\"color: #0ea5e9;\">h1</code> — градієнт: кут <code style=\"color: #0ea5e9;\">90deg</code>, від <code style=\"color: #0ea5e9;\">orange</code> до <code style=\"color: #0ea5e9;\">deeppink</code>.<br>2. Літери білі, текст посередині.</div>",
+      "hint": "background: linear-gradient(90deg, orange, deeppink);",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Захід</title>\n  <style>\n    h1 {\n      color: white;\n      text-align: center;\n      background: linear-gradient(90deg, orange, deeppink);\n    }\n  </style>\n</head>\n<body>\n  <h1>Захід сонця</h1>\n  <p>Найкраще видно з пагорба.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Захід</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h1>Захід сонця</h1>\n  <p>Найкраще видно з пагорба.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "background-image",
+          "value": "linear-gradient(90deg, orange, deeppink)",
+          "name": "Градієнт від orange до deeppink"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "white",
+          "name": "Літери білі"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "text-align",
+          "value": "center",
+          "name": "Текст посередині"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_10",
+      "title": "🔠 Розмір і шрифт",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">font-size і font-family</h2><p>Розмір пишемо в пікселях, <code style=\"color: #0ea5e9;\">px</code> — впритул до числа. Після назви шрифту через кому ставимо запасний: раптом першого на комп’ютері немає.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">p {<br>&nbsp;&nbsp;font-size: 20px;<br>&nbsp;&nbsp;font-family: Georgia, serif;<br>}</div><p>📖 <a href=\"#/reference/web/fonts/size\">Більше в «Теорії»: Розмір літер</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Зроби новини зручними для читання.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Для <code style=\"color: #0ea5e9;\">body</code>: шрифт <code style=\"color: #0ea5e9;\">Verdana</code> і запасний <code style=\"color: #0ea5e9;\">sans-serif</code>.<br>2. Заголовок — <code style=\"color: #0ea5e9;\">40px</code>.<br>3. Абзац — <code style=\"color: #0ea5e9;\">18px</code>.</div>",
+      "hint": "font-family: Verdana, sans-serif; — для body. Розміри — окремо для h1 і p.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Новини</title>\n  <style>\n    body {\n      font-family: Verdana, sans-serif;\n    }\n    h1 {\n      font-size: 40px;\n    }\n    p {\n      font-size: 18px;\n    }\n  </style>\n</head>\n<body>\n  <h1>Новини школи</h1>\n  <p>У п’ятницю покажемо виставу. Вхід вільний.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Новини</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h1>Новини школи</h1>\n  <p>У п’ятницю покажемо виставу. Вхід вільний.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "p",
+          "prop": "font-family",
+          "pattern": "^verdana\\s*,\\s*sans-serif$",
+          "want": "font-family: Verdana, sans-serif",
+          "name": "Шрифт Verdana із запасним"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "font-size",
+          "value": "40px",
+          "name": "Заголовок 40px"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p",
+          "prop": "font-size",
+          "value": "18px",
+          "name": "Абзац 18px"
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_11",
+      "title": "📖 Щоб око не губилось",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Повітря між рядками</h2><p><code style=\"color: #0ea5e9;\">line-height</code> — відстань між рядками. Пишемо просте число без px: 1 — тісно, 1.5 — якраз. У дробах — крапка.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">li {<br>&nbsp;&nbsp;line-height: 1.8;<br>&nbsp;&nbsp;font-style: italic;<br>}</div><p>📖 <a href=\"#/reference/web/fonts/line\">Більше в «Теорії»: Рядкам потрібне повітря</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Довгий текст злипся. Допоможи читачам.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок — посередині.<br>2. Абзаци: відстань між рядками <code style=\"color: #0ea5e9;\">1.6</code>, розмір <code style=\"color: #0ea5e9;\">18px</code>.</div>",
+      "hint": "line-height: 1.6; — з крапкою, без px.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Коти</title>\n  <style>\n    h1 {\n      text-align: center;\n    }\n    p {\n      font-size: 18px;\n      line-height: 1.6;\n    }\n  </style>\n</head>\n<body>\n  <h1>Чому коти сплять удень</h1>\n  <p>Коти — нічні мисливці. Удень вони бережуть сили, а ввечері прокидаються й вирушають на полювання. Навіть якщо полюють лише на твої капці.</p>\n  <p>Дорослий кіт спить до шістнадцяти годин на добу.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Коти</title>\n  <style>\n    p {\n      line-height: 1;\n    }\n  </style>\n</head>\n<body>\n  <h1>Чому коти сплять удень</h1>\n  <p>Коти — нічні мисливці. Удень вони бережуть сили, а ввечері прокидаються й вирушають на полювання. Навіть якщо полюють лише на твої капці.</p>\n  <p>Дорослий кіт спить до шістнадцяти годин на добу.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "text-align",
+          "value": "center",
+          "name": "Заголовок посередині"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p",
+          "prop": "font-size",
+          "value": "18px",
+          "name": "Розмір 18px",
+          "all": true
+        },
+        {
+          "type": "cssNum",
+          "selector": "p",
+          "prop": "line-height",
+          "name": "Відстань між рядками 1.6",
+          "min": 28.6,
+          "max": 29
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_12",
+      "title": "✨ Афіша",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Дрібниці, що прикрашають</h2><p><code style=\"color: #0ea5e9;\">text-transform: uppercase;</code> робить усі літери великими. <code style=\"color: #0ea5e9;\">letter-spacing</code> розсуває їх. А <code style=\"color: #0ea5e9;\">text-decoration: none;</code> прибирає лінію під посиланням.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">h2 {<br>&nbsp;&nbsp;text-transform: uppercase;<br>&nbsp;&nbsp;letter-spacing: 2px;<br>}</div><p>📖 <a href=\"#/reference/web/fonts/deco\">Більше в «Теорії»: Дрібниці, що прикрашають</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Заголовок має кричати, а посилання — бути охайним.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Заголовок: усі літери великі (через CSS, не переписуй текст), відстань між ними <code style=\"color: #0ea5e9;\">6px</code>.<br>2. Посилання: без лінії, кольору <code style=\"color: #0ea5e9;\">crimson</code>.</div>",
+      "hint": "Одне правило для h1, друге — для a.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Фестиваль</title>\n  <style>\n    h1 {\n      text-transform: uppercase;\n      letter-spacing: 6px;\n    }\n    a {\n      color: crimson;\n      text-decoration: none;\n    }\n  </style>\n</head>\n<body>\n  <h1>Рок-фестиваль</h1>\n  <p>Квитки — <a href=\"https://uk.wikipedia.org/wiki/Рок-музика\" target=\"_blank\">тут</a>.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Фестиваль</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h1>Рок-фестиваль</h1>\n  <p>Квитки — <a href=\"https://uk.wikipedia.org/wiki/Рок-музика\" target=\"_blank\">тут</a>.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "text-transform",
+          "value": "uppercase",
+          "name": "Великі літери — через CSS"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "letter-spacing",
+          "value": "6px",
+          "name": "Відстань між літерами 6px"
+        },
+        {
+          "type": "cssProp",
+          "selector": "a",
+          "prop": "text-decoration-line",
+          "value": "none",
+          "name": "Посилання без лінії"
+        },
+        {
+          "type": "cssProp",
+          "selector": "a",
+          "prop": "color",
+          "value": "crimson",
+          "name": "Посилання crimson"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_13",
+      "title": "🏷️ Перша мітка",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Клас: лише для обраних</h2><p>Правило для <code style=\"color: #0ea5e9;\">p</code> змінить усі абзаци. А якщо треба лише деякі? Наклей на них мітку — клас.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;style&gt;<br>&nbsp;&nbsp;.new {<br>&nbsp;&nbsp;&nbsp;&nbsp;color: red;<br>&nbsp;&nbsp;}<br>&lt;/style&gt;<br><br>&lt;p&gt;Чай&lt;/p&gt;<br>&lt;p class=&quot;new&quot;&gt;Какао&lt;/p&gt;</div><p>У HTML пишемо <code style=\"color: #0ea5e9;\">class=&quot;new&quot;</code>, а в CSS — з крапкою: <code style=\"color: #0ea5e9;\">.new</code>.</p><p>📖 <a href=\"#/reference/web/selectors/class\">Більше в «Теорії»: Клас — це мітка</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Тут міняємо і HTML, і стилі.</div><div class=\"task-main\"><p>Познач найпопулярніші страви.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Наклей клас <code style=\"color: #0ea5e9;\">hit</code> на <code style=\"color: #0ea5e9;\">Вареники</code> і <code style=\"color: #0ea5e9;\">Деруни</code>.<br>2. У стилях напиши правило для цього класу: фон <code style=\"color: #0ea5e9;\">gold</code>, літери жирні (<code style=\"color: #0ea5e9;\">bold</code>).<br>3. Борщ і голубці лишаються звичайними.</div>",
+      "hint": "<p class=\"hit\">Вареники</p>, а в CSS — .hit { … }",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Меню</title>\n  <style>\n    .hit {\n      background: gold;\n      font-weight: bold;\n    }\n  </style>\n</head>\n<body>\n  <h1>Меню</h1>\n  <p>Борщ</p>\n  <p class=\"hit\">Вареники</p>\n  <p class=\"hit\">Деруни</p>\n  <p>Голубці</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Меню</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h1>Меню</h1>\n  <p>Борщ</p>\n  <p>Вареники</p>\n  <p>Деруни</p>\n  <p>Голубці</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "p.hit",
+          "name": "Мітка hit — на двох стравах",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "class\\s*=\\s*[\"\\']?hit[\"\\']?\\s*>\\s*Вареники",
+          "name": "Вареники — хіт",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "class\\s*=\\s*[\"\\']?hit[\"\\']?\\s*>\\s*Деруни",
+          "name": "Деруни — хіт",
+          "min": 1
+        },
+        {
+          "type": "cssRule",
+          "selector": ".hit",
+          "name": "Є правило для .hit"
+        },
+        {
+          "type": "cssProp",
+          "selector": ".hit",
+          "prop": "background-color",
+          "value": "gold",
+          "name": "Фон хітів — gold",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": ".hit",
+          "prop": "font-weight",
+          "value": "bold",
+          "name": "Хіти жирні",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": "p:not(.hit)",
+          "prop": "background-color",
+          "value": "gold",
+          "name": "Інші страви звичайні",
+          "all": true,
+          "not": true
+        }
+      ],
+      "kind": "practice",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_14",
+      "title": "🔮 Хто сильніший?",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Точніше правило перемагає</h2><p>На один елемент можуть претендувати кілька правил. Клас сильніший за тег. А якщо сили рівні, перемагає правило, що нижче.</p><p>📖 <a href=\"#/reference/web/selectors/wins\">Більше в «Теорії»: Хто перемагає</a></p>",
+      "desc": "<div class=\"task-main\"><p>Подивись на код.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Якого кольору буде слово «Какао»?</div>",
+      "hint": "Порівняй силу: .new — це клас, p — це тег.",
+      "code": "<style>\n  .new {\n    color: red;\n  }\n  p {\n    color: blue;\n  }\n</style>\n<p>Чай</p>\n<p class=\"new\">Какао</p>",
+      "question": "Якого кольору буде «Какао»?",
+      "options": [
+        "Червоного",
+        "Синього",
+        "Чорного",
+        "Фіолетового"
+      ],
+      "answer": "Червоного",
+      "explain": "Правило для <b>p</b> стоїть нижче, але клас сильніший за тег. Тому «Какао» червоне, а «Чай» синій.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "web_4_15",
+      "title": "🛠️ Мітка не працює",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Крапка: де є, а де немає</h2><p>Крапка перед класом — <b>тільки в CSS</b>. І слово має збігатися літера в літеру.</p><p>📖 <a href=\"#/reference/web/selectors/class\">Більше в «Теорії»: Клас — це мітка</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Тут міняємо і HTML, і стилі.</div><div class=\"task-main\"><p>Знижка мала бути червоною, а стара ціна — сірою.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Знайди помилку в CSS і помилку в HTML.<br>2. Виправ, щоб <code style=\"color: #0ea5e9;\">.sale</code> був <code style=\"color: #0ea5e9;\">crimson</code>, а <code style=\"color: #0ea5e9;\">.old</code> — <code style=\"color: #0ea5e9;\">gray</code>.</div>",
+      "hint": "У стилях бракує крапки, а в HTML є зайва.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Розпродаж</title>\n  <style>\n    .sale {\n      color: crimson;\n    }\n    .old {\n      color: gray;\n    }\n  </style>\n</head>\n<body>\n  <h1>Розпродаж</h1>\n  <p class=\"sale\">Рюкзак — 399 грн</p>\n  <p class=\"old\">Було 650 грн</p>\n  <p>Лише до неділі.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Розпродаж</title>\n  <style>\n    sale {\n      color: crimson;\n    }\n    .old {\n      color: gray;\n    }\n  </style>\n</head>\n<body>\n  <h1>Розпродаж</h1>\n  <p class=\"sale\">Рюкзак — 399 грн</p>\n  <p class=\".old\">Було 650 грн</p>\n  <p>Лише до неділі.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "p.sale",
+          "prop": "color",
+          "value": "crimson",
+          "name": "Знижка crimson"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p.old",
+          "prop": "color",
+          "value": "gray",
+          "name": "Стара ціна gray"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p:not([class])",
+          "prop": "color",
+          "value": "rgb(0, 0, 0)",
+          "name": "Звичайний абзац не змінився"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_16",
+      "title": "📦 Дві картки",
+      "xp": 70,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">div збирає докупи</h2><p>Щоб оформити кілька тегів разом, поклади їх у коробку <code style=\"color: #0ea5e9;\">&lt;div&gt;</code> і дай їй клас. Стиль коробки отримає вся група.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">&lt;div class=&quot;box&quot;&gt;<br>&nbsp;&nbsp;&lt;h2&gt;Чай&lt;/h2&gt;<br>&nbsp;&nbsp;&lt;p&gt;20 грн&lt;/p&gt;<br>&lt;/div&gt;</div><p>📖 <a href=\"#/reference/web/selectors/div\">Більше в «Теорії»: div — просто коробка</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Тут міняємо і HTML, і стилі.</div><div class=\"task-main\"><p>Улюбленці класу мають отримати по картці.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Поклади кота (заголовок і абзац) у <code style=\"color: #0ea5e9;\">&lt;div class=&quot;card&quot;&gt;</code>.<br>2. Так само — пса, в окрему картку.<br>3. Стиль <code style=\"color: #0ea5e9;\">.card</code>: літери <code style=\"color: #0ea5e9;\">white</code>, фон <code style=\"color: #0ea5e9;\">teal</code>, текст посередині.</div>",
+      "hint": "Перед «Рижик» — <div class=\"card\">, після «Кіт, 3 роки» — </div>. І те саме для Рекса.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Улюбленці</title>\n  <style>\n    .card {\n      color: white;\n      background: teal;\n      text-align: center;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h2>Рижик</h2>\n    <p>Кіт, 3 роки</p>\n  </div>\n  <div class=\"card\">\n    <h2>Рекс</h2>\n    <p>Пес, 5 років</p>\n  </div>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Улюбленці</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h2>Рижик</h2>\n  <p>Кіт, 3 роки</p>\n  <h2>Рекс</h2>\n  <p>Пес, 5 років</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "div.card",
+          "name": "Дві картки",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "domText",
+          "selector": "div.card:nth-of-type(1) > h2",
+          "value": "Рижик",
+          "name": "У першій картці — кіт",
+          "mode": "equals"
+        },
+        {
+          "type": "domText",
+          "selector": "div.card:nth-of-type(2) > h2",
+          "value": "Рекс",
+          "name": "У другій — пес",
+          "mode": "equals"
+        },
+        {
+          "type": "domCount",
+          "selector": "div.card > p",
+          "name": "Абзаци теж у картках",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "cssProp",
+          "selector": ".card",
+          "prop": "background-color",
+          "value": "teal",
+          "name": "Фон карток teal",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": ".card p",
+          "prop": "color",
+          "value": "white",
+          "name": "Літери білі",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": ".card",
+          "prop": "text-align",
+          "value": "center",
+          "name": "Текст посередині",
+          "all": true
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_17",
+      "title": "🧭 Лише в меню",
+      "xp": 70,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Пробіл — «усередині»</h2><p>Два селектори через пробіл: спершу коробка, потім хто в ній. <code style=\"color: #0ea5e9;\">.card p</code> — абзаци всередині карток, інших не чіпає.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">.card p {<br>&nbsp;&nbsp;color: gray;<br>}</div><p>📖 <a href=\"#/reference/web/selectors/inside\">Більше в «Теорії»: Лише ті, що всередині</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Посилання в меню та в тексті мають бути різні.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Фон меню (<code style=\"color: #0ea5e9;\">.menu</code>) — <code style=\"color: #0ea5e9;\">indigo</code>.<br>2. Посилання <b>всередині меню</b>: білі та без лінії.<br>3. Посилання в тексті лишається звичайним.</div>",
+      "hint": "Друге правило починається так: .menu a { … }",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Сайт класу</title>\n  <style>\n    .menu {\n      background: indigo;\n    }\n    .menu a {\n      color: white;\n      text-decoration: none;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"menu\">\n    <a href=\"#news\">Новини</a>\n    <a href=\"#photo\">Фото</a>\n  </div>\n  <h2 id=\"news\">Новини</h2>\n  <p>Читай також <a href=\"https://uk.wikipedia.org\" target=\"_blank\">Вікіпедію</a>.</p>\n  <h2 id=\"photo\">Фото</h2>\n  <p>Скоро буде.</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Сайт класу</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <div class=\"menu\">\n    <a href=\"#news\">Новини</a>\n    <a href=\"#photo\">Фото</a>\n  </div>\n  <h2 id=\"news\">Новини</h2>\n  <p>Читай також <a href=\"https://uk.wikipedia.org\" target=\"_blank\">Вікіпедію</a>.</p>\n  <h2 id=\"photo\">Фото</h2>\n  <p>Скоро буде.</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": ".menu",
+          "prop": "background-color",
+          "value": "indigo",
+          "name": "Фон меню indigo"
+        },
+        {
+          "type": "cssProp",
+          "selector": ".menu a",
+          "prop": "color",
+          "value": "white",
+          "name": "Посилання в меню білі",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": ".menu a",
+          "prop": "text-decoration-line",
+          "value": "none",
+          "name": "І без лінії",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": "p a",
+          "prop": "color",
+          "value": "white",
+          "name": "Посилання в тексті звичайне",
+          "not": true
+        },
+        {
+          "type": "cssProp",
+          "selector": "p a",
+          "prop": "text-decoration-line",
+          "value": "underline",
+          "name": "І з лінією"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_18",
+      "title": "🆔 Логотип",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">id — один на сторінку</h2><p>Клас можна клеїти на багатьох, а <code style=\"color: #0ea5e9;\">id</code> — лише на одного. У HTML пишемо <code style=\"color: #0ea5e9;\">id=&quot;top&quot;</code>, у CSS — з решіткою: <code style=\"color: #0ea5e9;\">#top</code>.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">#top {<br>&nbsp;&nbsp;color: purple;<br>}</div><p>📖 <a href=\"#/reference/web/selectors/id\">Більше в «Теорії»: id — один такий</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Тут міняємо і HTML, і стилі.</div><div class=\"task-main\"><p>Назва піцерії має виглядати як логотип.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Дай першому абзацу <code style=\"color: #0ea5e9;\">id=&quot;logo&quot;</code>.<br>2. Стиль <code style=\"color: #0ea5e9;\">#logo</code>: колір <code style=\"color: #0ea5e9;\">darkorange</code>, розмір <code style=\"color: #0ea5e9;\">44px</code>, жирний.<br>3. Решта абзаців не змінюється.</div>",
+      "hint": "У CSS решітка: #logo { … }. У HTML — без неї.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Піцерія</title>\n  <style>\n    #logo {\n      color: darkorange;\n      font-size: 44px;\n      font-weight: bold;\n    }\n  </style>\n</head>\n<body>\n  <p id=\"logo\">Піцерія «Вулик»</p>\n  <h1>Меню</h1>\n  <p>Маргарита — 180 грн</p>\n  <p>Гавайська — 210 грн</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Піцерія</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <p>Піцерія «Вулик»</p>\n  <h1>Меню</h1>\n  <p>Маргарита — 180 грн</p>\n  <p>Гавайська — 210 грн</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "domText",
+          "selector": "#logo",
+          "value": "Піцерія «Вулик»",
+          "name": "id=\"logo\" — у назви",
+          "mode": "equals"
+        },
+        {
+          "type": "cssProp",
+          "selector": "#logo",
+          "prop": "color",
+          "value": "darkorange",
+          "name": "Колір darkorange"
+        },
+        {
+          "type": "cssProp",
+          "selector": "#logo",
+          "prop": "font-size",
+          "value": "44px",
+          "name": "Розмір 44px"
+        },
+        {
+          "type": "cssProp",
+          "selector": "#logo",
+          "prop": "font-weight",
+          "value": "bold",
+          "name": "Жирний"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p:not(#logo)",
+          "prop": "font-size",
+          "value": "16px",
+          "name": "Інші абзаци звичайні",
+          "all": true
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_19",
+      "title": "🖱️ Живе посилання",
+      "xp": 70,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Поки мишка зверху</h2><p><code style=\"color: #0ea5e9;\">a:hover</code> діє, лише поки мишка над посиланням. Двокрапку пишемо без пробілів. А <code style=\"color: #0ea5e9;\">transition: 0.3s;</code> робить зміну плавною.</p><p><b>Приклад коду:</b></p><div class=\"code-box\">h2:hover {<br>&nbsp;&nbsp;color: red;<br>}</div><p>📖 <a href=\"#/reference/web/selectors/hover\">Більше в «Теорії»: Коли навели мишку</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">🎨 Сторінка вже готова — пиши стилі всередині <code>&lt;style&gt;</code>.</div><div class=\"task-main\"><p>Нехай посилання відповідає на мишку.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Посилання: білі літери, фон <code style=\"color: #0ea5e9;\">seagreen</code>, розмір <code style=\"color: #0ea5e9;\">24px</code>.<br>2. Плавна зміна: <code style=\"color: #0ea5e9;\">transition: 0.3s;</code>.<br>3. Під мишкою фон стає <code style=\"color: #0ea5e9;\">darkorange</code>. Наведи й перевір!</div>",
+      "hint": "Два правила: a { … } і a:hover { … }.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Гурток</title>\n  <style>\n    a {\n      color: white;\n      background: seagreen;\n      font-size: 24px;\n      transition: 0.3s;\n    }\n    a:hover {\n      background: darkorange;\n    }\n  </style>\n</head>\n<body>\n  <h1>Гурток робототехніки</h1>\n  <p><a href=\"https://uk.wikipedia.org/wiki/Робототехніка\" target=\"_blank\">Дізнатися більше</a></p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Гурток</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <h1>Гурток робототехніки</h1>\n  <p><a href=\"https://uk.wikipedia.org/wiki/Робототехніка\" target=\"_blank\">Дізнатися більше</a></p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "a",
+          "prop": "color",
+          "value": "white",
+          "name": "Літери білі"
+        },
+        {
+          "type": "cssProp",
+          "selector": "a",
+          "prop": "background-color",
+          "value": "seagreen",
+          "name": "Фон seagreen"
+        },
+        {
+          "type": "cssProp",
+          "selector": "a",
+          "prop": "font-size",
+          "value": "24px",
+          "name": "Розмір 24px"
+        },
+        {
+          "type": "cssProp",
+          "selector": "a",
+          "prop": "transition-duration",
+          "value": "0.3s",
+          "name": "Зміна плавна"
+        },
+        {
+          "type": "cssRule",
+          "selector": "a:hover",
+          "name": "Під мишкою — darkorange",
+          "prop": "background-color",
+          "pattern": "^darkorange$|^#ff8c00$|^rgb\\(255, 140, 0\\)$"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_20",
+      "title": "🎮 Моя афіша",
+      "xp": 80,
+      "format": "make",
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Тепер вигадуй сам</h2><p>Два-три кольори, один шрифт, один акцент — і афіша готова. Забагато прикрас лише заважає читати.</p><p>📖 <a href=\"#/reference/web/card/taste\">Більше в «Теорії»: Три поради, щоб було гарно</a></p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">📄 Скелет сторінки вже в редакторі — пиши і вміст, і стилі.</div><div class=\"task-main\"><p>Афіша події, яку хотілося б провести.</p></div><div class=\"task-condition\"><b>Вимоги:</b><br>1. Заголовок <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> і щонайменше два абзаци.<br>2. Фон сторінки — не білий.<br>3. Шрифт із запасним варіантом для <code style=\"color: #0ea5e9;\">body</code>.<br>4. Хоча б один свій клас, який справді щось змінює.<br>5. Увесь текст легко прочитати.</div>",
+      "hint": "Почни зі змісту, потім фон і шрифт для body, а тоді клас для найважливішого.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Афіша</title>\n  <style>\n    body {\n      background: #fef9c3;\n      font-family: Verdana, sans-serif;\n      text-align: center;\n    }\n    h1 {\n      color: white;\n      background: linear-gradient(90deg, indigo, crimson);\n    }\n    .when {\n      color: indigo;\n      font-weight: bold;\n    }\n  </style>\n</head>\n<body>\n  <h1>Вечір настільних ігор</h1>\n  <p class=\"when\">П’ятниця, 17:00, кабінет 22</p>\n  <p>Приходь із друзями. Буде весело!</p>\n  <p class=\"when\">Вхід вільний</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Афіша</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  \n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Є заголовок",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "p",
+          "name": "Щонайменше два абзаци",
+          "min": 2
+        },
+        {
+          "type": "cssProp",
+          "selector": "body",
+          "prop": "background",
+          "pattern": "^(?!rgba\\(0, 0, 0, 0\\) none|rgb\\(255, 255, 255\\) none)",
+          "want": "background: …;",
+          "name": "Фон сторінки не білий"
+        },
+        {
+          "type": "cssProp",
+          "selector": "body",
+          "prop": "font-family",
+          "pattern": ",\\s*(sans-serif|serif|monospace|cursive|fantasy)$",
+          "want": "font-family: Verdana, sans-serif",
+          "name": "Шрифт із запасним"
+        },
+        {
+          "type": "ownClass",
+          "name": "Свій клас є і в CSS, і в HTML"
+        },
+        {
+          "type": "contrast",
+          "selector": "h1, p",
+          "name": "Увесь текст добре видно"
+        }
+      ],
+      "kind": "practice",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_21",
+      "title": "🎯 Підсумкова 1: Кав’ярня",
+      "xp": 200,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Перевірка: фон, шрифт, класи</h2><p>Скелет, стилі та зміст — усе сам. Почни зі змісту, потім вдягай.</p><p>📖 <a href=\"#/reference/web/css/group\">Більше в «Теорії»: Одне правило на кількох</a></p>",
+      "desc": "<div class=\"task-main\"><p>Меню кав’ярні.</p></div><div class=\"task-condition\"><b>Умови:</b><br>1. Повний скелет; <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — назва, два розділи <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code>, щонайменше чотири страви в <code style=\"color: #0ea5e9;\">&lt;p&gt;</code>.<br>2. <code style=\"color: #0ea5e9;\">body</code>: фон <code style=\"color: #0ea5e9;\">beige</code>, шрифт <code style=\"color: #0ea5e9;\">Georgia</code> із запасним <code style=\"color: #0ea5e9;\">serif</code>.<br>3. Обидва види заголовків — <code style=\"color: #0ea5e9;\">saddlebrown</code>, одним правилом.<br>4. <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> — посередині.<br>5. Дві страви з класом <code style=\"color: #0ea5e9;\">hit</code>: білі літери на <code style=\"color: #0ea5e9;\">saddlebrown</code>.</div>",
+      "hint": "Чотири правила: body, h1 і h2 разом, окремо h1, та .hit. Порада: надрукуй ! і натисни Tab — скелет з’явиться сам.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Зерно</title>\n  <style>\n    body {\n      background: beige;\n      font-family: Georgia, serif;\n    }\n    h1, h2 {\n      color: saddlebrown;\n    }\n    h1 {\n      text-align: center;\n    }\n    .hit {\n      color: white;\n      background: saddlebrown;\n    }\n  </style>\n</head>\n<body>\n  <h1>Кав’ярня «Зерно»</h1>\n  <h2>Гаряче</h2>\n  <p>Какао — 45 грн</p>\n  <p class=\"hit\">Лате — 60 грн</p>\n  <h2>Солодке</h2>\n  <p class=\"hit\">Чизкейк — 85 грн</p>\n  <p>Печиво — 25 грн</p>\n</body>\n</html>",
+      "starter": "",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<h1\\b[^>]*>\\s*[^<\\s]",
+          "name": "Назва кав’ярні",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "h2",
+          "name": "Два розділи",
+          "min": 2
+        },
+        {
+          "type": "domCount",
+          "selector": "p",
+          "name": "Щонайменше чотири страви",
+          "min": 4
+        },
+        {
+          "type": "cssProp",
+          "selector": "body",
+          "prop": "background-color",
+          "value": "beige",
+          "name": "Фон beige"
+        },
+        {
+          "type": "cssProp",
+          "selector": "p",
+          "prop": "font-family",
+          "pattern": "^georgia\\s*,\\s*serif$",
+          "want": "font-family: Georgia, serif",
+          "name": "Шрифт Georgia із запасним"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h2",
+          "prop": "color",
+          "value": "saddlebrown",
+          "name": "Заголовки saddlebrown",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "saddlebrown",
+          "name": "Назва saddlebrown"
+        },
+        {
+          "type": "cssRule",
+          "selector": "h1, h2",
+          "name": "Одне правило на обидва види заголовків",
+          "prop": "color"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "text-align",
+          "value": "center",
+          "name": "Назва посередині"
+        },
+        {
+          "type": "domCount",
+          "selector": "p.hit",
+          "name": "Дві страви з класом hit",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "type": "cssProp",
+          "selector": ".hit",
+          "prop": "color",
+          "value": "white",
+          "name": "Хіти: білі літери",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": ".hit",
+          "prop": "background-color",
+          "value": "saddlebrown",
+          "name": "Хіти: фон saddlebrown",
+          "all": true
+        }
+      ],
+      "kind": "quiz",
+      "core": true,
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_22",
+      "title": "🎯 Підсумкова 2: Сайт клубу",
+      "xp": 250,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Перевірка: меню, id, hover</h2><p>Справжній маленький сайт: меню, логотип і посилання, що реагує на мишку.</p><p>📖 <a href=\"#/reference/web/selectors/inside\">Більше в «Теорії»: Лише ті, що всередині</a></p>",
+      "desc": "<div class=\"task-main\"><p>Сайт шахового або будь-якого іншого клубу.</p></div><div class=\"task-condition\"><b>Умови:</b><br>1. Повний скелет. Меню — <code style=\"color: #0ea5e9;\">&lt;div class=&quot;menu&quot;&gt;</code> з двома посиланнями-якорями на розділи.<br>2. Назва <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code> має <code style=\"color: #0ea5e9;\">id=&quot;logo&quot;</code>. Є ще два розділи <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> та одне посилання на сайт у тексті.<br>3. Меню: фон <code style=\"color: #0ea5e9;\">midnightblue</code>, посилання в ньому білі й без лінії, а під мишкою — <code style=\"color: #0ea5e9;\">gold</code>.<br>4. <code style=\"color: #0ea5e9;\">#logo</code>: усі літери великі, колір <code style=\"color: #0ea5e9;\">midnightblue</code>.<br>5. Посилання в тексті лишається звичайним.</div>",
+      "hint": "Селектори: .menu, .menu a, .menu a:hover, #logo. Порада: надрукуй ! і натисни Tab — скелет з’явиться сам.",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Шаховий клуб</title>\n  <style>\n    .menu {\n      background: midnightblue;\n    }\n    .menu a {\n      color: white;\n      text-decoration: none;\n    }\n    .menu a:hover {\n      color: gold;\n    }\n    #logo {\n      text-transform: uppercase;\n      color: midnightblue;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"menu\">\n    <a href=\"#about\">Про нас</a>\n    <a href=\"#days\">Коли</a>\n  </div>\n  <h1 id=\"logo\">Шаховий клуб</h1>\n  <h2 id=\"about\">Про нас</h2>\n  <p>Граємо в шахи з <a href=\"https://uk.wikipedia.org/wiki/Шахи\" target=\"_blank\">найдавніших часів</a>.</p>\n  <h2 id=\"days\">Коли</h2>\n  <p>Щосереди о 15:30.</p>\n</body>\n</html>",
+      "starter": "",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "domCount",
+          "selector": "div.menu > a[href^='#']",
+          "name": "Меню з двох посилань",
+          "min": 2
+        },
+        {
+          "type": "anchors",
+          "min": 2,
+          "name": "Якорі ведуть на розділи"
+        },
+        {
+          "type": "domCount",
+          "selector": "h2",
+          "name": "Два розділи",
+          "min": 2
+        },
+        {
+          "type": "domExists",
+          "selector": "h1#logo",
+          "name": "h1 має id=\"logo\""
+        },
+        {
+          "type": "cssProp",
+          "selector": ".menu",
+          "prop": "background-color",
+          "value": "midnightblue",
+          "name": "Фон меню"
+        },
+        {
+          "type": "cssProp",
+          "selector": ".menu a",
+          "prop": "color",
+          "value": "white",
+          "name": "Посилання в меню білі",
+          "all": true
+        },
+        {
+          "type": "cssProp",
+          "selector": ".menu a",
+          "prop": "text-decoration-line",
+          "value": "none",
+          "name": "І без лінії",
+          "all": true
+        },
+        {
+          "type": "cssRule",
+          "selector": ".menu a:hover",
+          "name": "Під мишкою — gold",
+          "prop": "color",
+          "pattern": "^gold$|^#ffd700$|^rgb\\(255, 215, 0\\)$"
+        },
+        {
+          "type": "cssProp",
+          "selector": "#logo",
+          "prop": "text-transform",
+          "value": "uppercase",
+          "name": "Логотип великими літерами"
+        },
+        {
+          "type": "cssProp",
+          "selector": "#logo",
+          "prop": "color",
+          "value": "midnightblue",
+          "name": "Колір логотипа"
+        },
+        {
+          "type": "domExists",
+          "selector": "a[href^=\"http\"]",
+          "name": "Є посилання в тексті"
+        },
+        {
+          "type": "cssProp",
+          "selector": "a[href^=\"http\"]",
+          "prop": "color",
+          "value": "white",
+          "name": "Воно лишилось звичайним",
+          "not": true
+        }
+      ],
+      "kind": "quiz",
+      "expected": "(зразок сторінки вище)"
+    },
+    {
+      "id": "web_4_23",
+      "title": "👑 Бос: Візитка вдягається",
+      "xp": 800,
+      "theory": "<h2 style=\"color: #a78bfa; font-size: 18px; margin-bottom: 10px;\">Наскрізний проєкт: частина 4</h2><p>У редакторі — <b>твоя візитка</b> з усіх попередніх модулів. Зміст готовий. Лишилось найприємніше — вигляд. Кольори обирай сам.</p><p>📖 <a href=\"#/reference/web/card/taste\">Більше в «Теорії»: Три поради, щоб було гарно</a></p>",
+      "desc": "<div class=\"task-main\"><p>Вдягни свою візитку.</p></div><div class=\"task-condition\"><b>Вимоги:</b><br>1. <code style=\"color: #0ea5e9;\">body</code>: фон не білий, шрифт із запасним варіантом.<br>2. <code style=\"color: #0ea5e9;\">&lt;h1&gt;</code>: свій колір літер і фон (можна градієнт), посередині.<br>3. Усі <code style=\"color: #0ea5e9;\">&lt;h2&gt;</code> — одного кольору, не чорні.<br>4. Шапка таблиці <code style=\"color: #0ea5e9;\">th</code>: свій фон.<br>5. Меню має клас <code style=\"color: #0ea5e9;\">menu</code>, а посилання в ньому — без лінії.<br>6. Свій клас щонайменше на двох елементах, що вирізняє улюблене.<br>7. Посилання змінюються під мишкою (<code style=\"color: #0ea5e9;\">a:hover</code>).<br>8. Увесь текст легко прочитати, а весь старий зміст лишився.</div>",
+      "hint": "HTML майже не чіпай: лише додай <style> у голову й розклей класи.",
+      "starterFrom": "w1_tables/web_3_17",
+      "expectedHtml": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Оля Коваль</title>\n  <style>\n    body {\n      background: #eef2ff;\n      color: #1e293b;\n      font-family: Verdana, sans-serif;\n    }\n    h1 {\n      color: white;\n      background: linear-gradient(90deg, indigo, deeppink);\n      text-align: center;\n    }\n    h2 {\n      color: indigo;\n    }\n    th {\n      color: white;\n      background: indigo;\n    }\n    .fav {\n      background: gold;\n    }\n    .menu a {\n      text-decoration: none;\n    }\n    a:hover {\n      color: deeppink;\n    }\n  </style>\n</head>\n<body>\n  <!-- Шапка сторінки -->\n  <h1>Оля Коваль</h1>\n  <img src=\"img/web/avatar.svg\" alt=\"Моє фото\" width=\"150\">\n  <ul class=\"menu\">\n    <li><a href=\"#hobby\">Захоплення</a></li>\n    <li><a href=\"#dreams\">Мрії</a></li>\n    <li><a href=\"#week\">Мій тиждень</a></li>\n  </ul>\n  <p>Привіт! Я учениця <strong>8 класу</strong> і вчуся робити сайти.</p>\n  <h2 id=\"hobby\">Мої захоплення</h2>\n  <ul>\n    <li>Малювання</li>\n    <li class=\"fav\">Волейбол</li>\n    <li>Музика</li>\n  </ul>\n  <h2 id=\"dreams\">Мої мрії</h2>\n  <ol>\n    <li>Закінчити ліцей з відзнакою</li>\n    <li class=\"fav\">Побувати в Карпатах</li>\n    <li>Стати дизайнеркою ігор</li>\n  </ol>\n  <h2 id=\"week\">Мій тиждень</h2>\n  <table border=\"1\">\n    <tr>\n      <th>День</th>\n      <th>Що роблю</th>\n      <th>Коли</th>\n    </tr>\n    <tr>\n      <td>Понеділок</td>\n      <td>Волейбол</td>\n      <td>16:00</td>\n    </tr>\n    <tr>\n      <td>Середа</td>\n      <td>Малювання</td>\n      <td>15:30</td>\n    </tr>\n    <tr>\n      <td>П’ятниця</td>\n      <td>Робототехніка</td>\n      <td>16:00</td>\n    </tr>\n    <tr>\n      <td>Субота</td>\n      <td>Прогулянка з друзями</td>\n      <td>12:00</td>\n    </tr>\n  </table>\n  <p>Мій улюблений сайт: <a href=\"https://www.behance.net\" target=\"_blank\">Behance</a></p>\n  <hr>\n  <p>&copy; 2026 Оля Коваль</p>\n</body>\n</html>",
+      "starter": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Оля Коваль</title>\n</head>\n<body>\n  <!-- Шапка сторінки -->\n  <h1>Оля Коваль</h1>\n  <img src=\"img/web/avatar.svg\" alt=\"Моє фото\" width=\"150\">\n  <ul>\n    <li><a href=\"#hobby\">Захоплення</a></li>\n    <li><a href=\"#dreams\">Мрії</a></li>\n    <li><a href=\"#week\">Мій тиждень</a></li>\n  </ul>\n  <p>Привіт! Я учениця <strong>8 класу</strong> і вчуся робити сайти.</p>\n  <h2 id=\"hobby\">Мої захоплення</h2>\n  <ul>\n    <li>Малювання</li>\n    <li>Волейбол</li>\n    <li>Музика</li>\n  </ul>\n  <h2 id=\"dreams\">Мої мрії</h2>\n  <ol>\n    <li>Закінчити ліцей з відзнакою</li>\n    <li>Побувати в Карпатах</li>\n    <li>Стати дизайнеркою ігор</li>\n  </ol>\n  <h2 id=\"week\">Мій тиждень</h2>\n  <table border=\"1\">\n    <tr>\n      <th>День</th>\n      <th>Що роблю</th>\n      <th>Коли</th>\n    </tr>\n    <tr>\n      <td>Понеділок</td>\n      <td>Волейбол</td>\n      <td>16:00</td>\n    </tr>\n    <tr>\n      <td>Середа</td>\n      <td>Малювання</td>\n      <td>15:30</td>\n    </tr>\n    <tr>\n      <td>П’ятниця</td>\n      <td>Робототехніка</td>\n      <td>16:00</td>\n    </tr>\n    <tr>\n      <td>Субота</td>\n      <td>Прогулянка з друзями</td>\n      <td>12:00</td>\n    </tr>\n  </table>\n  <p>Мій улюблений сайт: <a href=\"https://www.behance.net\" target=\"_blank\">Behance</a></p>\n  <hr>\n  <p>&copy; 2026 Оля Коваль</p>\n</body>\n</html>",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "pattern": "<!DOCTYPE\\s+html>",
+          "name": "Є <!DOCTYPE html>",
+          "min": 1
+        },
+        {
+          "type": "domAttr",
+          "selector": "html",
+          "attr": "lang",
+          "value": "uk",
+          "name": "Мова сторінки — uk"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<meta\\s+charset\\s*=\\s*[\\\"']?utf-8",
+          "name": "Є meta charset UTF-8",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<title>\\s*[^<\\s]",
+          "name": "Назва вкладки не порожня",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<body[^>]*>[\\s\\S]*</body>\\s*</html>",
+          "name": "Вміст — усередині <body>",
+          "min": 1
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "<head>[\\s\\S]*<style[^>]*>[\\s\\S]*</style>[\\s\\S]*</head>",
+          "name": "Тег <style> — у <head>",
+          "min": 1
+        },
+        {
+          "type": "cssProp",
+          "selector": "body",
+          "prop": "background",
+          "pattern": "^(?!rgba\\(0, 0, 0, 0\\) none|rgb\\(255, 255, 255\\) none)",
+          "want": "background: …;",
+          "name": "Фон сторінки не білий"
+        },
+        {
+          "type": "cssProp",
+          "selector": "body",
+          "prop": "font-family",
+          "pattern": ",\\s*(sans-serif|serif|monospace|cursive|fantasy)$",
+          "want": "font-family: Verdana, sans-serif",
+          "name": "Шрифт із запасним"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "color",
+          "value": "black",
+          "name": "h1: свій колір",
+          "not": true
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "background",
+          "pattern": "^(?!rgba\\(0, 0, 0, 0\\) none)",
+          "want": "background: …;",
+          "name": "h1: свій фон"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h1",
+          "prop": "text-align",
+          "value": "center",
+          "name": "h1 посередині"
+        },
+        {
+          "type": "cssRule",
+          "selector": "h2",
+          "name": "h2: одне правило з кольором",
+          "prop": "color"
+        },
+        {
+          "type": "cssProp",
+          "selector": "h2",
+          "prop": "color",
+          "value": "black",
+          "name": "h2 не чорні",
+          "all": true,
+          "not": true
+        },
+        {
+          "type": "cssProp",
+          "selector": "th",
+          "prop": "background",
+          "pattern": "^(?!rgba\\(0, 0, 0, 0\\) none)",
+          "want": "background: …;",
+          "name": "th: свій фон",
+          "all": true
+        },
+        {
+          "type": "domCount",
+          "selector": ".menu a",
+          "name": "Меню має клас menu",
+          "min": 2
+        },
+        {
+          "type": "cssProp",
+          "selector": ".menu a",
+          "prop": "text-decoration-line",
+          "value": "none",
+          "name": "У меню без ліній",
+          "all": true
+        },
+        {
+          "type": "ownClass",
+          "min": 2,
+          "except": "menu",
+          "name": "Свій клас — щонайменше на двох елементах"
+        },
+        {
+          "type": "cssRule",
+          "selector": "a:hover",
+          "name": "Посилання змінюються під мишкою"
+        },
+        {
+          "type": "contrast",
+          "selector": "h1, h2, p, li, td, th, a",
+          "name": "Увесь текст добре видно"
+        },
+        {
+          "type": "tableGrid",
+          "name": "Таблиця на місці",
+          "minRows": 5
+        },
+        {
+          "type": "anchors",
+          "min": 3,
+          "name": "Меню працює"
+        },
+        {
+          "type": "imgLoaded",
+          "selector": "img",
+          "name": "Фото на місці"
+        },
+        {
+          "type": "codeRegex",
+          "pattern": "&copy;|©",
+          "name": "Підпис з © лишився",
+          "min": 1
+        }
+      ],
+      "kind": "boss",
+      "expected": "(зразок сторінки вище)"
+    }
+  ]
+}

@@ -2848,6 +2848,9 @@ try {
     currentTaskIndex = idx;
 
     setActiveView(viewLesson);
+    // Нове завдання починається згори — з пояснення, а не з місця, де закінчилось попереднє
+    const place = uid(course.id, mod.id, task.id);
+    if (viewLesson.dataset.task !== place) { viewLesson.dataset.task = place; viewLesson.scrollTop = 0; }
 
     $("breadcrumbs").innerHTML =
       `<span class="crumb" data-crumb-home style="cursor:pointer">Головна</span> / ` +
@@ -3052,8 +3055,9 @@ try {
 
       if (savedBadge) { savedBadge.textContent = "Зберігаю…"; savedBadge.style.opacity = "1"; }
       clearTimeout(myCodeMirror._autosaveTimer);
+      const typed = cm.getValue(); // саме цей код: за 350 мс учень міг уже відкрити інше завдання
       myCodeMirror._autosaveTimer = setTimeout(() => {
-        setDraft(id, myCodeMirror.getValue());
+        setDraft(id, typed);
         if (savedBadge) { savedBadge.textContent = "Збережено"; savedBadge.style.opacity = "1"; }
       }, 350);
     };

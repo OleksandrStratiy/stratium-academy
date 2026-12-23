@@ -81,8 +81,7 @@ window.App.uiReference = (function () {
       : /<[a-z!/]/i.test(code) ? "htmlmixed"
       : /[{}]/.test(code) ? "css"
       : /^\s*[a-z-]+\s*:/.test(code) ? { name: "css", inline: true } : "htmlmixed";
-    // Імена кольорів CodeMirror позначає як keyword, а коди з решіткою — як atom
-    const isColor = (text, style) => (/^#[0-9a-f]{3,8}$/i.test(text) && /\batom\b/.test(style || "") || /^[a-z]{3,}$/i.test(text) && /\bkeyword\b/.test(style || "")) && !!window.CSS?.supports?.("color", text);
+    const isColor = window.App.colorDots.isColor;
 
     /** → масив рядків з підсвіткою (код читається цілим, тому тег може тягнутися на кілька рядків) */
     function hlLines(code) {
@@ -104,28 +103,6 @@ window.App.uiReference = (function () {
       .map((l, i) => `<div class="th-line ${cls(i + 1)}" data-line="${i + 1}"><i>${i + 1}</i><span>${l || "&nbsp;"}</span></div>`).join("");
     /** Вивід: ⟦так⟧ позначено те, що ввела людина */
     const screenText = (t) => esc(t).replace(/⟦(.*?)⟧/g, '<b class="th-typed">$1</b>');
-
-    /** Кольоровий квадратик біля кожного кольору в редакторі: клац — і відкриється палітра */
-    function colorDots(cm) {
-      const ctx = document.createElement("canvas").getContext("2d");
-      const hex = (c) => { ctx.fillStyle = "#000"; ctx.fillStyle = c; return ctx.fillStyle; };
-      let marks = [], busy = false;
-      const draw = () => {
-        if (busy) return;
-        marks.forEach((m) => m.clear()); marks = [];
-        for (let line = 0; line < cm.lineCount(); line++) cm.getLineTokens(line).forEach((t) => {
-          if (!isColor(t.string, t.type)) return;
-          const i = document.createElement("input");
-          let end = t.end;
-          i.type = "color"; i.value = hex(t.string); i.className = "th-dot"; i.title = "Обрати інший колір"; i.tabIndex = -1;
-          i.oninput = () => { busy = true; cm.replaceRange(i.value, { line, ch: t.start }, { line, ch: end }); end = t.start + i.value.length; };
-          i.onchange = () => { busy = false; draw(); };
-          marks.push(cm.setBookmark({ line, ch: t.start }, { widget: i }));
-        });
-      };
-      cm.on("change", draw);
-      draw();
-    }
 
     // ───────── Намальована сторінка (веб) ─────────
 
@@ -432,7 +409,7 @@ window.App.uiReference = (function () {
         cm ? cm.on("change", paint) : (ta.oninput = paint);
         back.onclick = () => { cm ? cm.setValue(h.code) : (ta.value = h.code); paint(); };
         paint();
-        if (cm) { colorDots(cm); setTimeout(() => cm.refresh(), 0); }
+        if (cm) { window.App.colorDots.attach(cm); setTimeout(() => cm.refresh(), 0); }
       },
 
       build(el, b) {
