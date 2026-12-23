@@ -7,6 +7,7 @@ window.App.theme = (function () {
     const t = theme === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", t);
     state.settings.theme = t;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#ffffff" : "#0b1120");
 
     const icon = document.getElementById("uiThemeIcon");
     if (icon) icon.className = (t === "light") ? "ri-moon-line" : "ri-sun-line";

@@ -90,7 +90,7 @@ window.App.sidebar = (function () {
           </div>`;
 
         teacherBtn = `
-          <button class="menu-btn ${isRoute("teacher") ? "active" : ""}" data-nav="teacher" style="color:#c4b5fd;">
+          <button class="menu-btn ${isRoute("teacher") ? "active" : ""}" data-nav="teacher" style="color:var(--ink-violet);">
             <i class="ri-dashboard-3-line"></i> Кабінет Вчителя
           </button>`;
       } else if (role === "student") {
@@ -106,7 +106,7 @@ window.App.sidebar = (function () {
           </div>`;
       } else if (state?.user) {
         roleBadge = `
-          <div style="background:rgba(255,255,255,.05); color:var(--text-dim); border:1px solid var(--border);
+          <div style="background:var(--fill-05); color:var(--text-dim); border:1px solid var(--border);
                       padding:4px 10px; border-radius:8px; font-size:11px; font-weight:800;
                       display:inline-block; margin-bottom:16px;">
             💻 Локально
@@ -281,9 +281,9 @@ window.App.sidebar = (function () {
 
         let tag = "";
         if (locked) {
-          tag = `<span class="task-tag" style="background:rgba(239,68,68,.14); color:#fca5a5;">Закрито</span>`;
+          tag = `<span class="task-tag" style="background:rgba(239,68,68,.14); color:var(--ink-red);">Закрито</span>`;
         } else if (row.debt) {
-          tag = `<span class="task-tag" style="background:rgba(251,191,36,.14); color:#fcd34d;">📌 Борг</span>`;
+          tag = `<span class="task-tag" style="background:rgba(251,191,36,.14); color:var(--ink-amber);">📌 Борг</span>`;
         } else if (row.task.kind && row.task.kind !== "practice") {
           tag = `<span class="task-tag exam">${escapeHtml(kindLabel(row.task.kind))}</span>`;
         } else if (row.noXp) {
@@ -322,7 +322,7 @@ window.App.sidebar = (function () {
             <span>Обовʼязкові: ${mp.coreDone}/${mp.coreTotal}</span>
             <span>Усього: ${mp.allDone}/${mp.allTotal}</span>
           </div>
-          ${mp.debts ? `<div class="tiny" style="color:#fcd34d; margin-top:4px;">📌 Боргів: ${mp.debts}</div>` : ""}
+          ${mp.debts ? `<div class="tiny" style="color:var(--ink-amber); margin-top:4px;">📌 Боргів: ${mp.debts}</div>` : ""}
         </div>
 
         <div class="task-list-container open" style="display:block;">

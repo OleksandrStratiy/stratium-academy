@@ -396,7 +396,7 @@ function renderQuickIssueForm({ taskId, taskTitle }) {
   const ui = ensureUiState();
 
   return `
-    <div style="margin-top: 24px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 24px;">
+    <div style="margin-top: 24px; border-top: 1px dashed var(--line-10); padding-top: 24px;">
       <div style="margin-bottom: 16px;">
         <h4 style="margin: 0; font-size: 16px; color: var(--text);">Швидко видати це завдання</h4>
         <p style="margin: 4px 0 0; font-size: 12px; color: var(--text-dim);">
@@ -472,8 +472,8 @@ function renderQuickIssueForm({ taskId, taskTitle }) {
   return `
     <aside
       style="
-        background: rgba(15,23,42,0.82);
-        border: 1px solid rgba(255,255,255,0.06);
+        background: var(--panel-82);
+        border: 1px solid var(--line-06);
         border-radius: 14px;
         padding: 18px;
         position: sticky;
@@ -495,7 +495,7 @@ function renderQuickIssueForm({ taskId, taskTitle }) {
         </div>
       </div>
 
-      <div style="margin-bottom:14px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05);">
+      <div style="margin-bottom:14px; padding:12px; border-radius:12px; background:var(--fill-03); border:1px solid var(--line-05);">
         <div style="font-size:12px; color:var(--text-dim); margin-bottom:6px;">
           Обрано завдань
         </div>
@@ -515,7 +515,7 @@ function renderQuickIssueForm({ taskId, taskTitle }) {
         <div id="teacherSelectedAutoList" class="teacher-selected-auto-list" style="display:flex; flex-direction:column; gap:8px; max-height:190px; overflow-y:auto; padding-right:6px;">
           ${selectedAutoItems.length
             ? selectedAutoItems.map((item, idx) => `
-              <div style="padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05);">
+              <div style="padding:10px 12px; border-radius:10px; background:var(--fill-03); border:1px solid var(--line-05);">
                 <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
                   <div style="min-width:0; flex:1;">
                     <div style="font-size:13px; font-weight:700; color:var(--text); line-height:1.3; margin-bottom:3px;">
@@ -532,7 +532,7 @@ function renderQuickIssueForm({ taskId, taskTitle }) {
               </div>
             `).join("")
             : `
-              <div style="padding:14px; border-radius:10px; background:rgba(255,255,255,0.02); border:1px dashed rgba(255,255,255,0.08); color:var(--text-dim); font-size:12px; text-align:center;">
+              <div style="padding:14px; border-radius:10px; background:var(--fill-02); border:1px dashed var(--line-08); color:var(--text-dim); font-size:12px; text-align:center;">
                 Ще не обрано жодного авто-завдання
               </div>
             `
@@ -729,12 +729,12 @@ function renderManualTaskPreview() {
   const ui = ensureUiState();
   const previewId = String(ui.previewTaskId || ui.selectedTaskIds?.[0] || "");
   const task = getFilteredTaskBank().find((item) => String(item.id) === previewId);
-      if (!task) return `<div class="teacher-empty" style="background: rgba(30,41,59,0.5); border: 1px dashed var(--border); border-radius: 16px; padding: 40px; text-align: center;">Оберіть завдання зі списку ліворуч для перегляду.</div>`;
+      if (!task) return `<div class="teacher-empty" style="background: var(--card-50); border: 1px dashed var(--border); border-radius: 16px; padding: 40px; text-align: center;">Оберіть завдання зі списку ліворуч для перегляду.</div>`;
 
       return `
-        <section class="teacher-card" style="padding: 0; overflow: hidden; background: rgba(30,41,59,0.5); border: 1px solid var(--border); border-radius: 16px;">
+        <section class="teacher-card" style="padding: 0; overflow: hidden; background: var(--card-50); border: 1px solid var(--border); border-radius: 16px;">
           
-          <div style="background: rgba(15,23,42,0.8); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 24px;">
+          <div style="background: var(--panel-80); border-bottom: 1px solid var(--line-05); padding: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
               <div>
                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
@@ -764,7 +764,7 @@ function renderManualTaskPreview() {
             </div>
             
             <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
-               <span style="display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.05); color: var(--text-dim); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;"><i class="ri-file-code-line"></i> Формат: ${task.solution_format === "code" ? "Код" : task.solution_format === "text" ? "Текст" : "Файл"}</span>
+               <span style="display: inline-flex; align-items: center; gap: 4px; background: var(--fill-05); color: var(--text-dim); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;"><i class="ri-file-code-line"></i> Формат: ${task.solution_format === "code" ? "Код" : task.solution_format === "text" ? "Текст" : "Файл"}</span>
                <span style="display: inline-flex; align-items: center; gap: 4px; background: rgba(34,197,94,0.1); color: var(--success); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 1px solid rgba(34,197,94,0.2);">${task.max_score} балів</span>
                ${task.is_public ? `<span style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139,92,246,0.1); color: var(--accent); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 1px solid rgba(139,92,246,0.2);"><i class="ri-global-line"></i> Публічне</span>` : ``}
             </div>
@@ -772,7 +772,7 @@ function renderManualTaskPreview() {
           
           <div style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
             
-            <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03);">
+            <div style="background: var(--shade-20); padding: 20px; border-radius: 12px; border: 1px solid var(--line-03);">
               <div style="font-size: 13px; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; font-weight: 800; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px;">
                 <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(14,165,233,0.15); display: flex; align-items: center; justify-content: center;"><i class="ri-file-text-line"></i></div>
                 Умова завдання
@@ -781,8 +781,8 @@ function renderManualTaskPreview() {
             </div>
 
             ${task.starter_code ? `
-              <div style="background: #020617; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
-                <div style="padding: 12px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; gap: 8px;">
+              <div style="background: var(--well-100); border-radius: 12px; border: 1px solid var(--line-05); overflow: hidden;">
+                <div style="padding: 12px 16px; background: var(--fill-03); border-bottom: 1px solid var(--line-04); display: flex; align-items: center; gap: 8px;">
                   <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(139,92,246,0.15); color: var(--accent); display: flex; align-items: center; justify-content: center;"><i class="ri-code-box-line"></i></div>
                   <span style="font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--accent); letter-spacing: 0.05em;">Початковий код</span>
                 </div>
@@ -818,7 +818,7 @@ function renderManualTaskPreview() {
       return `
 <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; max-width: 1280px; margin: 0 auto;">          
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; min-width: 380px;">            
-            <div style="display: flex; gap: 8px; background: rgba(30,41,59,0.5); padding: 8px; border-radius: 14px; border: 1px solid var(--border);">
+            <div style="display: flex; gap: 8px; background: var(--card-50); padding: 8px; border-radius: 14px; border: 1px solid var(--border);">
               <button class="source-tab-btn" data-bank-category="mine" style="flex: 1; border: none; background: ${ui.bankCategory === 'mine' ? 'var(--primary)' : 'transparent'}; color: ${ui.bankCategory === 'mine' ? '#fff' : 'var(--text-dim)'}; padding: 10px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px; transition: all 0.3s; ${ui.bankCategory === 'mine' ? 'box-shadow: 0 4px 15px rgba(14,165,233,0.3);' : ''}">
                 <i class="ri-book-read-line"></i> Мої ручні (${allManualTasks.length})
               </button>
@@ -828,14 +828,14 @@ function renderManualTaskPreview() {
             </div>
 
             ${ui.bankCategory === 'mine' ? `
-              <div style="display: flex; flex-direction: column; gap: 12px; background: rgba(30,41,59,0.5); padding: 16px; border-radius: 16px; border: 1px solid var(--border);">
+              <div style="display: flex; flex-direction: column; gap: 12px; background: var(--card-50); padding: 16px; border-radius: 16px; border: 1px solid var(--border);">
                 <button class="teacher-btn teacher-btn--ghost" data-open-create-task="1" style="width: 100%; border: 1px dashed rgba(14, 165, 233, 0.4); color: var(--primary); justify-content: center; margin: 0; background: rgba(14, 165, 233, 0.05);">
                   <i class="ri-add-line"></i> Створити нове завдання
                 </button>
 
                 <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
                   <i class="ri-filter-3-line" style="color: var(--text-dim);"></i>
-                  <select id="teacherBankThemeFilter" class="teacher-input" style="margin: 0; width: 100%; font-size: 13px; background: #0f172a; color: #f8fafc; border-color: rgba(255,255,255,0.1); border-radius: 8px;">
+                  <select id="teacherBankThemeFilter" class="teacher-input" style="margin: 0; width: 100%; font-size: 13px; background: var(--panel-100); color: var(--text); border-color: var(--line-10); border-radius: 8px;">
                     <option value="all" ${ui.bankThemeFilter === "all" ? "selected" : ""}>Усі теми (${allManualTasks.length})</option>
                     ${manualThemes.map((theme) => `<option value="${escapeHtml(theme)}" ${ui.bankThemeFilter === theme ? "selected" : ""}>${escapeHtml(theme)}</option>`).join("")}
                   </select>
@@ -846,7 +846,7 @@ function renderManualTaskPreview() {
   ${manualTasks.length ? manualTasks.map(t => {
     const isActive = (ui.selectedTaskIds || []).includes(String(t.id)) && !ui.isCreatingTask;
     return `
-                  <article class="bank-task-item ${isActive ? 'active' : ''}" data-select-task="${escapeHtml(t.id)}" style="cursor: pointer; padding: 16px; border-radius: 12px; border: 1px solid ${isActive ? 'rgba(14,165,233,0.4)' : 'rgba(255,255,255,0.05)'}; background: ${isActive ? 'rgba(14,165,233,0.1)' : 'rgba(0,0,0,0.2)'}; transition: all 0.2s;">
+                  <article class="bank-task-item ${isActive ? 'active' : ''}" data-select-task="${escapeHtml(t.id)}" style="cursor: pointer; padding: 16px; border-radius: 12px; border: 1px solid ${isActive ? 'rgba(14,165,233,0.4)' : 'var(--line-05)'}; background: ${isActive ? 'rgba(14,165,233,0.1)' : 'var(--shade-20)'}; transition: all 0.2s;">
                     <div style="display: flex; gap: 12px; align-items: flex-start;">
                       
                       <div style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid ${isActive ? 'var(--primary)' : 'var(--text-dim)'}; display: flex; align-items: center; justify-content: center; margin-top: 2px; transition: all 0.2s; background: ${isActive ? 'rgba(14,165,233,0.1)' : 'transparent'}; flex-shrink: 0;">
@@ -869,14 +869,14 @@ function renderManualTaskPreview() {
                       </div>
                     </div>
                   </article>
-                `}).join("") : `<div class="teacher-empty" style="text-align: center; padding: 30px; background: rgba(0,0,0,0.2); border-radius: 12px;">У цій темі порожньо.</div>`}
+                `}).join("") : `<div class="teacher-empty" style="text-align: center; padding: 30px; background: var(--shade-20); border-radius: 12px;">У цій темі порожньо.</div>`}
               </div>
             ` : `
              <div class="dash-scroll-wrap teacher-assignments-list" style="max-height: 760px; padding-right: 8px; display: flex; flex-direction: column; gap: 8px;">
                 ${autoModules.length ? autoModules.map(m => {
                   const isActive = ui.selectedAutoModuleId === m.id;
                   return `
-                  <article class="bank-task-item ${isActive ? 'active' : ''}" data-select-auto-module="${escapeHtml(m.id)}" style="cursor: pointer; padding: 16px; border-radius: 12px; border: 1px solid ${isActive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(255,255,255,0.05)'}; background: ${isActive ? 'rgba(16, 185, 129, 0.1)' : 'rgba(0,0,0,0.2)'}; transition: all 0.2s; border-left: 4px solid ${isActive ? 'var(--success)' : 'rgba(255,255,255,0.1)'};">
+                  <article class="bank-task-item ${isActive ? 'active' : ''}" data-select-auto-module="${escapeHtml(m.id)}" style="cursor: pointer; padding: 16px; border-radius: 12px; border: 1px solid ${isActive ? 'rgba(16, 185, 129, 0.4)' : 'var(--line-05)'}; background: ${isActive ? 'rgba(16, 185, 129, 0.1)' : 'var(--shade-20)'}; transition: all 0.2s; border-left: 4px solid ${isActive ? 'var(--success)' : 'var(--line-10)'};">
                     <div style="font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 4px;">${escapeHtml(m.title)}</div>
                     <div style="font-size: 11px; color: var(--success); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">Завдань: ${m.tasks?.length || 0}</div>
                   </article>
@@ -896,12 +896,12 @@ function renderManualTaskPreview() {
 
         <style>
           .bank-task-item:hover {
-            border-color: rgba(255,255,255,0.15) !important;
-            background: rgba(255,255,255,0.04) !important;
+            border-color: var(--line-15) !important;
+            background: var(--hover-04) !important;
             transform: translateY(-1px);
           }
           .bank-task-item.active {
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px var(--sh-20);
           }
         </style>
       `;
@@ -926,7 +926,7 @@ function renderManualTaskPreview() {
 
       return `
         <section class="teacher-card" style="border-color: rgba(16, 185, 129, 0.3);">
-          <div class="teacher-card__head" style="margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 16px;">
+          <div class="teacher-card__head" style="margin-bottom: 16px; border-bottom: 1px solid var(--line-05); padding-bottom: 16px;">
             <div style="display: flex; align-items: center; gap: 16px;">
               <div style="background: rgba(16, 185, 129, 0.1); color: var(--success); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px;">
                 <i class="${escapeHtml(mod.icon || 'ri-terminal-box-fill')}"></i>
@@ -947,10 +947,10 @@ function renderManualTaskPreview() {
               if (diff === "Senior") { badgeColor = "var(--danger)"; bgLight = "rgba(244, 63, 94, 0.1)"; }
 
               return `
-                <div style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden;">
-                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: ${bgLight}; border-bottom: 1px solid rgba(255,255,255,0.03);">
+                <div style="background: var(--shade-20); border: 1px solid var(--line-05); border-radius: 10px; overflow: hidden;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: ${bgLight}; border-bottom: 1px solid var(--line-03);">
                     <span style="color: ${badgeColor}; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">${escapeHtml(diff)}</span>
-                    <span style="font-size: 11px; color: var(--text-dim); background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 6px;">${groupTasks.length} задач</span>
+                    <span style="font-size: 11px; color: var(--text-dim); background: var(--shade-20); padding: 2px 8px; border-radius: 6px;">${groupTasks.length} задач</span>
                   </div>
                   <div style="padding: 8px 16px;">
                     ${groupTasks.map(({task, originalIndex}) => {
@@ -958,8 +958,8 @@ function renderManualTaskPreview() {
                       const taskTitle = task.title || "Без назви";
                       const taskXp = task.xp || 0;
                       return `
-                        <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.05);">
-                          <div style="width: 24px; height: 24px; background: rgba(255,255,255,0.05); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-family: var(--mono); color: var(--text-dim);">${originalIndex + 1}</div>
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line-05);">
+                          <div style="width: 24px; height: 24px; background: var(--fill-05); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-family: var(--mono); color: var(--text-dim);">${originalIndex + 1}</div>
                           <div style="flex: 1; font-size: 14px; font-weight: 600; color: var(--text);">${escapeHtml(taskTitle)}</div>
                           <div style="font-size: 12px; font-weight: 800; color: ${badgeColor};">${taskXp} XP</div>
                         </div>
@@ -1050,7 +1050,7 @@ function renderIssueTab() {
         .filter(Boolean);
 
       const renderManualIssueSidebar = `
-        <aside style="background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 18px; position: sticky; top: 16px;">
+        <aside style="background: var(--panel-82); border: 1px solid var(--line-06); border-radius: 14px; padding: 18px; position: sticky; top: 16px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
             <div>
               <div style="font-size:11px; text-transform:uppercase; color:var(--primary); font-weight:800; letter-spacing:.08em; margin-bottom:4px;">
@@ -1065,7 +1065,7 @@ function renderIssueTab() {
             </div>
           </div>
 
-          <div style="margin-bottom:14px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05);">
+          <div style="margin-bottom:14px; padding:12px; border-radius:12px; background:var(--fill-03); border:1px solid var(--line-05);">
             <div style="font-size:12px; color:var(--text-dim); margin-bottom:6px;">
               Обрано завдань
             </div>
@@ -1085,7 +1085,7 @@ function renderIssueTab() {
             <div class="dash-scroll-wrap" style="display:flex; flex-direction:column; gap:8px; max-height:190px; overflow-y:auto; padding-right:6px;">
               ${selectedManualItems.length
                 ? selectedManualItems.map((item, idx) => `
-                  <div style="padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05);">
+                  <div style="padding:10px 12px; border-radius:10px; background:var(--fill-03); border:1px solid var(--line-05);">
                     <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
                       <div style="min-width:0; flex:1;">
                         <div style="font-size:13px; font-weight:700; color:var(--text); line-height:1.3; margin-bottom:3px;">
@@ -1102,7 +1102,7 @@ function renderIssueTab() {
                   </div>
                 `).join("")
                 : `
-                  <div style="padding:14px; border-radius:10px; background:rgba(255,255,255,0.02); border:1px dashed rgba(255,255,255,0.08); color:var(--text-dim); font-size:12px; text-align:center;">
+                  <div style="padding:14px; border-radius:10px; background:var(--fill-02); border:1px dashed var(--line-08); color:var(--text-dim); font-size:12px; text-align:center;">
                     Ще не обрано жодного завдання
                   </div>
                 `
@@ -1172,9 +1172,9 @@ function renderIssueTab() {
 
       return `
       <div class="teacher-issue-container" style="width: 100%; display: flex; flex-direction: column; max-width: 1100px; margin: 0 auto;">
-        <section class="teacher-card" style="padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: rgba(30,41,59,0.5);">
+        <section class="teacher-card" style="padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--card-50);">
 
-          <div style="background: rgba(15,23,42,0.8); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 24px 32px;">
+          <div style="background: var(--panel-80); border-bottom: 1px solid var(--line-05); padding: 24px 32px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
                <h3 style="margin: 0; font-size: 24px; color: var(--text); display: flex; align-items: center; gap: 12px;">
                  <div style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 15px rgba(14,165,233,0.3);">
@@ -1184,7 +1184,7 @@ function renderIssueTab() {
                </h3>
             </div>
 
-            <div style="display: flex; gap: 8px; background: rgba(0,0,0,0.3); padding: 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.05); overflow-x: auto;">
+            <div style="display: flex; gap: 8px; background: var(--shade-30); padding: 8px; border-radius: 14px; border: 1px solid var(--line-05); overflow-x: auto;">
               <button type="button" class="source-tab-btn" data-source="bank" style="flex: 1; min-width: 150px; border: none; background: ${ui.issueSource === 'bank' ? 'var(--primary)' : 'transparent'}; color: ${ui.issueSource === 'bank' ? '#fff' : 'var(--text-dim)'}; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 14px; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; ${ui.issueSource === 'bank' ? 'box-shadow: 0 4px 15px rgba(14,165,233,0.3);' : ''}">
                 <i class="ri-book-read-line"></i> Мої ручні
               </button>
@@ -1204,9 +1204,9 @@ function renderIssueTab() {
 
               <div style="display: ${ui.issueSource === 'bank' ? 'grid' : 'none'}; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr); gap: 20px; align-items: start;">
                 
-                <div style="min-width:0; display:flex; flex-direction:column; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden;">
+                <div style="min-width:0; display:flex; flex-direction:column; background: var(--shade-20); border: 1px solid var(--line-05); border-radius: 12px; overflow: hidden;">
                   
-                  <div style="padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(15,23,42,0.6);">
+                  <div style="padding: 16px; border-bottom: 1px solid var(--line-05); background: var(--panel-60);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
                       <label style="margin: 0; font-size: 14px; font-weight: 600; color: var(--text);">Оберіть завдання з вашої бази</label>
 
@@ -1219,7 +1219,7 @@ function renderIssueTab() {
 
                     <div style="display: flex; align-items: center; gap: 10px;">
                       <span style="font-size: 12px; color: var(--text-dim); white-space: nowrap;"><i class="ri-filter-3-line"></i> Тема:</span>
-                      <select id="teacherIssueThemeFilter" class="teacher-input" style="flex: 1; margin: 0; padding: 8px 12px; font-size: 13px; background: #0f172a; color: #f8fafc; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                      <select id="teacherIssueThemeFilter" class="teacher-input" style="flex: 1; margin: 0; padding: 8px 12px; font-size: 13px; background: var(--panel-100); color: var(--text); border-radius: 8px; border: 1px solid var(--line-10);">
                         <option value="all" ${ui.issueThemeFilter === 'all' ? 'selected' : ''}>Усі теми (${allManualTasks.length})</option>
                         ${manualThemes.map(t => `<option value="${escapeHtml(t)}" ${ui.issueThemeFilter === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
                       </select>
@@ -1237,7 +1237,7 @@ function renderIssueTab() {
                         <label class="auto-task-card ${isSelected ? 'is-selected' : ''}" style="display:block; cursor:pointer; margin:0;">
                           <input type="checkbox" class="bank-task-radio-input" name="taskIdBank" value="${escapeHtml(t.id)}" ${isSelected ? "checked" : ""} style="display:none;">
 
-                          <div class="radio-card-body" style="padding:10px 12px; background: rgba(255,255,255,0.02); border: 1px solid ${isSelected ? 'var(--primary)' : 'rgba(255,255,255,0.05)'}; border-radius: 10px; transition: all 0.2s;">
+                          <div class="radio-card-body" style="padding:10px 12px; background: var(--fill-02); border: 1px solid ${isSelected ? 'var(--primary)' : 'var(--line-05)'}; border-radius: 10px; transition: all 0.2s;">
                             <div style="display:flex; align-items:flex-start; gap:10px;">
 
                               <div class="radio-check-icon" style="width:18px; height:18px; border-radius:50%; border:2px solid ${isSelected ? 'var(--primary)' : 'var(--text-dim)'}; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:${isSelected ? 'rgba(14,165,233,0.2)' : 'transparent'}; margin-top:2px;">
@@ -1247,7 +1247,7 @@ function renderIssueTab() {
                               <div style="min-width:0; flex:1;">
                                 <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
                                   <div style="min-width:0; flex:1;">
-                                    <div style="font-weight:700; font-size:14px; color:${isSelected ? '#fff' : 'var(--text)'}; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:3px;">
+                                    <div style="font-weight:700; font-size:14px; color:var(--text); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:3px;">
                                       ${escapeHtml(t.title)}
                                     </div>
                                     <div style="font-size:10px; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
@@ -1262,8 +1262,8 @@ function renderIssueTab() {
 
                                     <button
                                       type="button"
-                                      onclick="event.preventDefault(); event.stopPropagation(); const content = this.closest('.auto-task-card').querySelector('.task-preview-content'); const isVisible = content.style.display === 'block'; content.style.display = isVisible ? 'none' : 'block'; this.style.background = isVisible ? 'rgba(14,165,233,0.1)' : 'rgba(255,255,255,0.05)'; this.style.color = isVisible ? 'var(--primary)' : 'var(--text-dim)'; window._expandedTasks = window._expandedTasks || {}; window._expandedTasks['${escapeHtml(t.id)}'] = !isVisible;"
-                                      style="height:26px; padding:0 8px; border-radius:7px; border:1px solid rgba(14,165,233,0.28); background:${isExpanded ? 'rgba(14,165,233,0.1)' : 'rgba(255,255,255,0.05)'}; color:${isExpanded ? 'var(--primary)' : 'var(--text-dim)'}; font-size:11px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;"
+                                      onclick="event.preventDefault(); event.stopPropagation(); const content = this.closest('.auto-task-card').querySelector('.task-preview-content'); const isVisible = content.style.display === 'block'; content.style.display = isVisible ? 'none' : 'block'; this.style.background = isVisible ? 'rgba(14,165,233,0.1)' : 'var(--fill-05)'; this.style.color = isVisible ? 'var(--primary)' : 'var(--text-dim)'; window._expandedTasks = window._expandedTasks || {}; window._expandedTasks['${escapeHtml(t.id)}'] = !isVisible;"
+                                      style="height:26px; padding:0 8px; border-radius:7px; border:1px solid rgba(14,165,233,0.28); background:${isExpanded ? 'rgba(14,165,233,0.1)' : 'var(--fill-05)'}; color:${isExpanded ? 'var(--primary)' : 'var(--text-dim)'}; font-size:11px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;"
                                     >
                                       <i class="ri-eye-line"></i> Перегляд
                                     </button>
@@ -1272,9 +1272,9 @@ function renderIssueTab() {
                                       type="button"
                                       data-edit-task="${escapeHtml(t.id)}"
                                       onclick="event.preventDefault(); event.stopPropagation();"
-                                      style="height:26px; width:26px; display:flex; justify-content:center; align-items:center; border-radius:7px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:var(--text-dim); cursor:pointer; transition:0.2s;"
+                                      style="height:26px; width:26px; display:flex; justify-content:center; align-items:center; border-radius:7px; border:1px solid var(--line-10); background:var(--fill-05); color:var(--text-dim); cursor:pointer; transition:0.2s;"
                                       onmouseover="this.style.color='var(--warn)'; this.style.borderColor='rgba(251,191,36,0.3)'; this.style.background='rgba(251,191,36,0.1)';" 
-                                      onmouseout="this.style.color='var(--text-dim)'; this.style.borderColor='rgba(255,255,255,0.1)'; this.style.background='rgba(255,255,255,0.05)';"
+                                      onmouseout="this.style.color='var(--text-dim)'; this.style.borderColor='var(--line-10)'; this.style.background='var(--fill-05)';"
                                     >
                                       <i class="ri-pencil-line"></i>
                                     </button>
@@ -1292,17 +1292,17 @@ function renderIssueTab() {
                               </div>
                             </div>
 
-                            <div class="task-preview-content" style="display: ${isExpanded ? 'block' : 'none'}; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.10);">
+                            <div class="task-preview-content" style="display: ${isExpanded ? 'block' : 'none'}; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-10);">
                               <div style="display:flex; flex-direction:column; gap:14px;">
-                                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; padding: 14px;">
+                                <div style="background: var(--fill-03); border: 1px solid var(--line-05); border-radius: 10px; padding: 14px;">
                                   <div style="display:flex; align-items:center; gap:6px; font-size:11px; text-transform:uppercase; color:var(--primary); font-weight:800; letter-spacing:0.05em; margin-bottom:8px;">
                                     <i class="ri-file-text-line"></i> Умова завдання
                                   </div>
                                   <div style="font-size:13px; color: var(--text); line-height:1.5; white-space: pre-wrap;">${escapeHtml(t.description || "Умова не вказана")}</div>
                                 </div>
                                 ${t.starter_code ? `
-                                  <div style="background:#020617; border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; overflow:hidden;">
-                                    <div style="padding: 8px 14px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:6px; font-size:11px; text-transform:uppercase; color:var(--primary); font-weight:800; letter-spacing:0.05em;">
+                                  <div style="background:var(--well-100); border: 1px solid var(--line-05); border-radius: 10px; overflow:hidden;">
+                                    <div style="padding: 8px 14px; background: var(--fill-03); border-bottom: 1px solid var(--line-05); display:flex; align-items:center; gap:6px; font-size:11px; text-transform:uppercase; color:var(--primary); font-weight:800; letter-spacing:0.05em;">
                                       <i class="ri-code-box-line"></i> Початковий код
                                     </div>
                                     <pre style="margin:0; padding:14px; font-family: var(--mono); font-size: 12px; color: var(--text); white-space: pre-wrap; overflow-x:auto; line-height:1.5;">${escapeHtml(t.starter_code)}</pre>
@@ -1323,10 +1323,10 @@ function renderIssueTab() {
               </div>
 
               <div style="display: ${ui.issueSource === 'auto' ? 'grid' : 'none'}; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr); gap: 20px; align-items: start;">
-                <div style="min-width:0; display:flex; flex-direction:column; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden;">
+                <div style="min-width:0; display:flex; flex-direction:column; background: var(--shade-20); border: 1px solid var(--line-05); border-radius: 12px; overflow: hidden;">
                   
-                  <div style="padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(15,23,42,0.6);">
-                    <div style="display: flex; gap: 4px; background: rgba(0,0,0,0.4); padding: 4px; border-radius: 10px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                  <div style="padding: 16px; border-bottom: 1px solid var(--line-05); background: var(--panel-60);">
+                    <div style="display: flex; gap: 4px; background: var(--shade-40); padding: 4px; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--line-05);">
                       ${['all', 'junior', 'middle', 'senior'].map(lvl => {
                         const isActive = currentAutoLevel === lvl;
                         const labels = { all: 'Усі', junior: 'Junior', middle: 'Middle', senior: 'Senior' };
@@ -1340,7 +1340,7 @@ function renderIssueTab() {
 
                     <div style="display: flex; align-items: center; gap: 10px;">
                       <span style="font-size: 12px; color: var(--text-dim); white-space: nowrap;"><i class="ri-folder-2-line"></i> Тема:</span>
-                      <select id="teacherIssueAutoFilter" class="teacher-input" style="flex: 1; margin: 0; padding: 8px 12px; font-size: 13px; background: #0f172a; color: #f8fafc; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                      <select id="teacherIssueAutoFilter" class="teacher-input" style="flex: 1; margin: 0; padding: 8px 12px; font-size: 13px; background: var(--panel-100); color: var(--text); border-radius: 8px; border: 1px solid var(--line-10);">
                         <option value="all">Усі вибрані практикуми</option>
                         ${levelFilteredModules.map(m => `<option value="${escapeHtml(m.id)}" ${currentAutoFilter === String(m.id) ? 'selected' : ''}>${escapeHtml(m.title)}</option>`).join('')}
                       </select>
@@ -1362,7 +1362,7 @@ function renderIssueTab() {
                           <label class="auto-task-card ${isSelected ? 'is-selected' : ''}" style="display:block; cursor:pointer; margin:0;">
                             <input type="checkbox" class="auto-task-radio-input" name="taskIdAuto" value="${val}" ${isSelected ? "checked" : ""} style="display:none;">
 
-                            <div class="radio-card-body" style="padding:10px 12px; background: rgba(255,255,255,0.02); border: 1px solid ${isSelected ? 'var(--accent)' : 'rgba(255,255,255,0.05)'}; border-radius: 10px; transition: all 0.2s;">
+                            <div class="radio-card-body" style="padding:10px 12px; background: var(--fill-02); border: 1px solid ${isSelected ? 'var(--accent)' : 'var(--line-05)'}; border-radius: 10px; transition: all 0.2s;">
                               <div style="display:flex; align-items:flex-start; gap:10px;">
 
                                 <div class="radio-check-icon" style="width:18px; height:18px; border-radius:50%; border:2px solid ${isSelected ? 'var(--accent)' : 'var(--text-dim)'}; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:${isSelected ? 'rgba(139,92,246,0.2)' : 'transparent'}; margin-top:2px;">
@@ -1373,7 +1373,7 @@ function renderIssueTab() {
                                   <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
 
                                     <div style="min-width:0; flex:1;">
-                                      <div style="font-weight:700; font-size:14px; color:${isSelected ? '#fff' : 'var(--text)'}; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:3px;">
+                                      <div style="font-weight:700; font-size:14px; color:var(--text); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:3px;">
                                         ${escapeHtml(t.title || String(taskKey))}
                                       </div>
 
@@ -1411,14 +1411,14 @@ function renderIssueTab() {
               </div>
 
               <div style="display: ${ui.issueSource === 'quick' ? 'block' : 'none'};">
-                <div style="background: rgba(0,0,0,0.2); padding: 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="background: var(--shade-20); padding: 24px; border-radius: 12px; border: 1px solid var(--line-05);">
                   <div style="margin-bottom: 20px;">
                     <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-dim); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">Назва завдання (Тема)</label>
-                    <input type="text" class="teacher-input" name="quickTitle" placeholder="Наприклад: Робота зі списками Python" style="width: 100%; margin: 0; font-size: 15px; background: rgba(255,255,255,0.03);">
+                    <input type="text" class="teacher-input" name="quickTitle" placeholder="Наприклад: Робота зі списками Python" style="width: 100%; margin: 0; font-size: 15px; background: var(--fill-03);">
                   </div>
                   <div>
                     <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-dim); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">Коротка умова (Що зробити)</label>
-                    <textarea class="teacher-input" name="quickDesc" rows="4" placeholder="Опишіть, що саме повинен зробити учень..." style="width: 100%; margin: 0; font-size: 15px; resize: vertical; background: rgba(255,255,255,0.03);"></textarea>
+                    <textarea class="teacher-input" name="quickDesc" rows="4" placeholder="Опишіть, що саме повинен зробити учень..." style="width: 100%; margin: 0; font-size: 15px; resize: vertical; background: var(--fill-03);"></textarea>
                   </div>
                 </div>
               </div>
@@ -1549,7 +1549,7 @@ function renderIssueTab() {
 
       return `
         <div style="min-width:130px;">
-          <div style="height:6px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden;">
+          <div style="height:6px; border-radius:99px; background:var(--fill-08); overflow:hidden;">
             <div style="height:100%; width:${pct}%; background:${tone};"></div>
           </div>
           <div style="font-size:11px; color:var(--text-dim); margin-top:4px; font-weight:700;">
@@ -1562,7 +1562,7 @@ function renderIssueTab() {
     function renderAssignmentStatusBadge(status) {
       const s = String(status || "active");
       if (s === "closed") { 
-        return `<span style="background: rgba(255,255,255,0.05); color: var(--text-dim); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.1);"><i class="ri-lock-line"></i> Закрито</span>`; 
+        return `<span style="background: var(--fill-05); color: var(--text-dim); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; border: 1px solid var(--line-10);"><i class="ri-lock-line"></i> Закрито</span>`; 
       }
       return `<span style="background: rgba(14, 165, 233, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; border: 1px solid rgba(14, 165, 233, 0.3);"><i class="ri-radio-button-line" style="animation: pulse 2s infinite;"></i> Активне</span>`;
     }
@@ -1574,7 +1574,7 @@ function renderIssueTab() {
       return `
         <div style="display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 1100px; margin: 0 auto;">
           
-          <section class="teacher-card" style="padding: 16px 20px; background: rgba(30,41,59,0.6); border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(10px);">
+          <section class="teacher-card" style="padding: 16px 20px; background: var(--card-60); border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(10px);">
             <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
               
               <div style="flex: 2; min-width: 200px; position: relative;">
@@ -1585,21 +1585,21 @@ function renderIssueTab() {
                   type="search"
                   placeholder="Пошук завдання..."
                   value="${escapeHtml(ui.issuedSearch || "")}"
-                  style="margin: 0; padding: 10px 14px 10px 40px; width: 100%; border-radius: 10px; background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.05);"
+                  style="margin: 0; padding: 10px 14px 10px 40px; width: 100%; border-radius: 10px; background: var(--shade-20); border-color: var(--line-05);"
                 >
               </div>
 
-              <select id="teacherIssuedClassFilter" class="teacher-input" style="flex: 1; min-width: 140px; margin: 0; padding: 10px 14px; border-radius: 10px; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.1);">
+              <select id="teacherIssuedClassFilter" class="teacher-input" style="flex: 1; min-width: 140px; margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--panel-100); color: var(--text); border: 1px solid var(--line-10);">
                 <option value="all">🎓 Усі класи</option>
                 ${teacherClasses.map((cls) => `<option value="${escapeHtml(cls.code)}" ${String(ui.issuedClassFilter || "all") === String(cls.code) ? "selected" : ""}>${escapeHtml(cls.name || cls.code)}</option>`).join("")}
               </select>
 
-              <select id="teacherIssuedStudentFilter" class="teacher-input" style="flex: 1; min-width: 160px; margin: 0; padding: 10px 14px; border-radius: 10px; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.1);" ${ui.issuedClassFilter === 'all' ? 'disabled' : ''}>
+              <select id="teacherIssuedStudentFilter" class="teacher-input" style="flex: 1; min-width: 160px; margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--panel-100); color: var(--text); border: 1px solid var(--line-10);" ${ui.issuedClassFilter === 'all' ? 'disabled' : ''}>
                 <option value="all">👤 Усі учні</option>
                 ${classStudents.map(s => `<option value="${escapeHtml(s.id)}" ${String(ui.issuedStudentFilter || "all") === String(s.id) ? "selected" : ""}>${escapeHtml(s.full_name)}</option>`).join("")}
               </select>
 
-<select id="teacherIssuedStatusFilter" class="teacher-input" style="flex: 1; min-width: 140px; margin: 0; padding: 10px 14px; border-radius: 10px; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.1);">
+<select id="teacherIssuedStatusFilter" class="teacher-input" style="flex: 1; min-width: 140px; margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--panel-100); color: var(--text); border: 1px solid var(--line-10);">
   <option value="all" ${String(ui.issuedStatusFilter || "all") === "all" ? "selected" : ""}>Усі</option>
   <option value="submitted" ${String(ui.issuedStatusFilter) === "submitted" ? "selected" : ""}>⏳ Здано — треба перевірити</option>
   <option value="reviewed" ${String(ui.issuedStatusFilter) === "reviewed" ? "selected" : ""}>✅ Оцінено</option>
@@ -1611,7 +1611,7 @@ function renderIssueTab() {
           </section>
 
           ${assignmentsList.length === 0 ? `
-            <div style="text-align: center; padding: 60px 20px; background: rgba(0,0,0,0.1); border-radius: 16px; border: 1px dashed rgba(255,255,255,0.1);">
+            <div style="text-align: center; padding: 60px 20px; background: var(--shade-10); border-radius: 16px; border: 1px dashed var(--line-10);">
               <i class="ri-inbox-2-line" style="font-size: 40px; color: var(--text-dim); margin-bottom: 12px; display: block;"></i>
               <p style="color: var(--text-dim); font-size: 14px; margin: 0;">За вашими фільтрами нічого не знайдено.</p>
             </div>
@@ -1633,7 +1633,7 @@ ${assignmentsList.map((item) => {
                 const className = targetClass ? (targetClass.name || targetClass.code) : (item.class_code || "—");
 
                 return `
-                  <details class="teacher-task-accordion" style="background: var(--surface2); border: 1px solid ${hasNew ? 'rgba(251, 191, 36, 0.4)' : 'var(--border)'}; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                  <details class="teacher-task-accordion" style="background: var(--surface2); border: 1px solid ${hasNew ? 'rgba(251, 191, 36, 0.4)' : 'var(--border)'}; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px var(--sh-10);">
                     
                     <summary style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; user-select: none; transition: background 0.2s;">
                       
@@ -1653,14 +1653,14 @@ ${assignmentsList.map((item) => {
                       </div>
                       
                       <div style="display: flex; align-items: center; gap: 16px;">
-                        <div style="font-size: 12px; font-weight: 600; color: var(--text-dim); background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); padding: 6px 12px; border-radius: 10px; display: flex; align-items: center; gap: 6px;">
+                        <div style="font-size: 12px; font-weight: 600; color: var(--text-dim); background: var(--shade-30); border: 1px solid var(--line-05); padding: 6px 12px; border-radius: 10px; display: flex; align-items: center; gap: 6px;">
                           <i class="ri-stack-line"></i> Здач: ${subs.length}
                         </div>
                         <i class="ri-arrow-down-s-line chevron" style="font-size: 24px; color: var(--text-dim); transition: transform 0.3s;"></i>
                       </div>
                     </summary>
 
-                    <div style="background: rgba(0,0,0,0.25); border-top: 1px solid rgba(255,255,255,0.03); padding: 16px;">
+                    <div style="background: var(--shade-25); border-top: 1px solid var(--line-03); padding: 16px;">
                       <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
                          <button class="teacher-btn teacher-btn--ghost teacher-btn--small" data-delete-assignment="${escapeHtml(item.id)}" style="color: var(--danger); opacity: 0.7;">
                            <i class="ri-delete-bin-line"></i> Видалити завдання
@@ -1679,12 +1679,12 @@ ${assignmentsList.map((item) => {
         <style>
           .teacher-task-accordion > summary::-webkit-details-marker { display: none; }
           .teacher-task-accordion[open] .chevron { transform: rotate(180deg); color: var(--primary); }
-          .teacher-task-accordion > summary:hover { background: rgba(255,255,255,0.02); }
+          .teacher-task-accordion > summary:hover { background: var(--hover-02); }
           
           .student-sub-accordion > summary::-webkit-details-marker { display: none; }
           .student-sub-accordion[open] .sub-chevron { transform: rotate(180deg); }
-          .student-sub-accordion[open] > summary { background: rgba(14,165,233,0.05); border-bottom: 1px solid rgba(255,255,255,0.03); }
-          select.teacher-input option { background: #0f172a; color: #f8fafc; }
+          .student-sub-accordion[open] > summary { background: rgba(14,165,233,0.05); border-bottom: 1px solid var(--line-03); }
+          select.teacher-input option { background: var(--panel-100); color: var(--text); }
         </style>
       `;
     }
@@ -1697,7 +1697,7 @@ if (!rows || !rows.length) {
     : "Завдання видано, але учень ще нічого не відправив.";
 
   return `
-    <div style="text-align: center; padding: 20px; background: rgba(255,255,255,0.01); border-radius: 12px; border: 1px dashed rgba(255,255,255,0.05);">
+    <div style="text-align: center; padding: 20px; background: var(--fill-01); border-radius: 12px; border: 1px dashed var(--line-05);">
       <span style="color: var(--text-dim); font-size: 13px; font-style: italic;">${label}</span>
     </div>`;
 }
@@ -1709,7 +1709,7 @@ if (!rows || !rows.length) {
             const borderGlow = isNew ? "border-left: 3px solid var(--warn);" : "border-left: 3px solid transparent;";
 
             return `
-            <details class="student-sub-accordion" style="background: rgba(30,41,59,0.4); border: 1px solid rgba(255,255,255,0.04); border-radius: 10px; overflow: hidden; ${borderGlow}">
+            <details class="student-sub-accordion" style="background: var(--card-40); border: 1px solid var(--line-04); border-radius: 10px; overflow: hidden; ${borderGlow}">
               
               <summary style="padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; transition: background 0.2s;">
                 <div style="display: flex; align-items: center; gap: 12px;">
@@ -1732,15 +1732,15 @@ if (!rows || !rows.length) {
 
               <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px;">
                 
-                <div style="background: #020617; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden;">
-                  <div style="padding: 8px 12px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; gap: 8px;">
+                <div style="background: var(--well-100); border: 1px solid var(--line-06); border-radius: 10px; overflow: hidden;">
+                  <div style="padding: 8px 12px; background: var(--fill-03); border-bottom: 1px solid var(--line-04); display: flex; align-items: center; gap: 8px;">
                     <i class="ri-code-s-slash-line" style="color: var(--text-dim);"></i>
                     <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.05em;">Відповідь учня</span>
                   </div>
                   <div style="padding: 16px; font-family: var(--mono); font-size: 13px; color: var(--text); white-space: pre-wrap; max-height: 350px; overflow-y: auto; line-height: 1.5;">${submission.submission_text ? escapeHtml(submission.submission_text) : `<span style="color: var(--text-dim); font-style: italic; font-family: var(--font);">Учень нічого не написав.</span>`}</div>
                   ${(String(item.solution_format_snapshot || "") === "code" && submission.submission_text)
                       ? (studentCodeRegistry.set(submission.id, submission.submission_text), `
-                    <div style="padding:12px 16px; border-top:1px solid rgba(255,255,255,.07);
+                    <div style="padding:12px 16px; border-top:1px solid var(--line-07);
                                 display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                       <span style="font-size:12px; color:var(--text-dim); flex:1; min-width:0;">
                         Можна запустити код, щоб побачити, як він поводиться
@@ -1755,7 +1755,7 @@ if (!rows || !rows.length) {
                   `) : ""}
 
                   ${submission.file_url ? `
-                    <div style="padding:12px 16px; border-top:1px solid rgba(255,255,255,.07);
+                    <div style="padding:12px 16px; border-top:1px solid var(--line-07);
                                 display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                       <span style="font-size:18px;">📎</span>
                       <span style="font-size:13px; font-weight:700; color:var(--text); flex:1; min-width:0;
@@ -1775,23 +1775,23 @@ if (!rows || !rows.length) {
                   ` : ""}
                 </div>
 
-                <form data-review-submission-form="${escapeHtml(submission.id)}" style="display: flex; flex-direction: column; gap: 12px; background: rgba(255,255,255,0.02); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                <form data-review-submission-form="${escapeHtml(submission.id)}" style="display: flex; flex-direction: column; gap: 12px; background: var(--fill-02); padding: 16px; border-radius: 10px; border: 1px solid var(--line-05);">
                   
                   <div>
                     <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-dim); margin-bottom: 6px;">Коментар (бачить учень)</label>
-                    <textarea name="teacherComment" rows="2" class="teacher-input" placeholder="Напиши фідбек або зауваження..." style="margin: 0; width: 100%; font-size: 13px; resize: vertical; background: rgba(0,0,0,0.2);"></textarea>
+                    <textarea name="teacherComment" rows="2" class="teacher-input" placeholder="Напиши фідбек або зауваження..." style="margin: 0; width: 100%; font-size: 13px; resize: vertical; background: var(--shade-20);"></textarea>
                   </div>
 
                   <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
                     
                     <div style="flex: 0 0 100px;">
                       <label style="display: block; font-size: 11px; color: var(--text-dim); margin-bottom: 6px;">Бал (0-100)</label>
-                      <input type="number" name="points" min="0" max="100" class="teacher-input" placeholder="0" value="${submission.points ?? ""}" style="width: 100%; margin: 0; text-align: center; font-weight: 700; font-size: 14px; color: var(--success); background: rgba(0,0,0,0.2);">
+                      <input type="number" name="points" min="0" max="100" class="teacher-input" placeholder="0" value="${submission.points ?? ""}" style="width: 100%; margin: 0; text-align: center; font-weight: 700; font-size: 14px; color: var(--success); background: var(--shade-20);">
                     </div>
                     
                     <div style="flex: 1; min-width: 160px;">
                       <label style="display: block; font-size: 11px; color: var(--text-dim); margin-bottom: 6px;">Статус перевірки</label>
-                      <select name="status" class="teacher-input" style="width: 100%; margin: 0; font-size: 13px; cursor: pointer; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.1);">
+                      <select name="status" class="teacher-input" style="width: 100%; margin: 0; font-size: 13px; cursor: pointer; background: var(--panel-100); color: var(--text); border: 1px solid var(--line-10);">
                          <option value="submitted" ${submission.status === "submitted" ? "selected" : ""}>⏳ На розгляді</option>
                          <option value="review" ${submission.status === "review" ? "selected" : ""}>👁 В процесі перевірки</option>
                          <option value="returned" ${submission.status === "returned" ? "selected" : ""}>↩️ Доопрацювати</option>
@@ -2667,12 +2667,12 @@ function openStudentCodeRunner({ code, studentName, taskTitle }) {
   overlay.id = "teacherCodeOverlay";
   overlay.style.cssText = `
     position:fixed; inset:0; z-index:1000; padding:24px;
-    background:rgba(0,0,0,.72); display:flex; align-items:center; justify-content:center;
+    background:var(--veil-72); display:flex; align-items:center; justify-content:center;
   `;
 
   overlay.innerHTML = `
     <div style="width:min(980px,100%); max-height:92vh; overflow-y:auto;
-                background:var(--bg-soft,#0f172a); border:1px solid var(--border);
+                background:var(--bg-soft,var(--panel-100)); border:1px solid var(--border);
                 border-radius:18px; padding:22px;">
 
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:16px;">
@@ -2693,10 +2693,10 @@ function openStudentCodeRunner({ code, studentName, taskTitle }) {
       </div>
 
       <div style="display:flex; flex-direction:column; gap:14px;">
-        <div style="background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.06);
+        <div style="background:var(--shade-30); border:1px solid var(--line-06);
                     border-radius:14px; overflow:hidden;">
           <div style="display:flex; justify-content:space-between; align-items:center;
-                      padding:9px 14px; border-bottom:1px solid rgba(255,255,255,.06);">
+                      padding:9px 14px; border-bottom:1px solid var(--line-06);">
             <span style="font-size:12px; font-weight:800; color:var(--text-dim);">main.py</span>
             <button type="button" class="teacher-btn teacher-btn--primary teacher-btn--small" id="tcCodeRun">
               <i class="ri-play-fill"></i> Запустити
@@ -2707,10 +2707,10 @@ function openStudentCodeRunner({ code, studentName, taskTitle }) {
           </div>
         </div>
 
-        <div style="background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.06);
+        <div style="background:var(--shade-30); border:1px solid var(--line-06);
                     border-radius:14px; overflow:hidden;">
           <div style="display:flex; justify-content:space-between; align-items:center;
-                      padding:9px 14px; border-bottom:1px solid rgba(255,255,255,.06);">
+                      padding:9px 14px; border-bottom:1px solid var(--line-06);">
             <span style="font-size:12px; font-weight:800; color:var(--text-dim);">
               <i class="ri-terminal-box-line"></i> Terminal
             </span>
@@ -2723,7 +2723,7 @@ function openStudentCodeRunner({ code, studentName, taskTitle }) {
 
           <div id="tcCodeInputRow"
                style="display:none; align-items:center; gap:8px; padding:10px 16px;
-                      border-top:1px solid rgba(255,255,255,.06); background:rgba(0,0,0,.2);">
+                      border-top:1px solid var(--line-06); background:var(--shade-20);">
             <span style="color:var(--primary); font-weight:900; font-family:var(--mono);">&gt;</span>
             <input id="tcCodeInput" type="text" autocomplete="off"
                    placeholder="Введи відповідь і натисни Enter"

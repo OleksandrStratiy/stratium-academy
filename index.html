@@ -18,8 +18,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
   
+  <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/theory.css" />
+  <link rel="stylesheet" href="css/light.css" />
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
@@ -52,14 +54,14 @@
 
       <div style="color: var(--text-dim); margin-bottom: 20px; font-weight: 700; font-size: 12px;">АБО</div>
 
-      <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 20px; border-radius: 16px; text-align: left;">
+      <div style="background: var(--fill-03); border: 1px solid var(--border); padding: 20px; border-radius: 16px; text-align: left;">
         <h3 style="color: var(--text); margin-bottom: 8px; font-size: 16px;">💻 Локальний режим</h3>
         <p style="color: var(--warn); font-size: 12px; margin-bottom: 14px; line-height: 1.5;">
           ⚠️ Прогрес зберігається лише в цьому браузері. Якщо ти очистиш історію або зайдеш з телефону, доведеться починати спочатку.
         </p>
         <form id="loginForm">
           <input type="text" id="usernameInput" placeholder="Твій нікнейм..." required autocomplete="off">
-          <button type="submit" class="full" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 14px; font-weight: 900; cursor: pointer;">
+          <button type="submit" class="full" style="background: var(--fill-10); border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 14px; font-weight: 900; cursor: pointer;">
             Грати локально
           </button>
         </form>
@@ -86,7 +88,7 @@
         </button>
       </div>
 
-      <div id="classCodeSection" style="display: none; text-align: left; background: rgba(0,0,0,0.2); padding: 16px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 16px;">
+      <div id="classCodeSection" style="display: none; text-align: left; background: var(--shade-20); padding: 16px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 16px;">
         <label style="display: block; color: var(--text); font-weight: 900; margin-bottom: 8px; font-size: 14px;">Код класу (необов'язково):</label>
         <input type="text" id="classCodeInput" placeholder="Наприклад: PY-2026-A" style="text-transform: uppercase; margin-bottom: 8px;">
         <div style="text-align: right;">
@@ -154,13 +156,13 @@
   <div style="display:flex; align-items:center; gap: 20px; flex-wrap: wrap;">
     
     <div style="position: relative; margin-right: 10px;">
-      <button id="uiNotificationBell" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); width: 38px; height: 38px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; position: relative;">
+      <button id="uiNotificationBell" style="background: var(--fill-05); border: 1px solid var(--line-10); width: 38px; height: 38px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; position: relative;">
         <i class="ri-notification-3-line" style="font-size: 18px; color: var(--text);"></i>
         <span id="uiNotificationBadge" style="display: none; position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; background: var(--danger); border-radius: 50%; border: 2px solid var(--bg); box-shadow: 0 0 8px var(--danger);"></span>
       </button>
 
-      <div id="uiNotificationDropdown" style="display: none; position: absolute; top: 50px; right: -50px; width: 300px; background: rgba(30,41,59,0.98); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); z-index: 1000; overflow: hidden;">
-        <div style="padding: 14px 16px; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: 800; font-size: 13px; color: var(--text); display: flex; justify-content: space-between; align-items: center;">
+      <div id="uiNotificationDropdown" style="display: none; position: absolute; top: 50px; right: -50px; width: 300px; background: var(--card-98); backdrop-filter: blur(10px); border: 1px solid var(--line-10); border-radius: 16px; box-shadow: 0 10px 40px var(--sh-60); z-index: 1000; overflow: hidden;">
+        <div style="padding: 14px 16px; background: var(--shade-30); border-bottom: 1px solid var(--line-05); font-weight: 800; font-size: 13px; color: var(--text); display: flex; justify-content: space-between; align-items: center;">
           <div style="display: flex; align-items: center; gap: 6px;"><i class="ri-notification-badge-fill" style="color: var(--primary);"></i> Сповіщення</div>
           <span id="uiNotifCount" style="background: var(--danger); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 10px; letter-spacing: 0.05em;">0 нових</span>
         </div>
@@ -169,7 +171,7 @@
       </div>
     </div>
 
-    <div style="display:flex; gap: 16px; align-items:center; font-size: 13px; font-weight: 700; border-right: 1px solid rgba(255,255,255,0.1); padding-right: 20px;">
+    <div style="display:flex; gap: 16px; align-items:center; font-size: 13px; font-weight: 700; border-right: 1px solid var(--line-10); padding-right: 20px;">
       <span style="color: var(--accent); display:flex; align-items:center; gap: 4px;">
         <i class="ri-medal-fill" style="font-size: 16px;"></i> <span id="uiRank">Beginner</span>
       </span>
@@ -424,12 +426,12 @@
 
         <h4 style="margin-bottom: 12px; color: var(--text-dim); font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Інтерфейс</h4>
         
-        <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.02); border-radius: 14px; border: 1px solid var(--border);">
+        <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--fill-02); border-radius: 14px; border: 1px solid var(--border);">
           <div>
             <div style="font-weight: 700; color: var(--text);">Тема оформлення</div>
             <div style="font-size: 12px; color: var(--text-dim); margin-top: 4px;">Світла або темна тема</div>
           </div>
-          <button id="btnSettingsTheme" style="padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text); font-weight: 700; cursor: pointer; transition: 0.2s;">
+          <button id="btnSettingsTheme" style="padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--fill-05); color: var(--text); font-weight: 700; cursor: pointer; transition: 0.2s;">
             <i class="ri-contrast-2-line"></i> Змінити
           </button>
         </div>
@@ -444,12 +446,12 @@
           </button>
         </div>
 
-        <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.02); border-radius: 14px; border: 1px solid var(--border);">
+        <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--fill-02); border-radius: 14px; border: 1px solid var(--border);">
           <div>
             <div style="font-weight: 700; color: var(--text);">🤖 Помічник Біт</div>
             <div style="font-size: 12px; color: var(--text-dim); margin-top: 4px;">Пояснює помилки й підказує, що далі</div>
           </div>
-          <button id="btnSettingsMascot" style="padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text); font-weight: 700; cursor: pointer; transition: 0.2s;">
+          <button id="btnSettingsMascot" style="padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--fill-05); color: var(--text); font-weight: 700; cursor: pointer; transition: 0.2s;">
             <i class="ri-toggle-fill"></i> Увімкнено
           </button>
         </div>
@@ -457,7 +459,7 @@
         <h4 style="margin-bottom: 12px; color: var(--text-dim); font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Керування роллю</h4>
         <div style="padding: 20px; background: rgba(14,165,233,0.05); border-radius: 14px; border: 1px solid rgba(14,165,233,0.2);">
           
-          <div id="settingsCurrentClassBox" style="display: none; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed rgba(255,255,255,0.1);">
+          <div id="settingsCurrentClassBox" style="display: none; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--line-10);">
              <div style="font-weight: 600; margin-bottom: 10px; color: var(--text);">Твій поточний клас: <span id="settingsClassBadge" style="background: var(--primary); color: white; padding: 4px 8px; border-radius: 6px; font-size: 14px;">PY-00</span></div>
              <button id="btnSettingsLeaveClass" style="background: rgba(251,113,133,0.1); color: var(--danger); border: 1px solid rgba(251,113,133,0.3); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%;">
                <i class="ri-logout-circle-line"></i> Покинути клас
@@ -468,11 +470,11 @@
             <div style="font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px;">Приєднатися до нового класу:</div>
             
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
-              <input type="text" id="settingsClassInput" placeholder="Введи код (напр. PY-2026)" style="margin: 0; flex: 1; text-transform: uppercase; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 10px 14px; color: var(--text); font-family: var(--mono); font-size: 14px; outline: none; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);">
+              <input type="text" id="settingsClassInput" placeholder="Введи код (напр. PY-2026)" style="margin: 0; flex: 1; text-transform: uppercase; background: var(--shade-25); border: 1px solid var(--line-15); border-radius: 10px; padding: 10px 14px; color: var(--text); font-family: var(--mono); font-size: 14px; outline: none; box-shadow: inset 0 2px 4px var(--sh-10);">
               <button id="btnSettingsJoinClass" class="btn-primary">Ок</button>
             </div>
             
-            <div style="padding-top: 16px; border-top: 1px dashed rgba(255,255,255,0.1);">
+            <div style="padding-top: 16px; border-top: 1px dashed var(--line-10);">
               <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 10px;">Хочеш створити свій клас?</div>
               <button id="btnSettingsBecomeTeacher" style="background: rgba(139,92,246,0.1); color: var(--accent); border: 1px solid rgba(139,92,246,0.3); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%;">
                 <i class="ri-user-star-line"></i> Стати Вчителем
@@ -485,7 +487,7 @@
             <div style="color: var(--text); font-weight: 600; margin-bottom: 5px;">Ти зараз вчитель</div>
             <div style="font-size: 12px; color: var(--text-dim); margin-bottom: 16px;">Ти можеш керувати своїми класами у Кабінеті.</div>
             
-            <div style="padding-top: 16px; border-top: 1px dashed rgba(255,255,255,0.1);">
+            <div style="padding-top: 16px; border-top: 1px dashed var(--line-10);">
               <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 10px;">Хочеш проходити курс у класі?</div>
               <button id="btnSettingsBecomeStudent" style="background: rgba(14,165,233,0.1); color: var(--primary); border: 1px solid rgba(14,165,233,0.3); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%;">
                   <i class="ri-user-smile-line"></i> Стати Учнем

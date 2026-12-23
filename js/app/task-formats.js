@@ -63,14 +63,14 @@ window.App.taskFormats = (function () {
       #taskExtra:empty { display: none; }
       .tf-code {
         margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
-        background: rgba(0,0,0,.28); border: 1px solid var(--border);
+        background: var(--shade-28); border: 1px solid var(--border);
         font-family: var(--mono); font-size: 14px; line-height: 1.55; white-space: pre; overflow-x: auto;
       }
       .tf-q { font-weight: 800; margin-bottom: 10px; color: var(--text); }
       .tf-options { display: grid; gap: 8px; }
       .tf-option {
         text-align: left; padding: 11px 14px; border-radius: 12px; cursor: pointer;
-        border: 1px solid var(--border); background: rgba(255,255,255,.04);
+        border: 1px solid var(--border); background: var(--fill-04);
         color: var(--text); font-family: var(--mono); font-size: 14px; white-space: pre-wrap;
         transition: background .15s, border-color .15s;
       }
@@ -82,13 +82,13 @@ window.App.taskFormats = (function () {
       .tf-lines { display: grid; gap: 6px; }
       .tf-line {
         display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px;
-        border: 1px solid var(--border); background: rgba(255,255,255,.04);
+        border: 1px solid var(--border); background: var(--fill-04);
       }
       .tf-line.dragging { opacity: .4; }
       .tf-line code { flex: 1; font-family: var(--mono); font-size: 14px; white-space: pre; overflow-x: auto; cursor: grab; }
       .tf-move {
         width: 30px; height: 30px; border-radius: 8px; cursor: pointer; flex: none;
-        border: 1px solid var(--border); background: rgba(255,255,255,.06); color: var(--text);
+        border: 1px solid var(--border); background: var(--fill-06); color: var(--text);
       }
       .tf-move:disabled { opacity: .3; cursor: default; }
     `;

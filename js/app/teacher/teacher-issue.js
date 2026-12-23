@@ -126,7 +126,7 @@ window.App.teacherIssue = (function () {
           display:flex; align-items:center; gap:8px; padding:10px 16px;
           border-radius:12px; cursor:pointer; font-family:inherit;
           font-size:14px; font-weight:800; color:var(--text-dim);
-          border:1px solid var(--border); background:rgba(255,255,255,.02);
+          border:1px solid var(--border); background:var(--fill-02);
           transition:.15s;
         }
         .ti-source:hover { color:var(--text); border-color:rgba(14,165,233,.4); }
@@ -137,7 +137,7 @@ window.App.teacherIssue = (function () {
 
         .ti-card {
           border:1px solid var(--border); border-radius:16px;
-          background:rgba(255,255,255,.02); padding:18px; margin-bottom:14px;
+          background:var(--fill-02); padding:18px; margin-bottom:14px;
         }
         .ti-toolbar {
           display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px;
@@ -145,17 +145,17 @@ window.App.teacherIssue = (function () {
         .ti-toolbar .ti-search { flex:1 1 200px; margin-bottom:0; }
         .ti-filter {
           padding:10px 13px; border-radius:12px; min-width:150px;
-          border:1px solid var(--border); background:rgba(255,255,255,.03);
+          border:1px solid var(--border); background:var(--fill-03);
           color:var(--text); font-family:inherit; font-size:13px;
           font-weight:700; outline:none; cursor:pointer;
         }
         .ti-filter:focus { border-color:var(--primary); }
-        .ti-filter option { background:#0f172a; color:#f8fafc; font-weight:600; }
+        .ti-filter option { background:var(--panel-100); color:var(--text); font-weight:600; }
 
         .ti-search {
           display:flex; align-items:center; gap:9px; padding:10px 14px;
           border-radius:12px; border:1px solid var(--border);
-          background:rgba(255,255,255,.03); margin-bottom:12px;
+          background:var(--fill-03); margin-bottom:12px;
         }
         .ti-search input {
           flex:1; background:none; border:none; outline:none;
@@ -165,7 +165,7 @@ window.App.teacherIssue = (function () {
         .ti-item {
           display:flex; justify-content:space-between; align-items:center; gap:12px;
           padding:13px 15px; border-radius:12px; margin-bottom:8px; cursor:pointer;
-          border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02);
+          border:1px solid var(--line-06); background:var(--fill-02);
           transition:.15s;
         }
         .ti-item:hover { border-color:rgba(14,165,233,.45); background:rgba(14,165,233,.06); }
@@ -177,15 +177,15 @@ window.App.teacherIssue = (function () {
           display:inline-block; padding:2px 9px; border-radius:999px;
           font-size:10px; font-weight:800; white-space:nowrap;
         }
-        .ti-pill--c1 { background:rgba(34,197,94,.15);  color:#86efac; }
-        .ti-pill--c2 { background:rgba(251,191,36,.15); color:#fcd34d; }
-        .ti-pill--c3 { background:rgba(248,113,113,.15); color:#fca5a5; }
-        .ti-pill--cat { background:rgba(139,92,246,.15); color:#c4b5fd; }
-        .ti-pill--auto { background:rgba(14,165,233,.15); color:#7dd3fc; }
+        .ti-pill--c1 { background:rgba(34,197,94,.15);  color:var(--ink-green); }
+        .ti-pill--c2 { background:rgba(251,191,36,.15); color:var(--ink-amber); }
+        .ti-pill--c3 { background:rgba(248,113,113,.15); color:var(--ink-red); }
+        .ti-pill--cat { background:rgba(139,92,246,.15); color:var(--ink-violet); }
+        .ti-pill--auto { background:rgba(14,165,233,.15); color:var(--ink-sky); }
 
         .ti-side {
           position:sticky; top:16px; border:1px solid var(--border);
-          border-radius:16px; background:rgba(15,23,42,.75); padding:18px;
+          border-radius:16px; background:var(--panel-75); padding:18px;
         }
         .ti-field { margin-bottom:14px; }
         .ti-label {
@@ -194,7 +194,7 @@ window.App.teacherIssue = (function () {
         }
         .ti-input {
           width:100%; padding:10px 12px; border-radius:11px;
-          border:1px solid var(--border); background:rgba(255,255,255,.03);
+          border:1px solid var(--border); background:var(--fill-03);
           color:var(--text); font-family:inherit; font-size:14px; outline:none;
         }
         .ti-input:focus { border-color:var(--primary); }
@@ -203,26 +203,26 @@ window.App.teacherIssue = (function () {
           padding:12px 14px; border-radius:12px; margin-bottom:14px;
           background:rgba(14,165,233,.08); border:1px solid rgba(14,165,233,.3);
         }
-        .ti-chosen__l { font-size:11px; font-weight:800; color:#7dd3fc; text-transform:uppercase; }
+        .ti-chosen__l { font-size:11px; font-weight:800; color:var(--ink-sky); text-transform:uppercase; }
         .ti-chosen__t { font-size:15px; font-weight:900; color:var(--text); margin-top:4px; }
         .ti-chosen__s { font-size:12px; color:var(--text-dim); margin-top:4px; line-height:1.45; }
 
         .ti-empty { color:var(--text-dim); font-size:13px; padding:26px 10px; text-align:center; }
         .ti-modal-back {
           position:fixed; inset:0; z-index:960; padding:20px;
-          background:rgba(0,0,0,.65);
+          background:var(--veil-65);
           display:flex; align-items:center; justify-content:center;
         }
         .ti-modal {
           width:min(620px,100%); max-height:88vh; overflow-y:auto;
-          background:var(--bg-soft,#0f172a); border:1px solid var(--border);
+          background:var(--bg-soft,var(--panel-100)); border:1px solid var(--border);
           border-radius:18px; padding:22px;
         }
 
         .ti-desc {
           white-space:pre-wrap; font-size:13px; line-height:1.55; color:var(--text-dim);
           max-height:200px; overflow-y:auto; padding:12px; border-radius:10px;
-          background:rgba(0,0,0,.2); margin-top:10px;
+          background:var(--shade-20); margin-top:10px;
         }
       `;
       document.head.appendChild(el);
@@ -780,7 +780,7 @@ window.App.teacherIssue = (function () {
 
           <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
             ${editing.id ? `<button class="teacher-btn teacher-btn--ghost" id="tiDeleteTask"
-                                    style="color:#fca5a5; margin-right:auto;">
+                                    style="color:var(--ink-red); margin-right:auto;">
                               <i class="ri-delete-bin-line"></i> Видалити
                             </button>` : ""}
             <button class="teacher-btn teacher-btn--ghost" id="tiCancelForm2">Скасувати</button>
@@ -802,7 +802,7 @@ window.App.teacherIssue = (function () {
       if (editing) {
         chosen = `
           <div style="padding:16px; border-radius:12px; border:1px dashed rgba(251,191,36,.35);
-                      background:rgba(251,191,36,.06); color:#fcd34d;
+                      background:rgba(251,191,36,.06); color:var(--ink-amber);
                       font-size:13px; text-align:center; margin-bottom:14px; line-height:1.5;">
             Спочатку збережи завдання —<br>потім зможеш його видати
           </div>
@@ -1025,14 +1025,14 @@ window.App.teacherIssue = (function () {
                 Умова завдання
               </div>
               <div style="white-space:pre-wrap; font-size:14px; line-height:1.6; color:var(--text);
-                          padding:14px; border-radius:12px; background:rgba(0,0,0,.25);
+                          padding:14px; border-radius:12px; background:var(--shade-25);
                           max-height:340px; overflow-y:auto;">${escapeHtml(desc)}</div>
             </div>
 
             ${hint ? `
               <div style="margin-top:12px; padding:11px 14px; border-radius:12px;
                           background:rgba(251,191,36,.08); border:1px solid rgba(251,191,36,.25);">
-                <div style="font-size:11px; font-weight:800; color:#fcd34d; margin-bottom:4px;">
+                <div style="font-size:11px; font-weight:800; color:var(--ink-amber); margin-bottom:4px;">
                   ПІДКАЗКА ДЛЯ УЧНЯ
                 </div>
                 <div style="font-size:13px; color:var(--text-dim);">${escapeHtml(hint)}</div>

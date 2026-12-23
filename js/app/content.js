@@ -42,18 +42,18 @@ window.App.content = (function () {
     box.style.cssText = `
       max-width: 640px; margin: 60px auto; padding: 24px;
       border-radius: 16px; border: 1px solid rgba(239,68,68,.35);
-      background: rgba(239,68,68,.08); color: #fca5a5;
+      background: rgba(239,68,68,.08); color: var(--ink-red);
       font-family: system-ui, sans-serif; line-height: 1.6;
     `;
     box.innerHTML = `
       <div style="font-size:20px; font-weight:900; margin-bottom:10px;">
         Не вдалося завантажити завдання
       </div>
-      <div style="color:#fecaca; font-size:14px;">${message}</div>
-      <div style="margin-top:14px; font-size:13px; color:#fca5a5;">
+      <div style="color:var(--ink-red2); font-size:14px;">${message}</div>
+      <div style="margin-top:14px; font-size:13px; color:var(--ink-red);">
         Якщо портал відкритий подвійним кліком по index.html — запусти локальний сервер:
         <code style="display:block; margin-top:8px; padding:8px 10px; border-radius:8px;
-                     background:rgba(0,0,0,.3); color:#fff;">python -m http.server 8000</code>
+                     background:var(--shade-30); color:var(--text);">python -m http.server 8000</code>
         і відкрий <b>http://localhost:8000</b>
       </div>
     `;

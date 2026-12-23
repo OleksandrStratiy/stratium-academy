@@ -717,7 +717,7 @@ function canOpenTask(courseId, moduleId, taskId) {
       el.style.cssText = `
         position:fixed; inset:0; z-index:1200;
         display:flex; align-items:center; justify-content:center;
-        background:var(--bg, #0b1220); color:var(--text-dim);
+        background:var(--bg); color:var(--text-dim);
         font-family:system-ui, sans-serif; font-weight:700; font-size:14px;
         gap:10px; flex-direction:column;
       `;
@@ -1272,20 +1272,20 @@ function ensureTabStyles() {
       color:var(--text-dim); font-family:inherit;
       font-size:12.5px; font-weight:800; transition:.15s;
     }
-    .term-tab:hover { color:var(--text); background:rgba(255,255,255,.05); }
+    .term-tab:hover { color:var(--text); background:var(--hover-05); }
     .term-tab.active {
-      color:var(--text); background:rgba(255,255,255,.07);
-      border-color:rgba(255,255,255,.1);
+      color:var(--text); background:var(--fill-07);
+      border-color:var(--line-10);
     }
     .term-tab__count {
       padding:0 6px; border-radius:999px; font-size:10px; font-weight:900;
-      background:rgba(248,113,113,.22); color:#fca5a5;
+      background:rgba(248,113,113,.22); color:var(--ink-red);
     }
-    .term-tab__count.ok { background:rgba(34,197,94,.22); color:#86efac; }
+    .term-tab__count.ok { background:rgba(34,197,94,.22); color:var(--ink-green); }
 
     /* Є помилки — вкладку видно навіть боковим зором */
     .term-tab.has-errors {
-      color:#fca5a5 !important;
+      color:var(--ink-red) !important;
       background:rgba(248,113,113,.12) !important;
       border-color:rgba(248,113,113,.45) !important;
       animation: tabPulse 1.4s ease-in-out 3;
@@ -1696,7 +1696,7 @@ function enableTermInput(enable) {
         margin-left: -3px;
       }
       .cm-error-gutter {
-        color: #fca5a5 !important;
+        color: var(--ink-red) !important;
         font-weight: 900;
       }
       .cm-error-gutter::after {
@@ -2474,12 +2474,12 @@ if (!exec.ok) {
   // Номер рядка допомагає знайти помилку швидше за будь-яке пояснення
   const lineBadge = exec.errorLine
     ? `<span style="display:inline-block; margin-left:8px; padding:1px 8px; border-radius:999px;
-                    background:rgba(248,113,113,.2); color:#fecaca; font-size:11px; font-weight:900;">
+                    background:rgba(248,113,113,.2); color:var(--ink-red2); font-size:11px; font-weight:900;">
          рядок ${exec.errorLine}
        </span>`
     : "";
 
-  html += `<div style="background:rgba(239,68,68,0.10);border-left:3px solid #ef4444;padding:8px 10px;border-radius:6px;white-space:normal;line-height:1.25;"><div style="color:#fecaca;font-weight:800;font-size:13px;margin:0 0 4px 0;"><i class="ri-error-warning-fill"></i> ${escapeHtml(friendly.short)}${lineBadge}</div><div style="color:#fee2e2;font-size:12px;margin:0 0 4px 0;">${escapeHtml(friendly.help)}</div><div style="color:#fca5a5;font-size:12px;margin:0 0 6px 0;"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(friendly.tip)}</div><details style="margin:0;white-space:normal;"><summary style="cursor:pointer;color:#fda4af;font-weight:700;font-size:12px;"><i class="ri-code-line"></i> Показати технічну помилку</summary><div style="margin-top:5px;color:#fca5a5;font-family:var(--mono);font-size:11px;line-height:1.3;white-space:pre-wrap;">${escapeHtml(exec.error)}</div></details></div>`;
+  html += `<div style="background:rgba(239,68,68,0.10);border-left:3px solid #ef4444;padding:8px 10px;border-radius:6px;white-space:normal;line-height:1.25;"><div style="color:var(--ink-red2);font-weight:800;font-size:13px;margin:0 0 4px 0;"><i class="ri-error-warning-fill"></i> ${escapeHtml(friendly.short)}${lineBadge}</div><div style="color:var(--ink-red6);font-size:12px;margin:0 0 4px 0;">${escapeHtml(friendly.help)}</div><div style="color:var(--ink-red);font-size:12px;margin:0 0 6px 0;"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(friendly.tip)}</div><details style="margin:0;white-space:normal;"><summary style="cursor:pointer;color:var(--ink-rose2);font-weight:700;font-size:12px;"><i class="ri-code-line"></i> Показати технічну помилку</summary><div style="margin-top:5px;color:var(--ink-red);font-family:var(--mono);font-size:11px;line-height:1.3;white-space:pre-wrap;">${escapeHtml(exec.error)}</div></details></div>`;
 }
     html += `</div>`;
 
@@ -2507,7 +2507,7 @@ if (!exec.ok) {
 
       if (!r.pass) {
         // Якщо тест впав, показуємо деталі з відступом
-        html += `<div style="margin-left: 24px; margin-top: 6px; font-size: 13px; color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 8px;">`;
+        html += `<div style="margin-left: 24px; margin-top: 6px; font-size: 13px; color: var(--ink-strong); background: var(--shade-25); padding: 8px 12px; border-radius: 8px;">`;
         if (r.reason) html += `<div style="margin-bottom:4px;"><span style="color:var(--danger); font-weight:700;">Помилка:</span> ${escapeHtml(r.reason)}</div>`;
         if (r.want !== undefined && String(r.want) !== "") html += `<div style="margin-bottom:2px;"><span style="color:var(--text-dim);">Очікувалось:</span> <code style="color:var(--success); font-weight:900; white-space:pre-wrap;">${escapeHtml(String(r.want))}</code></div>`;
         if (r.got !== undefined && String(r.got) !== "") html += `<div><span style="color:var(--text-dim);">Отримано:</span> <code style="color:var(--danger); font-weight:900; white-space:pre-wrap;">${escapeHtml(String(r.got))}</code></div>`;
@@ -2515,7 +2515,7 @@ if (!exec.ok) {
         // Розумні підказки (якщо є проблеми з пробілами чи апострофами)
         const hints = r.meta?.hints || [];
         for (const h of hints) {
-           html += `<div style="margin-top:6px; color: #fbbf24; font-weight:700;"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(h)}</div>`;
+           html += `<div style="margin-top:6px; color: var(--ink-amber3); font-weight:700;"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(h)}</div>`;
         }
         html += `</div>`;
       }
@@ -2525,11 +2525,11 @@ if (!exec.ok) {
     // Блок для візуалізації невидимих пробілів (якщо потрібно)
     const firstStdFail = results.find(r => !r.pass && r.meta && r.meta.gotRaw !== undefined);
     if (firstStdFail) {
-      html += `<hr style="border:none; border-top:1px dashed rgba(255,255,255,0.2); margin: 12px 0;">`;
+      html += `<hr style="border:none; border-top:1px dashed var(--line-20); margin: 12px 0;">`;
       html += `<div style="font-size: 12px; color: var(--text-dim); margin-bottom: 6px;">🔎 Аналіз невидимих символів (пробіли, переноси):</div>`;
-      html += `<div style="font-size: 13px; background: rgba(0,0,0,0.4); padding: 10px; border-radius: 6px; font-family: var(--mono);">`;
+      html += `<div style="font-size: 13px; background: var(--shade-40); padding: 10px; border-radius: 6px; font-family: var(--mono);">`;
       html += `<div style="color: var(--success); margin-bottom:4px;">[Твоя мета]➔ ${escapeHtml(visualizeWhitespace(firstStdFail.meta.wantRaw))}</div>`;
-      html += `<div style="color: #fca5a5;">[Твій код] ➔ ${escapeHtml(visualizeWhitespace(firstStdFail.meta.gotRaw))}</div>`;
+      html += `<div style="color: var(--ink-red);">[Твій код] ➔ ${escapeHtml(visualizeWhitespace(firstStdFail.meta.gotRaw))}</div>`;
       html += `</div>`;
     }
 
@@ -2632,7 +2632,7 @@ let myCodeMirror = null;
         border-radius: 14px;
         border: 1px solid rgba(251,191,36,.35);
         background: rgba(251,191,36,.08);
-        color: #fcd34d;
+        color: var(--ink-amber);
         font-weight: 800;
         font-size: 14px;
         font-family: inherit;
@@ -2917,7 +2917,7 @@ try {
     if (!btnShowSol && solBox) {
       btnShowSol = document.createElement("button");
       btnShowSol.id = "btnShowSolution";
-      btnShowSol.className = "btn";
+      btnShowSol.className = "btn-chip";
       btnShowSol.style.marginTop = "10px";
       btnShowSol.innerHTML = `<i class="ri-lightbulb-flash-line"></i> Показати рішення (без XP)`;
       solBox.appendChild(btnShowSol);
@@ -3956,7 +3956,7 @@ if (btnJoinClass) {
     if (btnDeleteAccount) {
       btnDeleteAccount.innerHTML = `<i class="ri-delete-bin-line"></i> Видалити акаунт`;
       btnDeleteAccount.style.background = "rgba(244,63,94,0.1)";
-      btnDeleteAccount.style.color = "#fca5a5";
+      btnDeleteAccount.style.color = "var(--ink-red)";
       btnDeleteAccount.style.borderColor = "rgba(244,63,94,0.3)";
 
       const hint = btnDeleteAccount.previousElementSibling;
@@ -3970,7 +3970,7 @@ if (btnJoinClass) {
     if (btnDeleteAccount2) {
       btnDeleteAccount2.innerHTML = `<i class="ri-delete-bin-line"></i> Видалити акаунт`;
       btnDeleteAccount2.style.background = "rgba(244,63,94,0.1)";
-      btnDeleteAccount2.style.color = "#fca5a5";
+      btnDeleteAccount2.style.color = "var(--ink-red)";
       btnDeleteAccount2.style.borderColor = "rgba(244,63,94,0.3)";
 
       btnDeleteAccount2.onclick = () => deleteAccountFlow(btnDeleteAccount2);

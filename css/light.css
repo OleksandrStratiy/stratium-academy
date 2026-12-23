@@ -1,0 +1,221 @@
+/* ==========================
+   СВІТЛА ТЕМА: вигляд окремих частин
+
+   Самі кольори — у css/tokens.css. Тут лише те, що у світлій темі
+   має виглядати інакше, а не просто світліше.
+
+   Ідея: спокійне блакитне тло, чисті білі картки, насичена смуга
+   вгорі кожного розділу — така сама, як у «Теорії».
+========================== */
+
+html[data-theme="light"]{
+  --band:
+    radial-gradient(circle at 84% -30%, rgb(255 255 255 / .2) 0 210px, transparent 211px),
+    radial-gradient(circle at 6% 130%, rgb(255 255 255 / .1) 0 170px, transparent 171px),
+    linear-gradient(100deg, #075985, #4338ca 55%, #7e22ce);
+  --lift: 0 1px 2px rgb(30 50 105 / .07), 0 8px 22px rgb(30 50 105 / .08);
+  --lift-hi: 0 2px 4px rgb(30 50 105 / .08), 0 16px 34px rgb(30 50 105 / .16);
+  --mark: #e0ebfe;          /* вибране */
+  --quiet: #f4f7fe;         /* шапки карток, поля */
+}
+
+/* ───── основа ───── */
+html[data-theme="light"] body{ background: var(--bg); }
+html[data-theme="light"] :where(button, a, input, select, textarea, summary):focus-visible{ outline: 3px solid #5b9df0; outline-offset: 2px; }
+html[data-theme="light"] #viewTeacher{ background: var(--bg) !important; }
+html[data-theme="light"] body.teacher-mode #viewTeacher::before{ display: none; }
+
+/* ───── ліва колонка ───── */
+html[data-theme="light"] .sidebar{ backdrop-filter: none; }
+html[data-theme="light"] .sidebar-header{ background: none; }
+html[data-theme="light"] .brand-sub{ color: #52607e; }
+html[data-theme="light"] .logo-letter{ color: #fff; }
+html[data-theme="light"] .user-panel{ background: var(--quiet); border-bottom: 1px solid var(--border); }
+html[data-theme="light"] .btn-icon{ background: #fff; box-shadow: 0 1px 2px rgb(30 50 105 / .07); }
+html[data-theme="light"] .menu-btn{ color: #3b4866; }
+html[data-theme="light"] .task-link{ color: #3b4866; }
+html[data-theme="light"] .menu-btn:hover, html[data-theme="light"] .task-link:hover{ background: #eef3fd; color: var(--text); }
+html[data-theme="light"] .menu-btn.active, html[data-theme="light"] .task-link.active{
+  background: var(--mark); color: #0a4c9b; border: 1px solid transparent; box-shadow: inset 4px 0 0 var(--primary); font-weight: 800;
+}
+html[data-theme="light"] .menu-btn.locked, html[data-theme="light"] .task-link[data-locked="1"]{ opacity: 1 !important; color: #66738f; font-weight: 600; }
+html[data-theme="light"] .menu-btn.locked i, html[data-theme="light"] .menu-btn.locked span{ filter: grayscale(1); opacity: .65; }
+html[data-theme="light"] .task-tag{ background: var(--quiet); }
+html[data-theme="light"] .task-tag.exam, html[data-theme="light"] .task-tag.noxp{ background: #fff3d1; border-color: #f0d58c; }
+
+/* ───── верхня смуга ───── */
+html[data-theme="light"] .top-bar{ background: #fff; backdrop-filter: none; }
+html[data-theme="light"] .levelbar-outer{ background: #dde6f6; border-color: transparent; }
+html[data-theme="light"] .levelbar-fill{ box-shadow: none; }
+html[data-theme="light"] .streak{ background: #fff3d1; border-color: #f0d58c; }
+
+/* ───── кольорова смуга розділу ───── */
+html[data-theme="light"] #view-home .hero-banner,
+html[data-theme="light"] #view-modules .hero-compact,
+html[data-theme="light"] #view-leaderboard .hero-compact{
+  background: var(--band); color: #fff; margin-bottom: 26px;
+}
+html[data-theme="light"] #view-home .hero-banner{ padding: 6px 18px 10px; }
+html[data-theme="light"] .hero-title span{ color: #fde047; }
+html[data-theme="light"] .hero-sub, html[data-theme="light"] .hero-typing{ color: #e3e9ff; }
+html[data-theme="light"] .hero-typing .prompt{ color: #7ee7c0; }
+html[data-theme="light"] .hero .stat-card{ background: rgb(255 255 255 / .15); border-color: rgb(255 255 255 / .3); }
+html[data-theme="light"] .hero .stat-label{ color: #e3e9ff; }
+html[data-theme="light"] #modulesDesc > p:first-child{ color: #e3e9ff !important; }
+html[data-theme="light"] #view-modules .hero-compact{ padding-bottom: 26px; }
+html[data-theme="light"] #view-modules .level-selector-inline{ margin-bottom: 0; color: var(--text); box-shadow: 0 14px 34px rgb(10 16 50 / .28); border: 0; }
+html[data-theme="light"] #view-leaderboard .hero-compact{ padding-bottom: 24px; }
+
+/* ───── головна: перемикач і курси ───── */
+html[data-theme="light"] #studentTabsMount > div > div{ background: #fff !important; box-shadow: var(--lift); }
+html[data-theme="light"] #studentTabsMount .teacher-btn--ghost{ box-shadow: none; }
+html[data-theme="light"] .course-premium-card{ --cc: 11 98 196; border-color: transparent; box-shadow: 0 0 0 1px var(--border), var(--lift); padding-top: 30px; }
+html[data-theme="light"] .course-premium-card::before{ content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: rgb(var(--cc)); }
+html[data-theme="light"] .course-premium-card:hover{ box-shadow: 0 0 0 2px rgb(var(--cc)), var(--lift-hi); }
+html[data-theme="light"] .course-premium-card .course-icon-wrapper,
+html[data-theme="light"] .course-premium-card:hover .course-icon-wrapper{ background: rgb(var(--cc) / .13); border-color: rgb(var(--cc) / .22); box-shadow: none; }
+html[data-theme="light"] [data-open-course="web_basics"]{ --cc: 196 74 12; }
+html[data-theme="light"] [data-open-course^="pygame"]{ --cc: 109 58 224; }
+html[data-theme="light"] [data-open-course="practice"]{ --cc: 10 122 67; }
+
+/* ───── рівні та модулі ───── */
+html[data-theme="light"] .lvl-btn.active{ background: var(--mark); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+html[data-theme="light"] .lvl-btn.active[data-set-circle="1"]{ background: #e3f6ea; border-color: #15924f; box-shadow: inset 0 0 0 1px #15924f; }
+html[data-theme="light"] .lvl-btn.active[data-set-circle="2"]{ background: #fff3d1; border-color: #c98a00; box-shadow: inset 0 0 0 1px #c98a00; }
+html[data-theme="light"] .lvl-btn.active[data-set-circle="3"]{ background: #fde8ec; border-color: #d43755; box-shadow: inset 0 0 0 1px #d43755; }
+html[data-theme="light"] .lvl-btn:hover{ background: #eef3fd; }
+html[data-theme="light"] .lvl-btn.locked{ opacity: 1 !important; background: #eef2fa; }
+html[data-theme="light"] .lvl-btn.locked .lvl-name{ color: var(--text-dim); }
+html[data-theme="light"] .lvl-btn.locked .lvl-icon{ filter: grayscale(1); opacity: .6; }
+html[data-theme="light"] .unit-heading{ color: var(--text) !important; font-size: 13px !important; display: flex; align-items: center; gap: 10px; }
+html[data-theme="light"] .unit-heading::before{ content: ""; width: 5px; height: 17px; border-radius: 3px; background: var(--primary); }
+html[data-theme="light"] .card{ box-shadow: var(--lift); }
+html[data-theme="light"] .card:hover{ border-color: var(--primary); box-shadow: var(--lift-hi); }
+html[data-theme="light"] .mod-ico{ display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(rgb(8 14 30 / .14), rgb(8 14 30 / .14)), var(--mc); color: #fff !important; font-size: 27px !important; }
+html[data-theme="light"] .card.locked{ opacity: 1 !important; background: #e5ecf8; border-color: #d0dbee; box-shadow: none; transform: none; }
+html[data-theme="light"] .card.locked h3{ color: #46536f; }
+html[data-theme="light"] .card.locked .mod-ico{ background: #a9b8d3; }
+html[data-theme="light"] .progress-line{ height: 6px; border-radius: 3px; background: #dde6f6; overflow: hidden; }
+html[data-theme="light"] .card.locked .progress-line{ background: #d0dbee; }
+html[data-theme="light"] .progress-fill{ background: #15924f; }
+
+/* ───── урок ───── */
+html[data-theme="light"] .cardx{ box-shadow: var(--lift); }
+html[data-theme="light"] .editor-card, html[data-theme="light"] .term-card{ background: #fff !important; }
+html[data-theme="light"] .cardx-head, html[data-theme="light"] .editor-head, html[data-theme="light"] .term-head{ background: var(--quiet); }
+html[data-theme="light"] .btn-chip{ box-shadow: 0 1px 2px rgb(30 50 105 / .07); }
+html[data-theme="light"] .btn-chip:hover, html[data-theme="light"] .btn-prev:hover{ background: #eef3fd; }
+html[data-theme="light"] .btn-prev{ background: #fff; }
+html[data-theme="light"] .btn-next{ font-weight: 800; }
+html[data-theme="light"] .btn-next:not(.unlocked){ opacity: 1; background: #d9e3f4; color: #4c5a78; }
+html[data-theme="light"] .btn-next.unlocked, html[data-theme="light"] .btn-run:hover{ box-shadow: 0 6px 16px rgb(23 105 224 / .28); }
+html[data-theme="light"] .kbd{ background: #fff; border-color: #c6d2e8; border-bottom-width: 2px; border-radius: 7px; }
+html[data-theme="light"] .badge{ background: #fff; }
+html[data-theme="light"] .badge-warn{ background: #fff3d1; border-color: #f0d58c; }
+html[data-theme="light"] #badgeSaved{ opacity: 1 !important; }
+
+html[data-theme="light"] .code-box, html[data-theme="light"] .tf-code{ background: var(--quiet) !important; border: 1px solid var(--border); border-left: 4px solid var(--accent); }
+html[data-theme="light"] .tf-code{ border-left-width: 1px; border-left-color: var(--border); }
+html[data-theme="light"] .output-box, html[data-theme="light"] #lessonExpected{ background: #17213a; color: #e2eafb; border: 0; }
+html[data-theme="light"] .output-box{ border-left: 4px solid #5b9df0; }
+html[data-theme="light"] .theory-alert{ border-radius: 0 12px 12px 0; }
+html[data-theme="light"] .theory-alert-warn{ background: #fff6dd; }
+html[data-theme="light"] .theory-alert-danger{ background: #fdedf0; }
+html[data-theme="light"] .theory-alert-info{ background: #e8f2fe; }
+html[data-theme="light"] .task-text code, html[data-theme="light"] .theory-alert code{ background: #fff; border: 1px solid var(--border); }
+html[data-theme="light"] .task-text .task-condition{ background: #f3eefe; border-color: #dccffa; border-left-color: var(--accent); border-radius: 0 12px 12px 0; }
+html[data-theme="light"] .task-text .task-note{ background: #fff6dd; border-color: #f3dfa6; border-left-color: #d99a00; border-radius: 0 12px 12px 0; }
+html[data-theme="light"] .hint-body, html[data-theme="light"] .solution-box, html[data-theme="light"] .warnbox{ background: #fff6dd; border-color: #f0d58c; }
+html[data-theme="light"] #btnShowSolution{ background: #fff; }
+html[data-theme="light"] .tf-option{ box-shadow: 0 1px 2px rgb(30 50 105 / .07); }
+html[data-theme="light"] .tf-option:hover{ background: #eef3fd; border-color: var(--primary); }
+html[data-theme="light"] .tf-option.right{ background: #dcf5e6; border-color: #15924f; }
+html[data-theme="light"] .tf-option.wrong{ background: #fdedf0; border-color: #d43755; }
+
+/* термінал лишається темним — як справжній */
+html[data-theme="light"] .terminal, html[data-theme="light"] #tcCodeTerminal{ background: #17213a; color: #dfe8fb; }
+html[data-theme="light"] .term-input-row{ margin: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: var(--quiet); }
+html[data-theme="light"] .term-input-row .term-input{ background: none; border: 0; }
+html[data-theme="light"] #studentManualTerminal input{ background: none; color: #fff !important; }
+html[data-theme="light"] #tcCodeTerminal{ color: #dfe8fb !important; }
+html[data-theme="light"] .term-tab.active{ background: #fff; border-color: #c6d2e8; }
+
+html[data-theme="light"] #checkReport{ --shade-25: rgb(255 255 255 / .8); --shade-40: #fff; }
+
+/* редактор */
+html[data-theme="light"] .CodeMirror{ background: #fff; color: #17213a; }
+html[data-theme="light"] .CodeMirror-gutters{ background: var(--quiet) !important; border-right: 1px solid var(--border) !important; }
+html[data-theme="light"] .CodeMirror-linenumber{ color: #66738f !important; }
+html[data-theme="light"] .CodeMirror-activeline-background{ background: #edf4ff; }
+html[data-theme="light"] .CodeMirror-cursor{ border-left: 2px solid #0b62c4; }
+html[data-theme="light"] .CodeMirror-selected{ background: #cfe1fd !important; }
+html[data-theme="light"] .CodeMirror-placeholder{ color: #66738f !important; }
+html[data-theme="light"] .cm-s-default .cm-keyword, html[data-theme="light"] .cm-s-default .cm-attribute{ color: #7432d6; }
+html[data-theme="light"] .cm-s-default .cm-string{ color: #0b7a3e; }
+html[data-theme="light"] .cm-s-default .cm-number, html[data-theme="light"] .cm-s-default .cm-atom{ color: #b54708; }
+html[data-theme="light"] .cm-s-default .cm-builtin, html[data-theme="light"] .cm-s-default .cm-def, html[data-theme="light"] .cm-s-default .cm-tag, html[data-theme="light"] .cm-s-default .cm-property{ color: #0b62c4; }
+html[data-theme="light"] .cm-s-default .cm-variable, html[data-theme="light"] .cm-s-default .cm-variable-2{ color: #17213a; }
+html[data-theme="light"] .cm-s-default .cm-variable-3, html[data-theme="light"] .cm-s-default .cm-qualifier{ color: #92400e; }
+html[data-theme="light"] .cm-s-default .cm-comment{ color: #5f6d89; }
+html[data-theme="light"] .cm-s-default .cm-operator{ color: #b3206f; }
+html[data-theme="light"] .cm-s-default .cm-bracket, html[data-theme="light"] .cm-s-default .cm-meta{ color: #56637f; }
+
+/* кольори, вписані в тексти завдань, підібрані під темне тло — тут беремо їхні темніші відтінки */
+html[data-theme="light"] :is(#lessonContent, #lessonTask, #hintBox) :is([style*="#0ea5e9"]){ color: #0b62c4 !important; }
+html[data-theme="light"] :is(#lessonContent, #lessonTask, #hintBox) :is([style*="#3b82f6"], [style*="#60a5fa"]){ color: #1d56c9 !important; }
+html[data-theme="light"] :is(#lessonContent, #lessonTask, #hintBox) :is([style*="#10b981"], [style*="#22c55e"]){ color: #0a7a43 !important; }
+html[data-theme="light"] :is(#lessonContent, #lessonTask, #hintBox) :is([style*="#ef4444"]){ color: #c2203f !important; }
+html[data-theme="light"] :is(#lessonContent, #lessonTask, #hintBox) :is([style*="#8b5cf6"], [style*="#a78bfa"], [style*="#a855f7"]){ color: #6a35d8 !important; }
+html[data-theme="light"] :is(#lessonContent, #lessonTask, #hintBox) :is([style*="#f59e0b"], [style*="#f97316"]){ color: #a34e00 !important; }
+html[data-theme="light"] :is(#lessonContent, #lessonTask, #hintBox) :is([style*="#6b7280"], [style*="#9ca3af"]){ color: #52607e !important; }
+
+/* ───── рейтинг ───── */
+html[data-theme="light"] .panelish{ box-shadow: var(--lift); }
+html[data-theme="light"] .rowBoard{ background: #fff; }
+html[data-theme="light"] #leaderboardInner .rowBoard:nth-child(1){ background: #fff4cf; border-color: #eccb62; }
+html[data-theme="light"] #leaderboardInner .rowBoard:nth-child(2){ background: #edf1f8; border-color: #c4cfe2; }
+html[data-theme="light"] #leaderboardInner .rowBoard:nth-child(3){ background: #fdeadb; border-color: #ecc09b; }
+html[data-theme="light"] #leaderboardInner .rowBoard.me{ box-shadow: 0 0 0 2px var(--primary); border-color: transparent; }
+html[data-theme="light"] #leaderboardInner .rowBoard.me:nth-child(n+4){ background: var(--mark); }
+
+/* ───── вікна та сповіщення ───── */
+html[data-theme="light"] .modal, html[data-theme="light"] .settings-modal{ background: #fff; border: 0; box-shadow: 0 24px 60px rgb(10 16 50 / .35); }
+html[data-theme="light"] .settings-modal__head{ background: var(--quiet); }
+html[data-theme="light"] .toast{ background: #17213a; color: #fff; border-color: transparent; }
+html[data-theme="light"] input, html[data-theme="light"] select, html[data-theme="light"] textarea{ background-color: #fff; border-color: #bccae3; }
+html[data-theme="light"] ::placeholder{ color: #66738f; opacity: 1; }
+html[data-theme="light"] .xp-breakdown{ background: var(--quiet); }
+html[data-theme="light"] .xp-row strong.bonus{ color: var(--warn); }
+
+html[data-theme="light"] #studentAssignmentsHome textarea, html[data-theme="light"] #viewTeacher textarea{ background: #fff !important; }
+html[data-theme="light"] .pk-name{ color: #a34e00; }
+html[data-theme="light"] .pk-name::before{ color: #0a7a43; }
+html[data-theme="light"] #view-reference .CodeMirror-linenumber{ opacity: 1; }
+
+/* ───── кабінет вчителя ───── */
+html[data-theme="light"] .teacher-shell__head--simple{ background: var(--band); border: 0; border-radius: 20px; padding: 20px 24px; margin-bottom: 16px; }
+html[data-theme="light"] .teacher-shell__title{ color: #fff; }
+html[data-theme="light"] .teacher-shell__sub{ color: #e3e9ff; }
+html[data-theme="light"] .teacher-tabs{ background: #fff; border-color: var(--border); box-shadow: var(--lift); }
+html[data-theme="light"] .teacher-tab, html[data-theme="light"] .teacher-tab--task:not(.active){ background: none; border-color: transparent; color: #3b4866; box-shadow: none; }
+html[data-theme="light"] .teacher-tab:hover{ background: #eef3fd; }
+html[data-theme="light"] .teacher-tab.active, html[data-theme="light"] .teacher-tab--task.active{ background: var(--primary); color: #fff; border-color: transparent; box-shadow: none; }
+html[data-theme="light"] .teacher-btn--ghost{ background: #fff; }
+html[data-theme="light"] .teacher-btn--ghost:hover{ background: #eef3fd; }
+html[data-theme="light"] .tc-row, html[data-theme="light"] .tc-block, html[data-theme="light"] .tc-sum, html[data-theme="light"] .ti-card{ box-shadow: var(--lift); }
+html[data-theme="light"] .tc-row:hover{ background: #f3f8ff; }
+html[data-theme="light"] .tc-sum--warn{ background: #fdeef1; border-color: #f0b9c4; }
+html[data-theme="light"] .tc-sum--focus{ background: #fff6dd; border-color: #f0d58c; }
+html[data-theme="light"] .tc-block--alert{ background: #fff; border-left-color: #d43755; }
+html[data-theme="light"] .tc-count-badge, html[data-theme="light"] .tc-chip--debt, html[data-theme="light"] .tc-mini-tag{ background: #fde3e8 !important; }
+html[data-theme="light"] .tc-debt__count span, html[data-theme="light"] .ti-source span{ opacity: 1 !important; }
+html[data-theme="light"] .teacher-task-accordion .teacher-btn--ghost{ opacity: 1 !important; }
+html[data-theme="light"] .custom-select--unlocked{ background-color: #e3f6ea; }
+html[data-theme="light"] .custom-select--locked{ background-color: #fdedf0; }
+
+@media (max-width: 720px){
+  html[data-theme="light"] #view-home .hero-banner{ padding: 0 10px 4px; }
+}
+
+/* ───── теорія: те саме тло, що й усюди ───── */
+html[data-theme="light"] #view-reference{ --t-page: #eef3fc; --t-card: #ffffff; --t-card2: #dfe8f8; --t-line: #cfdaee; }

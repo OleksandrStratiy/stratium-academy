@@ -204,14 +204,14 @@ window.App.teacherClasses = (function () {
           display:flex; align-items:center; gap:12px; flex-wrap:wrap;
           margin:0 0 16px; padding:12px 16px; border-radius:14px;
           border:1px solid rgba(251,191,36,.35); background:rgba(251,191,36,.08);
-          color:#fcd34d; font-weight:700; font-size:14px;
+          color:var(--ink-amber); font-weight:700; font-size:14px;
         }
         .tc-banner__item {
           display:inline-flex; align-items:center; gap:8px;
-          padding:4px 10px; border-radius:999px; background:rgba(0,0,0,.2);
+          padding:4px 10px; border-radius:999px; background:var(--shade-20);
         }
         .tc-banner__drop {
-          background:none; border:none; color:#fca5a5; cursor:pointer;
+          background:none; border:none; color:var(--ink-red); cursor:pointer;
           font-weight:800; font-size:12px; padding:0 2px;
         }
 
@@ -219,7 +219,7 @@ window.App.teacherClasses = (function () {
         .tc-search {
           flex:1; min-width:200px; display:flex; align-items:center; gap:8px;
           padding:10px 14px; border-radius:12px;
-          border:1px solid var(--border); background:rgba(255,255,255,.03); color:var(--text);
+          border:1px solid var(--border); background:var(--fill-03); color:var(--text);
         }
         .tc-search input {
           flex:1; background:none; border:none; outline:none;
@@ -231,27 +231,27 @@ window.App.teacherClasses = (function () {
           display:grid; grid-template-columns:1fr 120px 90px 90px 120px;
           gap:14px; align-items:center; padding:14px 16px;
           border-radius:14px; border:1px solid var(--border);
-          background:rgba(255,255,255,.02); cursor:pointer;
+          background:var(--fill-02); cursor:pointer;
           transition:border-color .15s ease, background .15s ease;
         }
         .tc-row:hover { border-color:var(--primary); background:rgba(14,165,233,.06); }
         .tc-row__name { font-weight:800; font-size:15px; color:var(--text); }
         .tc-row__code { font-size:11px; color:var(--text-dim); font-weight:600; margin-top:2px; }
         .tc-row__num { font-weight:800; font-size:15px; text-align:center; }
-        .tc-bar { height:6px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+        .tc-bar { height:6px; border-radius:99px; background:var(--fill-08); overflow:hidden; }
         .tc-bar > div { height:100%; background:var(--primary); }
 
         .tc-chip {
           display:inline-flex; align-items:center; gap:5px; padding:3px 9px;
           border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap;
         }
-        .tc-chip--focus { background:rgba(251,191,36,.15); color:#fcd34d; }
-        .tc-chip--debt  { background:rgba(248,113,113,.15); color:#fca5a5; }
-        .tc-chip--ok    { background:rgba(34,197,94,.15); color:#86efac; }
+        .tc-chip--focus { background:rgba(251,191,36,.15); color:var(--ink-amber); }
+        .tc-chip--debt  { background:rgba(248,113,113,.15); color:var(--ink-red); }
+        .tc-chip--ok    { background:rgba(34,197,94,.15); color:var(--ink-green); }
 
         .tc-block {
           border:1px solid var(--border); border-radius:16px;
-          background:rgba(255,255,255,.02); padding:18px; margin-bottom:16px;
+          background:var(--fill-02); padding:18px; margin-bottom:16px;
         }
         .tc-block__head {
           display:flex; justify-content:space-between; align-items:center;
@@ -274,7 +274,7 @@ window.App.teacherClasses = (function () {
           text-align:left; font-size:11px; font-weight:800; color:var(--text-dim);
           padding:8px 10px; border-bottom:1px solid var(--border); text-transform:uppercase;
         }
-        .tc-students td { padding:11px 10px; border-bottom:1px solid rgba(255,255,255,.05); font-size:14px; }
+        .tc-students td { padding:11px 10px; border-bottom:1px solid var(--line-05); font-size:14px; }
         .tc-students tr { cursor:pointer; }
         .tc-students tr:hover td { background:rgba(14,165,233,.05); }
 
@@ -286,7 +286,7 @@ window.App.teacherClasses = (function () {
         .tc-class-title { margin:0; font-size:26px; font-weight:900; color:var(--text); line-height:1.15; }
         .tc-class-code {
           display:inline-block; margin-top:6px; padding:3px 10px; border-radius:8px;
-          background:rgba(255,255,255,.05); border:1px solid var(--border);
+          background:var(--fill-05); border:1px solid var(--border);
           font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--text-dim);
         }
 
@@ -296,7 +296,7 @@ window.App.teacherClasses = (function () {
         }
         .tc-sum {
           padding:14px 16px; border-radius:14px; text-align:center;
-          border:1px solid var(--border); background:rgba(255,255,255,.02);
+          border:1px solid var(--border); background:var(--fill-02);
         }
         .tc-sum__v { font-size:26px; font-weight:900; color:var(--text); line-height:1.1; }
         .tc-sum__l {
@@ -304,23 +304,23 @@ window.App.teacherClasses = (function () {
           margin-top:5px; text-transform:uppercase; letter-spacing:.04em;
         }
         .tc-sum--warn { border-color:rgba(248,113,113,.35); background:rgba(248,113,113,.07); }
-        .tc-sum--warn .tc-sum__v { color:#fca5a5; }
+        .tc-sum--warn .tc-sum__v { color:var(--ink-red); }
         .tc-sum--focus { border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.07); }
-        .tc-sum--focus .tc-sum__v { color:#fcd34d; }
+        .tc-sum--focus .tc-sum__v { color:var(--ink-amber); }
 
         /* --- смуга інструментів --- */
         .tc-strip {
           display:flex; align-items:center; gap:10px; flex-wrap:wrap;
           padding:10px 14px; border-radius:14px; margin-bottom:20px;
-          border:1px solid var(--border); background:rgba(255,255,255,.02);
+          border:1px solid var(--border); background:var(--fill-02);
         }
         .tc-strip__select {
           flex:1; min-width:200px; padding:8px 11px; border-radius:10px;
-          border:1px solid var(--border); background:rgba(255,255,255,.03);
+          border:1px solid var(--border); background:var(--fill-03);
           color:var(--text); font-family:inherit; font-size:13px; outline:none;
         }
         .tc-strip__sep {
-          width:1px; height:22px; background:rgba(255,255,255,.1); margin:0 2px;
+          width:1px; height:22px; background:var(--fill-10); margin:0 2px;
         }
         .tc-dot-warn {
           display:inline-block; width:7px; height:7px; border-radius:50%;
@@ -330,17 +330,17 @@ window.App.teacherClasses = (function () {
         /* --- акцентний блок --- */
         .tc-block--alert {
           border-left:3px solid #f87171;
-          background:linear-gradient(90deg, rgba(248,113,113,.05), rgba(255,255,255,.02) 40%);
+          background:linear-gradient(90deg, rgba(248,113,113,.05), var(--fill-02) 40%);
         }
         .tc-block--alert .tc-block__title { font-size:17px; }
         .tc-count-badge {
           display:inline-block; margin-left:8px; padding:1px 9px; border-radius:999px;
-          background:rgba(248,113,113,.18); color:#fca5a5; font-size:12px; font-weight:900;
+          background:rgba(248,113,113,.18); color:var(--ink-red); font-size:12px; font-weight:900;
         }
         .tc-empty-line {
           color:var(--text-dim); font-size:13px; padding:12px 2px; line-height:1.5;
         }
-        .tc-debt__count { font-weight:900; color:#fca5a5; white-space:nowrap; font-size:16px; }
+        .tc-debt__count { font-weight:900; color:var(--ink-red); white-space:nowrap; font-size:16px; }
         .tc-debt__count span { font-size:12px; font-weight:700; opacity:.6; }
 
         /* --- учні --- */
@@ -349,16 +349,16 @@ window.App.teacherClasses = (function () {
           display:inline-flex; align-items:center; justify-content:center;
           font-size:12px; font-weight:900; color:#fff;
         }
-        .tc-ava--ok     { background:rgba(34,197,94,.25);  color:#86efac; }
-        .tc-ava--warn   { background:rgba(251,191,36,.25); color:#fcd34d; }
-        .tc-ava--danger { background:rgba(248,113,113,.25); color:#fca5a5; }
+        .tc-ava--ok     { background:rgba(34,197,94,.25);  color:var(--ink-green); }
+        .tc-ava--warn   { background:rgba(251,191,36,.25); color:var(--ink-amber); }
+        .tc-ava--danger { background:rgba(248,113,113,.25); color:var(--ink-red); }
         .tc-name {
           display:block; font-weight:700; color:var(--text);
           white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
         }
         .tc-mini-tag {
           display:inline-block; margin-top:2px; font-size:10px; font-weight:800;
-          color:#fcd34d; background:rgba(251,191,36,.12);
+          color:var(--ink-amber); background:rgba(251,191,36,.12);
           padding:1px 7px; border-radius:999px;
         }
         .tc-sub-num { font-size:11px; color:var(--text-dim); margin-top:4px; }
@@ -376,12 +376,12 @@ window.App.teacherClasses = (function () {
         .tc-back:hover { color:var(--text); }
 
         .tc-modal-back {
-          position:fixed; inset:0; background:rgba(0,0,0,.6);
+          position:fixed; inset:0; background:var(--veil-60);
           z-index:950; display:flex; align-items:center; justify-content:center; padding:20px;
         }
         .tc-modal {
           width:min(560px, 100%); max-height:86vh; overflow-y:auto;
-          background:var(--bg-soft, #0f172a); border:1px solid var(--border);
+          background:var(--bg-soft, var(--panel-100)); border:1px solid var(--border);
           border-radius:18px; padding:24px;
         }
         .tc-modal__head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
@@ -403,14 +403,14 @@ window.App.teacherClasses = (function () {
         }
         .tc-input, .tc-select {
           width:100%; padding:11px 13px; border-radius:12px;
-          border:1px solid var(--border); background:rgba(255,255,255,.03);
+          border:1px solid var(--border); background:var(--fill-03);
           color:var(--text); font-family:inherit; font-size:14px; outline:none;
         }
         .tc-input:focus, .tc-select:focus { border-color:var(--primary); }
 
         .tc-toggle {
           display:flex; align-items:flex-start; gap:10px; padding:11px 0;
-          border-bottom:1px solid rgba(255,255,255,.05); cursor:pointer;
+          border-bottom:1px solid var(--line-05); cursor:pointer;
         }
         .tc-toggle:last-child { border-bottom:none; }
         .tc-toggle input { margin-top:3px; width:17px; height:17px; accent-color:var(--primary); flex-shrink:0; }
@@ -420,25 +420,25 @@ window.App.teacherClasses = (function () {
         .tc-core-task {
           display:flex; align-items:center; gap:10px; padding:9px 11px;
           border-radius:10px; margin-bottom:5px; cursor:pointer;
-          border:1px solid transparent; background:rgba(255,255,255,.02);
+          border:1px solid transparent; background:var(--fill-02);
         }
         .tc-core-task:hover { background:rgba(14,165,233,.07); }
         .tc-core-task.on { border-color:rgba(14,165,233,.4); background:rgba(14,165,233,.09); }
         .tc-core-task input { width:17px; height:17px; accent-color:var(--primary); flex-shrink:0; }
         .tc-core-task__t { flex:1; font-size:13px; font-weight:600; color:var(--text); }
         .tc-core-hint {
-          font-size:10px; font-weight:800; color:#86efac;
+          font-size:10px; font-weight:800; color:var(--ink-green);
           background:rgba(34,197,94,.14); padding:2px 7px; border-radius:999px; white-space:nowrap;
         }
 
         .tc-drawer-back {
-          position:fixed; inset:0; background:rgba(0,0,0,.55);
+          position:fixed; inset:0; background:var(--veil-55);
           z-index:900; opacity:0; pointer-events:none; transition:opacity .2s ease;
         }
         .tc-drawer-back.open { opacity:1; pointer-events:auto; }
         .tc-drawer {
           position:fixed; top:0; right:0; bottom:0; width:min(440px, 92vw);
-          background:var(--bg-soft, #0f172a); border-left:1px solid var(--border);
+          background:var(--bg-soft, var(--panel-100)); border-left:1px solid var(--border);
           z-index:901; transform:translateX(100%); transition:transform .22s ease;
           overflow-y:auto; padding:22px;
         }
@@ -450,7 +450,7 @@ window.App.teacherClasses = (function () {
         .tc-stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0; }
         .tc-stat {
           padding:12px; border-radius:12px; border:1px solid var(--border);
-          background:rgba(255,255,255,.03);
+          background:var(--fill-03);
         }
         .tc-stat__l { font-size:11px; color:var(--text-dim); font-weight:700; }
         .tc-stat__v { font-size:20px; font-weight:900; color:var(--text); margin-top:3px; }
@@ -641,7 +641,7 @@ window.App.teacherClasses = (function () {
 
       const toolbar = `
         <div class="tc-strip">
-          <i class="ri-focus-3-line" style="color:#fcd34d; font-size:17px;"></i>
+          <i class="ri-focus-3-line" style="color:var(--ink-amber); font-size:17px;"></i>
 
           <select id="tcFocusSelect" class="tc-strip__select">
             <option value="">Без фокуса — доступні всі модулі</option>
@@ -723,7 +723,7 @@ window.App.teacherClasses = (function () {
                         <span class="tc-name">${escapeHtml(s.full_name || "Без імені")}</span>
                         ${ahead ? `<span class="tc-mini-tag">🔓 без черги</span>` : ""}
                         ${alertsOf(s.id).length
-                          ? `<span class="tc-mini-tag" style="color:#fca5a5; background:rgba(248,113,113,.12);"
+                          ? `<span class="tc-mini-tag" style="color:var(--ink-red); background:rgba(248,113,113,.12);"
                                    title="Прогрес виглядає дивно — варто перевірити">⚠️ перевір прогрес</span>`
                           : ""}
                       </span>
@@ -839,11 +839,11 @@ window.App.teacherClasses = (function () {
 
       const stateLine = ahead.length === 0
         ? `<div style="padding:12px 14px; border-radius:12px; background:rgba(34,197,94,.08);
-                      border:1px solid rgba(34,197,94,.25); color:#86efac; font-weight:700; font-size:13px;">
+                      border:1px solid rgba(34,197,94,.25); color:var(--ink-green); font-weight:700; font-size:13px;">
              ✓ Звичайний порядок: наступний модуль відкривається після закриття ядра попереднього
            </div>`
         : `<div style="padding:12px 14px; border-radius:12px; background:rgba(251,191,36,.1);
-                      border:1px solid rgba(251,191,36,.35); color:#fcd34d; font-weight:800; font-size:13px;">
+                      border:1px solid rgba(251,191,36,.35); color:var(--ink-amber); font-weight:800; font-size:13px;">
              🔓 Усі модулі відкриті ${ahead.length === total
                ? `всім учням (${total})`
                : `${ahead.length} з ${total} учнів`}
@@ -987,9 +987,9 @@ window.App.teacherClasses = (function () {
             </p>
           </div>
 
-          <div class="tc-field" style="border-top:1px solid rgba(255,255,255,.07); padding-top:14px;">
+          <div class="tc-field" style="border-top:1px solid var(--line-07); padding-top:14px;">
             <button class="teacher-btn teacher-btn--ghost" id="tcDeleteClass"
-                    style="color:#fca5a5; width:100%;">
+                    style="color:var(--ink-red); width:100%;">
               <i class="ri-delete-bin-line"></i> Видалити клас
             </button>
           </div>
@@ -1144,7 +1144,7 @@ window.App.teacherClasses = (function () {
           ${isAhead ? `
             <div style="margin-top:10px; padding:8px 12px; border-radius:10px;
                         background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.3);
-                        color:#fcd34d; font-size:12px; font-weight:700;">
+                        color:var(--ink-amber); font-size:12px; font-weight:700;">
               🔓 Усі модулі відкриті — звичайний порядок вимкнено
             </div>
           ` : ""}
@@ -1175,7 +1175,7 @@ window.App.teacherClasses = (function () {
             return `
               <div style="margin-top:16px; padding:13px 15px; border-radius:12px;
                           background:rgba(248,113,113,.08); border:1px solid rgba(248,113,113,.32);">
-                <div style="font-weight:800; font-size:13px; color:#fca5a5; margin-bottom:6px;">
+                <div style="font-weight:800; font-size:13px; color:var(--ink-red); margin-bottom:6px;">
                   ⚠️ Прогрес виглядає дивно
                 </div>
                 ${flags.slice(0, 3).map((f) => `
@@ -1206,12 +1206,12 @@ window.App.teacherClasses = (function () {
               <i class="ri-add-line"></i> Видати завдання
             </button>
             <button class="teacher-btn teacher-btn--ghost" id="tcStudentAhead"
-                    ${isAhead ? 'style="color:#fcd34d; border-color:rgba(251,191,36,.4);"' : ""}>
+                    ${isAhead ? 'style="color:var(--ink-amber); border-color:rgba(251,191,36,.4);"' : ""}>
               <i class="${isAhead ? "ri-lock-line" : "ri-lock-unlock-line"}"></i>
               ${isAhead ? "Повернути звичайний порядок" : "Дозволити йти вперед"}
             </button>
             <button class="teacher-btn teacher-btn--ghost" id="tcStudentRemove"
-                    style="color:#fca5a5;">
+                    style="color:var(--ink-red);">
               <i class="ri-user-unfollow-line"></i> Видалити з класу
             </button>
           </div>

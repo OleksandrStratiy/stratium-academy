@@ -1,0 +1,240 @@
+/* ==========================
+   КОЛЬОРИ ПОРТАЛУ
+
+   Тут і тільки тут живуть кольори обох тем. У стилях і в JS пишемо
+   var(--…), а не готовий колір: тоді нове місце одразу гарне в обох темах.
+
+   --fill-05   заливка поверх картки       --line-05   межа, розділювач
+   --shade-20  заглиблене місце            --sh-20     колір тіні
+   --well-55   поле, код   --panel-80  бічна панель   --card-40  картка
+   --ink-red   кольоровий текст (у світлій темі темніший, щоб читався)
+========================== */
+
+:root{
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --mono: 'Fira Code', monospace;
+  --radius: 18px;
+  --radius-sm: 12px;
+
+  /* ---------- темна тема (типова) ---------- */
+  --shadow: 0 14px 40px rgba(0,0,0,.35);
+  --bg: #0b1120;
+  --bg2: #060b18;
+  --sidebar: rgba(30,41,59,.92);
+  --surface: rgba(30,41,59,.62);
+  --surface2: rgba(30,41,59,.85);
+  --border: rgba(255,255,255,0.08);
+  --text: #f8fafc;
+  --text-dim: #94a3b8;
+  --primary: #0ea5e9;
+  --accent: #8b5cf6;
+  --success: #22c55e;
+  --danger: #fb7185;
+  --warn: #fbbf24;
+  --codebg: rgba(2,6,23,.75);
+  --term: rgba(2,6,23,.75);
+  --on-solid: #000;
+
+  /* з чого складаються відтінки нижче: «r g b» і множники */
+  --tint: 255 255 255;   --fill-k: 1;   --line-k: 1;   --line-0: 0;
+  --ink: 0 0 0;          --shade: 0 0 0;   --shade-k: 1;  --sh-k: 1;     --veil-k: 1;   --hover-k: 1;
+  --well: 2 6 23;        --panel: 15 23 42;   --card: 30 41 59;   --solid: 0;
+  --sky: 14 165 233;     --violet: 139 92 246;
+
+  --ink-red: #fca5a5;
+  --ink-red2: #fecaca;
+  --ink-red3: #ff8f8f;
+  --ink-red4: #ef4444;
+  --ink-red5: #fb7185;
+  --ink-red6: #fee2e2;
+  --ink-rose: #fecdd3;
+  --ink-rose2: #fda4af;
+  --ink-amber: #fcd34d;
+  --ink-amber2: #fde68a;
+  --ink-amber3: #fbbf24;
+  --ink-amber4: #f59e0b;
+  --ink-green: #86efac;
+  --ink-green2: #bbf7d0;
+  --ink-green3: #4ade80;
+  --ink-sky: #7dd3fc;
+  --ink-sky2: #e0f2fe;
+  --ink-sky3: #eff6ff;
+  --ink-sky4: #d9e2ff;
+  --ink-sky5: #dbeafe;
+  --ink-violet: #c4b5fd;
+  --ink-violet2: #ddd6fe;
+  --ink-violet3: #a78bfa;
+  --ink-body: rgba(203,213,225,.95);
+  --ink-code: rgba(226,232,240,.95);
+  --ink-code2: #e2e8f0;
+  --ink-out: #a1a1aa;
+  --ink-strong: rgba(255,255,255,.85);
+  --ink-faint-60: rgba(148,163,184,.6);
+  --ink-faint-95: rgba(148,163,184,.95);
+
+  /* підсвітка під мишкою */
+  --hover-02: rgb(var(--tint) / calc(.02 * var(--hover-k)));
+  --hover-03: rgb(var(--tint) / calc(.03 * var(--hover-k)));
+  --hover-04: rgb(var(--tint) / calc(.04 * var(--hover-k)));
+  --hover-045: rgb(var(--tint) / calc(.045 * var(--hover-k)));
+  --hover-05: rgb(var(--tint) / calc(.05 * var(--hover-k)));
+  --hover-07: rgb(var(--tint) / calc(.07 * var(--hover-k)));
+  --hover-08: rgb(var(--tint) / calc(.08 * var(--hover-k)));
+  --hover-10: rgb(var(--tint) / calc(.1 * var(--hover-k)));
+  --hover-18: rgb(var(--tint) / calc(.18 * var(--hover-k)));
+  --hover-22: rgb(var(--tint) / calc(.22 * var(--hover-k)));
+  /* легка заливка поверх картки */
+  --fill-01: rgb(var(--tint) / calc(.01 * var(--fill-k)));
+  --fill-02: rgb(var(--tint) / calc(.02 * var(--fill-k)));
+  --fill-025: rgb(var(--tint) / calc(.025 * var(--fill-k)));
+  --fill-03: rgb(var(--tint) / calc(.03 * var(--fill-k)));
+  --fill-035: rgb(var(--tint) / calc(.035 * var(--fill-k)));
+  --fill-04: rgb(var(--tint) / calc(.04 * var(--fill-k)));
+  --fill-045: rgb(var(--tint) / calc(.045 * var(--fill-k)));
+  --fill-05: rgb(var(--tint) / calc(.05 * var(--fill-k)));
+  --fill-06: rgb(var(--tint) / calc(.06 * var(--fill-k)));
+  --fill-07: rgb(var(--tint) / calc(.07 * var(--fill-k)));
+  --fill-08: rgb(var(--tint) / calc(.08 * var(--fill-k)));
+  --fill-10: rgb(var(--tint) / calc(.1 * var(--fill-k)));
+  --fill-12: rgb(var(--tint) / calc(.12 * var(--fill-k)));
+  --fill-14: rgb(var(--tint) / calc(.14 * var(--fill-k)));
+  --fill-15: rgb(var(--tint) / calc(.15 * var(--fill-k)));
+  --fill-28: rgb(var(--tint) / calc(.28 * var(--fill-k)));
+  /* межі й розділювачі */
+  --line-02: rgb(var(--tint) / calc(.02 * var(--line-k) + var(--line-0)));
+  --line-03: rgb(var(--tint) / calc(.03 * var(--line-k) + var(--line-0)));
+  --line-04: rgb(var(--tint) / calc(.04 * var(--line-k) + var(--line-0)));
+  --line-05: rgb(var(--tint) / calc(.05 * var(--line-k) + var(--line-0)));
+  --line-06: rgb(var(--tint) / calc(.06 * var(--line-k) + var(--line-0)));
+  --line-07: rgb(var(--tint) / calc(.07 * var(--line-k) + var(--line-0)));
+  --line-08: rgb(var(--tint) / calc(.08 * var(--line-k) + var(--line-0)));
+  --line-10: rgb(var(--tint) / calc(.1 * var(--line-k) + var(--line-0)));
+  --line-15: rgb(var(--tint) / calc(.15 * var(--line-k) + var(--line-0)));
+  --line-16: rgb(var(--tint) / calc(.16 * var(--line-k) + var(--line-0)));
+  --line-20: rgb(var(--tint) / calc(.2 * var(--line-k) + var(--line-0)));
+  --line-30: rgb(var(--tint) / calc(.3 * var(--line-k) + var(--line-0)));
+  /* заглиблені місця */
+  --shade-10: rgb(var(--shade) / calc(.1 * var(--shade-k)));
+  --shade-12: rgb(var(--shade) / calc(.12 * var(--shade-k)));
+  --shade-15: rgb(var(--shade) / calc(.15 * var(--shade-k)));
+  --shade-20: rgb(var(--shade) / calc(.2 * var(--shade-k)));
+  --shade-22: rgb(var(--shade) / calc(.22 * var(--shade-k)));
+  --shade-25: rgb(var(--shade) / calc(.25 * var(--shade-k)));
+  --shade-28: rgb(var(--shade) / calc(.28 * var(--shade-k)));
+  --shade-30: rgb(var(--shade) / calc(.3 * var(--shade-k)));
+  --shade-35: rgb(var(--shade) / calc(.35 * var(--shade-k)));
+  --shade-38: rgb(var(--shade) / calc(.38 * var(--shade-k)));
+  --shade-40: rgb(var(--shade) / calc(.4 * var(--shade-k)));
+  /* тіні */
+  --sh-10: rgb(var(--ink) / calc(.1 * var(--sh-k)));
+  --sh-12: rgb(var(--ink) / calc(.12 * var(--sh-k)));
+  --sh-14: rgb(var(--ink) / calc(.14 * var(--sh-k)));
+  --sh-16: rgb(var(--ink) / calc(.16 * var(--sh-k)));
+  --sh-18: rgb(var(--ink) / calc(.18 * var(--sh-k)));
+  --sh-20: rgb(var(--ink) / calc(.2 * var(--sh-k)));
+  --sh-25: rgb(var(--ink) / calc(.25 * var(--sh-k)));
+  --sh-45: rgb(var(--ink) / calc(.45 * var(--sh-k)));
+  --sh-50: rgb(var(--ink) / calc(.5 * var(--sh-k)));
+  --sh-60: rgb(var(--ink) / calc(.6 * var(--sh-k)));
+  /* затемнення під вікнами */
+  --veil-50: rgb(var(--ink) / calc(.5 * var(--veil-k)));
+  --veil-55: rgb(var(--ink) / calc(.55 * var(--veil-k)));
+  --veil-60: rgb(var(--ink) / calc(.6 * var(--veil-k)));
+  --veil-65: rgb(var(--ink) / calc(.65 * var(--veil-k)));
+  --veil-72: rgb(var(--ink) / calc(.72 * var(--veil-k)));
+  --veil-80: rgb(var(--ink) / calc(.8 * var(--veil-k)));
+  /* поля, код */
+  --well-22: rgb(var(--well) / calc(.22 + var(--solid)));
+  --well-25: rgb(var(--well) / calc(.25 + var(--solid)));
+  --well-28: rgb(var(--well) / calc(.28 + var(--solid)));
+  --well-35: rgb(var(--well) / calc(.35 + var(--solid)));
+  --well-45: rgb(var(--well) / calc(.45 + var(--solid)));
+  --well-55: rgb(var(--well) / calc(.55 + var(--solid)));
+  --well-58: rgb(var(--well) / calc(.58 + var(--solid)));
+  --well-72: rgb(var(--well) / calc(.72 + var(--solid)));
+  --well-98: rgb(var(--well) / calc(.98 + var(--solid)));
+  --well-100: rgb(var(--well) / calc(1 + var(--solid)));
+  /* бічні панелі */
+  --panel-60: rgb(var(--panel) / calc(.6 + var(--solid)));
+  --panel-75: rgb(var(--panel) / calc(.75 + var(--solid)));
+  --panel-80: rgb(var(--panel) / calc(.8 + var(--solid)));
+  --panel-82: rgb(var(--panel) / calc(.82 + var(--solid)));
+  --panel-85: rgb(var(--panel) / calc(.85 + var(--solid)));
+  --panel-98: rgb(var(--panel) / calc(.98 + var(--solid)));
+  --panel-100: rgb(var(--panel) / calc(1 + var(--solid)));
+  /* картки */
+  --card-22: rgb(var(--card) / calc(.22 + var(--solid)));
+  --card-30: rgb(var(--card) / calc(.3 + var(--solid)));
+  --card-40: rgb(var(--card) / calc(.4 + var(--solid)));
+  --card-50: rgb(var(--card) / calc(.5 + var(--solid)));
+  --card-60: rgb(var(--card) / calc(.6 + var(--solid)));
+  --card-70: rgb(var(--card) / calc(.7 + var(--solid)));
+  --card-98: rgb(var(--card) / calc(.98 + var(--solid)));
+  /* суцільний блакитний */
+  --solid-sky-95: rgb(var(--sky) / .95);
+  --solid-sky-98: rgb(var(--sky) / .98);
+  --solid-sky-100: rgb(var(--sky) / 1);
+  /* суцільний фіолетовий */
+  --solid-violet-90: rgb(var(--violet) / .9);
+  --solid-violet-95: rgb(var(--violet) / .95);
+  --solid-violet-100: rgb(var(--violet) / 1);
+}
+
+html[data-theme="light"]{
+  --shadow: 0 1px 2px rgb(30 50 105 / .06), 0 10px 28px rgb(30 50 105 / .09);
+  --bg: #eef3fc;
+  --bg2: #eef3fc;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface2: #ffffff;
+  --border: #d3ddf0;
+  --text: #17213a;
+  --text-dim: #52607e;
+  --primary: #0b62c4;
+  --accent: #6233d1;
+  --success: #0a7a43;
+  --danger: #c2203f;
+  --warn: #9a5b00;
+  --codebg: #ffffff;
+  --term: #17213a;
+  --on-solid: #ffffff;
+
+  --tint: 42 74 148;     --fill-k: 1.15;  --line-k: .5;  --line-0: .13;
+  --ink: 23 36 78;       --shade: 48 96 200;   --shade-k: .3;  --sh-k: .36;  --veil-k: .72;  --hover-k: 1.6;
+  --well: 247 250 255;   --panel: 255 255 255;   --card: 255 255 255;   --solid: 1;
+  --sky: 23 105 224;     --violet: 109 58 224;
+
+  --ink-red: #b3203a;
+  --ink-red2: #98182f;
+  --ink-red3: #b3203a;
+  --ink-red4: #c2203f;
+  --ink-red5: #b3203a;
+  --ink-red6: #6b1a2a;
+  --ink-rose: #98182f;
+  --ink-rose2: #b3203a;
+  --ink-amber: #8a5200;
+  --ink-amber2: #7a4800;
+  --ink-amber3: #8a5200;
+  --ink-amber4: #9a5200;
+  --ink-green: #0a6b3b;
+  --ink-green2: #075430;
+  --ink-green3: #0a6b3b;
+  --ink-sky: #0b5cb8;
+  --ink-sky2: #0a3f82;
+  --ink-sky3: #0a3f82;
+  --ink-sky4: #24407a;
+  --ink-sky5: #0a3f82;
+  --ink-violet: #5b2fc9;
+  --ink-violet2: #4a25a8;
+  --ink-violet3: #6233d1;
+  --ink-body: #2f3b57;
+  --ink-code: #17213a;
+  --ink-code2: #17213a;
+  --ink-out: #43506e;
+  --ink-strong: #17213a;
+  --ink-faint-60: #66738f;
+  --ink-faint-95: #5b6988;
+
+  /* картки у світлій темі просто білі */
+  --fill-01: #fff; --fill-02: #fff; --fill-025: #fff; --fill-03: #fff; --fill-035: #fff; --fill-04: #fff; --fill-045: #fff; --fill-05: #fff;
+}

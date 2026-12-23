@@ -144,10 +144,10 @@ window.App.uiCourse = (function () {
              style="${unlocked ? "" : "opacity:.55; cursor:not-allowed;"}">
 
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-            <div style="font-size:34px; margin-bottom:10px; color:${mod.color || "inherit"}">
+            <div class="mod-ico" style="--mc:${mod.color || "#0b62c4"}; font-size:34px; margin-bottom:10px; color:${mod.color || "inherit"}">
               ${mod.icon ? `<i class="${mod.icon}"></i>` : "📘"}
             </div>
-            ${mp.debts ? `<div style="font-size:12px; color:#fcd34d;" title="Позначено як складні">📌 ${mp.debts}</div>` : ""}
+            ${mp.debts ? `<div style="font-size:12px; color:var(--ink-amber);" title="Позначено як складні">📌 ${mp.debts}</div>` : ""}
           </div>
 
           <h3>

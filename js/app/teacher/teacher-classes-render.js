@@ -299,8 +299,8 @@ function renderStudentModuleAccessGroup(student, course, module) {
           if (diff === "Senior") textColor = "var(--danger)";
 
           return `
-            <details style="margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; overflow: hidden;">
-              <summary class="level-summary" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; cursor: pointer; list-style: none; border-bottom: 1px solid rgba(255,255,255,0.03);">
+            <details style="margin-bottom: 8px; border: 1px solid var(--line-05); border-radius: 8px; overflow: hidden;">
+              <summary class="level-summary" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; cursor: pointer; list-style: none; border-bottom: 1px solid var(--line-03);">
                 <div style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: ${textColor};">
                   <span>${escapeHtml(diff)}</span>
                   <span style="opacity: 0.5; font-weight: 400;">(${groupTasks.length})</span>
@@ -308,7 +308,7 @@ function renderStudentModuleAccessGroup(student, course, module) {
                 <i class="ri-arrow-down-s-line level-chevron" style="color: var(--text-dim);"></i>
               </summary>
               
-              <div style="padding: 4px 12px; background: rgba(0,0,0,0.1);">
+              <div style="padding: 4px 12px; background: var(--shade-10);">
                 ${groupTasks.map(({ task, originalIndex }) => {
                   const taskState = getTaskAccessState(student, course.courseId, module.moduleId, originalIndex);
                   let taskSelectClass = "teacher-access-select custom-select custom-select--small";
@@ -413,8 +413,8 @@ const sortedKeys = Object.keys(groups).sort((a, b) => {
 
           // Прибрали open (згорнуто за замовчуванням) та прибрали background (без заливки)
           return `
-            <details style="margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; overflow: hidden;">
-              <summary class="level-summary" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; cursor: pointer; list-style: none; border-bottom: 1px solid rgba(255,255,255,0.03);">
+            <details style="margin-bottom: 8px; border: 1px solid var(--line-05); border-radius: 8px; overflow: hidden;">
+              <summary class="level-summary" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; cursor: pointer; list-style: none; border-bottom: 1px solid var(--line-03);">
                 <div style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: ${textColor};">
                   <span>${escapeHtml(diff)}</span>
                   <span style="opacity: 0.5; font-weight: 400;">(${groupTasks.length})</span>
@@ -422,7 +422,7 @@ const sortedKeys = Object.keys(groups).sort((a, b) => {
                 <i class="ri-arrow-down-s-line level-chevron" style="color: var(--text-dim);"></i>
               </summary>
               
-              <div style="padding: 4px 12px; background: rgba(0,0,0,0.1);">
+              <div style="padding: 4px 12px; background: var(--shade-10);">
                 ${groupTasks.map(({ task, originalIndex }) => {
                   const taskState = getClassTaskAccessState(classRow, course.courseId, module.moduleId, originalIndex);
                   let taskSelectClass = "teacher-access-select custom-select custom-select--small";
@@ -461,7 +461,7 @@ function renderClassAccessBlock(classRow) {
       .access-course-title { 
         font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; 
         color: var(--primary); margin: 20px 0 10px 0; font-weight: 800; 
-        border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; 
+        border-bottom: 1px solid var(--line-05); padding-bottom: 8px; 
       }
       
       /* Верхній рядок керування */
@@ -472,8 +472,8 @@ function renderClassAccessBlock(classRow) {
         gap:12px;
         margin: 6px 0 14px 0;
         padding: 10px 12px;
-        background: rgba(30,41,59,0.22);
-        border: 1px solid rgba(255,255,255,0.05);
+        background: var(--card-22);
+        border: 1px solid var(--line-05);
         border-radius: 12px;
       }
       .access-topbar__title{
@@ -508,18 +508,18 @@ function renderClassAccessBlock(classRow) {
       
       /* Стилі красивих акордеонів */
       .module-accordion { 
-        background: rgba(30,41,59,0.3); border: 1px solid rgba(255,255,255,0.05); 
+        background: var(--card-30); border: 1px solid var(--line-05); 
         border-radius: 12px; margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s; 
       }
       .module-accordion[open] { 
-        border-color: rgba(14, 165, 233, 0.3); background: rgba(30,41,59,0.5); 
+        border-color: rgba(14, 165, 233, 0.3); background: var(--card-50); 
       }
       .module-summary { 
         display: flex; justify-content: space-between; align-items: center; 
         padding: 12px 16px; cursor: pointer; list-style: none; gap: 16px; 
       }
       .module-summary::-webkit-details-marker { display: none; }
-      .module-summary:hover { background: rgba(255,255,255,0.03); }
+      .module-summary:hover { background: var(--hover-03); }
       
       .module-summary-left { display: flex; align-items: center; gap: 14px; }
       .module-icon { 
@@ -536,34 +536,34 @@ function renderClassAccessBlock(classRow) {
       
       /* КАСТОМНІ СЕЛЕКТИ */
       .custom-select {
-        appearance: none; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); 
+        appearance: none; background: var(--shade-30); border: 1px solid var(--line-10); 
         color: var(--text); padding: 8px 32px 8px 12px; border-radius: 8px; 
         font-size: 13px; font-weight: 600; font-family: var(--font); cursor: pointer;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 15l-5-5h10z'/%3E%3C/svg%3E");
         background-repeat: no-repeat; background-position: right 8px center; background-size: 18px; 
         transition: 0.2s;
       }
-      .custom-select:hover { border-color: rgba(255,255,255,0.3); }
+      .custom-select:hover { border-color: var(--line-30); }
       .custom-select:focus { border-color: var(--primary); outline: none; }
       
-      .custom-select--unlocked { color: #4ade80; background-color: rgba(34, 197, 94, 0.05); border-color: rgba(34, 197, 94, 0.3); }
-      .custom-select--locked { color: #fb7185; background-color: rgba(244, 63, 94, 0.05); border-color: rgba(244, 63, 94, 0.3); }
+      .custom-select--unlocked { color: var(--ink-green3); background-color: rgba(34, 197, 94, 0.05); border-color: rgba(34, 197, 94, 0.3); }
+      .custom-select--locked { color: var(--ink-red5); background-color: rgba(244, 63, 94, 0.05); border-color: rgba(244, 63, 94, 0.3); }
       .custom-select--small { padding: 4px 28px 4px 10px; font-size: 12px; border-radius: 6px; }
       
       /* Внутрішній список завдань */
       .module-body { 
-        background: rgba(0,0,0,0.15); border-top: 1px solid rgba(255,255,255,0.05); 
+        background: var(--shade-15); border-top: 1px solid var(--line-05); 
         padding: 8px 16px; 
       }
       .task-access-row { 
         display: flex; justify-content: space-between; align-items: center; 
-        padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); 
+        padding: 10px 0; border-bottom: 1px dashed var(--line-05); 
       }
       .task-access-row:last-child { border-bottom: none; }
       .task-name { font-size: 13px; color: var(--text-dim); display: flex; align-items: center; gap: 10px; }
       .task-num { 
         color: var(--text); font-family: var(--mono); font-size: 11px; 
-        background: rgba(255,255,255,0.1); width: 20px; height: 20px; 
+        background: var(--fill-10); width: 20px; height: 20px; 
         display: flex; align-items: center; justify-content: center; border-radius: 4px; 
       }
     </style>

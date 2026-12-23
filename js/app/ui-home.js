@@ -315,8 +315,8 @@ async function runManualStudentCode(code, inputSource = "", onOutput = null) {
           elNotifBadge.style.animation = "none";
           elNotifBell.querySelector('i').className = "ri-notification-3-line";
           elNotifBell.querySelector('i').style.color = "var(--text)";
-          elNotifBell.style.borderColor = "rgba(255,255,255,0.1)";
-          elNotifBell.style.background = "rgba(255,255,255,0.05)";
+          elNotifBell.style.borderColor = "var(--line-10)";
+          elNotifBell.style.background = "var(--fill-05)";
         }
       }
     }
@@ -342,11 +342,11 @@ const isAuto =
         const color = isReturned ? "var(--danger)" : (isAuto ? "var(--success)" : "var(--primary)");
 
         return `
-          <div class="notif-item" onclick="document.querySelector('[data-home-tab=assignments]').click(); document.getElementById('uiNotificationDropdown').style.display = 'none';" style="padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.2s; position: relative;">
+          <div class="notif-item" onclick="document.querySelector('[data-home-tab=assignments]').click(); document.getElementById('uiNotificationDropdown').style.display = 'none';" style="padding: 14px 16px; border-bottom: 1px solid var(--line-05); cursor: pointer; transition: background 0.2s; position: relative;">
             <div style="font-size: 10px; text-transform: uppercase; color: ${color}; font-weight: 800; margin-bottom: 6px; letter-spacing: 0.05em;">${title}</div>
             <div style="font-size: 14px; color: var(--text); font-weight: 700; margin-bottom: 6px; line-height: 1.3;">${escapeHtml(item.title_snapshot || "Без назви")}</div>
             <div style="font-size: 11px; color: var(--text-dim); display: flex; align-items: center; gap: 4px;"><i class="ri-calendar-event-line"></i> Дедлайн: ${escapeHtml(formatAssignmentDate(item.due_at))}</div>
-            <style>.notif-item:hover { background: rgba(255,255,255,0.03); }</style>
+            <style>.notif-item:hover { background: var(--hover-03); }</style>
           </div>
         `;
       }).join("");
@@ -368,7 +368,7 @@ const isAuto =
       mount.innerHTML = `
         <style>@keyframes pulseDanger { 0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); } }</style>
         <div style="display: flex; justify-content: center; margin-bottom: 40px; margin-top: 10px;">
-          <div style="display: flex; gap: 8px; background: rgba(0,0,0,0.3); padding: 6px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+          <div style="display: flex; gap: 8px; background: var(--shade-30); padding: 6px; border-radius: 16px; border: 1px solid var(--line-05);">
             <button class="teacher-btn ${currentHomeTab === 'courses' ? 'teacher-btn--primary' : 'teacher-btn--ghost'}" data-home-tab="courses" style="margin: 0; border-radius: 12px; padding: 10px 24px; font-size: 15px; border: none; background: ${currentHomeTab === 'courses' ? 'var(--primary)' : 'transparent'};"><i class="ri-book-open-fill"></i> Навчальні курси</button>
             <button class="teacher-btn ${currentHomeTab === 'assignments' ? 'teacher-btn--primary' : 'teacher-btn--ghost'}" data-home-tab="assignments" style="margin: 0; border-radius: 12px; padding: 10px 24px; font-size: 15px; position: relative; border: none; background: ${currentHomeTab === 'assignments' ? 'var(--accent)' : 'transparent'}; color: ${currentHomeTab === 'assignments' ? '#fff' : 'var(--text-dim)'};">
               <i class="ri-file-edit-fill"></i> Мої завдання
@@ -394,10 +394,10 @@ const isAuto =
       if (!grid) return;
       grid.innerHTML = `
         <style>
-          .course-premium-card { background: rgba(30,41,59,0.4); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
-          .course-premium-card:hover { transform: translateY(-6px); background: rgba(30,41,59,0.7); border-color: rgba(14, 165, 233, 0.4); box-shadow: 0 15px 35px rgba(0,0,0,0.25), 0 0 20px rgba(14,165,233,0.1); }
+          .course-premium-card { background: var(--card-40); border: 1px solid var(--line-05); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+          .course-premium-card:hover { transform: translateY(-6px); background: var(--card-70); border-color: rgba(14, 165, 233, 0.4); box-shadow: 0 15px 35px var(--sh-25), 0 0 20px rgba(14,165,233,0.1); }
           .course-premium-card:hover .course-action-icon { transform: translateX(6px); color: var(--primary); }
-          .course-icon-wrapper { width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: inset 0 4px 10px rgba(0,0,0,0.2); transition: all 0.3s; }
+          .course-icon-wrapper { width: 56px; height: 56px; border-radius: 16px; background: var(--fill-03); border: 1px solid var(--line-05); display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: inset 0 4px 10px var(--sh-20); transition: all 0.3s; }
           .course-premium-card:hover .course-icon-wrapper { background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.2); }
           .course-desc-text { margin: 0 0 24px 0; font-size: 13px; color: var(--text-dim); line-height: 1.5; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         </style>
@@ -410,18 +410,18 @@ const isAuto =
           let statusHtml = '';
           if (isCompleted) { statusHtml = `<span style="color: var(--success); background: rgba(34,197,94,0.1); padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"><i class="ri-check-double-line"></i> Пройдено</span>`; }
           else if (isStarted) { statusHtml = `<span style="color: var(--warn); background: rgba(251,191,36,0.1); padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"><i class="ri-play-circle-line"></i> В процесі</span>`; }
-          else { statusHtml = `<span style="color: var(--text-dim); background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"><i class="ri-star-line"></i> Новий</span>`; }
+          else { statusHtml = `<span style="color: var(--text-dim); background: var(--fill-05); padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"><i class="ri-star-line"></i> Новий</span>`; }
           const btnText = isCompleted ? "Повторити матеріал" : (isStarted ? "Продовжити навчання" : "Почати курс");
           return `
             <div class="course-premium-card" data-open-course="${escapeHtml(c.id)}">
-              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);"></div>
+              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--fill-15), transparent);"></div>
               <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;"><div class="course-icon-wrapper">${c.icon}</div><div>${statusHtml}</div></div>
               <h3 style="margin: 0 0 8px 0; font-size: 18px; color: var(--text); font-weight: 800; line-height: 1.3;">${escapeHtml(c.title)}</h3>
               <p class="course-desc-text">${escapeHtml(c.desc)}</p>
               <div style="margin-top: auto;">
                 <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px;"><span style="color: var(--text-dim);">${p.done} / ${p.total} завдань</span><span style="color: var(--primary);">${p.pct}%</span></div>
-                <div style="height: 6px; background: rgba(0,0,0,0.4); border-radius: 3px; overflow: hidden; margin-bottom: 16px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);"><div style="height: 100%; width: ${p.pct}%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 3px; box-shadow: 0 0 10px var(--primary);"></div></div>
-                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 16px;"><span style="font-size: 13px; font-weight: 700; color: var(--text);">${btnText}</span><i class="ri-arrow-right-line course-action-icon" style="font-size: 18px; color: var(--text-dim); transition: all 0.3s;"></i></div>
+                <div style="height: 6px; background: var(--shade-40); border-radius: 3px; overflow: hidden; margin-bottom: 16px; box-shadow: inset 0 1px 2px var(--sh-50);"><div style="height: 100%; width: ${p.pct}%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 3px; box-shadow: 0 0 10px var(--primary);"></div></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line-05); padding-top: 16px;"><span style="font-size: 13px; font-weight: 700; color: var(--text);">${btnText}</span><i class="ri-arrow-right-line course-action-icon" style="font-size: 18px; color: var(--text-dim); transition: all 0.3s;"></i></div>
               </div>
             </div>`;
         }).join("")}
@@ -532,7 +532,7 @@ const isAuto =
       }
       if (!state?.user || state.user.role !== "student") { mount.innerHTML = ""; return; }
       mount.style.maxWidth = "800px"; mount.style.margin = "0 auto"; mount.style.width = "100%";
-      mount.innerHTML = `<div class="teacher-empty" style="padding: 40px; background: rgba(0,0,0,0.2); border-radius: 16px;"><i class="ri-loader-4-line ri-spin"></i> Завантаження завдань...</div>`;
+      mount.innerHTML = `<div class="teacher-empty" style="padding: 40px; background: var(--shade-20); border-radius: 16px;"><i class="ri-loader-4-line ri-spin"></i> Завантаження завдань...</div>`;
 
       try {
         const [assignments, letSubmissions] = await Promise.all([fetchStudentAssignments(), fetchStudentSubmissions()]);
@@ -618,7 +618,7 @@ const isAuto =
         updateHeaderStats();
 
         if (!assignments.length) {
-          mount.innerHTML = `<div style="padding: 60px 20px; background: rgba(30,41,59,0.3); border: 1px dashed rgba(255,255,255,0.1); border-radius: 20px; text-align: center;"><i class="ri-cup-line" style="font-size: 56px; color: var(--text-dim); margin-bottom: 16px; display: inline-block;"></i><div style="color: var(--text); font-size: 18px; font-weight: 600;">Немає завдань</div><div style="color: var(--text-dim); font-size: 15px; margin-top: 8px;">Вчитель поки що нічого не задав. Можеш відпочивати! 🎉</div></div>`;
+          mount.innerHTML = `<div style="padding: 60px 20px; background: var(--card-30); border: 1px dashed var(--line-10); border-radius: 20px; text-align: center;"><i class="ri-cup-line" style="font-size: 56px; color: var(--text-dim); margin-bottom: 16px; display: inline-block;"></i><div style="color: var(--text); font-size: 18px; font-weight: 600;">Немає завдань</div><div style="color: var(--text-dim); font-size: 15px; margin-top: 8px;">Вчитель поки що нічого не задав. Можеш відпочивати! 🎉</div></div>`;
           return;
         }
 
@@ -671,10 +671,10 @@ if (isAutoTask) {
           if (subStatus === "review") { statusColor = "var(--warn)"; statusBg = "rgba(251, 191, 36, 0.1)"; statusLabel = "Перевіряється"; icon = "ri-eye-line"; }
           if (subStatus === "reviewed") { statusColor = "var(--success)"; statusBg = "rgba(34, 197, 94, 0.1)"; statusLabel = "Оцінено"; icon = "ri-check-double-line"; }
           if (subStatus === "returned") { statusColor = "var(--danger)"; statusBg = "rgba(244, 63, 94, 0.1)"; statusLabel = "Доопрацювати"; icon = "ri-error-warning-line"; }
-          if (item.status === "closed") { statusColor = "var(--text-dim)"; statusBg = "rgba(255, 255, 255, 0.05)"; statusLabel = "Закрито"; icon = "ri-lock-line"; }
+          if (item.status === "closed") { statusColor = "var(--text-dim)"; statusBg = "var(--fill-05)"; statusLabel = "Закрито"; icon = "ri-lock-line"; }
 
           return `
-            <details class="student-task-accordion" style="background: rgba(30,41,59,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; margin-bottom: 12px; overflow: hidden; border-left: 4px solid ${statusColor}; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: background 0.2s;" ${isOpen ? "open" : ""}>
+            <details class="student-task-accordion" style="background: var(--card-30); border: 1px solid var(--line-05); border-radius: 16px; margin-bottom: 12px; overflow: hidden; border-left: 4px solid ${statusColor}; box-shadow: 0 4px 15px var(--sh-10); transition: background 0.2s;" ${isOpen ? "open" : ""}>
               <summary class="student-task-summary" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none;">
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                   <div style="display: flex; align-items: center; gap: 10px;">
@@ -685,20 +685,20 @@ if (isAutoTask) {
                 </div>
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
   ${scoreBadge}
-  <div style="font-size: 11px; color: var(--text); display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.02);">
+  <div style="font-size: 11px; color: var(--text); display: flex; align-items: center; gap: 6px; background: var(--shade-30); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-02);">
     <i class="ri-calendar-event-line" style="color: ${item.due_at ? 'var(--primary)' : 'var(--text-dim)'};"></i>
     Дедлайн: ${escapeHtml(formatAssignmentDate(item.due_at))}
   </div>
-  <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center;">
+  <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--fill-05); display: flex; align-items: center; justify-content: center;">
     <i class="ri-arrow-down-s-line task-chevron" style="font-size: 20px; color: var(--text-dim); transition: transform 0.3s;"></i>
   </div>
 </div>
               </summary>
               
-              <div style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.15);">
+              <div style="padding: 20px; border-top: 1px solid var(--line-05); background: var(--shade-15);">
                 <div style="font-size: 14px; color: var(--text-dim); line-height: 1.6; margin-bottom: 20px; white-space: pre-wrap;">${item.description_snapshot ? escapeHtml(item.description_snapshot) : "Опис відсутній."}</div>
 
-                ${item.note_for_student ? `<div style="background: rgba(0,0,0,0.2); padding: 14px; border-left: 2px solid var(--accent); border-radius: 0 10px 10px 0; font-size: 13px; color: var(--text); margin-bottom: 20px;"><b style="color: var(--accent); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 6px;">Від вчителя:</b> ${escapeHtml(item.note_for_student)}</div>` : ``}
+                ${item.note_for_student ? `<div style="background: var(--shade-20); padding: 14px; border-left: 2px solid var(--accent); border-radius: 0 10px 10px 0; font-size: 13px; color: var(--text); margin-bottom: 20px;"><b style="color: var(--accent); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 6px;">Від вчителя:</b> ${escapeHtml(item.note_for_student)}</div>` : ``}
 
                 ${isAutoAssignment ? `
                   <div style="margin-top: 20px;">
@@ -739,7 +739,7 @@ if (isAutoTask) {
                           const left = Math.max(0, p.total - p.done);
 
                           return `
-                            <div style="background: rgba(0,0,0,0.2); padding: 18px; border-radius: 12px;
+                            <div style="background: var(--shade-20); padding: 18px; border-radius: 12px;
                                         border-left: 2px solid var(--primary); margin-bottom: 16px;">
                               <div style="display:flex; justify-content:space-between; align-items:baseline;
                                           gap:10px; margin-bottom:10px; flex-wrap:wrap;">
@@ -751,7 +751,7 @@ if (isAutoTask) {
                                 </span>
                               </div>
 
-                              <div style="height:8px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden;">
+                              <div style="height:8px; border-radius:99px; background:var(--fill-08); overflow:hidden;">
                                 <div style="height:100%; width:${pct}%;
                                             background:linear-gradient(90deg, var(--primary), #22c55e);"></div>
                               </div>
@@ -760,7 +760,7 @@ if (isAutoTask) {
                                 ${left === 0
                                   ? "✅ Усе закрито — оцінка виставиться автоматично."
                                   : `Лишилось ${left} ${left === 1 ? "задача" : "задач"}. Оцінка рахується автоматично й підвищується, коли доробиш.`}
-                                ${p.debts ? `<div style="color:#fcd34d; margin-top:6px;">📌 ${p.debts} позначено як складні — вчитель це бачить</div>` : ""}
+                                ${p.debts ? `<div style="color:var(--ink-amber); margin-top:6px;">📌 ${p.debts} позначено як складні — вчитель це бачить</div>` : ""}
                               </div>
                             </div>
 
@@ -778,7 +778,7 @@ if (isAutoTask) {
 
                         // ---- завдання на одну задачу ----
                         return `
-                          <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 2px solid var(--primary); margin-bottom: 16px;">
+                          <div style="background: var(--shade-20); padding: 16px; border-radius: 12px; border-left: 2px solid var(--primary); margin-bottom: 16px;">
                             <p style="margin: 0; font-size: 13px; color: var(--text-dim);">Це завдання виконується в інтерактивному терміналі. Натисни кнопку нижче, щоб перейти до виконання. Як тільки ти пройдеш перевірку, воно автоматично зарахується вчителю.</p>
                           </div>
                           <button
@@ -796,7 +796,7 @@ if (isAutoTask) {
                   </div>
                 ` : `
 ${sub ? `
-  <div style="margin-top: 10px; padding: 16px; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; background: rgba(0,0,0,0.2);">
+  <div style="margin-top: 10px; padding: 16px; border: 1px solid var(--line-05); border-radius: 12px; background: var(--shade-20);">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap:12px; flex-wrap:wrap;">
       <div style="font-size: 11px; text-transform: uppercase; color: var(--text-dim); font-weight: 700;">
         Твоя відповідь
@@ -804,7 +804,7 @@ ${sub ? `
       ${sub.points != null ? `<div style="background: rgba(34,197,94,0.15); color: var(--success); padding: 4px 12px; border-radius: 8px; font-weight: 800; font-size: 13px;">Оцінка: ${sub.points} / ${item.max_score_snapshot || 12}</div>` : ""}
     </div>
 
-    <div style="font-family: var(--mono); font-size: 13px; color: var(--text); white-space: pre-wrap; background: rgba(0,0,0,0.4); padding: 16px; border-radius: 10px; max-height: 160px; overflow-y: auto;">
+    <div style="font-family: var(--mono); font-size: 13px; color: var(--text); white-space: pre-wrap; background: var(--shade-40); padding: 16px; border-radius: 10px; max-height: 160px; overflow-y: auto;">
       ${escapeHtml(sub.submission_text || "—")}
     </div>
 
@@ -846,7 +846,7 @@ ${(() => {
             style="margin-top:18px; display:flex; flex-direction:column; gap:12px;">
 
         <div style="padding:18px; border-radius:14px; text-align:center;
-                    border:2px dashed rgba(255,255,255,.15); background:rgba(0,0,0,.25);">
+                    border:2px dashed var(--line-15); background:var(--shade-25);">
           <div style="font-size:28px; margin-bottom:6px;">📎</div>
           <div style="font-weight:800; font-size:14px; color:var(--text); margin-bottom:4px;">
             Прикріпи файл із роботою
@@ -860,7 +860,7 @@ ${(() => {
                  style="display:block; margin:0 auto; max-width:100%; font-size:13px; color:var(--text-dim);">
 
           ${sub?.file_name ? `
-            <div style="margin-top:12px; font-size:12px; color:#86efac;">
+            <div style="margin-top:12px; font-size:12px; color:var(--ink-green);">
               ✓ Надіслано: ${escapeHtml(sub.file_name)}
               <button type="button" data-open-submission-file="${escapeHtml(sub.file_url || "")}"
                       style="background:none; border:none; color:var(--primary); cursor:pointer;
@@ -871,7 +871,7 @@ ${(() => {
         </div>
 
         <textarea name="submissionText" rows="2" class="teacher-input"
-                  style="margin:0; font-size:14px; padding:14px; background:rgba(0,0,0,.3); border-radius:12px;"
+                  style="margin:0; font-size:14px; padding:14px; background:var(--shade-30); border-radius:12px;"
                   placeholder="Коментар до роботи (необовʼязково)">${escapeHtml(sub?.submission_text || "")}</textarea>
 
         <button type="submit" class="teacher-btn teacher-btn--primary"
@@ -889,13 +889,13 @@ ${(() => {
           style="margin-top:${sub ? '20px' : '18px'}; display:flex; flex-direction:column; gap:12px;">
       <textarea name="submissionText" rows="${sub ? 3 : 6}" class="teacher-input"
                 style="margin:0; font-size:14px; padding:16px; font-family:var(--font);
-                       background:rgba(0,0,0,.3); border-radius:12px;"
+                       background:var(--shade-30); border-radius:12px;"
                 placeholder="Напиши свою відповідь сюди...">${escapeHtml(sub?.submission_text || "")}</textarea>
 
       <button type="submit" class="teacher-btn teacher-btn--primary"
               style="margin:0; padding:12px; font-size:14px; border-radius:12px; justify-content:center;
-                     background:${sub ? 'rgba(255,255,255,.05)' : 'var(--primary)'};
-                     border-color:${sub ? 'rgba(255,255,255,.1)' : 'var(--primary)'};
+                     background:${sub ? 'var(--fill-05)' : 'var(--primary)'};
+                     border-color:${sub ? 'var(--line-10)' : 'var(--primary)'};
                      color:${sub ? 'var(--text)' : '#fff'};">
         <i class="${sub ? 'ri-edit-2-line' : 'ri-send-plane-fill'}"></i>
         ${sub ? "Редагувати та надіслати знову" : "Відправити на перевірку"}
@@ -923,7 +923,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
         position: fixed;
         inset: 0;
         z-index: 9999;
-        background: rgba(2,6,23,0.72);
+        background: var(--well-72);
         backdrop-filter: blur(8px);
         display: flex;
         align-items: center;
@@ -937,12 +937,12 @@ const renderManualAssignmentModal = ({ item, sub }) => {
           max-height: 92vh;
           overflow: auto;
           border-radius: 20px;
-          background: linear-gradient(180deg, rgba(15,23,42,0.98), rgba(2,6,23,0.98));
-          border: 1px solid rgba(255,255,255,0.08);
-          box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+          background: linear-gradient(180deg, var(--panel-98), var(--well-98));
+          border: 1px solid var(--line-08);
+          box-shadow: 0 30px 80px var(--sh-45);
         "
       >
-        <div style="padding: 22px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; gap:16px; align-items:flex-start;">
+        <div style="padding: 22px 24px; border-bottom: 1px solid var(--line-06); display:flex; justify-content:space-between; gap:16px; align-items:flex-start;">
           <div>
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
               <span style="background: rgba(14,165,233,0.12); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase;">
@@ -970,7 +970,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
         </div>
 
         <div style="padding: 24px; display:flex; flex-direction:column; gap:20px;">
-          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:16px; padding:18px;">
+          <div style="background: var(--fill-03); border:1px solid var(--line-05); border-radius:16px; padding:18px;">
             <div style="font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:800; color:var(--primary); margin-bottom:10px;">
               Умова
             </div>
@@ -991,7 +991,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
           ` : ``}
 
           ${sub ? `
-            <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:16px; padding:18px;">
+            <div style="background: var(--fill-03); border:1px solid var(--line-05); border-radius:16px; padding:18px;">
               <div style="display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
                 <div style="font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:800; color:var(--text-dim);">
                   Попередня відповідь
@@ -1003,7 +1003,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
                 ` : ``}
               </div>
 
-              <div style="font-family: ${isCodeTask ? 'var(--mono)' : 'var(--font)'}; font-size:13px; color:var(--text); white-space:pre-wrap; background: rgba(0,0,0,0.35); padding:16px; border-radius:12px; max-height:220px; overflow:auto;">
+              <div style="font-family: ${isCodeTask ? 'var(--mono)' : 'var(--font)'}; font-size:13px; color:var(--text); white-space:pre-wrap; background: var(--shade-35); padding:16px; border-radius:12px; max-height:220px; overflow:auto;">
                 ${escapeHtml(sub.submission_text || "—")}
               </div>
 
@@ -1017,7 +1017,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
           ` : ``}
 
           ${isCodeTask ? `
-            <div class="cardx editor-card" style="background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.05); border-radius:16px; overflow:hidden;">
+            <div class="cardx editor-card" style="background: var(--shade-28); border: 1px solid var(--line-05); border-radius:16px; overflow:hidden;">
               <div class="editor-head">
                 <span>main.py</span>
                 <div class="editor-actions">
@@ -1031,7 +1031,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
               </div>
             </div>
 
-            <div class="cardx term-card" style="background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.05); border-radius:16px; overflow:hidden;">
+            <div class="cardx term-card" style="background: var(--shade-28); border: 1px solid var(--line-05); border-radius:16px; overflow:hidden;">
               <div class="term-head">
                 <span class="term-title"><i class="ri-terminal-box-line"></i> Terminal</span>
                 <span class="tiny mutedish" id="studentManualTermStatus">Ready</span>
@@ -1080,8 +1080,8 @@ const renderManualAssignmentModal = ({ item, sub }) => {
             ${canSubmit ? `
               <form data-student-modal-submit-form="${item.id}" data-is-code="0" style="display:flex; flex-direction:column; gap:12px;">
                 ${String(item.solution_format_snapshot || "") === "file" ? `
-                  <div style="padding:18px; border-radius:14px; border:2px dashed rgba(255,255,255,.15);
-                              background:rgba(0,0,0,.25); text-align:center;">
+                  <div style="padding:18px; border-radius:14px; border:2px dashed var(--line-15);
+                              background:var(--shade-25); text-align:center;">
                     <div style="font-size:30px; margin-bottom:6px;">📎</div>
                     <div style="font-weight:800; font-size:14px; color:var(--text); margin-bottom:4px;">
                       Прикріпи файл із роботою
@@ -1095,7 +1095,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
                            style="display:block; margin:0 auto; max-width:100%; font-size:13px; color:var(--text-dim);">
 
                     ${sub?.file_name ? `
-                      <div style="margin-top:12px; font-size:12px; color:#86efac;">
+                      <div style="margin-top:12px; font-size:12px; color:var(--ink-green);">
                         ✓ Уже надіслано: ${escapeHtml(sub.file_name)}
                         <button type="button" data-open-submission-file="${escapeHtml(sub.file_url || "")}"
                                 style="background:none; border:none; color:var(--primary);
@@ -1110,7 +1110,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
                     name="submissionText"
                     rows="3"
                     class="teacher-input"
-                    style="margin:0; padding:14px; font-size:14px; background: rgba(0,0,0,0.38); border-radius: 14px;"
+                    style="margin:0; padding:14px; font-size:14px; background: var(--shade-38); border-radius: 14px;"
                     placeholder="Коментар до роботи (необовʼязково)"
                   >${escapeHtml(sub?.submission_text || "")}</textarea>
                 ` : `
@@ -1118,7 +1118,7 @@ const renderManualAssignmentModal = ({ item, sub }) => {
                     name="submissionText"
                     rows="12"
                     class="teacher-input"
-                    style="margin:0; padding:16px; font-size:14px; background: rgba(0,0,0,0.38); border-radius: 14px; min-height:260px; line-height:1.55;"
+                    style="margin:0; padding:16px; font-size:14px; background: var(--shade-38); border-radius: 14px; min-height:260px; line-height:1.55;"
                     placeholder="Напиши свою відповідь тут..."
                   >${escapeHtml(sub?.submission_text || "")}</textarea>
                 `}
@@ -1155,10 +1155,10 @@ const renderManualAssignmentModal = ({ item, sub }) => {
   `;
 };
 
-        let finalHTML = `<style>.student-task-accordion > summary::-webkit-details-marker { display: none; } .student-task-accordion[open] > summary { background: rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.05); } .student-task-accordion[open] .task-chevron { transform: rotate(180deg); color: var(--primary) !important; } .student-task-summary:hover { background: rgba(255,255,255,0.03); } details.history-accordion > summary::-webkit-details-marker { display: none; } details.history-accordion[open] > summary i.ri-arrow-down-s-line { transform: rotate(180deg); }</style>`;
+        let finalHTML = `<style>.student-task-accordion > summary::-webkit-details-marker { display: none; } .student-task-accordion[open] > summary { background: var(--fill-02); border-bottom: 1px solid var(--line-05); } .student-task-accordion[open] .task-chevron { transform: rotate(180deg); color: var(--primary) !important; } .student-task-summary:hover { background: var(--hover-03); } details.history-accordion > summary::-webkit-details-marker { display: none; } details.history-accordion[open] > summary i.ri-arrow-down-s-line { transform: rotate(180deg); }</style>`;
 if (todoList.length > 0) finalHTML += `<div style="margin-bottom: 30px;"><h3 style="margin: 0 0 16px 0; font-size: 16px; color: var(--text); display: flex; align-items: center; gap: 8px;"><i class="ri-fire-fill" style="color: var(--danger);"></i> Потребують виконання</h3><div style="display: flex; flex-direction: column;">${todoList.map(obj => renderCompactCard(obj, false)).join("")}</div></div>`;
         if (reviewList.length > 0) finalHTML += `<div style="margin-bottom: 30px;"><h3 style="margin: 0 0 16px 0; font-size: 16px; color: var(--text); display: flex; align-items: center; gap: 8px;"><i class="ri-time-fill" style="color: var(--warn);"></i> Знаходяться на перевірці</h3><div style="display: flex; flex-direction: column; opacity: 0.85;">${reviewList.map(obj => renderCompactCard(obj, false)).join("")}</div></div>`;
-        if (doneList.length > 0) finalHTML += `<details class="history-accordion" style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; margin-bottom: 30px;"><summary style="padding: 16px 20px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--text-dim); background: rgba(255,255,255,0.02);"><div style="display: flex; align-items: center; gap: 10px;"><i class="ri-archive-fill"></i> Історія виконаних завдань (${doneList.length})</div><i class="ri-arrow-down-s-line" style="font-size: 20px; transition: transform 0.3s;"></i></summary><div style="padding: 20px; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.05);">${doneList.map(obj => renderCompactCard(obj, false)).join("")}</div></details>`;
+        if (doneList.length > 0) finalHTML += `<details class="history-accordion" style="background: var(--shade-20); border: 1px solid var(--line-05); border-radius: 16px; overflow: hidden; margin-bottom: 30px;"><summary style="padding: 16px 20px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--text-dim); background: var(--fill-02);"><div style="display: flex; align-items: center; gap: 10px;"><i class="ri-archive-fill"></i> Історія виконаних завдань (${doneList.length})</div><i class="ri-arrow-down-s-line" style="font-size: 20px; transition: transform 0.3s;"></i></summary><div style="padding: 20px; display: flex; flex-direction: column; border-top: 1px solid var(--line-05);">${doneList.map(obj => renderCompactCard(obj, false)).join("")}</div></details>`;
 
         const activeManualEntry = assignments
   .map((item) => ({
@@ -1665,7 +1665,7 @@ mount.querySelectorAll("[data-open-terminal]").forEach(btn => {
             display:flex; justify-content:space-between; align-items:center; gap:14px;
             width:100%; padding:13px 16px; margin-bottom:8px;
             border-radius:14px; cursor:pointer; font-family:inherit;
-            border:1px solid rgba(255,255,255,.07); background:rgba(0,0,0,.22);
+            border:1px solid var(--line-07); background:var(--shade-22);
             transition:border-color .15s ease, background .15s ease;
           }
           .debt-card:hover { border-color:rgba(251,191,36,.5); background:rgba(251,191,36,.09); }
@@ -1675,7 +1675,7 @@ mount.querySelectorAll("[data-open-terminal]").forEach(btn => {
           }
           .debt-card__mod { font-size:12px; color:var(--text-dim); margin-top:2px; }
           .debt-card__go {
-            font-size:12px; font-weight:800; color:#fcd34d;
+            font-size:12px; font-weight:800; color:var(--ink-amber);
             white-space:nowrap; display:inline-flex; align-items:center; gap:5px;
           }
         </style>
