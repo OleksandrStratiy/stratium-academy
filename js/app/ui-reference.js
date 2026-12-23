@@ -1,7 +1,7 @@
 window.App = window.App || {};
 
 /**
- * Сторінка «Теорія» (рівень Junior): Python і веб.
+ * Сторінка «Теорія»: Python (Junior, Middle) і веб (Junior).
  *   #/reference                 — усі теми курсу, який дивились востаннє
  *   #/reference/py  |  /web     — усі теми Python або веб
  *   #/reference/vars/box        — одна сторінка теми Python (одна думка)
@@ -335,6 +335,8 @@ window.App.uiReference = (function () {
       compare: (d) => `<div class="th-pick th-card" ${keep("compare", { ...d })}></div>`,
       range: (d) => `<div class="th-pick th-card" ${keep("range", { ...d })}></div>`,
       ends: (d) => `<div class="th-pick th-card" ${keep("ends", { ...d })}></div>`,
+      letters: (d) => `<div class="th-pick th-card" ${keep("letters", { ...d })}></div>`,
+      switches: (d) => `<div class="th-pick th-card" ${keep("switches", { ...d })}></div>`,
       dice: () => `<div class="th-pick th-card th-dice" ${keep("dice", {})}><div class="th-die"></div><div><button type="button" class="th-btn main"><i class="ri-dice-line"></i><span>Кинути</span></button><p class="th-why">Клацни і подивись, що випаде.</p></div></div>`,
       chance: (d) => `<div class="th-pick th-card" ${keep("chance", { ...d })}></div>`
     };
@@ -720,6 +722,34 @@ window.App.uiReference = (function () {
         });
       },
 
+      /** Слово-потяг: i — одна літера, a і b — зріз */
+      letters(el, d) {
+        const ch = [...d.word], n = ch.length, one = d.i != null;
+        model(el, d, { i: [-n, n - 1], a: [0, n], b: [0, n] }, (m) => {
+          if (!one && m.b < m.a) m.b = m.a;
+          const { i, a, b } = m, at = i < 0 ? n + i : i, on = (k) => one ? k === at : k >= a && k < b;
+          const code = one ? `word[${i}]` : `word[${a}:${b}]`, res = one ? ch[at] : ch.slice(a, b).join("");
+          return `<h4>${one ? "Обери номер літери" : "Обери початок і кінець"}</h4><div class="th-steps">${one ? stepper("i", i, "Номер") : stepper("a", a, "Від") + stepper("b", b, "До")}</div>
+            <div class="th-train">${ch.map((c, k) => `<div class="${on(k) ? "in" : ""}"><i>${k}</i><b>${esc(c)}</b><i>${one ? k - n : "&nbsp;"}</i></div>`).join("")}</div>
+            <pre class="th-pre big">${hl(`${code} == "${res}"`)}</pre>
+            <p class="th-why">${one ? (i < 0 ? "Мінус — рахуємо з кінця." : i === 0 ? "Нуль — це перша літера." : `Номер ${i} — це літера «${ch[at]}».`) : b > a ? `Літер: ${b - a}. Номер ${b} не входить.` : "Порожньо: кінець не далі за початок."}</p>`;
+        });
+      },
+
+      /** Два вимикачі й лампочка: коли спрацює and, а коли or */
+      switches(el, d) {
+        const on = { a: true, b: false }, f = (a, b) => d.op === "and" ? a && b : a || b, word = (x) => x ? "True" : "False";
+        const paint = () => {
+          const ok = f(on.a, on.b), all = [[true, true], [true, false], [false, true], [false, false]];
+          el.innerHTML = `<h4>Поклацай вимикачі</h4><div class="th-sw">${["a", "b"].map((k) => `<button type="button" data-sw="${k}" aria-pressed="${on[k]}"><u></u><span>${esc(d[k])}</span></button>`).join(`<code>${d.op}</code>`)}</div>
+            <p class="th-lamp ${ok ? "on" : ""}" aria-live="polite">${esc(ok ? d.yes : d.no)}</p>
+            <pre class="th-pre">${hl(`${d.names[0]} = ${word(on.a)}\n${d.names[1]} = ${word(on.b)}\nif ${d.names[0]} ${d.op} ${d.names[1]}:\n    print("${d.yes}")\nelse:\n    print("${d.no}")`)}</pre>
+            <table class="th-table th-truth"><tbody>${all.map(([a, b]) => `<tr class="${a === on.a && b === on.b ? "cur" : ""}"><td><code>${word(a)} ${d.op} ${word(b)}</code></td><td></td><td><b class="${f(a, b) ? "yes" : "no"}">${word(f(a, b))}</b></td></tr>`).join("")}</tbody></table>`;
+          el.querySelectorAll("[data-sw]").forEach((b) => { b.onclick = () => { const k = b.dataset.sw; on[k] = !on[k]; paint(); el.querySelector(`[data-sw="${k}"]`).focus(); }; });
+        };
+        paint();
+      },
+
       dice(el) {
         const P = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
         const die = el.querySelector(".th-die"), why = el.querySelector(".th-why"), past = [];
@@ -838,7 +868,7 @@ window.App.uiReference = (function () {
 
     // ───────── Екрани ─────────
 
-    const toolsHtml = () => `<div class="th-tools">${tools().map((t) => `<button type="button" data-to="${t.id}"><i class="${t.icon}"></i><span><b>${t.title}</b><small>${t.text}</small></span></button>`).join("")}</div>`;
+    const toolsHtml = (span) => `<div class="th-tools"${span ? ` style="--span:${span}"` : ""}>${tools().map((t) => `<button type="button" data-to="${t.id}"><i class="${t.icon}"></i><span><b>${t.title}</b><small>${t.text}</small></span></button>`).join("")}</div>`;
 
     function tileHtml(t, s) {
       const r = readCount(t, s), n = t.cards.length;
@@ -868,7 +898,7 @@ window.App.uiReference = (function () {
             <div id="theoryFound" hidden></div>
             <div id="theoryAll">${groups.map(([id, name, what], k) => {
               const g = ts.filter((t) => !id || t.group === id), fill = k === groups.length - 1 && g.length % 4;
-              return `${name ? `<h2 class="th-group"><b>${name}</b> ${what}</h2>` : ""}<div class="th-tiles">${g.map((t) => tileHtml(t, s)).join("")}${fill ? toolsHtml() : ""}</div>${k === groups.length - 1 && !fill ? toolsHtml() : ""}`;
+              return `${name ? `<h2 class="th-group"><b>${name}</b> ${what}</h2>` : ""}<div class="th-tiles">${g.map((t) => tileHtml(t, s)).join("")}${fill ? toolsHtml(4 - fill) : ""}</div>${k === groups.length - 1 && !fill ? toolsHtml() : ""}`;
             }).join("")}</div>
           </div>
         </div>`;
@@ -918,7 +948,7 @@ window.App.uiReference = (function () {
       words: () => {
         const of = (to) => data().topics.find((t) => t.id === (to || "").split("/")[0]);
         return toolPage("", "Словничок", course.words, inGroups((id) => {
-          const list = data().words.filter((w) => !id || (of(w[3])?.group || "html") === id);
+          const list = data().words.filter((w) => !id || (of(w[3])?.group || data().groups[0][0]) === id);
           return `<div class="th-dict">${list.map(([en, say, ua, to]) => `<div>${sayBtn(en)}<${to ? `button type="button" data-to="${to}"` : "p"} class="th-dict__w"><b>${esc(en)}</b><i>${esc(say)}</i><span>${esc(ua)}</span></${to ? "button" : "p"}></div>`).join("")}</div>`;
         }));
       }

@@ -154,6 +154,39 @@ window.App.theoryArt = (function () {
       <path d="M262 30l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM54 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM274 116l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fde047"/>`
   });
 
+  // Python, рівень Middle
+  const card = (x, y, w, h, body, r = 0) => `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})"><rect x="${x + 4}" y="${y + 7}" width="${w}" height="${h}" rx="13" fill="#0b1324" opacity=".22"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13" fill="#fff"/>${body}</g>`;
+  const txt = (x, y, t, size = 20, fill = "#0b1324", font = mono) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" ${font} fill="${fill}">${t}</text>`;
+  const cardbox = (x, y, t, c = "#e8b46d", d = "#c98f45") => `${shade(x + 38, y + 72, 40)}<path d="M${x} ${y + 14}h76v56h-76z" fill="${c}"/><path d="M${x} ${y + 14}l10-14h56l10 14z" fill="${d}"/><rect x="${x + 11}" y="${y + 28}" width="54" height="27" rx="5" fill="#fff"/>${txt(x + 38, y + 47, t, 16)}`;
+  const sword = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-7-50L0-62l7 12v58H-7z" fill="#e2e8f0"/><path d="M0-62l7 12v58H0z" fill="#b6c3d6"/><rect x="-20" y="8" width="40" height="9" rx="4" fill="#fde047"/><rect x="-5" y="17" width="10" height="22" rx="4" fill="#8a5a24"/></g>`;
+
+  Object.assign(S, {
+    format: `${ground}${card(98, 26, 200, 118, `<rect x="98" y="26" width="200" height="30" rx="13" fill="#fde047"/><path d="M98 44h200v12H98z" fill="#fde047"/>${txt(198, 48, "ГРАВЕЦЬ", 17, "#0b1324", sans)}${txt(154, 88, "{name}", 21, "#4f46e5")}${bar(204, 77, 74, 14)}${txt(143, 122, "{hp}", 21, "#4f46e5")}<rect x="184" y="108" width="94" height="17" rx="8" fill="#dbe4f3"/><rect x="184" y="108" width="62" height="17" rx="8" fill="#22c55e"/>`, 2)}${shade(52, 164, 32)}${bitAt(-6, 50, .96, "happy")}`,
+
+    glue: `${ground}${cardbox(24, 66, "10")}${cardbox(222, 66, "20", "#fcd9a0", "#d99c50")}${txt(161, 124, "*=", 44, "#fff")}
+      <path d="M62 54q98-62 196 0" fill="none" stroke="#fde047" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 12"/><path d="M246 44l22 14-25 8z" fill="#fde047"/>`,
+
+    clean: `${ground}${card(26, 66, 268, 56, `<path d="M39 66h33v56H39q-13 0-13-13V79q0-13 13-13zM248 66h33q13 0 13 13v30q0 13-13 13h-33z" fill="#fecaca"/>${txt(49, 101, "␣␣", 17, "#be123c")}${txt(271, 101, "␣␣", 17, "#be123c")}${txt(160, 105, "привіт", 33, "#0b1324", sans)}`)}
+      <g stroke="#fff" stroke-width="5" fill="none"><circle cx="54" cy="160" r="9"/><circle cx="90" cy="160" r="9"/><path d="M59 152L88 46M85 152L56 46" stroke-linecap="round"/></g><g stroke="#fff" stroke-width="5" fill="none"><circle cx="230" cy="160" r="9"/><circle cx="266" cy="160" r="9"/><path d="M235 152l29-106M261 152L232 46" stroke-linecap="round"/></g>`,
+
+    index: `${ground}<path d="M0 148h320" stroke="#0b1324" stroke-opacity=".45" stroke-width="6"/>${[["К", "#fde047"], ["І", "#fff"], ["Т", "#fff"]].map(([c, f], i) => { const x = 98 + i * 72; return `<circle cx="${x + 15}" cy="142" r="9" fill="#0b1324"/><circle cx="${x + 47}" cy="142" r="9" fill="#0b1324"/><path d="M${x - 12} 126h14" stroke="#0b1324" stroke-width="6"/><rect x="${x}" y="70" width="62" height="64" rx="10" fill="${f}"/>${txt(x + 31, 116, c, 40, "#0b1324", sans)}${txt(x + 31, 56, i, 26, "#fff")}`; }).join("")}
+      <path d="M16 134V84q0-8 8-8h20V58h28q8 0 8 8v68z" fill="#fb923c"/><rect x="50" y="68" width="22" height="20" rx="4" fill="#bae6fd"/><path d="M20 76V54h14v22z" fill="#0b1324"/><circle cx="32" cy="142" r="10" fill="#0b1324"/><circle cx="66" cy="142" r="10" fill="#0b1324"/><circle cx="30" cy="38" r="9" fill="#fff" opacity=".8"/><circle cx="46" cy="24" r="6" fill="#fff" opacity=".6"/>`,
+
+    truth: `${ground}<path d="M160 40v112M118 158h84" stroke="#fff" stroke-width="8" stroke-linecap="round"/><g transform="rotate(-9 160 48)"><path d="M58 48h204" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M58 48l-34 58h68zM262 48l-34 58h68z" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 106h80q-6 26-40 26t-40-26zM222 106h80q-6 26-40 26t-40-26z" fill="#fde047"/>${txt(58, 100, "42", 25, "#fff")}${txt(262, 100, "\"\"", 25, "#fff")}</g><circle cx="160" cy="36" r="10" fill="#fde047"/>${txt(40, 170, "True", 17, "#fff")}${txt(284, 164, "False", 17, "#fff")}`,
+
+    logic: `${ground}<path d="M20 70h62M20 122h62" stroke="#fde047" stroke-width="6" stroke-linecap="round"/><path d="M142 96h76" stroke="#fde047" stroke-width="6"/><path d="M82 48h32q48 0 48 48t-48 48H82z" fill="#0b1324" opacity=".22" transform="translate(4 7)"/><path d="M82 48h32q48 0 48 48t-48 48H82z" fill="#fff"/>${txt(117, 105, "and", 25)}<circle cx="20" cy="70" r="9" fill="#22c55e"/><circle cx="20" cy="122" r="9" fill="#22c55e"/>
+      <circle cx="252" cy="82" r="56" fill="#fde047" opacity=".25"/><path d="M252 44a38 38 0 0 1 22 69q-5 4-5 12h-34q0-8-5-12a38 38 0 0 1 22-69z" fill="#fde047"/><path d="M237 131h30M240 141h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M242 98v-14l10 8 10-8v14" fill="none" stroke="#a16207" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`,
+
+    forever: `${ground}<path d="M160 92c-22-34-42-46-68-46a46 46 0 0 0 0 92c26 0 46-12 68-46s42-46 68-46a46 46 0 0 1 44 34M272 106a46 46 0 0 1-44 32c-26 0-46-12-68-46" fill="none" stroke="#0b1324" stroke-opacity=".2" stroke-width="21" stroke-linecap="round" transform="translate(3 7)"/><path d="M160 92c-22-34-42-46-68-46a46 46 0 0 0 0 92c26 0 46-12 68-46s42-46 68-46a46 46 0 0 1 44 34M272 106a46 46 0 0 1-44 32c-26 0-46-12-68-46" fill="none" stroke="#fff" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+      ${bitAt(56, 56, .6, "happy")}<g transform="translate(228 92)"><path d="M-22-9l13-13H9l13 13V9L9 22H-9L-22 9z" fill="#dc2626"/>${txt(0, 6, "break", 11, "#fff")}</g>`,
+
+    bag: `${ground}${shade(160, 168, 92)}${sword(118, 76, .92, -18)}<g transform="rotate(8 166 56)"><path d="M140 26h52v28q0 26-26 38-26-12-26-38z" fill="#38bdf8"/><path d="M166 26h26v28q0 26-26 38z" fill="#0284c7"/><path d="M166 34v44M148 50h36" stroke="#fff" stroke-width="5"/></g><g transform="rotate(12 214 64)"><path d="M206 30h16v18l12 24q4 14-10 14h-20q-14 0-10-14l12-24z" fill="#fff" opacity=".9"/><path d="M200 62h28l6 12q3 10-8 10h-24q-11 0-8-10z" fill="#f472b6"/><rect x="203" y="24" width="22" height="9" rx="4" fill="#8a5a24"/></g>
+      <path d="M78 96h164v50q0 22-22 22H100q-22 0-22-22z" fill="#fb923c"/><path d="M70 86h180v20q0 8-8 8H78q-8 0-8-8z" fill="#fdba74"/><rect x="118" y="122" width="84" height="32" rx="9" fill="#fff"/>${txt(160, 145, "[ , , ]", 17)}`,
+
+    walk: `${ground}<g transform="rotate(-3 160 92)">${card(92, 16, 152, 152, Array.from({ length: 16 }, (_, k) => { const x = 104 + (k % 4) * 33, y = 28 + Math.floor(k / 4) * 33; return `<rect x="${x}" y="${y}" width="28" height="28" rx="7" fill="${k < 6 ? "#0f766e" : k === 6 ? "#fde047" : "#dbe4f3"}"/>`; }).join(""))}</g>
+      <path d="M250 42h34M284 42l-9-8M284 42l-9 8M66 60v60M66 120l-8-9M66 120l8-9" stroke="#fde047" stroke-width="6" stroke-linecap="round" fill="none"/>${txt(268, 74, "col", 19, "#fff")}${txt(34, 98, "row", 19, "#fff")}${bitAt(238, 92, .66, "think")}`
+  });
+
   /** bare — без пагорба на тлі: для обкладинки сторінки, де тло вже є */
   const scene = (id, bare) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bare ? (S[id] || "").replace(ground, "") : S[id] || ground}</svg>`;
 
