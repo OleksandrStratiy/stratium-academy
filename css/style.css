@@ -5473,4 +5473,4 @@ html[data-theme="light"] #checkReport{
   --border:rgba(255,255,255,.14);
 }
 html[data-theme="light"] #taskExtra .tf-code{ background:rgba(15,23,42,.05); }
-html[data-theme="light"] .term-tab.has-errors, html[data-theme="light"] .term-tab.has-errors .term-tab__count{ color:#be123c; }
+html[data-theme="light"] .term-tab.has-errors, html[data-theme="light"] .term-tab.has-errors .term-tab__count{ color:#be123c !important; }
