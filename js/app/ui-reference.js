@@ -24,55 +24,76 @@ window.App.uiReference = (function () {
     const EMPTY = { topics: [], errors: [], words: [] };
     const COURSES = {
       py: {
-        key: "py", id: "python_basics", mode: "python", name: "Python", icon: "ri-terminal-box-line", data: () => window.App.theoryData || EMPTY,
-        sub: "Усе з рівня Junior. Кожен приклад можна змінити й запустити.", find: "Що шукаєш? Наприклад: input", retry: ["текст", "цикл", "if"],
+        key: "py", id: "python_basics", mode: "python", file: "main.py", name: "Python", icon: "ri-terminal-box-line", data: () => window.App.theoryData || EMPTY,
+        find: "Що шукаєш? Наприклад: input", retry: ["текст", "цикл", "if"], sheet: "Усі команди на одній сторінці",
         errors: ["Що означає помилка", "Прочитай, знайди, виправ", "Помилка — це підказка: Python каже, де йому незрозуміло. Спершу подивись на номер рядка, а тоді шукай тут назву."],
         words: "Команди Python — це звичайні англійські слова. Знаєш переклад — легше запам’ятати."
       },
       web: {
-        key: "web", id: "web_basics", mode: "htmlmixed", name: "Веб", icon: "ri-html5-line", data: () => window.App.theoryWebData || EMPTY,
-        sub: "Перші сторінки на HTML. Міняй код і одразу дивись, що вийшло.", find: "Що шукаєш? Наприклад: br", retry: ["картинка", "рядок", "href"],
+        key: "web", id: "web_basics", mode: "htmlmixed", file: "index.html", name: "Веб", icon: "ri-html5-line", data: () => window.App.theoryWebData || EMPTY,
+        find: "Що шукаєш? Наприклад: рамка", retry: ["картинка", "колір", "href"], sheet: "HTML і CSS коротко",
         errors: ["Чому виглядає не так", "Подивись на сторінку, знайди причину", "Браузер не пише про помилки, а просто малює неправильно. Знайди тут, що бачиш на сторінці, і дізнайся чому."],
-        words: "Теги — це скорочені англійські слова. Знаєш слово — не забудеш тег."
+        words: "Теги й властивості — це англійські слова. Знаєш слово — не забудеш команду."
       }
     };
     let course = COURSES.py;
     const isWeb = () => course.key === "web";
     const data = () => course.data();
     const tools = () => [
-      { id: "sheet", title: "Шпаргалка", text: isWeb() ? "Усі теги на одній сторінці" : "Усі команди на одній сторінці", icon: "ri-file-list-3-line" },
+      { id: "sheet", title: "Шпаргалка", text: course.sheet, icon: "ri-file-list-3-line" },
       { id: "errors", title: course.errors[0], text: course.errors[1], icon: "ri-bug-line" },
       { id: "words", title: "Словничок", text: "Як читати англійські слова", icon: "ri-translate-2" }
     ];
-    const LAST = "stratium_theory_last";
+    const plural = (n, one, few, many) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? few : many}`;
 
     let root = null;
     let here = { topic: null, index: 0 };
 
-    // ───────── Прочитані сторінки (дрібна зручність, лише в цьому браузері) ─────────
+    // ───────── Що вже прочитано (дрібна зручність, лише в цьому браузері) ─────────
 
-    const seenKey = () => `stratium_theory_${isWeb() ? "web_" : ""}${state?.user?.role || "x"}_${state?.user?.name || "guest"}`;
-    function seen() {
-      try { return JSON.parse(localStorage.getItem(seenKey()) || "{}"); } catch { return {}; }
-    }
+    const LAST = "stratium_theory_last";
+    const who = () => `${isWeb() ? "web_" : ""}${state?.user?.role || "x"}_${state?.user?.name || "guest"}`;
+    const load = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+    const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+    const seen = () => { try { return JSON.parse(load(`stratium_theory_${who()}`) || "{}"); } catch { return {}; } };
     function markSeen(id) {
+      save(`stratium_theory_at_${who()}`, id);
       const s = seen();
-      if (s[id]) return;
-      s[id] = 1;
-      try { localStorage.setItem(seenKey(), JSON.stringify(s)); } catch {}
+      if (!s[id]) { s[id] = 1; save(`stratium_theory_${who()}`, JSON.stringify(s)); }
     }
     const readCount = (t, s) => t.cards.filter((c) => s[`${t.id}/${c.id}`]).length;
 
+    // ───────── Вимова англійських слів ─────────
+
+    const canSay = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
+    function sayWord(text) {
+      const u = new SpeechSynthesisUtterance(text.replace(/\(.*?\)/g, "").trim());
+      u.lang = "en-US"; u.rate = 0.8;
+      const v = speechSynthesis.getVoices().find((x) => /^en/i.test(x.lang));
+      if (v) u.voice = v;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+    const sayBtn = (en) => canSay ? `<button type="button" class="th-voice" data-say="${esc(en)}" aria-label="Послухати ${esc(en)}"><i class="ri-volume-up-fill"></i></button>` : "";
+
     // ───────── Код: підсвітка ─────────
+
+    const modeOf = (code) => !isWeb() ? course.mode
+      : /<[a-z!/]/i.test(code) ? "htmlmixed"
+      : /[{}]/.test(code) ? "css"
+      : /^\s*[a-z-]+\s*:/.test(code) ? { name: "css", inline: true } : "htmlmixed";
+    // Імена кольорів CodeMirror позначає як keyword, а коди з решіткою — як atom
+    const isColor = (text, style) => (/^#[0-9a-f]{3,8}$/i.test(text) && /\batom\b/.test(style || "") || /^[a-z]{3,}$/i.test(text) && /\bkeyword\b/.test(style || "")) && !!window.CSS?.supports?.("color", text);
 
     /** → масив рядків з підсвіткою (код читається цілим, тому тег може тягнутися на кілька рядків) */
     function hlLines(code) {
       if (!window.CodeMirror?.runMode) return code.split("\n").map(esc);
       const out = [""];
-      window.CodeMirror.runMode(code, course.mode, (text, style) => {
+      window.CodeMirror.runMode(code, modeOf(code), (text, style) => {
         text.split("\n").forEach((part, i) => {
           if (i) out.push("");
-          if (part) out[out.length - 1] += style ? `<span class="${style.split(" ").map((s) => `cm-${s}`).join(" ")}">${esc(part)}</span>` : esc(part);
+          if (!part) return;
+          const word = style ? `<span class="${style.split(" ").map((s) => `cm-${s}`).join(" ")}">${esc(part)}</span>` : esc(part);
+          out[out.length - 1] += isWeb() && isColor(part, style) ? `<span class="th-color"><b class="th-dot" style="background:${esc(part)}"></b>${word}</span>` : word;
         });
       });
       return out;
@@ -84,29 +105,67 @@ window.App.uiReference = (function () {
     /** Вивід: ⟦так⟧ позначено те, що ввела людина */
     const screenText = (t) => esc(t).replace(/⟦(.*?)⟧/g, '<b class="th-typed">$1</b>');
 
+    /** Кольоровий квадратик біля кожного кольору в редакторі: клац — і відкриється палітра */
+    function colorDots(cm) {
+      const ctx = document.createElement("canvas").getContext("2d");
+      const hex = (c) => { ctx.fillStyle = "#000"; ctx.fillStyle = c; return ctx.fillStyle; };
+      let marks = [], busy = false;
+      const draw = () => {
+        if (busy) return;
+        marks.forEach((m) => m.clear()); marks = [];
+        for (let line = 0; line < cm.lineCount(); line++) cm.getLineTokens(line).forEach((t) => {
+          if (!isColor(t.string, t.type)) return;
+          const i = document.createElement("input");
+          let end = t.end;
+          i.type = "color"; i.value = hex(t.string); i.className = "th-dot"; i.title = "Обрати інший колір"; i.tabIndex = -1;
+          i.oninput = () => { busy = true; cm.replaceRange(i.value, { line, ch: t.start }, { line, ch: end }); end = t.start + i.value.length; };
+          i.onchange = () => { busy = false; draw(); };
+          marks.push(cm.setBookmark({ line, ch: t.start }, { widget: i }));
+        });
+      };
+      cm.on("change", draw);
+      draw();
+    }
+
     // ───────── Намальована сторінка (веб) ─────────
 
-    /** Малює HTML учня в окремій «пісочниці»: стилі порталу туди не потрапляють, скрипти вилучено */
-    function drawPage(host, code, onLink) {
+    // Приклад може мати css окремо від html: дитина бачить лише CSS, а сторінка малюється повна
+    const pageOf = (o) => o.css == null ? o.code : `<style>${o.wrap ? `${o.wrap} { ${o.css} }` : o.css}</style>${o.html}`;
+    const codeOf = (o) => o.css == null ? o.code : o.css;
+
+    /** Малює код учня в окремій «пісочниці»: стилі порталу туди не потрапляють і звідти не виходять, скрипти вилучено */
+    function drawPage(host, code, { onLink, onSend } = {}) {
       const doc = new DOMParser().parseFromString(code, "text/html");
-      doc.querySelectorAll("script,iframe,object,embed,link,meta,base,form").forEach((e) => e.remove());
+      doc.querySelectorAll("script,iframe,frame,object,embed,link,meta,base").forEach((e) => e.remove());
       doc.querySelectorAll("*").forEach((e) => [...e.attributes].forEach((a) => {
         if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
       }));
       const shadow = host.shadowRoot || host.attachShadow({ mode: "open" });
       const sheet = document.createElement("div");
-      sheet.style.cssText = `all:initial;display:block;padding:4px 14px 8px;color:#000;font:${host.dataset.small ? 15 : 18}px/1.35 "Times New Roman",Times,serif;overflow-wrap:break-word`;
-      sheet.append(...[...doc.body.childNodes].map((n) => document.importNode(n, true)));
+      sheet.style.cssText = `all:initial;display:block;flex:1 0 auto;width:100%;box-sizing:border-box;position:relative;contain:paint;overflow-wrap:break-word;color:#000;font:16px "Times New Roman",Times,serif;zoom:${host.dataset.small ? 1 : 1.125}`;
+      // Справжні <html>, <head> і <body>: тоді селектори body чи h1 працюють, як на звичайній сторінці
+      sheet.append(document.importNode(doc.documentElement, true));
       shadow.replaceChildren(sheet);
+      const body = sheet.querySelector("body"), bg = body && getComputedStyle(body);
+      if (bg && (bg.backgroundImage !== "none" || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(bg.backgroundColor))) {
+        // Браузер фарбує фоном body все вікно, а не лише сам body
+        ["backgroundColor", "backgroundImage", "backgroundSize", "backgroundRepeat", "backgroundPosition"].forEach((k) => { sheet.style[k] = bg[k]; });
+        body.style.background = "none";
+      }
+      sheet.addEventListener("submit", (e) => {
+        e.preventDefault();
+        onSend?.([...new FormData(e.target)], !!e.target.querySelector("[name]"));
+      });
       sheet.addEventListener("click", (e) => {
         const a = e.target.closest?.("a");
         if (!a) return;
         e.preventDefault();
         const href = (a.getAttribute("href") || "").trim();
         if (href.startsWith("#")) {
-          const to = href.length > 1 && [...shadow.querySelectorAll("[id]")].find((x) => x.id === href.slice(1));
+          const to = href.length > 1 && [...sheet.querySelectorAll("[id]")].find((x) => x.id === href.slice(1));
           if (to) {
-            host.scrollTo({ top: to.getBoundingClientRect().top - host.getBoundingClientRect().top + host.scrollTop - 6, behavior: "smooth" });
+            const box = sheet.getBoundingClientRect(), k = box.width / host.clientWidth || 1;   // старі браузери міряють zoom інакше
+            host.scrollTo({ top: (to.getBoundingClientRect().top - box.top) / k - 6, behavior: "smooth" });
             to.animate?.([{ background: "#fde047" }, { background: "transparent" }], 1400);
           }
         } else if (href && onLink) onLink(href, a.target === "_blank");
@@ -114,17 +173,17 @@ window.App.uiReference = (function () {
       return doc.title.trim();
     }
 
-    /** Маленький браузер з вкладкою: показує сторінку й те, що станеться після кліку на посилання */
+    /** Маленький браузер з вкладкою: показує сторінку, а також що станеться після кліку на посилання чи кнопку форми */
     function browser(el, { scroll = false } = {}) {
       el.classList.add("th-browser");
-      el.innerHTML = `<div class="th-tabs"></div><div class="th-paper ${scroll ? "scroll" : ""}"></div><div class="th-away" hidden></div>`;
-      const [tabs, paper, away] = el.children;
+      el.innerHTML = `<div class="th-tabs"></div><div class="th-paper ${scroll ? "scroll" : ""}"${scroll > 1 ? ` style="max-height:${scroll}px"` : ""}></div><div class="th-away" hidden></div><p class="th-sent" aria-live="polite" hidden></p>`;
+      const [tabs, paper, away, sent] = el.children;
       let title = "", other = null, watch = 0;
       const paint = () => {
         const mine = esc(title || "Без назви"), to = other && esc(other.name);
         tabs.innerHTML = !other ? `<span class="on">${mine}</span>`
           : other.tab ? `<button type="button" data-home>${mine}</button><span class="on">${to}</span>` : `<span class="on">${to}</span>`;
-        paper.hidden = !!other; away.hidden = !other;
+        paper.hidden = !!other; away.hidden = !other; sent.hidden = true;
         if (other) {
           away.innerHTML = other.ok
             ? `<b>Тут відкрився сайт ${to}</b><p>${other.tab ? "Він у новій вкладці. Твоя сторінка чекає в сусідній." : "Він став на місце твоєї сторінки. Її більше не видно!"}</p>
@@ -140,104 +199,144 @@ window.App.uiReference = (function () {
         other = { ok: !!url, name: url ? url.host.replace(/^www\./, "") : href, href: url ? url.href : "", tab };
         paint();
       };
+      const onSend = (list, named) => {
+        sent.hidden = false;
+        sent.innerHTML = list.length ? `<b>Сервер отримав би:</b> ${list.map(([k, v]) => `<code>${esc(k)} = ${esc(String(v) || "порожньо")}</code>`).join(" ")}`
+          : named ? "<b>Сервер отримав би порожню відповідь.</b>"
+          : `<b>Сервер нічого не отримав би:</b> у полів немає <code>name</code>.${here.topic?.cards[here.index]?.id === "send" ? "" : " Навіщо воно, дізнаєшся на сторінці «Що станеться після кнопки»."}`;
+      };
       return (code) => {
         const was = title;
-        title = drawPage(paper, code, onLink);
+        title = drawPage(paper, code, { onLink, onSend });
         other = null; paint();
         if (was && was !== title) { tabs.classList.add("new"); clearTimeout(watch); watch = setTimeout(() => tabs.classList.remove("new"), 900); }
       };
     }
-
-    const paper = (code) => `<div class="th-paper" data-small="1" ${keep("paper", code)}></div>`;
 
     // ───────── Блоки ─────────
 
     let live = {};   // дані інтерактивних блоків поточної сторінки
     const keep = (kind, d) => { const id = `b${Object.keys(live).length}`; live[id] = d; return `data-kind="${kind}" data-b="${id}"`; };
 
+    const paper = (code) => `<div class="th-paper" data-small="1" ${keep("paper", code)}></div>`;
+    const chips = (list, cls = "") => `<div class="th-chips ${cls}">${list.map((t, i) => `<button type="button" data-i="${i}">${esc(t)}</button>`).join("")}</div>`;
+    const slider = ([k, label, from, to, step, at]) => `<label class="th-slider"><code>${esc(label)}</code><input type="range" data-k="${k}" min="${from}" max="${to}" step="${step || 1}" value="${at}" aria-label="${esc(label)}"><output></output></label>`;
+    const stepHead = `<div class="th-talk">${art.bit("idle")}<div><span class="th-count"></span><p class="th-say" aria-live="polite"></p></div>
+      <button type="button" class="th-btn" data-step="-1" aria-label="Крок назад"><i class="ri-arrow-left-line"></i></button><button type="button" class="th-btn main" data-step="1"></button></div>`;
+    const screenBox = (cap) => `<div class="th-screen"><small>${cap}</small><pre></pre></div>`;
+    const tryIt = (t) => t ? `<p class="th-ask"><i class="ri-pencil-fill"></i><span><b>Спробуй.</b> ${esc(t)}</span></p>` : "";
+
     const BLOCKS = {
-      rule: (x) => `<div class="th-rule"><i class="ri-star-fill"></i><p>${x}</p></div>`,
+      rule: (x) => `<div class="th-rule"><p>${x}</p></div>`,
       tip: (x) => `<div class="th-tip">${art.bit("happy")}<p>${x}</p></div>`,
-      table: (rows) => `<table class="th-table"><tbody>${rows.map(([a, b]) => `<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>`,
+      // Довгий код і пояснення поруч не вміщаються — тоді пояснення стає під кодом
+      table: (rows, plain) => `<table class="th-table ${plain !== true && rows.some(([c]) => c.length > 19) ? "stack" : ""}"><tbody>${rows.map(([a, b]) => `<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>`,
       parts: (ps) => `<div class="th-parts">${ps.map(([c, l]) => `<div><code>${esc(c)}</code><span>${esc(l)}</span></div>`).join("")}</div>`,
       zones: ({ code, marks }) => {
         const ls = hlLines(code);
         return `<div class="th-zones">${marks.map(([a, b, l], i) => `<div class="z${i % 5}"><pre class="th-pre">${ls.slice(a - 1, b).join("\n")}</pre><span>${esc(l)}</span></div>`).join("")}</div>`;
       },
-      vs: (vs) => `<div class="th-vs ${vs.length === 1 ? "one" : ""} ${vs.some((v) => v.code.split("\n").some((l) => l.length > 25)) ? "long" : ""}">${vs.map((v) => `
-        <div class="${v.ok === true ? "good" : v.ok === false ? "bad" : ""}">
-          <h4>${v.ok === true ? '<i class="ri-check-line"></i>' : v.ok === false ? '<i class="ri-close-line"></i>' : ""}${esc(v.t)}</h4>
-          ${pre(v.code)}
-          ${isWeb() ? paper(v.code) : v.out ? `<pre class="th-out">${screenText(v.out)}</pre>` : ""}
+      vs: (vs, look) => `<div class="th-vs ${vs.length === 1 ? "one" : ""} ${!look && vs.some((v) => codeOf(v).split("\n").some((l) => l.length > 25)) ? "long" : ""}">${vs.map((v) => `
+        <section class="th-win ${v.ok === true ? "good" : v.ok === false ? "bad" : ""}">
+          <h4>${v.ok === true ? '<i class="ri-check-line"></i>' : v.ok === false ? '<i class="ri-close-line"></i>' : ""}<span>${esc(v.t)}</span></h4>
+          ${look === true ? "" : pre(codeOf(v))}
+          ${isWeb() ? paper(pageOf(v)) : v.out ? `<pre class="th-out">${screenText(v.out)}</pre>` : ""}
           ${v.err ? `<p class="th-err">${esc(errorName(v.err))}</p>` : ""}
           ${v.note ? `<p>${esc(v.note)}</p>` : ""}
-        </div>`).join("")}</div>`,
+        </section>`).join("")}</div>`,
+      look: (vs) => BLOCKS.vs(vs, true),
       run: (r) => `
-        <div class="th-run" ${keep("run", r)}>
-          <div class="th-edit"><textarea spellcheck="false" aria-label="Код прикладу">${esc(r.code)}</textarea></div>
-          <div class="th-bar">
-            <button type="button" class="th-btn main" data-go><i class="ri-play-fill"></i><span>Запустити</span></button>
+        <div class="th-run th-win" ${keep("run", r)}>
+          <div class="th-head"><b class="th-file">${course.file}</b>
             <button type="button" class="th-btn" data-back hidden><i class="ri-arrow-go-back-line"></i><span>Як було</span></button>
-          </div>
+            <button type="button" class="th-btn main" data-go><i class="ri-play-fill"></i><span>Запустити</span></button></div>
+          <div class="th-edit"><textarea spellcheck="false" aria-label="Код прикладу">${esc(r.code)}</textarea></div>
           <div class="th-screen"><small>${r.sample ? "На екрані буде, наприклад:" : "На екрані буде:"}</small><pre>${screenText(r.out || "")}</pre></div>
-          ${r.ask ? `<p class="th-ask"><b>Спробуй.</b> ${esc(r.ask)}</p>` : ""}
+          ${tryIt(r.ask)}
         </div>`,
       trace: (t) => `
-        <div class="th-trace" ${keep("trace", t)}>
+        <div class="th-trace th-win" ${keep("trace", t)}>${stepHead}
           <div class="th-trace__top"><div class="th-code">${lines(t.code)}</div><div class="th-boxes"></div></div>
-          <div class="th-screen"><small>На екрані:</small><pre></pre></div>
-          <p class="th-say" aria-live="polite"></p>
-          <div class="th-bar"><button type="button" class="th-btn main" data-step="1"></button><button type="button" class="th-btn" data-step="-1">Назад</button><span class="th-count"></span></div>
+          ${screenBox("На екрані:")}
         </div>`,
       flow: (f) => `
-        <div class="th-flow" ${keep("flow", f)}>
-          <label><code>${esc(f.v)}</code><input type="range" min="${f.from}" max="${f.to}" step="${f.step || 1}" value="${f.at}" aria-label="Значення ${esc(f.v)}"><output></output></label>
+        <div class="th-flow th-win" ${keep("flow", f)}>
+          <div class="th-sliders">${slider(["v", f.v, f.from, f.to, f.step, f.at])}</div>
           <div class="th-code"></div>
-          <div class="th-screen"><small>На екрані:</small><pre></pre></div>
+          ${screenBox("На екрані:")}
         </div>`,
       pick: (p) => `
-        <div class="th-pick" ${keep("pick", p)}>
-          <h4>${esc(p.q)}</h4>
-          <div class="th-chips">${p.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>
+        <div class="th-pick th-win" ${keep("pick", p)}>
+          <div class="th-ques"><h4>${esc(p.q)}</h4>${chips(p.opts.map((o) => o[0]))}</div>
           <div data-out></div>
         </div>`,
       judge: (j) => `
-        <div class="th-pick" ${keep("judge", j)}>
-          <h4>${esc(j.q)}</h4>
-          <div class="th-chips ${j.yes ? "words" : "mono"}">${j.items.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>
+        <div class="th-pick th-card" ${keep("judge", j)}>
+          <h4>${esc(j.q)}</h4>${chips(j.items.map((o) => o[0]), j.yes ? "words" : "mono")}
           <p class="th-why" aria-live="polite"></p>
         </div>`,
       jars: (j) => `
-        <div class="th-pick" ${keep("jars", j)}>
-          <h4>${esc(j.q)}</h4>
-          <div class="th-chips mono">${j.items.map((o, i) => `<button type="button" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>
+        <div class="th-pick th-card" ${keep("jars", j)}>
+          <h4>${esc(j.q)}</h4>${chips(j.items.map((o) => o[0]), "mono")}
           <div class="th-jars">${[["int", "цілі"], ["float", "дроби"], ["str", "текст"], ["bool", "так або ні"]].map(([a, b]) => `<div><div></div><code>${a}</code><span>${b}</span></div>`).join("")}</div>
           <p class="th-why" aria-live="polite"></p>
         </div>`,
       html: (h) => `
-        <div class="th-run th-html ${h.code.split("\n").length > 9 ? "flip" : ""}" ${keep("html", h)}>
+        <div class="th-run th-html th-win ${h.code.split("\n").length > 9 ? "flip" : ""}" ${keep("html", h)}>
+          <div class="th-head slim"><b class="th-file">${course.file}</b><button type="button" class="th-btn" data-back hidden><i class="ri-arrow-go-back-line"></i><span>Як було</span></button></div>
           <div class="th-edit"><textarea spellcheck="false" aria-label="Код сторінки">${esc(h.code)}</textarea></div>
           <div data-page></div>
-          ${h.ask ? `<p class="th-ask"><b>Спробуй.</b> ${esc(h.ask)} <button type="button" class="th-link" data-back hidden>Повернути як було</button></p>` : ""}
+          ${tryIt(h.ask)}
         </div>`,
-      build: (b) => `
-        <div class="th-trace th-build" ${keep("build", b)}>
-          <div class="th-bar"><button type="button" class="th-btn main" data-step="1"></button><button type="button" class="th-btn" data-step="-1">Назад</button><span class="th-count"></span></div>
-          <p class="th-say" aria-live="polite"></p>
-          <div class="th-code"></div><div data-page></div>
+      build: (b) => `<div class="th-trace th-build th-win" ${keep("build", b)}>${stepHead}<div class="th-code"></div><div data-page></div></div>`,
+      nest: (n) => `<div class="th-pick th-nests th-card" ${keep("nest", n)}><div data-tree></div><p class="th-why" aria-live="polite">Натисни на будь-яку коробку.</p></div>`,
+      turn: (t) => {
+        const vars = t.vars || [["v", t.v, t.from, t.to, t.step, t.at]];
+        return `<div class="th-flow th-win ${codeOf(t).split("\n").length > 4 ? "flip" : ""}" ${keep("turn", { ...t, vars })}><div class="th-sliders">${vars.map(slider).join("")}</div><div data-out></div><div class="th-paper"></div></div>`;
+      },
+      toggle: (t) => `<div class="th-win" ${keep("toggle", t)}><div class="th-ques">${chips(t.labels, "duo")}</div><div data-out></div><div class="th-paper"></div></div>`,
+      match: (m) => `
+        <div class="th-pick th-win" ${keep("match", m)}>
+          <div class="th-ques"><h4>${esc(m.q)}</h4>${chips(m.opts.map((o) => o[0]), "mono")}</div>
+          <div class="th-code"></div><div class="th-paper"></div><p class="th-foot-note" aria-live="polite"></p>
         </div>`,
-      nest: (n) => `<div class="th-pick th-nests" ${keep("nest", n)}><div data-tree></div><p class="th-why" aria-live="polite">Натисни на будь-яку коробку.</p></div>`,
-      turn: (t) => `
-        <div class="th-flow" ${keep("turn", t)}>
-          <label><code>${esc(t.v)}</code><input type="range" min="${t.from}" max="${t.to}" step="${t.step || 1}" value="${t.at}" aria-label="Значення ${esc(t.v)}"><output></output></label>
+      tablegen: (d) => `<div class="th-win" ${keep("tablegen", { ...d })}></div>`,
+      palette: (p) => `
+        <div class="th-win" ${keep("palette", p)}>
           <div data-out></div><div class="th-paper"></div>
+          <div class="th-pal">${p.map(([n, ua], i) => `<button type="button" data-i="${i}"><i style="background:${n}"></i><b>${n}</b><span>${esc(ua)}</span></button>`).join("")}</div>
         </div>`,
-      divide: (d) => `<div class="th-pick" ${keep("divide", { ...d })}></div>`,
-      compare: (d) => `<div class="th-pick" ${keep("compare", { ...d })}></div>`,
-      range: (d) => `<div class="th-pick" ${keep("range", { ...d })}></div>`,
-      ends: (d) => `<div class="th-pick" ${keep("ends", { ...d })}></div>`,
-      dice: () => `<div class="th-pick th-dice" ${keep("dice", {})}><div class="th-die"></div><div><button type="button" class="th-btn main"><i class="ri-dice-line"></i><span>Кинути</span></button><p class="th-why">Клацни і подивись, що випаде.</p></div></div>`,
-      chance: (d) => `<div class="th-pick" ${keep("chance", { ...d })}></div>`
+      mix: (d) => `
+        <div class="th-win" ${keep("mix", d)}>
+          <div class="th-lamps">${["r", "g", "b"].map((k) => `<i data-lamp="${k}"></i>`).join("")}<b></b></div>
+          <div class="th-sliders rgb">${slider(["r", "червона", 0, 255, 5, d.r])}${slider(["g", "зелена", 0, 255, 5, d.g])}${slider(["b", "синя", 0, 255, 5, d.b])}</div>
+          <div data-out></div>
+        </div>`,
+      hex: (d) => `
+        <div class="th-win" ${keep("hex", d)}>
+          <div class="th-ques th-hex"><input type="color" value="${d.at}" aria-label="Обрати колір"><h4>Клацни на квадрат і обери колір</h4></div>
+          <div data-parts></div><div data-out></div><div class="th-paper"></div>
+        </div>`,
+      boxmodel: (d) => `
+        <div class="th-win" ${keep("boxmodel", d)}>
+          <div class="th-bm"><span>сусід</span><div data-l="m"><div data-l="b"><div data-l="p"><div>вміст</div></div></div></div><span>сусід</span></div>
+          <div class="th-sliders bm">${slider(["m", "margin", 0, 40, 2, d.m])}${slider(["b", "border", 0, 20, 1, d.b])}${slider(["p", "padding", 0, 40, 2, d.p])}</div>
+          <div data-out></div>
+        </div>`,
+      site: (d) => `
+        <div class="th-win th-site" ${keep("site", d)}>
+          <div class="th-ques"><h4>${esc(d.q)}</h4><div class="th-chips dots">${d.colors.map((c, i) => `<button type="button" data-i="${i}" style="--dot:${c}">${c}</button>`).join("")}</div></div>
+          <div data-out></div>
+          <div class="th-minis">${["Головна", "Новини", "Контакти"].map((t, i) => `<div><u></u><h5>${t}</h5>${"<i></i>".repeat(3 - i % 2)}<b></b></div>`).join("")}</div>
+          <p class="th-foot-note">Один рядок у style.css — і змінились усі три сторінки.</p>
+        </div>`,
+      todo: (list) => `<div class="th-card th-todo" ${keep("todo", list)}>${list.map((t) => `<label><input type="checkbox"><span>${esc(t)}</span></label>`).join("")}<p class="th-why" aria-live="polite"></p></div>`,
+      divide: (d) => `<div class="th-pick th-card" ${keep("divide", { ...d })}></div>`,
+      compare: (d) => `<div class="th-pick th-card" ${keep("compare", { ...d })}></div>`,
+      range: (d) => `<div class="th-pick th-card" ${keep("range", { ...d })}></div>`,
+      ends: (d) => `<div class="th-pick th-card" ${keep("ends", { ...d })}></div>`,
+      dice: () => `<div class="th-pick th-card th-dice" ${keep("dice", {})}><div class="th-die"></div><div><button type="button" class="th-btn main"><i class="ri-dice-line"></i><span>Кинути</span></button><p class="th-why">Клацни і подивись, що випаде.</p></div></div>`,
+      chance: (d) => `<div class="th-pick th-card" ${keep("chance", { ...d })}></div>`
     };
 
     const block = (b) => typeof b === "string" ? `<p>${b}</p>` : Object.keys(b).map((k) => BLOCKS[k] ? BLOCKS[k](b[k]) : "").join("");
@@ -251,6 +350,7 @@ window.App.uiReference = (function () {
     function model(el, d, limits, draw) {
       const paint = (focusKey) => {
         el.innerHTML = draw(d);
+        el.querySelectorAll("[data-src]").forEach((p) => drawPage(p, p.dataset.src));
         if (focusKey) el.querySelector(`[data-d="${focusKey}"]`)?.focus();
       };
       el.addEventListener("click", (e) => {
@@ -263,6 +363,55 @@ window.App.uiReference = (function () {
         paint(b.dataset.d);
       });
       paint();
+    }
+    /** Кнопки «обери одне»: set(i) — що зробити; перша обрана одразу */
+    function choose(el, set, first = 0) {
+      const bs = [...el.querySelectorAll("[data-i]")];
+      const go = (i) => { bs.forEach((b, k) => b.setAttribute("aria-pressed", k === i)); set(i); };
+      bs.forEach((b, i) => { b.onclick = () => go(i); });
+      go(first);
+    }
+    /** Повзунки: paint отримує {ключ: значення} */
+    function sliders(el, paint) {
+      const rs = [...el.querySelectorAll('input[type="range"]')];
+      const go = () => {
+        const v = {};
+        rs.forEach((r) => {
+          v[r.dataset.k] = r.value;
+          r.parentElement.querySelector("output").textContent = r.value;
+          r.style.setProperty("--p", `${((r.value - r.min) / (r.max - r.min)) * 100}%`);
+        });
+        paint(v);
+      };
+      rs.forEach((r) => { r.oninput = go; });
+      go();
+    }
+    /** «Крок» і «Назад»: paint(n), де 0 — ще не почали */
+    function stepping(el, last, paint) {
+      const cnt = el.querySelector(".th-count"), next = el.querySelector('[data-step="1"]'), prev = el.querySelector('[data-step="-1"]');
+      let n = 0;
+      const go = (to) => {
+        n = to; paint(n);
+        cnt.textContent = n ? `Крок ${n} з ${last}` : `Кроків: ${last}`;
+        next.innerHTML = n === last ? `<i class="ri-restart-line"></i><span>Спочатку</span>` : `<span>Крок</span><i class="ri-arrow-right-line"></i>`;
+        prev.disabled = !n;
+      };
+      const step = (to) => {
+        go(to);
+        const code = el.querySelector(".th-code"), on = code.querySelector(".on, .now");
+        if (on) code.scrollTop += on.getBoundingClientRect().top - code.getBoundingClientRect().top - code.clientHeight / 2 + 20;
+        reveal(el);
+      };
+      next.onclick = () => step(n === last ? 0 : n + 1);
+      prev.onclick = () => step(Math.max(0, n - 1));
+      go(0);
+    }
+
+    /** Результат має бути видно повністю, а не за нижніми кнопками (але й верх блока не ховаємо) */
+    function reveal(box) {
+      const foot = root.querySelector(".th-foot")?.getBoundingClientRect().top ?? viewReference.getBoundingClientRect().bottom;
+      const over = box.getBoundingClientRect().bottom + 14 - foot;
+      if (over > 0) viewReference.scrollTop += over;
     }
 
     const LIVE = {
@@ -277,30 +426,22 @@ window.App.uiReference = (function () {
           extraKeys: { Tab: (c) => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("  "), Esc: (c) => c.getInputField().blur() }
         });
         const get = () => cm ? cm.getValue() : ta.value;
-        const paint = () => { show(get()); if (back) back.hidden = get() === h.code; };
+        const paint = () => { show(get()); back.hidden = get() === h.code; };
         cm ? cm.on("change", paint) : (ta.oninput = paint);
-        if (back) back.onclick = () => { cm ? cm.setValue(h.code) : (ta.value = h.code); paint(); };
+        back.onclick = () => { cm ? cm.setValue(h.code) : (ta.value = h.code); paint(); };
         paint();
-        setTimeout(() => cm?.refresh(), 0);
+        if (cm) { colorDots(cm); setTimeout(() => cm.refresh(), 0); }
       },
 
       build(el, b) {
-        const code = el.querySelector(".th-code"), say = el.querySelector(".th-say"), cnt = el.querySelector(".th-count");
-        const next = el.querySelector('[data-step="1"]'), prev = el.querySelector('[data-step="-1"]'), last = b.say.length;
+        const code = el.querySelector(".th-code"), say = el.querySelector(".th-say");
         const show = browser(el.querySelector("[data-page]"));
-        let n = 0;
-        const paint = () => {
+        stepping(el, b.say.length, (n) => {
           const vis = b.lines.filter((l) => l[0] <= n), text = vis.map((l) => l[1]).join("\n");
-          code.innerHTML = n ? lines(text, (i) => vis[i - 1][0] === n ? "on" : "") : `<div class="th-line"><span class="th-soft">Поки порожньо</span></div>`;
-          show(text);
-          say.textContent = n ? b.say[n - 1] : "Чистий аркуш. Натисни «Крок».";
-          cnt.textContent = n ? `Крок ${n} з ${last}` : "";
-          next.innerHTML = n === last ? `<i class="ri-restart-line"></i><span>Спочатку</span>` : `<i class="ri-skip-forward-fill"></i><span>Крок</span>`;
-          prev.disabled = !n;
-        };
-        next.onclick = () => { n = n === last ? 0 : n + 1; paint(); };
-        prev.onclick = () => { n = Math.max(0, n - 1); paint(); };
-        paint();
+          code.innerHTML = n ? lines(text, (i) => vis[i - 1][0] === n ? "on" : "") : `<div class="th-line"><span class="th-soft">${b.html ? "Стилів ще немає" : "Поки порожньо"}</span></div>`;
+          show(b.html ? `<style>${text}</style>${b.html}` : text);
+          say.textContent = n ? b.say[n - 1] : b.html ? "Сторінка вже є, стилів ще немає. Натисни «Крок»." : "Чистий аркуш. Натисни «Крок».";
+        });
       },
 
       nest(el, d) {
@@ -324,9 +465,98 @@ window.App.uiReference = (function () {
       },
 
       turn(el, t) {
-        const r = el.querySelector("input"), o = el.querySelector("output"), out = el.querySelector("[data-out]"), pg = el.querySelector(".th-paper");
-        const paint = () => { const c = t.code.replace("{v}", r.value); o.textContent = r.value; out.innerHTML = pre(c); drawPage(pg, c); };
-        r.oninput = paint; paint();
+        const out = el.querySelector("[data-out]"), pg = el.querySelector(".th-paper");
+        sliders(el, (v) => {
+          const put = (s) => s && Object.keys(v).reduce((x, k) => x.split(`{${k}}`).join(v[k]), s);
+          const now = { code: put(t.code), css: put(t.css), html: t.html };
+          out.innerHTML = pre(codeOf(now)); drawPage(pg, pageOf(now));
+        });
+      },
+
+      toggle(el, t) {
+        const out = el.querySelector("[data-out]"), pg = el.querySelector(".th-paper");
+        choose(el, (i) => { out.innerHTML = t.show && i ? pre(t.css) : ""; drawPage(pg, i ? pageOf(t) : t.html); });
+      },
+
+      match(el, m) {
+        const code = el.querySelector(".th-code"), pg = el.querySelector(".th-paper"), why = el.querySelector(".th-foot-note");
+        // Кожен тег пам’ятає свій рядок, щоб підсвітити і елемент на сторінці, і його код
+        const src = m.html.split("\n").map((l, i) => l.replace(/<([a-z][a-z0-9]*)/gi, `<$1 data-l="${i + 1}"`)).join("\n");
+        choose(el, (i) => {
+          const [sel, say] = m.opts[i], on = new Set();
+          drawPage(pg, src);
+          const hits = [...pg.shadowRoot.querySelectorAll(sel)];
+          hits.forEach((h) => {
+            const from = Number(h.dataset.l), n = h.outerHTML.split("\n").length;
+            for (let k = 0; k < n; k++) on.add(from + k);
+            h.style.cssText = "outline:3px solid #f97316;outline-offset:2px;background:#ffedd5";
+          });
+          code.innerHTML = lines(m.html, (n) => on.has(n) ? "on" : "off");
+          why.innerHTML = `<b>Знайдено: ${hits.length}.</b> ${esc(say)}`;
+        });
+      },
+
+      tablegen(el, d) {
+        const W = [["Аня", "13", "малює"], ["Марко", "14", "плаває"], ["Софія", "13", "співає"], ["Тимур", "14", "грає"]];
+        model(el, d, { r: [1, 4], c: [1, 3] }, ({ r, c }) => {
+          const code = `<table border="1">\n${W.slice(0, r).map((w) => `  <tr> ${w.slice(0, c).map((x) => `<td>${x}</td>`).join(" ")} </tr>`).join("\n")}\n</table>`;
+          return `<div class="th-ques"><h4>Додавай рядки й клітинки</h4><div class="th-steps">${stepper("r", r, "Рядків")}${stepper("c", c, "Клітинок")}</div></div>${pre(code)}<div class="th-paper" data-src="${esc(code)}"></div>
+            <p class="th-foot-note">Рядків <b>tr</b>: ${r}. У кожному клітинок <b>td</b>: ${c}.</p>`;
+        });
+      },
+
+      palette(el, p) {
+        const out = el.querySelector("[data-out]"), pg = el.querySelector(".th-paper");
+        choose(el, (i) => {
+          const c = p[i][0];
+          out.innerHTML = pre(`h1 { color: ${c}; }\nh2 { background: ${c}; }`);
+          drawPage(pg, `<style>h1 { color: ${c}; margin: 0 } h2 { background: ${c}; margin: 6px 0 }</style><h1>Привіт!</h1><h2>&nbsp;</h2>`);
+        }, 1);
+      },
+
+      mix(el) {
+        const out = el.querySelector("[data-out]"), res = el.querySelector(".th-lamps b");
+        sliders(el, ({ r, g, b }) => {
+          const c = `rgb(${r}, ${g}, ${b})`;
+          Object.entries({ r: `255 0 0`, g: `0 220 0`, b: `40 80 255` }).forEach(([k, x]) => { el.querySelector(`[data-lamp="${k}"]`).style.background = `rgb(${x} / ${{ r, g, b }[k] / 255})`; });
+          res.style.background = c;
+          out.innerHTML = pre(`background: ${c};`);
+        });
+      },
+
+      hex(el) {
+        const i = el.querySelector("input"), parts = el.querySelector("[data-parts]"), out = el.querySelector("[data-out]"), pg = el.querySelector(".th-paper");
+        const paint = () => {
+          const v = i.value, n = (k) => parseInt(v.slice(k, k + 2), 16);
+          parts.innerHTML = BLOCKS.parts([["#", "код"], [v.slice(1, 3), `червона: ${n(1)}`], [v.slice(3, 5), `зелена: ${n(3)}`], [v.slice(5, 7), `синя: ${n(5)}`]]);
+          out.innerHTML = pre(`h1 { color: ${v}; }`);
+          drawPage(pg, `<h1 style="color:${v};margin:0">Мій колір</h1>`);
+        };
+        i.oninput = paint; paint();
+      },
+
+      boxmodel(el) {
+        const L = (k) => el.querySelector(`[data-l="${k}"]`), out = el.querySelector("[data-out]");
+        sliders(el, ({ m, b, p }) => {
+          L("m").style.padding = `${m}px`; L("b").style.padding = `${b}px`; L("p").style.padding = `${p}px`;
+          out.innerHTML = pre(`margin: ${m}px;\nborder: ${b}px solid orange;\npadding: ${p}px;`);
+        });
+      },
+
+      site(el, d) {
+        const out = el.querySelector("[data-out]"), box = el.querySelector(".th-minis");
+        choose(el, (i) => { box.style.setProperty("--dot", d.colors[i]); out.innerHTML = pre(`/* style.css */\nh1, a { color: ${d.colors[i]}; }`); });
+      },
+
+      todo(el, list) {
+        const why = el.querySelector(".th-why"), all = [...el.querySelectorAll("input")];
+        const paint = () => {
+          const n = all.filter((x) => x.checked).length;
+          why.innerHTML = n === list.length ? "<b>Готово!</b> Можна показувати всім." : `Зроблено ${n} з ${list.length}.`;
+          return n === list.length;
+        };
+        all.forEach((x) => { x.onchange = () => { if (paint()) party(); }; });
+        paint();
       },
 
       run(el, r) {
@@ -345,12 +575,6 @@ window.App.uiReference = (function () {
           if (errLine !== null) { cm.removeLineClass(errLine, "background", "th-badline"); errLine = null; }
         });
         const done = () => { running = false; go.innerHTML = idle; };
-        /** Екран прикладу має бути видно повністю, а не за нижніми кнопками */
-        const reveal = () => {
-          const foot = root.querySelector(".th-foot")?.getBoundingClientRect().top ?? viewReference.getBoundingClientRect().bottom;
-          const over = box.getBoundingClientRect().bottom + 14 - foot;
-          if (over > 0) viewReference.scrollTop += over;
-        };
         async function play() {
           if (running) { runner.stop(); return; }
           running = true;
@@ -358,7 +582,8 @@ window.App.uiReference = (function () {
           box.classList.add("on"); box.classList.remove("fail");
           cap.textContent = "На екрані:";
           scr.replaceChildren();
-          reveal();
+          reveal(box);
+          setTimeout(() => reveal(box), 80);   // сусідній приклад міг дописати «Зупинено» й посунути цей
           const put = (t, cls) => { const s = document.createElement(cls ? "b" : "span"); if (cls) s.className = cls; s.textContent = t; scr.append(s); scr.scrollTop = scr.scrollHeight; };
           const res = await runner.run(get(), {
             out: (t) => put(t),
@@ -366,7 +591,7 @@ window.App.uiReference = (function () {
               put(prompt);
               const i = document.createElement("input");
               i.type = "text"; i.autocomplete = "off"; i.placeholder = "пиши тут"; i.setAttribute("aria-label", prompt || "Введи відповідь");
-              scr.append(i); i.focus({ preventScroll: true }); reveal();
+              scr.append(i); i.focus({ preventScroll: true }); reveal(box);
               i.onkeydown = (e) => {
                 if (e.key !== "Enter") return;
                 e.preventDefault(); const v = i.value; i.remove(); put(v, "th-typed"); put("\n"); answer(v);
@@ -388,7 +613,7 @@ window.App.uiReference = (function () {
             scr.append(p);
             if (cm && res.line) { errLine = res.line - 1; cm.addLineClass(errLine, "background", "th-badline"); }
           } else if (!scr.textContent) put("Програма нічого не показала.", "th-soft");
-          reveal();
+          reveal(box);
         }
         go.onclick = play;
         back.onclick = () => { runner.stop(); cm ? cm.setValue(r.code) : (ta.value = r.code); };
@@ -396,12 +621,9 @@ window.App.uiReference = (function () {
       },
 
       trace(el, t) {
-        const code = el.querySelector(".th-code"), boxes = el.querySelector(".th-boxes"), scr = el.querySelector(".th-screen pre");
-        const say = el.querySelector(".th-say"), cnt = el.querySelector(".th-count"), next = el.querySelector('[data-step="1"]'), prev = el.querySelector('[data-step="-1"]');
-        const hasVars = t.steps.some((s) => Object.keys(s[1]).length);
-        boxes.hidden = !hasVars;
-        let n = 0;
-        const paint = () => {
+        const code = el.querySelector(".th-code"), boxes = el.querySelector(".th-boxes"), scr = el.querySelector(".th-screen pre"), say = el.querySelector(".th-say");
+        boxes.hidden = !t.steps.some((s) => Object.keys(s[1]).length);
+        stepping(el, t.steps.length, (n) => {
           const s = n ? t.steps[n - 1] : null, before = n > 1 ? t.steps[n - 2][1] : {};
           code.querySelectorAll(".th-line").forEach((l) => l.classList.toggle("now", !!s && Number(l.dataset.line) === s[0]));
           boxes.innerHTML = s && Object.keys(s[1]).length
@@ -409,35 +631,25 @@ window.App.uiReference = (function () {
             : `<p>Коробок ще немає</p>`;
           scr.innerHTML = s ? screenText(s[2]) + (s[4] ? '<b class="th-wait"></b>' : "") : "";
           say.textContent = s ? s[3] : "Програма ще не почалась. Натисни «Крок».";
-          cnt.textContent = n ? `Крок ${n} з ${t.steps.length}` : "";
-          next.innerHTML = n === t.steps.length ? `<i class="ri-restart-line"></i><span>Спочатку</span>` : `<i class="ri-skip-forward-fill"></i><span>Крок</span>`;
-          prev.disabled = !n;
-        };
-        next.onclick = () => { n = n === t.steps.length ? 0 : n + 1; paint(); };
-        prev.onclick = () => { n = Math.max(0, n - 1); paint(); };
-        paint();
+        });
       },
 
       flow(el, f) {
-        const r = el.querySelector("input"), code = el.querySelector(".th-code"), scr = el.querySelector(".th-screen pre"), o = el.querySelector("output");
-        const paint = () => {
-          const [on, out] = f.runs[r.value] || [[], ""];
-          o.textContent = r.value;
-          code.innerHTML = lines(f.code.replace("{v}", r.value), (i) => on.includes(i) ? "on" : "off");
+        const code = el.querySelector(".th-code"), scr = el.querySelector(".th-screen pre");
+        sliders(el, ({ v }) => {
+          const [on, out] = f.runs[v] || [[], ""];
+          code.innerHTML = lines(f.code.replace("{v}", v), (i) => on.includes(i) ? "on" : "off");
           scr.textContent = out || " ";
-        };
-        r.oninput = paint; paint();
+        });
       },
 
       pick(el, p) {
-        const out = el.querySelector("[data-out]"), bs = [...el.querySelectorAll("[data-i]")];
-        const set = (i) => {
-          bs.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-          out.innerHTML = `${pre(p.opts[i][1])}${isWeb() ? '<div class="th-paper"></div>' : `<div class="th-screen"><small>На екрані:</small><pre>${screenText(p.opts[i][2])}</pre></div>`}`;
-          if (isWeb()) drawPage(out.querySelector(".th-paper"), p.opts[i][1]);
-        };
-        bs.forEach((b, i) => { b.onclick = () => set(i); });
-        set(0);
+        const out = el.querySelector("[data-out]");
+        choose(el, (i) => {
+          const o = p.html ? { css: p.opts[i][1], html: p.html } : { code: p.opts[i][1] };
+          out.innerHTML = `${pre(codeOf(o))}${isWeb() ? '<div class="th-paper"></div>' : `<div class="th-screen"><small>На екрані:</small><pre>${screenText(p.opts[i][2])}</pre></div>`}`;
+          if (isWeb()) drawPage(out.querySelector(".th-paper"), pageOf(o));
+        });
       },
 
       judge(el, j) {
@@ -447,7 +659,8 @@ window.App.uiReference = (function () {
           b.onclick = () => {
             const [, ok, text] = j.items[b.dataset.i];
             b.className = ok ? "yes" : j.yes ? "alt" : "no";
-            why.innerHTML = `<b>${esc(ok ? (j.yes || "Можна.") : (j.no || "Не можна."))}</b> ${esc(text)}`;
+            const word = ok ? (j.yes || "Можна.") : (j.no || "Не можна.");
+            why.innerHTML = `<b>${esc(word)}${/[.!?]$/.test(word) ? "" : ":"}</b> ${esc(text)}`;
           };
         });
       },
@@ -522,20 +735,16 @@ window.App.uiReference = (function () {
 
       chance(el, d) {
         let hit = 0, all = 0, last = 0;
-        el.innerHTML = `<label class="th-slide">Шанс <input type="range" min="5" max="95" step="5" value="${d.p}" aria-label="Шанс"><output></output></label><div class="th-grid"></div><div class="th-bar"><button type="button" class="th-btn main"><i class="ri-sword-line"></i><span>Вдарити</span></button><p class="th-why" aria-live="polite">Зафарбовані клітинки — це влучні числа.</p></div>`;
-        const r = el.querySelector("input"), g = el.querySelector(".th-grid"), why = el.querySelector(".th-why");
-        const paint = () => {
-          el.querySelector("output").textContent = `${d.p} зі 100`;
-          g.innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < d.p ? "in" : ""} ${i + 1 === last ? "hit" : ""}"></i>`).join("");
-        };
-        r.oninput = () => { d.p = Number(r.value); hit = all = last = 0; why.textContent = "Зафарбовані клітинки — це влучні числа."; paint(); };
+        el.innerHTML = `${slider(["p", "шанс зі 100", 5, 95, 5, d.p])}<div class="th-grid"></div><div class="th-bar"><button type="button" class="th-btn main"><i class="ri-sword-line"></i><span>Вдарити</span></button><p class="th-why" aria-live="polite"></p></div>`;
+        const g = el.querySelector(".th-grid"), why = el.querySelector(".th-why");
+        const cells = () => { g.innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < d.p ? "in" : ""} ${i + 1 === last ? "hit" : ""}"></i>`).join(""); };
+        sliders(el, ({ p }) => { d.p = Number(p); hit = all = last = 0; why.textContent = "Зафарбовані клітинки — це влучні числа."; cells(); });
         el.querySelector("button").onclick = () => {
           last = 1 + Math.floor(Math.random() * 100); all++;
           const ok = last <= d.p; if (ok) hit++;
           why.innerHTML = `Випало <b>${last}</b>. ${ok ? "Потужний удар!" : "Звичайний удар."} Пощастило ${hit} з ${all}.`;
-          paint();
+          cells();
         };
-        paint();
       }
     };
 
@@ -543,53 +752,60 @@ window.App.uiReference = (function () {
       root.querySelectorAll("[data-b]").forEach((el) => LIVE[el.dataset.kind]?.(el, live[el.dataset.b]));
     }
 
+    /** Конфеті: лише коли все правильно і людина не вимкнула анімації */
+    function party() {
+      if (typeof window.confetti === "function" && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) window.confetti({ particleCount: 110, spread: 80, origin: { y: 0.6 } });
+    }
+
     // ───────── Перевір себе ─────────
 
-    function quizHtml(topic) {
-      return `<div class="th-quiz" data-quiz><div data-q></div></div>`.replace("data-quiz", `data-quiz="${topic.id}"`);
-    }
     function bindQuiz(topic, card) {
       const el = root.querySelector("[data-quiz]");
       if (!el) return;
-      const qs = card.quiz;
-      let n = 0, good = 0;
+      const qs = card.quiz, got = [];
+      const marks = (wait) => `<div class="th-marks" aria-hidden="true">${qs.map((_, i) => `<i class="${got[i] === true ? "yes" : got[i] === false ? "no" : i === got.length && !wait ? "now" : ""}">${got[i] === true ? '<span class="ri-check-line"></span>' : got[i] === false ? '<span class="ri-close-line"></span>' : i + 1}</i>`).join("")}</div>`;
       const ask = () => {
+        const n = got.length;
         if (n === qs.length) return finish();
         const q = qs[n];
-        el.innerHTML = `<p class="th-count">Запитання ${n + 1} з ${qs.length}</p><h2>${esc(q.q)}</h2>${q.code ? pre(q.code) : ""}
+        el.innerHTML = `${marks()}<p class="th-count">Запитання ${n + 1} з ${qs.length}</p><h2>${esc(q.q)}</h2>${q.code ? pre(q.code) : ""}
           <div class="th-answers">${q.a.map((a, i) => `<button type="button" data-a="${i}">${/^<|="/.test(a) || (/[a-z(]/i.test(a) && !/[а-яіїєґ]/i.test(a)) ? `<code>${esc(a)}</code>` : esc(a)}</button>`).join("")}</div>
           <div class="th-verdict" aria-live="polite"></div>`;
         el.querySelectorAll("[data-a]").forEach((b) => {
           b.onclick = () => {
-            const ok = Number(b.dataset.a) === q.ok;
-            if (ok) good++;
+            const ok = Number(b.dataset.a) === q.ok, page = isWeb() && q.code && !q.norun;
+            got.push(ok);
+            el.querySelector(".th-marks").outerHTML = marks(true);
             el.querySelectorAll("[data-a]").forEach((x) => { x.disabled = true; if (Number(x.dataset.a) === q.ok) x.classList.add("yes"); });
             if (!ok) b.classList.add("no");
-            el.querySelector(".th-verdict").innerHTML = `${art.bit(ok ? "happy" : "think")}<p><b>${ok ? "Правильно!" : "Не зовсім."}</b> ${esc(q.why)}</p><button type="button" class="th-btn main"><span>${n + 1 === qs.length ? "Підсумок" : "Далі"}</span></button>${isWeb() && q.code ? '<div class="th-paper"></div>' : ""}`;
-            if (isWeb() && q.code) drawPage(el.querySelector(".th-paper"), q.code);
-            const nx = el.querySelector(".th-verdict button"); nx.onclick = () => { n++; ask(); }; nx.focus({ preventScroll: true });
+            el.querySelector(".th-verdict").innerHTML = `${art.bit(ok ? "happy" : "think")}<p><b>${ok ? "Правильно!" : "Не зовсім."}</b> ${esc(q.why)}</p><button type="button" class="th-btn main"><span>${n + 1 === qs.length ? "Підсумок" : "Далі"}</span><i class="ri-arrow-right-line"></i></button>${page ? '<div class="th-paper"></div>' : ""}`;
+            if (page) drawPage(el.querySelector(".th-paper"), q.code);
+            const nx = el.querySelector(".th-verdict button"); nx.onclick = ask; nx.focus({ preventScroll: true });
             nx.scrollIntoView({ block: "nearest" });
           };
         });
       };
       const finish = () => {
-        const all = good === qs.length, open = moduleOpen(topic);
-        el.innerHTML = `<div class="th-finish">${art.bit(all ? "happy" : "idle")}<div><h2>${good} з ${qs.length}</h2>
+        const good = got.filter(Boolean).length, all = good === qs.length, ts = tasksOf(topic);
+        el.innerHTML = `<div class="th-finish">${art.bit(all ? "happy" : "idle")}<div>${marks()}<h2>${good} з ${qs.length}</h2>
           <p>${all ? "Чудово! Тему зрозуміло. Час писати свій код." : "Добра спроба. Погортай сторінки теми ще раз — і повертайся."}</p>
-          <div class="th-bar">${open ? `<button type="button" class="th-btn main" data-practice><span>До завдань</span><i class="ri-arrow-right-line"></i></button>` : `<p class="th-why">Завдання цієї теми відкриються, коли завершиш попередній модуль.</p>`}
+          ${!ts.length ? '<p class="th-why">Завдання до цієї теми ще готуються. Поки що міняй приклади на її сторінках.</p>' : moduleOpen(topic) ? "" : '<p class="th-why">Завдання цієї теми відкриються, коли завершиш попередній модуль.</p>'}
+          <div class="th-bar">${moduleOpen(topic) ? `<button type="button" class="th-btn main" data-practice><span>До завдань</span><i class="ri-arrow-right-line"></i></button>` : ""}
           <button type="button" class="th-btn" data-again><i class="ri-restart-line"></i><span>Ще раз</span></button></div></div></div>`;
-        el.querySelector("[data-again]").onclick = () => { n = good = 0; ask(); };
+        if (all) party();
+        el.querySelector("[data-again]").onclick = () => { got.length = 0; ask(); };
         const p = el.querySelector("[data-practice]");
         if (p) p.onclick = () => practice(topic);
       };
       ask();
     }
 
+    const tasksOf = (topic) => { try { return listTasks(course.id, topic.module) || []; } catch { return []; } };
     function moduleOpen(topic) {
-      try { return listTasks(course.id, topic.module).length > 0 && canOpenModule(course.id, topic.module); } catch { return false; }
+      try { return tasksOf(topic).length > 0 && canOpenModule(course.id, topic.module); } catch { return false; }
     }
     function practice(topic) {
-      const ts = listTasks(course.id, topic.module);
+      const ts = tasksOf(topic);
       const t = ts.find((x) => !x.done) || ts[0];
       if (t) goto(`/lesson/${course.id}/${topic.module}/${t.taskId}`);
     }
@@ -624,56 +840,88 @@ window.App.uiReference = (function () {
 
     const toolsHtml = () => `<div class="th-tools">${tools().map((t) => `<button type="button" data-to="${t.id}"><i class="${t.icon}"></i><span><b>${t.title}</b><small>${t.text}</small></span></button>`).join("")}</div>`;
 
+    function tileHtml(t, s) {
+      const r = readCount(t, s), n = t.cards.length;
+      return `<button type="button" class="th-tile" style="--c:${t.rgb}" data-to="${t.id}">
+        <span class="th-art">${art.scene(t.id)}${r === n ? '<span class="th-star" title="Прочитано"><i class="ri-star-fill"></i></span>' : ""}</span>
+        ${r && r < n ? `<span class="th-line-p"><i style="width:${(r / n) * 100}%"></i></span>` : ""}
+        <span class="th-tile__b"><b>${esc(t.title)}</b><code>${esc(t.cmd)}</code><small>${r && r < n ? `${r} з ${n}` : plural(n, "сторінка", "сторінки", "сторінок")}</small></span></button>`;
+    }
+
     function homeHtml() {
-      const s = seen();
+      const s = seen(), ts = data().topics, groups = data().groups || [[]];
+      const at = (load(`stratium_theory_at_${who()}`) || "").split("/"), topic = ts.find((t) => t.id === at[0]) || ts[0];
+      const card = topic?.cards.find((c) => c.id === at[1]) || topic?.cards[0];
       return `
         <div class="th-home">
-          <header class="th-top">
-            <div><div class="th-name"><h1>Теорія</h1><div class="th-switch" role="group" aria-label="Курс">${Object.values(COURSES).map((c) => `<button type="button" data-course="${c.key}" aria-pressed="${c === course}"><i class="${c.icon}"></i><span>${c.name}</span></button>`).join("")}</div></div><p>${course.sub}</p></div>
-            <label class="th-find"><i class="ri-search-line"></i><input id="theorySearch" type="search" placeholder="${course.find}" autocomplete="off" aria-label="Пошук у теорії"></label>
-          </header>
-          <div id="theoryFound" hidden></div>
-          <div id="theoryAll">
-            <div class="th-tiles">${data().topics.map((t) => {
-              const r = readCount(t, s), n = t.cards.length;
-              return `<button type="button" class="th-tile" style="--c:${t.rgb}" data-to="${t.id}">
-                <span class="th-art">${art.scene(t.id)}</span>
-                <span class="th-tile__b"><b>${esc(t.title)}</b><code>${esc(t.cmd)}</code><small>${r ? (r === n ? "Прочитано" : `${r} з ${n}`) : `Сторінок: ${n}`}</small></span>
-                <span class="th-line-p"><i style="width:${(r / n) * 100}%"></i></span></button>`;
-            }).join("")}${data().topics.length % 4 ? toolsHtml() : ""}</div>
-            ${data().topics.length % 4 ? "" : toolsHtml()}
+          <header class="th-hero"><div class="th-in">
+            <div class="th-hero__t">
+              <div class="th-name"><h1>Теорія</h1><div class="th-switch" role="group" aria-label="Курс">${Object.values(COURSES).map((c) => `<button type="button" data-course="${c.key}" aria-pressed="${c === course}"><i class="${c.icon}"></i><span>${c.name}</span></button>`).join("")}</div></div>
+              <div class="th-hero__r">
+                <label class="th-find"><i class="ri-search-line"></i><input id="theorySearch" type="search" placeholder="${course.find}" autocomplete="off" aria-label="Пошук у теорії"></label>
+                ${card ? `<button type="button" class="th-cont" data-to="${topic.id}/${card.id}"><i class="ri-play-circle-fill"></i><span><small>${at[1] ? "Продовжити" : "Почати"}</small><b>${esc(card.quiz ? `${topic.title}: ${card.title.toLowerCase()}` : card.title)}</b></span></button>` : ""}
+              </div>
+            </div>
+            <span class="th-hero__a">${art.reader()}</span>
+          </div></header>
+          <div class="th-in">
+            <div id="theoryFound" hidden></div>
+            <div id="theoryAll">${groups.map(([id, name, what], k) => {
+              const g = ts.filter((t) => !id || t.group === id), fill = k === groups.length - 1 && g.length % 4;
+              return `${name ? `<h2 class="th-group"><b>${name}</b> ${what}</h2>` : ""}<div class="th-tiles">${g.map((t) => tileHtml(t, s)).join("")}${fill ? toolsHtml() : ""}</div>${k === groups.length - 1 && !fill ? toolsHtml() : ""}`;
+            }).join("")}</div>
           </div>
         </div>`;
     }
 
+    const MOODS = ["happy", "idle", "think"];
     function cardHtml(topic, i) {
-      const c = topic.cards[i], n = topic.cards.length, nextTopic = data().topics[data().topics.indexOf(topic) + 1];
-      const words = (c.words || []).map((w) => `<span class="th-word"><b>${esc(w.en)}</b><i>[${esc(w.say)}]</i> ${esc(w.ua)}</span>`).join("");
+      const c = topic.cards[i], n = topic.cards.length, prev = topic.cards[i - 1], next = topic.cards[i + 1], nextTopic = data().topics[data().topics.indexOf(topic) + 1];
+      const words = (c.words || []).map((w) => `<span class="th-word">${sayBtn(w.en)}<span><b>${esc(w.en)}</b> <i>${esc(w.say)}</i><small>${esc(w.ua)}</small></span></span>`).join("");
+      const pic = i === 0 ? art.scene(topic.id, true) : art.sign(c.quiz ? "?" : topic.keys?.[i] || topic.cmd, MOODS[i % 3]);
       return `
         <article class="th-page" style="--c:${topic.rgb}">
-          <nav class="th-dots" aria-label="Сторінки теми">${topic.cards.map((x, k) => `<button type="button" data-to="${topic.id}/${x.id}" class="${k === i ? "now" : k < i ? "past" : ""}" title="${esc(x.title)}" aria-label="${k + 1}. ${esc(x.title)}"></button>`).join("")}<span>${i + 1} з ${n}</span></nav>
-          <h1>${esc(c.title)}</h1>
-          ${words ? `<p class="th-words">${words}</p>` : ""}
-          ${c.quiz ? quizHtml(topic) : `<div class="th-cols"><div class="th-left">${c.left.map(block).join("")}</div><div class="th-right">${c.right.map(block).join("")}</div></div>`}
-          <footer class="th-foot">
-            <button type="button" class="th-btn" data-to="${i ? `${topic.id}/${topic.cards[i - 1].id}` : ""}"><i class="ri-arrow-left-line"></i><span>${i ? esc(topic.cards[i - 1].title) : "Усі теми"}</span></button>
-            ${i + 1 < n
-              ? `<button type="button" class="th-btn main" data-to="${topic.id}/${topic.cards[i + 1].id}"><span>${esc(topic.cards[i + 1].title)}</span><i class="ri-arrow-right-line"></i></button>`
-              : nextTopic ? `<button type="button" class="th-btn main" data-to="${nextTopic.id}"><span>Далі: ${esc(nextTopic.title)}</span><i class="ri-arrow-right-line"></i></button>` : `<button type="button" class="th-btn main" data-to=""><span>Усі теми</span></button>`}
-          </footer>
+          <header class="th-band"><div class="th-in">
+            <div class="th-band__t">
+              <nav class="th-dots" aria-label="Сторінки теми">${topic.cards.map((x, k) => `<button type="button" data-to="${topic.id}/${x.id}" class="${k === i ? "now" : k < i ? "past" : ""}" title="${esc(x.title)}" aria-label="${k + 1}. ${esc(x.title)}"></button>`).join("")}<span>${i + 1} з ${n}</span></nav>
+              <h1>${esc(c.title)}</h1>
+            </div>
+            <span class="th-band__a ${i === 0 ? "scene" : ""}">${pic}</span>
+          </div></header>
+          <div class="th-in th-body">
+            ${c.quiz ? '<div class="th-quiz" data-quiz></div>' : `<div class="th-cols ${c.wide ? "wide" : ""}"><div class="th-left">${words ? `<div class="th-words">${words}</div>` : ""}${c.left.map(block).join("")}</div><div class="th-right">${c.right.map(block).join("")}</div></div>`}
+          </div>
+          <footer class="th-foot"><div class="th-in">
+            <button type="button" class="th-btn" data-to="${prev ? `${topic.id}/${prev.id}` : ""}" title="${prev ? esc(prev.title) : ""}"><i class="ri-arrow-left-line"></i><span>${prev ? "Назад" : "Усі теми"}</span></button>
+            ${next || nextTopic
+              ? `<button type="button" class="th-next" data-to="${next ? `${topic.id}/${next.id}` : nextTopic.id}" style="--c:${next ? topic.rgb : nextTopic.rgb}"><span><small>${next ? "Далі" : "Наступна тема"}</small><b>${esc((next || nextTopic).title)}</b></span><i class="ri-arrow-right-line"></i></button>`
+              : `<button type="button" class="th-next" data-to=""><span><small>Кінець</small><b>До всіх тем</b></span><i class="ri-arrow-right-line"></i></button>`}
+          </div></footer>
         </article>`;
     }
 
-    const toolHead = (t, p, extra = "") => `<header class="th-top"><div><button type="button" class="th-btn" data-to=""><i class="ri-arrow-left-line"></i><span>Усі теми</span></button><h1>${t}</h1><p>${p}</p></div>${extra}</header>`;
+    const toolPage = (cls, title, text, body, extra = "") => `<div class="th-home ${cls}">
+      <header class="th-hero small"><div class="th-in"><div class="th-hero__t"><button type="button" class="th-back" data-to=""><i class="ri-arrow-left-line"></i><span>Усі теми</span></button><h1>${title}</h1><p>${text}</p></div>${extra}</div></header>
+      <div class="th-in">${body}</div></div>`;
+    const inGroups = (draw) => (data().groups || [[]]).map(([id, name, what]) => {
+      const html = draw(id);
+      return html ? `${name ? `<h2 class="th-group"><b>${name}</b> ${what}</h2>` : ""}${html}` : "";
+    }).join("");
 
     const SCREENS = {
-      sheet: () => `<div class="th-home th-sheet">${toolHead("Шпаргалка", "Забув, як пишеться? Глянь сюди. Клацни на назву теми, щоб прочитати пояснення.", `<button type="button" class="th-btn main" data-print><i class="ri-printer-line"></i><span>Роздрукувати</span></button>`)}
-        <div class="th-sheet__g">${data().topics.map((t) => `<section style="--c:${t.rgb}"><h2><button type="button" data-to="${t.id}">${esc(t.title)}</button></h2>${BLOCKS.table(t.sheet)}</section>`).join("")}</div></div>`,
-      errors: () => `<div class="th-home">${toolHead(course.errors[0], course.errors[2])}
-        <div class="th-errors">${data().errors.map((e) => `<section><h2>${esc(e.ua)}</h2><code class="th-ename">${esc(e.id)}</code><p>${esc(e.why)}</p>
-          ${BLOCKS.vs([{ t: "Було", ok: false, code: e.bad }, { t: "Стало", ok: true, code: e.good }])}<h4>Що перевірити</h4><ul>${e.look.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>`).join("")}</div></div>`,
-      words: () => `<div class="th-home">${toolHead("Словничок", course.words)}
-        <div class="th-dict">${data().words.map(([en, say, ua, to]) => `<${to ? `button type="button" data-to="${to}"` : "div"}><b>${esc(en)}</b><i>[${esc(say)}]</i><span>${esc(ua)}</span></${to ? "button" : "div"}>`).join("")}</div></div>`
+      sheet: () => toolPage("th-sheet", "Шпаргалка", "Забув, як пишеться? Глянь сюди. Клацни на назву теми, щоб прочитати пояснення.",
+        inGroups((id) => `<div class="th-sheet__g">${data().topics.filter((t) => !id || t.group === id).map((t) => `<section style="--c:${t.rgb}"><h3><button type="button" data-to="${t.id}">${esc(t.title)}</button></h3>${BLOCKS.table(t.sheet, true)}</section>`).join("")}</div>`),
+        `<button type="button" class="th-btn" data-print><i class="ri-printer-line"></i><span>Роздрукувати</span></button>`),
+      errors: () => toolPage("", course.errors[0], course.errors[2],
+        `<div class="th-errors">${data().errors.map((e) => `<section><h2>${esc(e.ua)}</h2><code class="th-ename">${esc(e.id)}</code><p>${esc(e.why)}</p>
+          ${BLOCKS.vs([{ t: "Було", ok: false, code: e.bad }, { t: "Стало", ok: true, code: e.good }])}<h4>Що перевірити</h4><ul>${e.look.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>`).join("")}</div>`),
+      words: () => {
+        const of = (to) => data().topics.find((t) => t.id === (to || "").split("/")[0]);
+        return toolPage("", "Словничок", course.words, inGroups((id) => {
+          const list = data().words.filter((w) => !id || (of(w[3])?.group || "html") === id);
+          return `<div class="th-dict">${list.map(([en, say, ua, to]) => `<div>${sayBtn(en)}<${to ? `button type="button" data-to="${to}"` : "p"} class="th-dict__w"><b>${esc(en)}</b><i>${esc(say)}</i><span>${esc(ua)}</span></${to ? "button" : "p"}></div>`).join("")}</div>`;
+        }));
+      }
     };
 
     function sidebarTopic(topic, i) {
@@ -706,9 +954,8 @@ window.App.uiReference = (function () {
 
       let key = path[0] === "web" || path[0] === "py" ? path[0] : path.length ? "py" : "";
       if (path[0] === key) path = path.slice(1);
-      if (!key) { try { key = localStorage.getItem(LAST) || "py"; } catch { key = "py"; } }
-      course = COURSES[key] || COURSES.py;
-      try { localStorage.setItem(LAST, course.key); } catch {}
+      course = COURSES[key || load(LAST)] || COURSES.py;
+      save(LAST, course.key);
 
       const topic = data().topics.find((t) => t.id === path[0]);
       const tool = !topic && SCREENS[path[0]] ? path[0] : null;
@@ -716,6 +963,7 @@ window.App.uiReference = (function () {
       const crumb = topic ? topic.title : tool ? tools().find((t) => t.id === tool).title : "";
       if (crumbs) crumbs.innerHTML = `<span style="color: var(--text-dim);"><i class="ri-book-open-line"></i> Теорія / ${course.name}${crumb ? ` / ${esc(crumb)}` : ""}</span>`;
 
+      root.classList.toggle("th-is-web", isWeb());
       if (topic) {
         const i = Math.max(0, topic.cards.findIndex((c) => c.id === path[1]));
         here = { topic, index: i };
@@ -731,9 +979,9 @@ window.App.uiReference = (function () {
         bindBlocks();
         bindSearch();
       }
-      root.classList.toggle("th-is-web", isWeb());
       viewReference.scrollTop = 0;
       root.querySelectorAll("[data-to]").forEach((b) => { b.onclick = () => open(b.dataset.to); });
+      root.querySelectorAll("[data-say]").forEach((b) => { b.onclick = () => sayWord(b.dataset.say); });
       root.querySelectorAll("[data-course]").forEach((b) => { b.onclick = () => goto(`/reference/${b.dataset.course}`); });
       const pr = root.querySelector("[data-print]");
       if (pr) pr.onclick = () => window.print();
@@ -756,11 +1004,11 @@ window.App.uiReference = (function () {
       i.onkeydown = (e) => { if (e.key === "Enter") found.querySelector("[data-to]")?.click(); };
     }
 
-    // Стрілки ← → гортають сторінки (зручно біля проєктора)
+    // Стрілки ← → гортають сторінки (зручно біля проєктора), але не тоді, коли людина пише в полі
     document.addEventListener("keydown", (e) => {
       if (!here.topic || !viewReference?.classList.contains("active") || e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      if (e.target.closest?.("input, textarea, .CodeMirror")) return;
+      if ((e.composedPath?.()[0] || e.target).closest?.("input, textarea, select, .CodeMirror")) return;
       const k = here.index + (e.key === "ArrowRight" ? 1 : -1);
       const c = here.topic.cards[k];
       if (c) open(`${here.topic.id}/${c.id}`);

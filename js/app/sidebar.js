@@ -83,7 +83,7 @@ window.App.sidebar = (function () {
 
       if (role === "teacher") {
         roleBadge = `
-          <div style="background:rgba(139,92,246,.15); color:#c4b5fd; border:1px solid rgba(139,92,246,.3);
+          <div style="background:rgba(139,92,246,.15); color:var(--text); border:1px solid rgba(139,92,246,.3);
                       padding:4px 10px; border-radius:8px; font-size:11px; font-weight:800;
                       display:inline-block; margin-bottom:16px;">
             👨‍🏫 Вчитель
@@ -99,7 +99,7 @@ window.App.sidebar = (function () {
           : "";
 
         roleBadge = `
-          <div style="background:rgba(14,165,233,.15); color:#bae6fd; border:1px solid rgba(14,165,233,.3);
+          <div style="background:rgba(14,165,233,.15); color:var(--text); border:1px solid rgba(14,165,233,.3);
                       padding:4px 10px; border-radius:8px; font-size:11px; font-weight:800;
                       display:inline-block; margin-bottom:16px;">
             🎒 Учень${code}

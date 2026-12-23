@@ -111,7 +111,74 @@ window.App.theoryArt = (function () {
       <g transform="rotate(-10 52 96)"><rect x="18" y="58" width="68" height="78" rx="6" fill="#fff"/><path d="M24 64h56v50H24z" fill="#fef3c7"/><path d="M34 78l7 12h22l7-12-11 6h-14z" fill="#f97316"/><ellipse cx="52" cy="96" rx="18" ry="14" fill="#f97316"/><circle cx="46" cy="94" r="2.500" fill="#0b1324"/><circle cx="58" cy="94" r="2.500" fill="#0b1324"/></g>`
   });
 
-  const scene = (id) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[id] || ground}</svg>`;
+  const tee = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M34 0q16 12 32 0l30 14-10 28-14-5v55H28V37l-14 5L4 14z" fill="${c}"/><path d="M34 0q16 12 32 0" fill="none" stroke="#0b1324" stroke-opacity=".25" stroke-width="5"/></g>`;
+  const tag = (x, y, t, w) => `<path d="M${x + 12} ${y}h${w - 12}q7 0 7 7v20q0 7-7 7h-${w - 12}l-14-17z" fill="#fde047"/><circle cx="${x + 11}" cy="${y + 17}" r="4" fill="#0b1324"/><text x="${x + w / 2 + 10}" y="${y + 24}" text-anchor="middle" font-size="19" ${mono} fill="#0b1324">${t}</text>`;
 
-  return { scene, bit };
+  Object.assign(S, {
+    tables: `${ground}<g transform="rotate(-2 160 90)"><rect x="62" y="24" width="200" height="136" rx="13" fill="#0b1324" opacity=".22" transform="translate(4 7)"/><rect x="62" y="24" width="200" height="136" rx="13" fill="#fff"/><path d="M62 58V37q0-13 13-13h174q13 0 13 13v21z" fill="#fde047"/>
+      <path d="M129 24v136M195 24v136M62 58h200M62 92h200M62 126h200" stroke="#9db2d8" stroke-width="3"/>
+      ${["Пн", "Вт", "Ср"].map((t, i) => `<text x="${[95, 162, 228][i]}" y="48" text-anchor="middle" font-size="20" ${sans} fill="#0b1324">${t}</text>`).join("")}
+      ${[["#93c5fd", 40], ["#fdba74", 34], ["#86efac", 42], ["#f9a8d4", 36], ["#c4b5fd", 42], ["#93c5fd", 30], ["#fdba74", 42], ["#86efac", 36], ["#f9a8d4", 40]].map(([c, w], i) => bar([95, 162, 228][i % 3] - w / 2, 68 + Math.floor(i / 3) * 34, w, 14, c)).join("")}</g>
+      ${bitAt(2, 78, .74, "happy")}<g transform="rotate(12 288 60)"><circle cx="288" cy="62" r="23" fill="#0b1324" opacity=".2" transform="translate(3 4)"/><circle cx="288" cy="62" r="23" fill="#fff"/><path d="M288 48v15l10 6" fill="none" stroke="#0b1324" stroke-width="4" stroke-linecap="round"/></g>`,
+
+    forms: `${ground}${win(72, 18, 176, 146, `<text x="90" y="64" font-size="15" ${sans} fill="#0b1324">Ім’я</text><rect x="88" y="71" width="144" height="26" rx="7" fill="#eef3fc" stroke="#9db2d8" stroke-width="2.500"/><text x="98" y="90" font-size="16" ${sans} fill="#0b1324">Аня</text><path d="M130 76v16" stroke="#0b1324" stroke-width="2.500"/>
+        <rect x="89" y="106" width="17" height="17" rx="5" fill="#22c55e"/><path d="M93 114.500l3.500 4 6-7.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>${bar(113, 110, 40)}<circle cx="172" cy="114.500" r="8" fill="#fff" stroke="#9db2d8" stroke-width="2.500"/><circle cx="172" cy="114.500" r="4" fill="#a21caf"/>${bar(187, 110, 40)}
+        <rect x="88" y="131" width="92" height="24" rx="9" fill="#a21caf"/><text x="134" y="148" text-anchor="middle" font-size="14" ${sans} fill="#fff">Готово</text>`)}
+      <path d="M170 134l6 32 8-8 9 15 8-5-9-14 11-3z" fill="#fff" stroke="#0b1324" stroke-width="3.500" stroke-linejoin="round"/>
+      ${bitAt(6, 84, .68, "idle")}<g transform="rotate(10 282 70)"><circle cx="282" cy="66" r="24" fill="#fde047"/><text x="282" y="76" text-anchor="middle" font-size="30" ${sans} fill="#0b1324">?</text></g>`,
+
+    css: `${ground}<path d="M34 30h252" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M34 34v-8M286 34v-8" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      ${[[118, "#fff"], [196, "#fb923c"]].map(([x, c]) => `<path d="M${x + 38} 30q0-11 8-11t8 8q0 6-9 9" transform="translate(-7 2)" fill="none" stroke="#0b1324" stroke-width="3.500" stroke-linecap="round"/>${tee(x, 44, .82, "#0b1324").replace('fill="#0b1324"', 'fill="#0b1324" opacity=".2" transform="translate(5 7)"')}${tee(x, 44, .82, c)}`).join("")}
+      <text x="159" y="99" text-anchor="middle" font-size="25" ${mono} fill="#4f46e5">{}</text><text x="237" y="99" text-anchor="middle" font-size="26" ${mono} fill="#fff">#</text>
+      ${shade(62, 166, 32)}${bitAt(8, 54, .92, "happy")}
+      <g transform="translate(140 136)">${["#f87171", "#fbbf24", "#4ade80", "#38bdf8", "#c4b5fd"].map((c, i) => `<circle cx="${i * 27}" cy="8" r="10" fill="${c}" stroke="#fff" stroke-width="3"/>`).join("")}</g>`,
+
+    colors: `${ground}<g transform="rotate(-6 150 96)"><path d="M150 26c58 0 96 26 96 64 0 26-22 30-40 30-16 0-22 8-18 20 5 16-10 24-40 24-56 0-98-30-98-70s42-68 100-68z" fill="#0b1324" opacity=".2" transform="translate(5 8)"/><path d="M150 26c58 0 96 26 96 64 0 26-22 30-40 30-16 0-22 8-18 20 5 16-10 24-40 24-56 0-98-30-98-70s42-68 100-68z" fill="#fff"/><ellipse cx="150" cy="138" rx="13" ry="9" fill="#d3dcec"/>
+        <circle cx="86" cy="80" r="16" fill="#ef4444"/><circle cx="124" cy="55" r="16" fill="#facc15"/><circle cx="168" cy="52" r="16" fill="#22c55e"/><circle cx="208" cy="76" r="16" fill="#3b82f6"/><circle cx="92" cy="120" r="14" fill="#a855f7"/></g>
+      <g transform="rotate(36 256 94)"><rect x="248" y="18" width="16" height="84" rx="7" fill="#fde68a"/><path d="M247 98h18v20h-18z" fill="#94a3b8"/><path d="M246 118h20q2 20-10 34-12-14-10-34z" fill="#fb7185"/></g>`,
+
+    fonts: `${ground}<g transform="rotate(-3 160 90)"><rect x="42" y="30" width="154" height="120" rx="4" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3.500" stroke-dasharray="8 7"/>${[[42, 30], [196, 30], [42, 150], [196, 150]].map(([x, y]) => `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="3" fill="#fde047"/>`).join("")}<text x="119" y="133" text-anchor="middle" font-size="124" font-weight="900" font-family="Nunito,Segoe UI,sans-serif" fill="#0b1324" opacity=".2">Аа</text><text x="115" y="128" text-anchor="middle" font-size="124" font-weight="900" font-family="Nunito,Segoe UI,sans-serif" fill="#fff" textLength="136" lengthAdjust="spacingAndGlyphs">Аа</text></g>
+      <text x="254" y="76" text-anchor="middle" font-size="50" font-family="Georgia,serif" font-style="italic" fill="#fff">Аа</text><text x="256" y="132" text-anchor="middle" font-size="42" ${mono} fill="#fde047">Аа</text>`,
+
+    selectors: `${ground}<path d="M112 0h96l34 180H78z" fill="#fff" opacity=".2"/>${shade(64, 156, 28)}${shade(256, 156, 28)}${shade(160, 164, 40)}
+      <g opacity=".8">${bitAt(20, 66, .74, "idle")}${bitAt(212, 66, .74, "idle")}</g>${bitAt(100, 34, 1.02, "happy")}
+      <path d="M172 118q8 14 22 14" fill="none" stroke="#fff" stroke-width="3.500"/>${tag(192, 116, ".hit", 74)}`,
+
+    box: `${ground}<rect x="72" y="14" width="176" height="152" rx="16" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-width="3.500" stroke-dasharray="7 8" stroke-linecap="round"/>
+      <rect x="98" y="38" width="124" height="104" rx="15" fill="#0b1324" opacity=".22" transform="translate(4 7)"/><rect x="98" y="38" width="124" height="104" rx="15" fill="#fb923c"/><rect x="109" y="49" width="102" height="82" rx="8" fill="#fef3c7"/><path d="M109 57q0-8 8-8h86q8 0 8 8" fill="none"/><rect x="129" y="66" width="62" height="48" rx="7" fill="#7dd3fc"/><path d="M129 107l17-19 13 13 9-8 23 21v0q0 0-7 0h-48q-7 0-7-7z" fill="#15803d"/><circle cx="177" cy="78" r="6" fill="#fde047"/>
+      <path d="M22 90h40M32 80l-10 10 10 10M258 90h40M288 80l10 10-10 10" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+    card: `${ground}<g transform="rotate(-5 160 92)"><rect x="84" y="16" width="152" height="150" rx="18" fill="#0b1324" opacity=".22" transform="translate(5 8)"/><rect x="84" y="16" width="152" height="150" rx="18" fill="#fff"/><path d="M84 62V34q0-18 18-18h116q18 0 18 18v28z" fill="#a78bfa"/>
+        <circle cx="160" cy="62" r="33" fill="#fff"/><circle cx="160" cy="62" r="28" fill="#0e7490"/><g transform="translate(131 34) scale(.48)">${bitShape("happy")}</g>
+        <text x="160" y="116" text-anchor="middle" font-size="19" ${sans} fill="#0b1324">Привіт, я Біт</text><rect x="120" y="126" width="80" height="26" rx="13" fill="#be185d"/>${bar(136, 135, 48, 8, "#fff")}</g>
+      <path d="M262 30l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM54 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM274 116l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fde047"/>`
+  });
+
+  /** bare — без пагорба на тлі: для обкладинки сторінки, де тло вже є */
+  const scene = (id, bare) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bare ? (S[id] || "").replace(ground, "") : S[id] || ground}</svg>`;
+
+  /** Біт визирає з-за краю й тримає табличку з головним словом сторінки */
+  function sign(text, mood = "idle") {
+    const t = String(text).replace(/ /g, "\u00a0"), n = Math.max(2, [...t].length);
+    const fs = Math.min(46, 176 / (n * .6)), w = Math.max(92, n * .6 * fs + 40), x = 226 - w;
+    return `<svg viewBox="0 0 330 116" aria-hidden="true">
+      <g transform="translate(200 2) scale(1.16)">${bitShape(mood)}</g>
+      <g transform="rotate(-4 ${x + w / 2} 56)"><rect x="${x}" y="22" width="${w}" height="70" rx="15" fill="#0b1324" opacity=".25" transform="translate(4 7)"/><rect x="${x}" y="22" width="${w}" height="70" rx="15" fill="#fff"/><rect x="${x + 5}" y="27" width="${w - 10}" height="60" rx="11" fill="none" stroke="#dbe4f3" stroke-width="2.500"/>
+        <text x="${x + w / 2}" y="${57 + fs * .35}" text-anchor="middle" font-size="${fs.toFixed(1)}" ${mono} fill="#0b1324">${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text></g>
+      <rect x="${x + w - 11}" y="52" width="27" height="21" rx="10" fill="#fb923c"/>
+    </svg>`;
+  }
+
+  /** Біт читає книжку (головна сторінка теорії) */
+  const reader = () => `<svg viewBox="0 0 300 150" aria-hidden="true">
+      <circle cx="150" cy="86" r="92" fill="#fff" opacity=".1"/>
+      <g transform="translate(80 2) scale(1.17)">${bitShape("happy")}</g>
+      <path d="M150 104q-44-26-104-16v62h208V88q-60-10-104 16z" fill="#0b1324" opacity=".25" transform="translate(4 5)"/>
+      <path d="M150 104q-44-28-106-17v66h212V87q-62-11-106 17z" fill="#fb923c"/><path d="M150 106q-40-26-96-17v62h96zM150 106q40-26 96-17v62h-96z" fill="#fff"/><path d="M150 106v46" stroke="#cbd5e6" stroke-width="3"/>
+      ${bar(66, 106, 58)}${bar(66, 122, 66)}${bar(66, 138, 44)}${bar(176, 106, 58)}${bar(168, 122, 66)}${bar(168, 138, 50)}
+      <rect x="36" y="112" width="24" height="26" rx="11" fill="#fb923c"/><rect x="240" y="112" width="24" height="26" rx="11" fill="#fb923c"/>
+      <g ${mono} font-size="21" fill="#fde047"><text x="18" y="46">&lt;/&gt;</text><text x="250" y="38">{ }</text><text x="262" y="74" fill="#fff" opacity=".75" font-size="17">if</text><text x="22" y="80" fill="#fff" opacity=".75" font-size="17">#</text></g>
+    </svg>`;
+
+  return { scene, bit, sign, reader };
 })();

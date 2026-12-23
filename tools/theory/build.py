@@ -133,6 +133,13 @@ for e in SRC["errors"]:
     if execute(e["good"])[1]:
         problems.append(f"помилка {e['id']}: виправлений код теж падає")
 
+def keyed(src):
+    for t in src["topics"]:
+        if len(t["keys"]) != sum("quiz" not in c for c in t["cards"]):
+            problems.append(f"{t['id']}: табличок {len(t['keys'])}, а сторінок без тесту {sum('quiz' not in c for c in t['cards'])}")
+
+
+keyed(SRC)
 ids = {f"{t['id']}/{c['id']}" for t in SRC["topics"] for c in t["cards"]}
 for w in SRC["words"]:
     if len(w) > 3 and w[3] not in ids:
@@ -146,7 +153,8 @@ def pack(src):
         "{" + ",".join(f"{J(k)}:{J(v)}" for k, v in t.items() if k not in ("cards", "sheet"))
         + ',\n"cards":[\n' + ",\n".join(J(c) for c in t["cards"]) + '\n],\n"sheet":' + J(t["sheet"]) + "}"
         for t in src["topics"])
-    body = ('{"topics":[\n' + topics + '\n],\n"errors":[\n' + ",\n".join(map(J, src["errors"]))
+    groups = f'"groups":{J(src["groups"])},\n' if "groups" in src else ""
+    body = ('{' + groups + '"topics":[\n' + topics + '\n],\n"errors":[\n' + ",\n".join(map(J, src["errors"]))
             + '\n],\n"words":[\n' + ",\n".join(map(J, src["words"])) + "\n]}")
     json.loads(body)
     return body
@@ -193,28 +201,59 @@ def tidy(where, code, strict=True):
 
 WEB = json.loads(subprocess.check_output(
     ["node", "-e", f"process.stdout.write(JSON.stringify(require({json.dumps(HERE + '/content-web.js')})))"]))
+paired = lambda s: s.count("{") == s.count("}")
+
+
+def page_of(where, o, strict=True):
+    """Код однієї сторінки з прикладу; css перевіряємо на парність дужок."""
+    if o.get("css") is None:
+        return o["code"]
+    if strict and not paired(o["css"]):
+        problems.append(f"{where}: непарні дужки в css")
+    css = f"{o['wrap']} {{ {o['css']} }}" if o.get("wrap") else o["css"]
+    return f"<style>{css}</style>{o['html']}"
+
+
 for t in WEB["topics"]:
+    if t.get("group") not in [g[0] for g in WEB["groups"]]:
+        problems.append(f"{t['id']}: невідома група {t.get('group')}")
     for c in t["cards"]:
         w = f"{t['id']}/{c['id']}"
         for b in c.get("left", []) + c.get("right", []):
             if not isinstance(b, dict):
                 continue
             if "html" in b:
-                tidy(w, b["html"]["code"], "олагодь" not in b["html"].get("ask", "") and "виправ" not in b["html"].get("ask", ""))
+                hint = b["html"].get("ask", "")
+                tidy(w, b["html"]["code"], "олагодь" not in hint and "виправ" not in hint)
             if "nest" in b:
                 tidy(w, b["nest"]["code"])
             if "turn" in b:
-                tidy(w, b["turn"]["code"].replace("{v}", "1"))
+                o = b["turn"]
+                vs = {v[0]: v[5] for v in o["vars"]} if "vars" in o else {"v": o["at"]}
+                put = lambda s: s and __import__("functools").reduce(lambda x, k: x.replace("{%s}" % k, str(vs[k])), vs, s)
+                o = {k: put(o.get(k)) for k in ("code", "css", "html")}
+                if any("{%s}" % k in (o["code"] or "") + (o["css"] or "") for k in vs):
+                    problems.append(f"{w}: повзунок не підставився")
+                tidy(w, page_of(w, o))
             if "build" in b:
-                ls = b["build"]["lines"]
+                ls, extra = b["build"]["lines"], b["build"].get("html")
                 if max(n for n, _ in ls) != len(b["build"]["say"]):
                     problems.append(f"{w}: кроків і фраз різна кількість")
                 for k in range(1, len(b["build"]["say"]) + 1):
-                    tidy(f"{w} крок {k}", "\n".join(l for n, l in ls if n <= k))
-            for v in b.get("vs", []):
-                tidy(w, v["code"], v.get("ok") is not False)
+                    now = "\n".join(l for n, l in ls if n <= k)
+                    tidy(f"{w} крок {k}", page_of(f"{w} крок {k}", {"css": now, "html": extra}) if extra else now)
+            if "pick" in b and t["group"] == "css":
+                for o in b["pick"]["opts"]:
+                    tidy(w, page_of(w, {"css": o[1], "html": b["pick"]["html"]}))
+            if "toggle" in b:
+                tidy(w, page_of(w, b["toggle"]))
+            if "match" in b:
+                tidy(w, b["match"]["html"])
+            for v in b.get("vs", []) + b.get("look", []):
+                tidy(w, page_of(w, v, v.get("ok") is not False), v.get("ok") is not False)
 for e in WEB["errors"]:
     tidy("помилки: " + e["ua"], e["good"])
+keyed(WEB)
 web_ids = {f"{t['id']}/{c['id']}" for t in WEB["topics"] for c in t["cards"]}
 for w in WEB["words"]:
     if len(w) > 3 and w[3] not in web_ids:

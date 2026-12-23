@@ -19,6 +19,7 @@
  *   {judge:{items:[[що, так/ні, чому]]}}   «можна / не можна»
  *   {jars}, {divide}, {compare}, {range}, {dice}, {chance}, {ends}   моделі, які можна покрутити
  *   {quiz:[{q, code?, a:[…], ok, why}]}    перевірка в кінці теми
+ * Тема: keys — напис на табличці, яку тримає Біт (по одному на сторінку, крім тесту).
  */
 const W = (en, say, ua) => ({ en, say, ua });
 
@@ -27,6 +28,7 @@ module.exports.topics = [
 {
   id: "print", module: "c1_print", rgb: "2 132 199", cmd: "print()",
   title: "Програма говорить", about: "Виводимо на екран слова, числа та приклади",
+  keys: ["print", "\"Кіт\"", "1 2 3", "7 + 5", "( )", "« , »", "sep", "end", "\\n"],
   cards: [
     { id: "hello", title: "Перша команда", find: "програма команда вивід екран",
       words: [W("print", "принт", "друкувати")],
@@ -155,6 +157,7 @@ module.exports.topics = [
 {
   id: "vars", module: "c1_vars", rgb: "139 92 246", cmd: "age = 12",
   title: "Коробки з іменами", about: "Змінні: запам’ятовуємо числа й слова",
+  keys: ["age = 12", "\" \" ?", "my_name", "\"…\", x", "x = 2", "a * b", "x + 1", "+=", "b = a", "a, b", "#"],
   cards: [
     { id: "box", title: "Змінна — це коробка", find: "змінна коробка дорівнює створити",
       left: [
@@ -279,6 +282,7 @@ module.exports.topics = [
 {
   id: "input", module: "c1_input", rgb: "204 107 6", cmd: "input()",
   title: "Програма слухає", about: "Питаємо людину й беремо її відповідь",
+  keys: ["input()", "x = …", "+ чи ,", "\"55\"", "int()", "3.5", "a + b"],
   cards: [
     { id: "ask", title: "Програма питає і чекає", find: "ввід запитати відповідь",
       words: [W("input", "інпут", "ввести")],
@@ -376,6 +380,7 @@ module.exports.topics = [
 {
   id: "types", module: "c1_types", rgb: "84 145 20", cmd: "int str float",
   title: "Які бувають дані", about: "Числа, дроби, текст і правда та неправда",
+  keys: ["int str", "type()", "\"2\" + 2", "str(5)", "\"Ха\" * 3", "/ // %", "True"],
   cards: [
     { id: "four", title: "Чотири види даних", find: "типи int float str bool",
       words: [W("string", "стрінг", "рядок тексту"), W("boolean", "буліан", "логічний")],
@@ -465,6 +470,7 @@ module.exports.topics = [
 {
   id: "if", module: "c1_ifelse", rgb: "13 148 136", cmd: "if elif else",
   title: "Програма обирає", about: "Умови: якщо так — роби одне, якщо ні — інше",
+  keys: ["if", "if x :", "==", ">= <=", "else", "elif", "if if", "\"так\"", "% 2", "True"],
   cards: [
     { id: "if", title: "Якщо…", find: "умова if якщо",
       words: [W("if", "іф", "якщо")],
@@ -587,6 +593,7 @@ module.exports.topics = [
 {
   id: "while", module: "c1_while", rgb: "219 39 119", cmd: "while",
   title: "Повторюй, поки…", about: "Цикл, який працює, доки умова правдива",
+  keys: ["while", "1 2 3", "∞", "< <=", "total", "\"стоп\"", "гра"],
   cards: [
     { id: "while", title: "Поки умова правдива", find: "цикл while поки повторення",
       words: [W("while", "вайл", "поки")],
@@ -675,6 +682,7 @@ module.exports.topics = [
 {
   id: "for", module: "c1_forloop", rgb: "37 99 235", cmd: "for … range()",
   title: "Повтори стільки разів", about: "Цикл for: рахуємо кола наперед",
+  keys: ["for", "0 1 2", "range()", "3 2 1", "7 * i", "+= i", "input()", "for if", "К-І-Т", "for ?"],
   cards: [
     { id: "for", title: "Повтори три рази", find: "for range повторити цикл",
       words: [W("for", "фор", "для"), W("range", "рейндж", "проміжок")],
@@ -784,6 +792,7 @@ module.exports.topics = [
 {
   id: "random", module: "c1_random", rgb: "147 51 234", cmd: "random",
   title: "Випадковість та ігри", about: "Кубики, монетки й перша справжня гра",
+  keys: ["randint", "1 … 6", "choice", "орел?", "4 1 6", "20 %", "1 … 10"],
   cards: [
     { id: "dice", title: "Кидаємо кубик", find: "random randint import випадкове число кубик",
       words: [W("random", "рендом", "випадковий"), W("import", "імпорт", "принести")],
