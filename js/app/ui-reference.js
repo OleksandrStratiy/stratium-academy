@@ -172,6 +172,12 @@ window.App.uiReference = (function () {
           if (errLine !== null) { cm.removeLineClass(errLine, "background", "th-badline"); errLine = null; }
         });
         const done = () => { running = false; go.innerHTML = idle; };
+        /** Екран прикладу має бути видно повністю, а не за нижніми кнопками */
+        const reveal = () => {
+          const foot = root.querySelector(".th-foot")?.getBoundingClientRect().top ?? viewReference.getBoundingClientRect().bottom;
+          const over = box.getBoundingClientRect().bottom + 14 - foot;
+          if (over > 0) viewReference.scrollTop += over;
+        };
         async function play() {
           if (running) { runner.stop(); return; }
           running = true;
@@ -179,7 +185,7 @@ window.App.uiReference = (function () {
           box.classList.add("on"); box.classList.remove("fail");
           cap.textContent = "На екрані:";
           scr.replaceChildren();
-          box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          reveal();
           const put = (t, cls) => { const s = document.createElement(cls ? "b" : "span"); if (cls) s.className = cls; s.textContent = t; scr.append(s); scr.scrollTop = scr.scrollHeight; };
           const res = await runner.run(get(), {
             out: (t) => put(t),
@@ -187,7 +193,7 @@ window.App.uiReference = (function () {
               put(prompt);
               const i = document.createElement("input");
               i.type = "text"; i.autocomplete = "off"; i.placeholder = "пиши тут"; i.setAttribute("aria-label", prompt || "Введи відповідь");
-              scr.append(i); i.focus({ preventScroll: true });
+              scr.append(i); i.focus({ preventScroll: true }); reveal();
               i.onkeydown = (e) => {
                 if (e.key !== "Enter") return;
                 e.preventDefault(); const v = i.value; i.remove(); put(v, "th-typed"); put("\n"); answer(v);
@@ -209,6 +215,7 @@ window.App.uiReference = (function () {
             scr.append(p);
             if (cm && res.line) { errLine = res.line - 1; cm.addLineClass(errLine, "background", "th-badline"); }
           } else if (!scr.textContent) put("Програма нічого не показала.", "th-soft");
+          reveal();
         }
         go.onclick = play;
         back.onclick = () => { runner.stop(); cm ? cm.setValue(r.code) : (ta.value = r.code); };

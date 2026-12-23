@@ -138,7 +138,6 @@ body.theory-mode .pk{ display: none; }
 .th-line.on{ background: rgb(34 197 94 / .18); border-color: #22c55e; }
 .th-line.off{ opacity: .4; }
 .th-screen{ background: var(--t-screen); border-radius: 14px; padding: 9px 15px 11px; color: #e8eefb; }
-.th-run .th-screen{ scroll-margin: 20px 0 96px; }
 html[data-theme="dark"] .th-screen, html:not([data-theme]) .th-screen{ box-shadow: inset 0 0 0 2px var(--t-line); }
 .th-screen small{ display: block; font-size: 14px; font-weight: 700; color: #93a4c4; }
 .th-screen pre{ font-size: 16.500px; line-height: 1.55; color: var(--t-out); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; max-height: 260px; overflow-y: auto; }
