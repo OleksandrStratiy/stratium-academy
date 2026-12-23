@@ -1055,6 +1055,10 @@ function ensureTerminalStyles() {
       animation: termCaret 1.05s steps(1) infinite;
     }
     .term-input-row:not(.term-inline) .term-cursor { display: none; }
+    /* Приклад даних біля курсора (C++): зникає, щойно учень почав набирати */
+    .term-input-row.term-inline[data-ghost]:not(.typed)::after {
+      content: attr(data-ghost); margin-left: 6px; white-space: pre; color: var(--text-dim); opacity: .75; pointer-events: none;
+    }
     @keyframes termCaret {
       0%, 55%   { opacity: 1; }
       55.01%, 100% { opacity: 0; }
@@ -1125,6 +1129,7 @@ function fitTerminalInput() {
   }
 
   const row = inp.closest(".term-input-row");
+  row?.classList.toggle("typed", !!inp.value);
   const cursor = row?.querySelector(".term-cursor");
   if (!cursor) return;
 
@@ -1141,6 +1146,7 @@ function fitTerminalInput() {
 }
 
 let _stopRequested = false;
+let _runId = 0;              // номер запуску: щоб старий не чіпав нове завдання
 let _runTimer = null;
 
 /**
@@ -1505,6 +1511,7 @@ function enableTermInput(enable) {
 
   _termWaiting = !!enable;
   _termTyped = "";
+  row?.removeAttribute("data-ghost");
 
   // Ховаємо рядок одразу: покладатись лише на перемальовку не можна,
   // бо після останнього вводу вона могла не спрацювати — і під
@@ -1646,12 +1653,14 @@ function enableTermInput(enable) {
    */
   /** Ctrl+/ — закоментувати або розкоментувати виділені рядки */
   function toggleComment(cm) {
+    const mark = /c\+\+/.test(String(cm.getOption("mode"))) ? "//" : "#";
+    const marked = new RegExp(`^(\\s*)${mark}\\s?`);
     const from = cm.getCursor("from").line;
     const to = cm.getCursor("to").line;
 
     let allCommented = true;
     for (let i = from; i <= to; i++) {
-      if (!/^\s*#/.test(cm.getLine(i) || "")) { allCommented = false; break; }
+      if (!marked.test(cm.getLine(i) || "")) { allCommented = false; break; }
     }
 
     for (let i = from; i <= to; i++) {
@@ -1659,14 +1668,14 @@ function enableTermInput(enable) {
 
       if (allCommented) {
         cm.replaceRange(
-          line.replace(/^(\s*)#\s?/, "$1"),
+          line.replace(marked, "$1"),
           { line: i, ch: 0 },
           { line: i, ch: line.length }
         );
       } else if (line.trim()) {
         const indent = line.match(/^\s*/)[0];
         cm.replaceRange(
-          `${indent}# ${line.slice(indent.length)}`,
+          `${indent}${mark} ${line.slice(indent.length)}`,
           { line: i, ch: 0 },
           { line: i, ch: line.length }
         );
@@ -1810,6 +1819,7 @@ Sk.configure({
       setTermStatus("Чекаю на ввід");
       switchTermTab("terminal");
       enableTermInput(true);
+      window.App.lessonUi?.toResult(); // на телефоні термінал нижче за код
 
       _pendingInputResolve = (val) => {
         const s = val !== null ? String(val) : "";
@@ -1854,6 +1864,40 @@ Sk.configure({
       );
     });
   }
+
+  /**
+   * C++ у терміналі: виводить одразу, а коли cin чекає — питає в учня.
+   * В олімпіадних задачах програма нічого не підказує, тому поруч із курсором
+   * блідо видно приклад: порожній Enter вводить саме його.
+   */
+  function runCppLive(code, sample = []) {
+    const row = document.querySelector(".term-input-row");
+    let k = 0;
+    return window.App.cpp.run(code, {
+      onOutput: termAppend,
+      stopped: () => _stopRequested,
+      askLine: () => new Promise((resolve) => {
+        if (_stopRequested) return resolve(null);
+        const ready = sample[k++];
+        setTermStatus("Чекаю на ввід");
+        switchTermTab("terminal");
+        enableTermInput(true);
+        window.App.lessonUi?.toResult(); // на телефоні термінал нижче за код
+        if (row && sample.length) row.dataset.ghost = ready === undefined ? "Enter — кінець даних" : `${ready}   ← Enter введе приклад`;
+        _pendingInputResolve = (val) => {
+          enableTermInput(false);
+          setTermStatus("Виконую");
+          if (_stopRequested) return resolve(null);
+          const text = String(val ?? "") || (sample.length ? ready : "");
+          if (text !== undefined) termAppend(text + "\n");
+          resolve(text ?? null);
+        };
+      })
+    });
+  }
+
+  /** Як учневі пояснити помилку: C++ пояснює сам, Python — через словник */
+  const explainError = (exec) => exec?.friendly || explainPythonError(exec?.error || "");
 
   /**
    * Тихий запуск для тестових випадків: вводи підставляються автоматично,
@@ -2003,8 +2047,9 @@ def seed(x=None):
   }
 
   // strip strings/comments so codeIncludes/codeRegex cannot be faked
-  function stripStringsAndComments(code) {
+  function stripStringsAndComments(code, lang = "") {
     let s = String(code ?? "");
+    if (lang === "cpp") return s.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\/.*|\/\*[\s\S]*?\*\//g, (m) => (m[0] === "/" ? " " : m[0] + m[0]));
     s = s.replace(/#.*$/gm, "");
     s = s.replace(/("""|''')[\s\S]*?\1/g, "");
     s = s.replace(/("([^"\\]|\\.)*")|('([^'\\]|\\.)*')/g, "''");
@@ -2063,11 +2108,16 @@ async function runTaskTestsSmart(task, code) {
     return window.App.webRunner.run(task, code);
   }
 
-  const exec = await runPythonSkulpt(code);
+  const isCpp = currentCourse?.lang === "cpp" && !!window.App.cpp;
+  const sample = isCpp && (task.tests || []).find((t) => t.type === "cases")?.cases?.[0]?.input;
+  const exec = isCpp ? await runCppLive(code, [].concat(sample || [])) : await runPythonSkulpt(code);
+
+  // Програма навіть не запустилась — перевіряти ще нічого
+  if (isCpp && exec.compile) return { allPass: false, results: [], exec };
 
   // Python у браузері не розуміє імен змінних кирилицею — пояснюємо це прямо,
   // бо стандартне «SyntaxError» тут нічого дитині не скаже
-  if (!exec.ok && /SyntaxError/i.test(exec.error || "") &&
+  if (!isCpp && !exec.ok && /SyntaxError/i.test(exec.error || "") &&
       /[\u0400-\u04FF]/.test(stripStringsAndComments(code))) {
     exec.error = `CyrillicName: ${exec.error}`;
   }
@@ -2075,7 +2125,7 @@ async function runTaskTestsSmart(task, code) {
   const results = [];
   const tests = task.tests || [];
   const rawStdout = String(exec.stdout ?? "");
-  const safeCode = stripStringsAndComments(code);
+  const safeCode = stripStringsAndComments(code, isCpp ? "cpp" : "");
 
   // ✅ Автовибір: коли треба дивитись raw (лапки / f-string / {var} / escape)
   function shouldUseRaw(t) {
@@ -2129,7 +2179,7 @@ async function runTaskTestsSmart(task, code) {
       results.push({
         name,
         pass: false,
-        reason: `Помилка виконання: ${exec.error}`,
+        reason: `Помилка виконання: ${isCpp ? exec.friendly.short : exec.error}`,
         want: t.value ?? "",
         got: rawStdout
       });
@@ -2261,11 +2311,13 @@ async function runTaskTestsSmart(task, code) {
         if (_stopRequested) break;
 
         const inputs = Array.isArray(c.input) ? c.input : (c.input == null ? [] : [c.input]);
-        const shownInput = inputs.length ? inputs.map((v) => v === "" ? "Enter" : v).join(", ") : "";
+        const shownInput = inputs.length ? inputs.map((v) => v === "" ? "Enter" : v).join(isCpp ? " ⏎ " : ", ") : "";
         const shownRandom = Array.isArray(c.random) && c.random.length ? `🎲 ${c.random.join(", ")}` : "";
         const caseName = c.name || [name, [shownInput && `ввід ${shownInput}`, shownRandom].filter(Boolean).join(" · ")].filter(Boolean).join(": ");
 
-        const r = await runPythonSilent(code, inputs, 3000, Array.isArray(c.random) ? c.random : null);
+        const r = isCpp
+          ? await window.App.cpp.run(code, { input: inputs, limitMs: 3000 })
+          : await runPythonSilent(code, inputs, 3000, Array.isArray(c.random) ? c.random : null);
         const got = normalizeText(r.stdout, normalize);
         const want = normalizeText(c.output, normalize);
 
@@ -2275,12 +2327,15 @@ async function runTaskTestsSmart(task, code) {
         let pass = r.ok && got === want && !r.askedTooMuch && !r.unusedInputs && !r.unusedRandom;
         if (!r.ok && /FakeRandom: randint/.test(r.error)) reason = "Випадкове число вийшло за межі: перевір межі в randint()";
         else if (!r.ok && /FakeRandom: забагато/.test(r.error)) reason = "Програма бере більше випадкових чисел, ніж потрібно";
-        else if (!r.ok) reason = `Помилка виконання: ${explainPythonError(r.error).short}`;
+        else if (!r.ok) reason = `Помилка виконання: ${explainError(r).short}`;
+        else if (isCpp && !pass && r.starved && c.output) reason = "Програма читає більше даних, ніж їй дали";
         else if (r.unusedRandom) reason = "Програма бере менше випадкових чисел, ніж потрібно (кидок поза циклом?)";
         else if (r.askedTooMuch) reason = "Програма просить більше даних, ніж має (цикл не зупинився?)";
         else if (r.unusedInputs) reason = `Програма прочитала не всі дані: лишилось ${r.unusedInputs}`;
         else if (!pass) reason = "Вивід не збігається";
 
+        // Підказку (наприклад, «число не вмістилося в int») дав прихований приклад — покажемо її теж
+        if (isCpp && !pass && r.notes?.length && !exec.notes?.length) exec.notes = r.notes;
         results.push({ name: caseName, pass, reason, want, got: r.ok ? got : r.stdout });
       }
       continue;
@@ -2449,20 +2504,25 @@ function buildTerminalReport({ exec, results = [] }) {
   const passed = results.filter((r) => r.pass);
   const line = (icon, text) => `<strong><i class="${icon}"></i> ${text}</strong>`;
 
+  // C++ мовчить про «=» замість «==» чи завелике число — підказуємо самі
+  const notes = (exec.notes || []).map((n) => `<div class="rp-card note"><p class="rp-tip"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(n.text)}</p></div>`).join("");
+
   if (!exec.ok) {
-    const f = explainPythonError(exec.error);
+    const f = explainError(exec);
     return `<div class="rp">
       <div class="rp-card bad">
         ${line("ri-close-circle-fill", escapeHtml(f.short) + (exec.errorLine ? ` <span class="rp-line">рядок ${exec.errorLine}</span>` : ""))}
-        <p>${escapeHtml(f.help)}</p>
-        <p class="rp-tip"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(f.tip)}</p>
-        <details><summary>Що сказав Python</summary><code>${escapeHtml(exec.error)}</code></details>
+        ${f.help ? `<p>${escapeHtml(f.help)}</p>` : ""}
+        ${f.tip ? `<p class="rp-tip"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(f.tip)}</p>` : ""}
+        ${exec.friendly ? "" : `<details><summary>Що сказав Python</summary><code>${escapeHtml(exec.error)}</code></details>`}
       </div>
+      ${notes}
     </div>`;
   }
 
   if (!failed.length) {
     return `<div class="rp"><div class="rp-sum ok"><i class="ri-checkbox-circle-fill"></i> Усе правильно — можна йти далі</div>
+      ${notes}
       <div class="rp-done">${passed.map((r) => line("ri-checkbox-circle-fill", escapeHtml(r.name))).join("")}</div></div>`;
   }
 
@@ -2489,6 +2549,7 @@ function buildTerminalReport({ exec, results = [] }) {
 
   return `<div class="rp">
     <div class="rp-sum">Пройдено ${passed.length} з ${results.length}</div>
+    ${notes}
     ${cards}
     ${passed.length ? `<div class="rp-done">${passed.map((r) => line("ri-checkbox-circle-fill", escapeHtml(r.name))).join("")}</div>` : ""}
   </div>`;
@@ -2817,6 +2878,7 @@ try {
     $("lessonContent").innerHTML = task.theory || "";
  // === ПІДСВІТКА КОДУ В ТЕОРІЇ ===
     const currentTheme = state.settings.theme === "light" ? "default" : "dracula";
+    const editorMode = { web: "htmlmixed", cpp: "text/x-c++src" }[course?.lang] || "python";
     
     $("lessonContent").querySelectorAll('.code-box').forEach(box => {
       // 1. Правильно дістаємо текст (зберігаємо твої <br> як нові рядки)
@@ -2831,7 +2893,7 @@ try {
 
       // 3. Фарбуємо код
       if (window.CodeMirror && typeof CodeMirror.runMode === "function") {
-        CodeMirror.runMode(codeText, course?.lang === "web" ? "htmlmixed" : "python", box);
+        CodeMirror.runMode(codeText, editorMode, box);
       } else {
         box.textContent = codeText;
       }
@@ -2925,6 +2987,16 @@ try {
     // ===========================
     // EDITOR INIT (CodeMirror)
     // ===========================
+    // Учень пішов із завдання, поки програма ще чекала на дані: зупиняємо її,
+    // інакше кнопка в новому завданні лишалась би «Зупинити» і не запускала нічого
+    if ($("btnRun").dataset.running === "1") {
+      requestStopRun();
+      stopRunClock();
+      _runId++;
+      $("btnRun").dataset.running = "0";
+      $("btnRun").innerHTML = `<i class="ri-play-fill"></i> Запустити`;
+    }
+
     const terminal = $("terminal");
     const status = $("termStatus");
     if (status) status.textContent = "Ready";
@@ -3021,7 +3093,7 @@ try {
     // 6. Тип задачі: передбач вивід, збери з рядків тощо
     // 7. Курс: Python чи веб (редактор HTML і перегляд сторінки)
     window.App.webRunner?.mountLesson({
-      isWeb: course?.lang === "web",
+      lang: course?.lang || "py",
       task,
       cm: myCodeMirror,
       ensureTabs: ensureTerminalTabs,
@@ -3034,7 +3106,7 @@ try {
       solution: pastSolution,
       cm: myCodeMirror,
       theme: currentTheme,
-      mode: course?.lang === "web" ? "htmlmixed" : "python",
+      mode: editorMode,
       run: () => $("btnRun").click(),
       saveDraft: (code) => setDraft(id, code)
     });
@@ -3131,6 +3203,7 @@ if (isAssignedAutoTask) {
       }
 
       btn.dataset.running = "1";
+      const runId = ++_runId;
       window.App.lessonUi?.running();
       _stopRequested = false;
       btn.style.opacity = "1";
@@ -3152,6 +3225,7 @@ if (isAssignedAutoTask) {
 
       clearErrorLine();
       const run = await runTaskTestsSmart(task, code);
+      if (runId !== _runId) return; // уже відкрито інше завдання
 
       stopRunClock();
 
@@ -3187,6 +3261,8 @@ if (isAssignedAutoTask) {
       const failedCount = (run.results || []).filter(r => !r.pass).length
         + (execOk ? 0 : 1);
 
+      // У «Знайди помилку» спершу шукає учень, а вже потім підказує програма
+      if (task.format === "fix" && getAttempts(id) < 2 && run.exec) run.exec.notes = [];
       setReport(buildTerminalReport(run), { failed: failedCount });
 
       // Якщо все вірно — лишаємось у терміналі: учень і так побачить
@@ -3229,7 +3305,7 @@ if (isAssignedAutoTask) {
 
         // Пояснення помилки рахуємо один раз — воно потрібне в обох гілках нижче.
         const runtimeFriendly = !run.exec?.ok
-          ? explainPythonError(run.exec?.error || "")
+          ? explainError(run.exec)
           : null;
 
         // Підсвічуємо рядок, на якому спіткнувся Python

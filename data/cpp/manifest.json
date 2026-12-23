@@ -1,0 +1,34 @@
+{
+  "course": "cpp_basics",
+  "version": 1,
+  "modules": [
+    {
+      "id": "cpp1_first",
+      "circle": 1,
+      "order": 10,
+      "file": "cpp1_first.json",
+      "tasks": 17
+    },
+    {
+      "id": "cpp1_vars",
+      "circle": 1,
+      "order": 20,
+      "file": "cpp1_vars.json",
+      "tasks": 17
+    },
+    {
+      "id": "cpp1_if",
+      "circle": 1,
+      "order": 30,
+      "file": "cpp1_if.json",
+      "tasks": 17
+    },
+    {
+      "id": "cpp1_loops",
+      "circle": 1,
+      "order": 40,
+      "file": "cpp1_loops.json",
+      "tasks": 17
+    }
+  ]
+}

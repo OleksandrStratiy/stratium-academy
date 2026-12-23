@@ -1,0 +1,895 @@
+{
+  "id": "cpp1_if",
+  "circle": 1,
+  "order": 30,
+  "unit": "Розгалуження",
+  "title": "Розгалуження if",
+  "icon": "ri-git-branch-line",
+  "color": "#0ea5e9",
+  "desc": "if, else, else if, умови «і» та «або», найбільше з трьох — і задачі, де відповідь залежить від даних.",
+  "tasks": [
+    {
+      "id": "cpp_3_01",
+      "title": "🚦 Якщо",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">if виконує команду за умови</h2><p>Умова стоїть у круглих дужках, команди — у фігурних. Якщо умова неправдива, їх буде пропущено.</p><p><b>Приклад:</b></p><div class=\"code-box\">int t = 38;<br>if (t &gt; 37) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Лишайся вдома&quot;;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">Лишайся вдома</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>Датчик швидкості біля школи.</p></div><div class=\"task-condition\"><b>Вводиться:</b> швидкість машини v — ціле число.<br><b>Вивести:</b> слово <b>Штраф</b>, якщо швидкість <b>більша за 50</b>. Інакше — нічого.</div>",
+      "hint": "if (v > 50) { cout << \"Штраф\"; }",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n63\n\nВиведення:\nШтраф",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "63"
+              ],
+              "output": "Штраф"
+            },
+            {
+              "input": [
+                "50"
+              ],
+              "output": ""
+            },
+            {
+              "input": [
+                "51"
+              ],
+              "output": "Штраф"
+            },
+            {
+              "input": [
+                "20"
+              ],
+              "output": ""
+            }
+          ]
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є if",
+          "pattern": "\\bif\\s*\\("
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v;\n    cin >> v;\n    if (v > 50) {\n        cout << \"Штраф\";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_02",
+      "title": "🔀 Інакше",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">else — другий шлях</h2><p>Спрацює рівно одна з двох гілок. Рівність перевіряє <b>подвійний</b> знак <code style=\"color: #0ea5e9;\">==</code>.</p><p><b>Приклад:</b></p><div class=\"code-box\">int a = 10;<br>if (a % 5 == 0) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Ділиться на 5&quot;;<br>} else {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Не ділиться&quot;;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">Ділиться на 5</div>",
+      "desc": "<div class=\"task-main\"><p>Гра «Пара чи ні».</p></div><div class=\"task-condition\"><b>Вводиться:</b> ціле число n.<br><b>Вивести:</b> <b>Парне</b> або <b>Непарне</b>.</div><div class=\"task-note\">Парне число ділиться на 2 без остачі.</div>",
+      "hint": "Умова: n % 2 == 0",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n8\n\nВиведення:\nПарне",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "8"
+              ],
+              "output": "Парне"
+            },
+            {
+              "input": [
+                "7"
+              ],
+              "output": "Непарне"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "Парне"
+            },
+            {
+              "input": [
+                "-3"
+              ],
+              "output": "Непарне"
+            },
+            {
+              "input": [
+                "1000001"
+              ],
+              "output": "Непарне"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n % 2 == 0) {\n        cout << \"Парне\";\n    } else {\n        cout << \"Непарне\";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_03",
+      "title": "🪜 Три випадки",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">else if — ще одна перевірка</h2><p>Умови перевіряються згори донизу. Спрацює <b>перша правдива</b>, решту пропускають.</p><p><b>Приклад:</b></p><div class=\"code-box\">int h = 15;<br>if (h &lt; 12) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Ранок&quot;;<br>} else if (h &lt; 18) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;День&quot;;<br>} else {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Вечір&quot;;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">День</div>",
+      "desc": "<div class=\"task-main\"><p>Термометр надворі.</p></div><div class=\"task-condition\"><b>Вводиться:</b> температура t — ціле число.<br><b>Вивести:</b> <b>Мороз</b>, якщо t менше нуля. <b>Нуль</b>, якщо рівно нуль. <b>Тепло</b>, якщо більше.</div>",
+      "hint": "if (t < 0) … else if (t == 0) … else …",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n-7\n\nВиведення:\nМороз",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "-7"
+              ],
+              "output": "Мороз"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "Нуль"
+            },
+            {
+              "input": [
+                "15"
+              ],
+              "output": "Тепло"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "Тепло"
+            },
+            {
+              "input": [
+                "-1"
+              ],
+              "output": "Мороз"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    if (t < 0) {\n        cout << \"Мороз\";\n    } else if (t == 0) {\n        cout << \"Нуль\";\n    } else {\n        cout << \"Тепло\";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_04",
+      "title": "🔮 Хто перший?",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Порядок умов важливий</h2><p>Як тільки умова правдива, інші вже не дивляться. Навіть якщо вони теж правдиві.</p>",
+      "desc": "<div class=\"task-main\"><p>Обидві умови правдиві. А що надрукується?</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Прочитай код і вибери відповідь.</div>",
+      "hint": "Яка правдива умова стоїть вище?",
+      "code": "int score = 95;\nif (score > 50) {\n    cout << \"Добре\";\n} else if (score > 90) {\n    cout << \"Чудово\";\n} else {\n    cout << \"Старайся\";\n}",
+      "question": "Що виведе програма?",
+      "options": [
+        "Добре",
+        "Чудово",
+        "ДобреЧудово",
+        "Старайся"
+      ],
+      "answer": "Добре",
+      "explain": "95 > 50 — правда, тому спрацювала перша гілка. Щоб побачити «Чудово», цю умову треба поставити першою.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "cpp_3_05",
+      "title": "🐞 Завжди «Вірно»",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">= і == — різні знаки</h2><p>Один знак <code style=\"color: #0ea5e9;\">=</code> <b>записує</b> число у змінну. Два знаки <code style=\"color: #0ea5e9;\">==</code> <b>порівнюють</b>. C++ не лається, якщо їх переплутати.</p>",
+      "desc": "<div class=\"task-main\"><p>Вікторина: рік заснування Києва за легендою — 482.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Програма хвалить за будь-яку відповідь. Знайди чому.<br>2. Правильна відповідь — <b>Вірно</b>, інша — <b>Ні</b>.</div>",
+      "hint": "Подивись на знак у дужках після if.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int year;\n    cin >> year;\n    if (year = 482) {\n        cout << \"Вірно\";\n    } else {\n        cout << \"Ні\";\n    }\n    return 0;\n}",
+      "expected": "Введення:\n500\n\nВиведення:\nНі",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "500"
+              ],
+              "output": "Ні"
+            },
+            {
+              "input": [
+                "482"
+              ],
+              "output": "Вірно"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "Ні"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int year;\n    cin >> year;\n    if (year == 482) {\n        cout << \"Вірно\";\n    } else {\n        cout << \"Ні\";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_06",
+      "title": "⚖️ Дешевше",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Порівнюємо дві змінні</h2><p>В умові можна порівнювати змінні: <code style=\"color: #0ea5e9;\">a &lt; b</code>, <code style=\"color: #0ea5e9;\">a &gt;= b</code>, <code style=\"color: #0ea5e9;\">a != b</code> (не дорівнює).</p>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Price.</b> Один і той самий рюкзак у першому магазині коштує a гривень, а в другому — b. Софійка купить дешевший.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення два цілі числа a і b (від 1 до 10000).<br>Програма виводить на пристрій стандартного виведення одне число — скільки заплатить Софійка.</div>",
+      "hint": "Якщо a < b, виведи a. Інакше — b.",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n890 750\n\nВиведення:\n750",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "890 750"
+              ],
+              "output": "750"
+            },
+            {
+              "input": [
+                "300 450"
+              ],
+              "output": "300"
+            },
+            {
+              "input": [
+                "500 500"
+              ],
+              "output": "500"
+            },
+            {
+              "input": [
+                "1 10000"
+              ],
+              "output": "1"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    if (a < b) {\n        cout << a;\n    } else {\n        cout << b;\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_07",
+      "title": "🤝 І те, і те",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">&& — обидві умови</h2><p>Знак <code style=\"color: #0ea5e9;\">&amp;&amp;</code> читається «і». Уся умова правдива, коли правдиві <b>обидві</b> частини. Записати <code style=\"color: #0ea5e9;\">7 &lt;= x &lt;= 12</code> не можна: треба дві окремі умови.</p><p><b>Приклад:</b></p><div class=\"code-box\">int x = 9;<br>if (x &gt;= 7 &amp;&amp; x &lt;= 12) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Підходить&quot;;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">Підходить</div>",
+      "desc": "<div class=\"task-main\"><p>На гірку пускають дітей від 6 до 14 років включно.</p></div><div class=\"task-condition\"><b>Вводиться:</b> вік n — ціле число.<br><b>Вивести:</b> <b>YES</b>, якщо пустять, і <b>NO</b>, якщо ні.</div>",
+      "hint": "n >= 6 && n <= 14",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n10\n\nВиведення:\nYES",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "10"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "6"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "14"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "5"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "15"
+              ],
+              "output": "NO"
+            }
+          ]
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є && або ||",
+          "pattern": "&&|\\|\\||\\band\\b"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n >= 6 && n <= 14) {\n        cout << \"YES\";\n    } else {\n        cout << \"NO\";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_08",
+      "title": "🎡 Або те, або те",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">|| — хоч одна умова</h2><p>Знак <code style=\"color: #0ea5e9;\">||</code> читається «або». Досить, щоб правдивою була <b>хоч одна</b> частина. На клавіатурі це Shift + \\ двічі.</p><p><b>Приклад:</b></p><div class=\"code-box\">int d = 7;<br>if (d == 6 || d == 7) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Вихідний&quot;;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">Вихідний</div>",
+      "desc": "<div class=\"task-main\"><p>Безкоштовний вхід до музею мають діти до 7 років і люди від 70 років.</p></div><div class=\"task-condition\"><b>Вводиться:</b> вік n — ціле число.<br><b>Вивести:</b> <b>Безкоштовно</b> або <b>Квиток</b>.</div><div class=\"task-note\">7 років — уже квиток, 70 — уже безкоштовно.</div>",
+      "hint": "n < 7 || n >= 70",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n5\n\nВиведення:\nБезкоштовно",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "Безкоштовно"
+            },
+            {
+              "input": [
+                "7"
+              ],
+              "output": "Квиток"
+            },
+            {
+              "input": [
+                "70"
+              ],
+              "output": "Безкоштовно"
+            },
+            {
+              "input": [
+                "69"
+              ],
+              "output": "Квиток"
+            },
+            {
+              "input": [
+                "30"
+              ],
+              "output": "Квиток"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n < 7 || n >= 70) {\n        cout << \"Безкоштовно\";\n    } else {\n        cout << \"Квиток\";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_09",
+      "title": "✏️ Високосний рік",
+      "xp": 60,
+      "format": "fill",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">&& і || разом</h2><p>Рік високосний, якщо ділиться на 4 <b>і</b> не ділиться на 100. <b>Або</b> якщо ділиться на 400. Дужки показують, що разом.</p>",
+      "desc": "<div class=\"task-main\"><p>Правило вже записано, але без сполучників.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Замість кожного <code style=\"color: #0ea5e9;\">___</code> постав <code style=\"color: #0ea5e9;\">&amp;&amp;</code> або <code style=\"color: #0ea5e9;\">||</code>.</div>",
+      "hint": "Перший пропуск — «і», другий — «або».",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int y;\n    cin >> y;\n    if ((y % 4 == 0 ___ y % 100 != 0) ___ y % 400 == 0) {\n        cout << \"YES\";\n    } else {\n        cout << \"NO\";\n    }\n    return 0;\n}",
+      "expected": "Введення:\n2024\n\nВиведення:\nYES",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "2024"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "2026"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "1900"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "2000"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "2100"
+              ],
+              "output": "NO"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int y;\n    cin >> y;\n    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) {\n        cout << \"YES\";\n    } else {\n        cout << \"NO\";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_10",
+      "title": "🥇 Найбільше з трьох",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Запам’ятай і порівнюй</h2><p>Нехай найбільше — перше число. Далі дивимось інші: якщо котресь більше, запам’ятовуємо його. Цей спосіб ще знадобиться багато разів.</p><p><b>Приклад:</b></p><div class=\"code-box\">int best = a;<br>if (b &gt; best) {<br>&nbsp;&nbsp;&nbsp;&nbsp;best = b;<br>}</div>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Jump.</b> Спортсмен стрибнув тричі. У залік іде найкраща спроба.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення три цілі числа a, b, c — довжини стрибків у сантиметрах.<br>Програма виводить на пристрій стандартного виведення найбільше з них.</div>",
+      "hint": "Потрібні два if: для b і для c.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n410 395 402\n\nВиведення:\n410",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "410 395 402"
+              ],
+              "output": "410"
+            },
+            {
+              "input": [
+                "350 420 420"
+              ],
+              "output": "420"
+            },
+            {
+              "input": [
+                "300 301 302"
+              ],
+              "output": "302"
+            },
+            {
+              "input": [
+                "5 5 5"
+              ],
+              "output": "5"
+            },
+            {
+              "input": [
+                "390 455 401"
+              ],
+              "output": "455"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    int best = a;\n    if (b > best) {\n        best = b;\n    }\n    if (c > best) {\n        best = c;\n    }\n    cout << best;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_11",
+      "title": "🧰 Готові min і max",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Не пиши те, що вже є</h2><p>У C++ є <code style=\"color: #0ea5e9;\">max(a, b)</code> і <code style=\"color: #0ea5e9;\">min(a, b)</code>. Для трьох чисел одну вкладають в іншу.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; max(3, max(9, 5)) &lt;&lt; endl;<br>cout &lt;&lt; min(4, 2);</div><p><b>Виведе:</b></p><div class=\"output-box\">9<br>2</div>",
+      "desc": "<div class=\"task-main\"><p>Прогноз погоди на три дні.</p></div><div class=\"task-condition\"><b>Вводиться:</b> три цілі числа — температура кожного дня.<br><b>Вивести:</b> різницю між найвищою і найнижчою температурою.</div>",
+      "hint": "Від найбільшого відніми найменше.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n12 5 9\n\nВиведення:\n7",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "12 5 9"
+              ],
+              "output": "7"
+            },
+            {
+              "input": [
+                "-3 4 -10"
+              ],
+              "output": "14"
+            },
+            {
+              "input": [
+                "7 7 7"
+              ],
+              "output": "0"
+            },
+            {
+              "input": [
+                "0 20 5"
+              ],
+              "output": "20"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << max(a, max(b, c)) - min(a, min(b, c));\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_12",
+      "title": "🧩 Світлофор",
+      "xp": 50,
+      "format": "parsons",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Гілки в правильному порядку</h2><p>Кожна <code style=\"color: #0ea5e9;\">{</code> має свою <code style=\"color: #0ea5e9;\">}</code>. Гілка <code style=\"color: #0ea5e9;\">else</code> завжди остання.</p>",
+      "desc": "<div class=\"task-main\"><p>Вводиться номер сигналу: 1 — червоний, 2 — жовтий, 3 — зелений.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Збери програму, яка виведе <b>Стій</b>, <b>Чекай</b> або <b>Іди</b>.</div>",
+      "hint": "if — else if — else.",
+      "kind": "practice",
+      "lines": [
+        "#include <iostream>",
+        "using namespace std;",
+        "int main() {",
+        "    int s;",
+        "    cin >> s;",
+        "    if (s == 1) cout << \"Стій\";",
+        "    else if (s == 2) cout << \"Чекай\";",
+        "    else cout << \"Іди\";",
+        "    return 0;",
+        "}"
+      ],
+      "expected": "Введення:\n1\n\nВиведення:\nСтій",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "1"
+              ],
+              "output": "Стій"
+            },
+            {
+              "input": [
+                "2"
+              ],
+              "output": "Чекай"
+            },
+            {
+              "input": [
+                "3"
+              ],
+              "output": "Іди"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    int s;\n    cin >> s;\n    if (s == 1) cout << \"Стій\";\n    else if (s == 2) cout << \"Чекай\";\n    else cout << \"Іди\";\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_13",
+      "title": "🧮 Калькулятор",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">char — один символ</h2><p>Тип <code style=\"color: #0ea5e9;\">char</code> зберігає один символ. Його беруть в <b>одинарні</b> лапки.</p><p><b>Приклад:</b></p><div class=\"code-box\">char op = &#x27;+&#x27;;<br>if (op == &#x27;+&#x27;) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Додаємо&quot;;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">Додаємо</div>",
+      "desc": "<div class=\"task-main\"><p>Маленький калькулятор.</p></div><div class=\"task-condition\"><b>Вводиться:</b> приклад у вигляді: число, знак, число — через пробіл. Знак: +, - або *.<br><b>Вивести:</b> результат.</div>",
+      "hint": "cin >> a >> op >> b; де op — char.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n7 + 5\n\nВиведення:\n12",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "7 + 5"
+              ],
+              "output": "12"
+            },
+            {
+              "input": [
+                "7 - 5"
+              ],
+              "output": "2"
+            },
+            {
+              "input": [
+                "7 * 5"
+              ],
+              "output": "35"
+            },
+            {
+              "input": [
+                "-3 * 4"
+              ],
+              "output": "-12"
+            },
+            {
+              "input": [
+                "10 - 25"
+              ],
+              "output": "-15"
+            }
+          ]
+        },
+        {
+          "type": "codeRegex",
+          "name": "Знак — у змінній char",
+          "pattern": "\\bchar\\b|\\bstring\\b|\\bswitch\\b"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    char op;\n    cin >> a >> op >> b;\n    if (op == '+') {\n        cout << a + b;\n    } else if (op == '-') {\n        cout << a - b;\n    } else {\n        cout << a * b;\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_14",
+      "title": "📐 Чи є трикутник?",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Три умови одразу</h2><p>Із трьох паличок складеться трикутник, якщо <b>кожні дві</b> разом довші за третю. Отже, умов теж три.</p>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Sticks.</b> Майстер має три палички завдовжки a, b і c.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення три цілі числа a, b, c (від 1 до 1000).<br>Програма виводить на пристрій стандартного виведення <b>YES</b>, якщо з паличок можна скласти трикутник, і <b>NO</b>, якщо не можна.</div>",
+      "hint": "a + b > c && a + c > b && b + c > a",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n3 4 5\n\nВиведення:\nYES",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "3 4 5"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "1 2 3"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "10 2 3"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "2 10 3"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "2 3 10"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "7 7 7"
+              ],
+              "output": "YES"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    if (a + b > c && a + c > b && b + c > a) {\n        cout << \"YES\";\n    } else {\n        cout << \"NO\";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_15",
+      "title": "🚕 Підсумкова 1: Таксі",
+      "xp": 200,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Спершу зрозумій, які є випадки, а тоді для кожного напиши свою формулу.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Taxi.</b> Перші 3 кілометри разом коштують 60 гривень. Кожен наступний кілометр — 15 гривень.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення ціле число n — довжина поїздки в кілометрах (1 ≤ n ≤ 500).<br>Програма виводить на пристрій стандартного виведення вартість поїздки в гривнях.</div>",
+      "hint": "Якщо n > 3: 60 + (n - 3) * 15",
+      "kind": "quiz",
+      "core": true,
+      "starter": "",
+      "expected": "Введення:\n5\n\nВиведення:\n90",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "90"
+            },
+            {
+              "input": [
+                "3"
+              ],
+              "output": "60"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "60"
+            },
+            {
+              "input": [
+                "4"
+              ],
+              "output": "75"
+            },
+            {
+              "input": [
+                "500"
+              ],
+              "output": "7515"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n <= 3) {\n        cout << 60;\n    } else {\n        cout << 60 + (n - 3) * 15;\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_16",
+      "title": "🎂 Підсумкова 2: Скільки років?",
+      "xp": 250,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Дні народження порівнюють у два кроки: спершу місяць, а якщо він той самий — день.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Age.</b> Сьогодні день d1 місяця m1 року y1. Учень народився d2 числа місяця m2 року y2. Скільки йому повних років?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення у першому рядку числа d1 m1 y1, у другому — d2 m2 y2.<br>Програма виводить на пристрій стандартного виведення кількість повних років.</div><div class=\"task-note\">Якщо день народження саме сьогодні, рік уже додається.</div>",
+      "hint": "Спершу y1 - y2. Якщо цього року дня народження ще не було, відніми 1.",
+      "kind": "quiz",
+      "starter": "",
+      "expected": "Введення:\n23 12 2026\n5 3 2012\n\nВиведення:\n14",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "23 12 2026",
+                "5 3 2012"
+              ],
+              "output": "14"
+            },
+            {
+              "input": [
+                "10 5 2026",
+                "11 5 2012"
+              ],
+              "output": "13"
+            },
+            {
+              "input": [
+                "11 5 2026",
+                "11 5 2012"
+              ],
+              "output": "14"
+            },
+            {
+              "input": [
+                "1 2 2026",
+                "30 1 2010"
+              ],
+              "output": "16"
+            },
+            {
+              "input": [
+                "30 1 2026",
+                "1 2 2010"
+              ],
+              "output": "15"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int d1, m1, y1, d2, m2, y2;\n    cin >> d1 >> m1 >> y1;\n    cin >> d2 >> m2 >> y2;\n    int age = y1 - y2;\n    if (m1 < m2 || (m1 == m2 && d1 < d2)) {\n        age = age - 1;\n    }\n    cout << age;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_3_17",
+      "title": "👑 БОС: Хід конем",
+      "xp": 800,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Іспит модуля</h2><p>Кінь ходить буквою «Г»: на 2 клітинки в один бік і на 1 в інший. Відстань рахує <code style=\"color: #0ea5e9;\">abs(a - b)</code>: різниця без мінуса.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; abs(3 - 8);</div><p><b>Виведе:</b></p><div class=\"output-box\">5</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Knight.</b> На шахівниці 8 × 8 стоїть кінь: рядок a, стовпець b. Чи може він одним ходом стати на клітинку з рядком c і стовпцем d?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення чотири числа a, b, c, d (від 1 до 8).<br>Програма виводить на пристрій стандартного виведення <b>YES</b> або <b>NO</b>.</div>",
+      "hint": "x = abs(a - c), y = abs(b - d). Підходить 1 і 2 або 2 і 1.",
+      "kind": "boss",
+      "starter": "",
+      "expected": "Введення:\n1 1 2 3\n\nВиведення:\nYES",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "1 1 2 3"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "4 4 2 3"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "4 4 4 4"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "5 5 7 7"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "8 8 6 7"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "3 3 2 4"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "1 1 4 1"
+              ],
+              "output": "NO"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b, c, d;\n    cin >> a >> b >> c >> d;\n    int x = abs(a - c), y = abs(b - d);\n    if ((x == 1 && y == 2) || (x == 2 && y == 1)) {\n        cout << \"YES\";\n    } else {\n        cout << \"NO\";\n    }\n    return 0;\n}"
+    }
+  ]
+}

@@ -29,6 +29,7 @@ window.App.webRunner = (function () {
   "use strict";
 
   let webMode = false;
+  let lang = "py";
   let changeHandler = null;
   let previewTimer = null;
   let dotsOn = false, dotsDraw = null;
@@ -394,8 +395,8 @@ window.App.webRunner = (function () {
   }
 
   /**
-   * Налаштовує урок під курс: для вебу — редактор HTML і живий перегляд.
-   * @param {{isWeb:boolean, task:object, cm:object, ensureTabs:Function, switchTab:Function}} ctx
+   * Налаштовує урок під курс: для вебу — редактор HTML і живий перегляд, для Python і C++ — термінал.
+   * @param {{lang:"py"|"web"|"cpp", task:object, cm:object, ensureTabs:Function, switchTab:Function}} ctx
    */
   const SKELETON_LINES = [
     "<!DOCTYPE html>",
@@ -410,23 +411,30 @@ window.App.webRunner = (function () {
     "</html>"
   ];
 
+  const CPP_LINES = ["#include <iostream>", "using namespace std;", "", "int main() {", "    ", "    return 0;", "}"];
+
   /**
-   * Скорочення як у VS Code (Emmet): «!» + Tab → скелет сторінки.
+   * Скорочення як у VS Code (Emmet): «!» + Tab → скелет сторінки або програми C++.
    * @returns {boolean} true, якщо скорочення спрацювало
    */
   function expandAbbr(cm) {
-    if (!webMode || cm.somethingSelected()) return false;
+    if ((!webMode && lang !== "cpp") || cm.somethingSelected()) return false;
     const cur = cm.getCursor();
     const line = cm.getLine(cur.line);
     if (line.trim() !== "!" || cur.ch !== line.length) return false;
-    cm.replaceRange(SKELETON_LINES.join("\n"), { line: cur.line, ch: 0 }, { line: cur.line, ch: line.length });
-    cm.setCursor({ line: cur.line + 4, ch: 9 }); // всередину <title></title>
+    cm.replaceRange((webMode ? SKELETON_LINES : CPP_LINES).join("\n"), { line: cur.line, ch: 0 }, { line: cur.line, ch: line.length });
+    cm.setCursor({ line: cur.line + 4, ch: webMode ? 9 : 4 }); // всередину <title></title> або main()
     return true;
   }
 
   /** Курсор — у порожнє місце, яке чекає на код: у стилях або в тілі сторінки. */
   function focusBody(cm) {
     const lines = cm.getValue().split("\n");
+    if (!webMode) { // C++: порожній рядок усередині main()
+      const m = lines.findIndex((l) => /\bmain\s*\(/.test(l)), e = lines.findIndex((l, i) => i > m && !l.trim());
+      if (m >= 0 && e > 0) cm.setSelection({ line: e, ch: lines[e].length }, undefined, { scroll: false });
+      return;
+    }
     const k = ["style", "body"].map((tag) => lines.findIndex((l, i) => new RegExp(`<${tag}[^>]*>\\s*$`, "i").test(l) && !lines[i + 1]?.trim() && new RegExp(`^\\s*</${tag}>`, "i").test(lines[i + 2] || ""))).find((i) => i >= 0);
     if (k === undefined) return;
     cm.setSelection({ line: k + 1, ch: lines[k + 1].length }, undefined, { scroll: false }); // без прокрутки: спершу учень читає пояснення
@@ -444,12 +452,13 @@ window.App.webRunner = (function () {
     frame.srcdoc = html;
   }
 
-  function mountLesson({ isWeb, task, cm, ensureTabs, switchTab }) {
+  function mountLesson({ lang: courseLang, task, cm, ensureTabs, switchTab }) {
     ensureStyles();
-    const wasWeb = webMode;
-    webMode = !!isWeb;
+    const wasWeb = webMode, isWeb = courseLang === "web", isCpp = courseLang === "cpp";
+    lang = courseLang;
+    webMode = isWeb;
 
-    cm.setOption("mode", isWeb ? "htmlmixed" : "python");
+    cm.setOption("mode", isWeb ? "htmlmixed" : isCpp ? "text/x-c++src" : "python");
     // Закривний тег дописуємо одразу; на окремі рядки розносимо лише «контейнери»,
     // а заголовки, абзаци й пункти лишаються в одному рядку: <h2>|</h2>
     cm.setOption("autoCloseTags", isWeb ? {
@@ -459,10 +468,10 @@ window.App.webRunner = (function () {
     } : false);
     cm.setOption("indentUnit", isWeb ? 2 : 4);
 
-    if (isWeb) focusBody(cm);
+    if (isWeb || isCpp) focusBody(cm);
 
     const fileLabel = document.querySelector(".editor-head > span");
-    if (fileLabel) fileLabel.textContent = isWeb ? "index.html" : "main.py";
+    if (fileLabel) fileLabel.textContent = isWeb ? "index.html" : isCpp ? "main.cpp" : "main.py";
 
     if (changeHandler) { cm.off("change", changeHandler); changeHandler = null; }
     dotsOn = !!isWeb && !["predict", "parsons"].includes(task.format);

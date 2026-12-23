@@ -1,0 +1,796 @@
+{
+  "id": "cpp1_loops",
+  "circle": 1,
+  "order": 40,
+  "unit": "Цикли",
+  "title": "Цикли for і while",
+  "icon": "ri-loop-right-line",
+  "color": "#0ea5e9",
+  "desc": "for і while, суми й лічильники, найбільше серед n чисел, цифри числа — те, на чому тримається половина олімпіадних задач.",
+  "tasks": [
+    {
+      "id": "cpp_4_01",
+      "title": "🔁 Повтори",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Три частини for</h2><p>У дужках через крапку з комою: <b>звідки</b> почати, <b>доки</b> йти, <b>як</b> крокувати. <code style=\"color: #0ea5e9;\">i++</code> — це «i стає на один більше».</p><p><b>Приклад:</b></p><div class=\"code-box\">for (int i = 1; i &lt;= 4; i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; i &lt;&lt; &quot; &quot;;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">1 2 3 4 </div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>Ліфт їде з першого на десятий поверх.</p></div><div class=\"task-condition\"><b>Умова:</b><br>Виведи через пробіл числа від 1 до 10.</div>",
+      "hint": "Зміни лише «доки»: i <= 10",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "1 2 3 4 5 6 7 8 9 10",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "1 2 3 4 5 6 7 8 9 10",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є цикл",
+          "pattern": "\\b(for|while)\\s*\\("
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        cout << i << \" \";\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_02",
+      "title": "⌨️ До n",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Межу вводить людина</h2><p>Замість числа в умові може стояти змінна.</p><p><b>Приклад:</b></p><div class=\"code-box\">int n;<br>cin &gt;&gt; n;<br>for (int i = 1; i &lt;= n; i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; i * i &lt;&lt; endl;<br>}</div>",
+      "desc": "<div class=\"task-main\"><p>Білети в гардероб.</p></div><div class=\"task-condition\"><b>Вводиться:</b> ціле число n (1 ≤ n ≤ 100).<br><b>Вивести:</b> n рядків: <b>Номер 1</b>, <b>Номер 2</b> і так до n.</div>",
+      "hint": "У циклі: cout << \"Номер \" << i << endl;",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n3\n\nВиведення:\nНомер 1\nНомер 2\nНомер 3",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "3"
+              ],
+              "output": "Номер 1\nНомер 2\nНомер 3"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "Номер 1"
+            },
+            {
+              "input": [
+                "12"
+              ],
+              "output": "Номер 1\nНомер 2\nНомер 3\nНомер 4\nНомер 5\nНомер 6\nНомер 7\nНомер 8\nНомер 9\nНомер 10\nНомер 11\nНомер 12"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        cout << \"Номер \" << i << endl;\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_03",
+      "title": "🔮 Від нуля",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Програмісти рахують з нуля</h2><p>Часто пишуть <code style=\"color: #0ea5e9;\">for (int i = 0; i &lt; n; i++)</code>. Такий цикл теж виконується рівно n разів: від 0 до n − 1.</p>",
+      "desc": "<div class=\"task-main\"><p>Уважно подивись на початок і на знак в умові.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Що виведе програма?</div>",
+      "hint": "Чи дійде i до 4?",
+      "code": "for (int i = 0; i < 4; i++) {\n    cout << i;\n}",
+      "question": "Що виведе програма?",
+      "options": [
+        "0123",
+        "1234",
+        "01234",
+        "123"
+      ],
+      "answer": "0123",
+      "explain": "Починаємо з 0. Коли i стає 4, умова 4 < 4 вже неправдива — цикл закінчився.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "cpp_4_04",
+      "title": "➕ Накопичення",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Скарбничка для суми</h2><p>Перед циклом створюють змінну <code style=\"color: #0ea5e9;\">s = 0</code>. У циклі до неї додають. <code style=\"color: #0ea5e9;\">s += i</code> — коротко для <code style=\"color: #0ea5e9;\">s = s + i</code>.</p><p><b>Приклад:</b></p><div class=\"code-box\">int s = 0;<br>for (int i = 1; i &lt;= 3; i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;s += i * 10;<br>}<br>cout &lt;&lt; s;</div><p><b>Виведе:</b></p><div class=\"output-box\">60</div>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Stairs.</b> Дитячу піраміду складають з кубиків: у першому ряду 1 кубик, у другому 2, у третьому 3 і так далі. Скільки кубиків треба на n рядів?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення одне ціле число n (1 ≤ n ≤ 1000).<br>Програма виводить на пристрій стандартного виведення одне число — кількість кубиків.</div>",
+      "hint": "s = 0 — перед циклом, cout << s — після циклу.",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n5\n\nВиведення:\n15",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "15"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "1"
+            },
+            {
+              "input": [
+                "100"
+              ],
+              "output": "5050"
+            },
+            {
+              "input": [
+                "1000"
+              ],
+              "output": "500500"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int s = 0;\n    for (int i = 1; i <= n; i++) {\n        s += i;\n    }\n    cout << s;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_05",
+      "title": "🐞 Щоразу інша сума",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Змінна без початкового значення</h2><p>У новій змінній лежить випадкове сміття. Тому скарбничку завжди спершу обнуляють: <code style=\"color: #0ea5e9;\">int s = 0;</code></p>",
+      "desc": "<div class=\"task-main\"><p>Програма має скласти всі парні числа від 2 до n.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Знайди дві помилки: одну в змінній, другу в циклі.</div>",
+      "hint": "s має починатися з 0, а крок має бути i += 2.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, s;\n    cin >> n;\n    for (int i = 2; i <= n; i++) {\n        s += i;\n    }\n    cout << s;\n    return 0;\n}",
+      "expected": "Введення:\n6\n\nВиведення:\n12",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "6"
+              ],
+              "output": "12"
+            },
+            {
+              "input": [
+                "2"
+              ],
+              "output": "2"
+            },
+            {
+              "input": [
+                "7"
+              ],
+              "output": "12"
+            },
+            {
+              "input": [
+                "100"
+              ],
+              "output": "2550"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, s = 0;\n    cin >> n;\n    for (int i = 2; i <= n; i += 2) {\n        s += i;\n    }\n    cout << s;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_06",
+      "title": "📥 Читаємо n чисел",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Головний прийом олімпіад</h2><p>Спершу дають кількість n, потім самі числа. Запам’ятовувати всі не треба: прочитав число — одразу використав.</p><p><b>Приклад:</b></p><div class=\"code-box\">int n, s = 0;<br>cin &gt;&gt; n;<br>for (int i = 0; i &lt; n; i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;int x;<br>&nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; x;<br>&nbsp;&nbsp;&nbsp;&nbsp;s += x;<br>}</div>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Books.</b> До шкільної бібліотеки принесли книжки n класів. Скільки всього книжок?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення у першому рядку — число n (1 ≤ n ≤ 100). У другому рядку — n чисел через пробіл: скільки книжок приніс кожен клас.<br>Програма виводить на пристрій стандартного виведення загальну кількість книжок.</div>",
+      "hint": "cin >> x; стоїть усередині циклу.",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n3\n10 25 7\n\nВиведення:\n42",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "3",
+                "10 25 7"
+              ],
+              "output": "42"
+            },
+            {
+              "input": [
+                "1",
+                "40"
+              ],
+              "output": "40"
+            },
+            {
+              "input": [
+                "5",
+                "1 1 1 1 1"
+              ],
+              "output": "5"
+            },
+            {
+              "input": [
+                "4",
+                "0 12 0 8"
+              ],
+              "output": "20"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, s = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        s += x;\n    }\n    cout << s;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_07",
+      "title": "✏️ Полічи потрібні",
+      "xp": 50,
+      "format": "fill",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Лічильник</h2><p>Щоб порахувати, <b>скільки</b> чисел підходить, у циклі ставлять if і збільшують лічильник: <code style=\"color: #0ea5e9;\">k++</code>.</p>",
+      "desc": "<div class=\"task-main\"><p>У класі n учнів. Скільки з них отримали 10 балів або більше?</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Допиши код замість <code style=\"color: #0ea5e9;\">___</code>.</div>",
+      "hint": "Лічильник починається з 0. Умова: x >= 10. Дія: k++",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, k = ___;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (___) {\n            ___;\n        }\n    }\n    cout << k;\n    return 0;\n}",
+      "expected": "Введення:\n5\n12 9 10 7 11\n\nВиведення:\n3",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "5",
+                "12 9 10 7 11"
+              ],
+              "output": "3"
+            },
+            {
+              "input": [
+                "3",
+                "1 2 3"
+              ],
+              "output": "0"
+            },
+            {
+              "input": [
+                "4",
+                "10 10 10 10"
+              ],
+              "output": "4"
+            },
+            {
+              "input": [
+                "1",
+                "12"
+              ],
+              "output": "1"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, k = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (x >= 10) {\n            k++;\n        }\n    }\n    cout << k;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_08",
+      "title": "🏆 Рекорд",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Найбільше серед n</h2><p>Перше число вважаємо рекордом. Решту читаємо в циклі й порівнюємо. Починати рекорд з нуля небезпечно: числа можуть бути від’ємні.</p><p><b>Приклад:</b></p><div class=\"code-box\">int best;<br>cin &gt;&gt; best;<br>for (int i = 1; i &lt; n; i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;int x;<br>&nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; x;<br>&nbsp;&nbsp;&nbsp;&nbsp;if (x &gt; best) best = x;<br>}</div>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Winter.</b> Метеорологи записали температуру за n днів січня. Знайди найтеплішу.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення у першому рядку — n (1 ≤ n ≤ 31). У другому — n цілих чисел від −50 до 50.<br>Програма виводить на пристрій стандартного виведення найвищу температуру.</div>",
+      "hint": "cin >> n >> best; далі цикл від 1 до n − 1.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n5\n-3 -7 -1 -10 -4\n\nВиведення:\n-1",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "5",
+                "-3 -7 -1 -10 -4"
+              ],
+              "output": "-1"
+            },
+            {
+              "input": [
+                "3",
+                "2 5 -8"
+              ],
+              "output": "5"
+            },
+            {
+              "input": [
+                "1",
+                "-20"
+              ],
+              "output": "-20"
+            },
+            {
+              "input": [
+                "4",
+                "0 0 0 0"
+              ],
+              "output": "0"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, best;\n    cin >> n >> best;\n    for (int i = 1; i < n; i++) {\n        int x;\n        cin >> x;\n        if (x > best) best = x;\n    }\n    cout << best;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_09",
+      "title": "🧩 Факторіал",
+      "xp": 50,
+      "format": "parsons",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Добуток замість суми</h2><p>Для добутку скарбничка починається з <b>1</b>, бо все, помножене на 0, — це 0. Добуток росте швидко, тому <code style=\"color: #0ea5e9;\">long long</code>.</p>",
+      "desc": "<div class=\"task-main\"><p>Скількома способами n друзів можуть стати в чергу? Відповідь: 1 · 2 · 3 · … · n.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Збери програму.</div>",
+      "hint": "p = 1 перед циклом, p *= i усередині.",
+      "kind": "practice",
+      "lines": [
+        "#include <iostream>",
+        "using namespace std;",
+        "int main() {",
+        "    int n;",
+        "    cin >> n;",
+        "    long long p = 1;",
+        "    for (int i = 1; i <= n; i++) {",
+        "        p *= i;",
+        "    }",
+        "    cout << p;",
+        "    return 0;",
+        "}"
+      ],
+      "expected": "Введення:\n5\n\nВиведення:\n120",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "120"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "1"
+            },
+            {
+              "input": [
+                "15"
+              ],
+              "output": "1307674368000"
+            },
+            {
+              "input": [
+                "20"
+              ],
+              "output": "2432902008176640000"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    long long p = 1;\n    for (int i = 1; i <= n; i++) {\n        p *= i;\n    }\n    cout << p;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_10",
+      "title": "⬇️ Назад і через одного",
+      "xp": 50,
+      "format": "modify",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Крок може бути будь-яким</h2><p><code style=\"color: #0ea5e9;\">i--</code> — на один менше, <code style=\"color: #0ea5e9;\">i += 5</code> — через п’ять. Якщо йдемо вниз, умова теж змінюється: <code style=\"color: #0ea5e9;\">i &gt;= 1</code>.</p><p><b>Приклад:</b></p><div class=\"code-box\">for (int i = 20; i &gt;= 5; i -= 5) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; i &lt;&lt; &quot; &quot;;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">20 15 10 5 </div>",
+      "desc": "<div class=\"task-main\"><p>Програма рахує від 1 до n. А треба зворотний відлік.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Виведи числа від n до 1 через пробіл.<br>2. Після них — слово <b>Пуск!</b></div>",
+      "hint": "for (int i = n; i >= 1; i--)",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        cout << i << \" \";\n    }\n    return 0;\n}",
+      "expected": "Введення:\n5\n\nВиведення:\n5 4 3 2 1 Пуск!",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "5"
+              ],
+              "output": "5 4 3 2 1 Пуск!"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "1 Пуск!"
+            },
+            {
+              "input": [
+                "10"
+              ],
+              "output": "10 9 8 7 6 5 4 3 2 1 Пуск!"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = n; i >= 1; i--) {\n        cout << i << \" \";\n    }\n    cout << \"Пуск!\";\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_11",
+      "title": "🔄 while",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Поки умова правдива</h2><p>Коли наперед невідомо, скільки повторень, беруть <code style=\"color: #0ea5e9;\">while</code>. Тут розбираємо число на цифри, поки воно не закінчиться.</p><p><b>Приклад:</b></p><div class=\"code-box\">int n = 507;<br>while (n &gt; 0) {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; n % 10 &lt;&lt; &quot; &quot;;<br>&nbsp;&nbsp;&nbsp;&nbsp;n /= 10;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">7 0 5 </div>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Digits.</b> Код від сейфа — сума всіх цифр числа, яке написане на дверцятах.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення одне ціле число n (0 ≤ n ≤ 2·10<sup>9</sup>).<br>Програма виводить на пристрій стандартного виведення суму цифр числа n.</div>",
+      "hint": "s += n % 10; потім n /= 10;",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n507\n\nВиведення:\n12",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "507"
+              ],
+              "output": "12"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "0"
+            },
+            {
+              "input": [
+                "9"
+              ],
+              "output": "9"
+            },
+            {
+              "input": [
+                "1999999999"
+              ],
+              "output": "82"
+            },
+            {
+              "input": [
+                "1000000"
+              ],
+              "output": "1"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, s = 0;\n    cin >> n;\n    while (n > 0) {\n        s += n % 10;\n        n /= 10;\n    }\n    cout << s;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_12",
+      "title": "🔮 Скільки разів?",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Простеж за змінною</h2><p>Склади табличку: значення n перед кожним повторенням.</p>",
+      "desc": "<div class=\"task-main\"><p>Число щоразу ділять навпіл.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Скільки разів виконається цикл?</div>",
+      "hint": "5 / 2 у цілих числах — це 2.",
+      "code": "int n = 20, k = 0;\nwhile (n > 1) {\n    n /= 2;\n    k++;\n}\ncout << k;",
+      "question": "Що виведе програма?",
+      "options": [
+        "4",
+        "5",
+        "10",
+        "3"
+      ],
+      "answer": "4",
+      "explain": "20 → 10 → 5 → 2 → 1. Чотири ділення, а потім умова 1 > 1 неправдива.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "cpp_4_13",
+      "title": "🐷 Скарбничка",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рахуємо кроки</h2><p>У while часто дві змінні: одна змінюється, друга рахує повторення.</p>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Piggy.</b> У скарбничці a гривень. Щотижня сума в ній <b>подвоюється</b>. Через скільки тижнів там буде щонайменше b гривень?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення два цілі числа a і b (1 ≤ a ≤ b ≤ 10<sup>9</sup>).<br>Програма виводить на пристрій стандартного виведення кількість тижнів.</div>",
+      "hint": "while (a < b) { a *= 2; k++; }",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n10 75\n\nВиведення:\n3",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "10 75"
+              ],
+              "output": "3"
+            },
+            {
+              "input": [
+                "5 5"
+              ],
+              "output": "0"
+            },
+            {
+              "input": [
+                "1 1000000000"
+              ],
+              "output": "30"
+            },
+            {
+              "input": [
+                "3 24"
+              ],
+              "output": "3"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    int k = 0;\n    cin >> a >> b;\n    while (a < b) {\n        a *= 2;\n        k++;\n    }\n    cout << k;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_14",
+      "title": "⬜ Цикл у циклі",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рядки й стовпці</h2><p>Зовнішній цикл відповідає за рядки, внутрішній — за символи в рядку. Після внутрішнього — новий рядок.</p><p><b>Приклад:</b></p><div class=\"code-box\">for (int i = 0; i &lt; 2; i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;for (int j = 0; j &lt; 5; j++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;#&quot;;<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; endl;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">#####<br>#####</div>",
+      "desc": "<div class=\"task-main\"><p>Сходинки із зірочок.</p></div><div class=\"task-condition\"><b>Вводиться:</b> ціле число n (1 ≤ n ≤ 20).<br><b>Вивести:</b> n рядків: у першому одна зірочка, у другому дві і так далі.</div>",
+      "hint": "Внутрішній цикл іде до i: j < i",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n4\n\nВиведення:\n*\n**\n***\n****",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "4"
+              ],
+              "output": "*\n**\n***\n****"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "*"
+            },
+            {
+              "input": [
+                "7"
+              ],
+              "output": "*\n**\n***\n****\n*****\n******\n*******"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 0; j < i; j++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_15",
+      "title": "🌦️ Підсумкова 1: Два підрахунки",
+      "xp": 200,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Один цикл може робити кілька справ одразу: і рахувати, і складати.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Weather.</b> За n днів записали температуру. Скільки було морозних днів (нижче нуля) і яка сума всіх температур?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення у першому рядку — n (1 ≤ n ≤ 100). У другому — n цілих чисел від −50 до 50.<br>Програма виводить на пристрій стандартного виведення два числа через пробіл: кількість морозних днів і суму температур.</div>",
+      "hint": "Дві змінні: k і s, обидві починаються з 0.",
+      "kind": "quiz",
+      "core": true,
+      "starter": "",
+      "expected": "Введення:\n5\n-3 4 -1 0 6\n\nВиведення:\n2 6",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "5",
+                "-3 4 -1 0 6"
+              ],
+              "output": "2 6"
+            },
+            {
+              "input": [
+                "1",
+                "0"
+              ],
+              "output": "0 0"
+            },
+            {
+              "input": [
+                "3",
+                "-5 -5 -5"
+              ],
+              "output": "3 -15"
+            },
+            {
+              "input": [
+                "4",
+                "10 20 30 40"
+              ],
+              "output": "0 100"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, k = 0, s = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (x < 0) k++;\n        s += x;\n    }\n    cout << k << \" \" << s;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_16",
+      "title": "🐇 Підсумкова 2: Кролики",
+      "xp": 250,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Кожне нове число — сума двох попередніх. Досить пам’ятати лише два останні.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Rabbits.</b> У перший місяць на фермі 1 пара кроликів, у другий — теж 1. Далі щомісяця пар стільки, скільки було за два попередні місяці разом: 1, 1, 2, 3, 5, 8, …</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення одне ціле число n (1 ≤ n ≤ 80).<br>Програма виводить на пристрій стандартного виведення скільки пар буде в місяці з номером n.</div>",
+      "hint": "c = a + b; a = b; b = c; Тип — long long.",
+      "kind": "quiz",
+      "starter": "",
+      "expected": "Введення:\n6\n\nВиведення:\n8",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "6"
+              ],
+              "output": "8"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "1"
+            },
+            {
+              "input": [
+                "2"
+              ],
+              "output": "1"
+            },
+            {
+              "input": [
+                "3"
+              ],
+              "output": "2"
+            },
+            {
+              "input": [
+                "80"
+              ],
+              "output": "23416728348467685"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long a = 1, b = 1;\n    for (int i = 3; i <= n; i++) {\n        long long c = a + b;\n        a = b;\n        b = c;\n    }\n    cout << b;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_4_17",
+      "title": "👑 БОС: Просте число",
+      "xp": 800,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Іспит Junior</h2><p>Просте число ділиться лише на 1 і на себе. Шукай дільник, починаючи з 2. Далі ніж до <code style=\"color: #0ea5e9;\">i * i &lt;= n</code> йти немає сенсу: так програма встигне навіть для мільярда.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Prime.</b> Шифрувальник бере в роботу лише прості числа.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення одне ціле число n (1 ≤ n ≤ 2·10<sup>9</sup>).<br>Програма виводить на пристрій стандартного виведення <b>YES</b>, якщо число просте, і <b>NO</b>, якщо ні.</div><div class=\"task-note\">Число 1 не є простим. Якщо перевіряти всі числа до n, програма не вкладеться в час.</div>",
+      "hint": "bool ok = n > 1; у циклі, якщо n % i == 0, то ok = false; і break;",
+      "kind": "boss",
+      "starter": "",
+      "expected": "Введення:\n7\n\nВиведення:\nYES",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "7"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "2"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "9"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "91"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "1999999973"
+              ],
+              "output": "YES"
+            },
+            {
+              "input": [
+                "1999999999"
+              ],
+              "output": "NO"
+            },
+            {
+              "input": [
+                "4"
+              ],
+              "output": "NO"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    bool ok = n > 1;\n    for (long long i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            ok = false;\n            break;\n        }\n    }\n    if (ok) {\n        cout << \"YES\";\n    } else {\n        cout << \"NO\";\n    }\n    return 0;\n}"
+    }
+  ]
+}

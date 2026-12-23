@@ -217,6 +217,22 @@
   });
 
   registerCourse({
+    id: "cpp_basics",
+    title: "C++",
+    icon: "⚡",
+    lang: "cpp",
+    desc: "Від першої програми до олімпіадних задач з інформатики. Три рівні: Junior, Middle, Senior.",
+    status: "active",
+    hasCircles: true,
+    circles: [
+      { id: 1, title: "🟢 Junior", desc: "Перші програми, розгалуження і цикли" },
+      { id: 2, title: "🟡 Middle", desc: "Масиви, рядки, функції та ідеї олімпіадних задач" },
+      { id: 3, title: "🔴 Senior", desc: "Алгоритми й задачі обласного рівня" }
+    ],
+    modules: []
+  });
+
+  registerCourse({
     id: "pygame_intro",
     title: "Pygame",
     icon: "🎮",

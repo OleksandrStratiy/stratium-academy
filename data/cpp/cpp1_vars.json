@@ -1,0 +1,763 @@
+{
+  "id": "cpp1_vars",
+  "circle": 1,
+  "order": 20,
+  "unit": "Основи C++",
+  "title": "Змінні та cin",
+  "icon": "ri-input-cursor-move",
+  "color": "#0ea5e9",
+  "desc": "Типи int, double, long long і string, введення через cin, знаки після коми — і перші задачі в олімпіадному форматі.",
+  "tasks": [
+    {
+      "id": "cpp_2_01",
+      "title": "📦 Коробка для числа",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Змінна має тип</h2><p>Щоб створити змінну, спершу пишуть її <b>тип</b>. <code style=\"color: #0ea5e9;\">int</code> — це ціле число.</p><p><b>Приклад:</b></p><div class=\"code-box\">int age = 14;<br>cout &lt;&lt; &quot;Мені &quot; &lt;&lt; age;</div><p><b>Виведе:</b></p><div class=\"output-box\">Мені 14</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>Скільки уроків у тебе завтра?</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Створи змінну <code style=\"color: #0ea5e9;\">lessons</code> типу <code style=\"color: #0ea5e9;\">int</code> зі значенням 7.<br>2. Виведи: <b>Уроків: 7</b>. Число бери зі змінної.</div>",
+      "hint": "int lessons = 7; а нижче cout << \"Уроків: \" << lessons;",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Уроків: 7",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Уроків: 7",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int lessons = 7;",
+          "pattern": "\\bint\\s+lessons\\s*=\\s*7\\s*;"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Виводиться змінна",
+          "pattern": "<<\\s*lessons\\b"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int lessons = 7;\n    cout << \"Уроків: \" << lessons;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_02",
+      "title": "🧮 Три змінні",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Обчислення зберігають у змінній</h2><p>Кілька змінних одного типу можна створити через кому.</p><p><b>Приклад:</b></p><div class=\"code-box\">int a = 6, b = 4;<br>int p = a * b;<br>cout &lt;&lt; p;</div><p><b>Виведе:</b></p><div class=\"output-box\">24</div>",
+      "desc": "<div class=\"task-main\"><p>Прямокутний город: довжина 35 м, ширина 20 м.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Створи <code style=\"color: #0ea5e9;\">a = 35</code> і <code style=\"color: #0ea5e9;\">b = 20</code>.<br>2. Створи <code style=\"color: #0ea5e9;\">s</code> — площу. Порахуй її через a і b.<br>3. Виведи площу.</div>",
+      "hint": "int s = a * b;",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "700",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "700",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Площа рахується через a і b",
+          "pattern": "\\ba\\s*\\*\\s*b\\b|\\bb\\s*\\*\\s*a\\b"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є змінна s",
+          "pattern": "\\bs\\s*="
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 35, b = 20;\n    int s = a * b;\n    cout << s;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_03",
+      "title": "⌨️ cin читає число",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дані вводить людина</h2><p><code style=\"color: #0ea5e9;\">cin &gt;&gt; n;</code> бере число з клавіатури й кладе у змінну. Стрілки дивляться <b>на змінну</b>.</p><p><b>Приклад:</b></p><div class=\"code-box\">int n;<br>cin &gt;&gt; n;<br>cout &lt;&lt; n + 1;</div><p>Якщо ввести 9, програма виведе 10.</p>",
+      "desc": "<div class=\"task-main\"><p>Подвоювач чисел.</p></div><div class=\"task-condition\"><b>Вводиться:</b> одне ціле число.<br><b>Вивести:</b> число, удвічі більше.</div><div class=\"task-note\">Програма нічого не запитує словами, а просто чекає на дані. Набери їх у терміналі або натисни Enter: тоді введеться приклад.</div>",
+      "hint": "Три рядки: int n; потім cin >> n; потім cout << n * 2;",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n7\n\nВиведення:\n14",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "7"
+              ],
+              "output": "14"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "0"
+            },
+            {
+              "input": [
+                "-15"
+              ],
+              "output": "-30"
+            },
+            {
+              "input": [
+                "1000"
+              ],
+              "output": "2000"
+            }
+          ]
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є cin",
+          "pattern": "cin\\s*>>"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << n * 2;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_04",
+      "title": "🔮 Що тепер у коробці?",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Знак = кладе нове значення</h2><p><code style=\"color: #0ea5e9;\">a = a + 4;</code> означає: візьми старе a, додай 4, поклади назад. Тип удруге не пишуть.</p>",
+      "desc": "<div class=\"task-main\"><p>Виконай програму рядок за рядком.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Записуй на папері, що лежить в a і b.</div>",
+      "hint": "У третьому рядку a вже нове.",
+      "code": "int a = 3, b = 10;\na = a + 4;\nb = b - a;\ncout << a << \" \" << b;",
+      "question": "Що виведе програма?",
+      "options": [
+        "7 3",
+        "3 10",
+        "7 7",
+        "7 10"
+      ],
+      "answer": "7 3",
+      "explain": "a стало 7. Далі b = 10 − 7 = 3: береться вже нове a.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "cpp_2_05",
+      "title": "➕ Два числа",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Читаємо кілька чисел</h2><p>Один <code style=\"color: #0ea5e9;\">cin</code> може прочитати кілька змінних. У рядку числа розділяють пробілом.</p><p><b>Приклад:</b></p><div class=\"code-box\">int a, b;<br>cin &gt;&gt; a &gt;&gt; b;<br>cout &lt;&lt; a - b;</div>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Sum.</b> Петрик має a наліпок, а Марічка — b. Скільки наліпок у них разом?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення два цілі числа a і b (від 0 до 1000).<br>Програма виводить на пристрій стандартного виведення одне число — відповідь на задачу.</div>",
+      "hint": "cin >> a >> b; і cout << a + b;",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n3 5\n\nВиведення:\n8",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "3 5"
+              ],
+              "output": "8"
+            },
+            {
+              "input": [
+                "0 0"
+              ],
+              "output": "0"
+            },
+            {
+              "input": [
+                "1000 999"
+              ],
+              "output": "1999"
+            },
+            {
+              "input": [
+                "12 30"
+              ],
+              "output": "42"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << a + b;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_06",
+      "title": "🐞 Не читає",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Часті помилки з cin</h2><p>Змінну треба створити <b>до</b> cin. Стрілки в cin дивляться праворуч: <code style=\"color: #0ea5e9;\">cin &gt;&gt; n</code>. Слово <code style=\"color: #0ea5e9;\">endl</code> туди не пишуть.</p>",
+      "desc": "<div class=\"task-main\"><p>Програма має прочитати вік і вивести, скільки людині буде через 10 років.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Знайди три помилки й виправ їх.</div>",
+      "hint": "Спершу int age; потім cin >> age; без endl.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cin << age >> endl;\n    int age;\n    cout << age + 10 << endl;\n    return 0;\n}",
+      "expected": "Введення:\n14\n\nВиведення:\n24",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "14"
+              ],
+              "output": "24"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "10"
+            },
+            {
+              "input": [
+                "35"
+              ],
+              "output": "45"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cin >> age;\n    cout << age + 10 << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_07",
+      "title": "🧩 Паркан навколо саду",
+      "xp": 50,
+      "format": "parsons",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Прочитай — порахуй — виведи</h2><p>Майже кожна задача складається з трьох кроків: прочитати дані, порахувати, вивести.</p>",
+      "desc": "<div class=\"task-main\"><p>Сад має форму прямокутника зі сторонами a і b.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Збери програму, яка виведе довжину паркану навколо нього.</div>",
+      "hint": "Змінні — читання — обчислення — вивід.",
+      "kind": "practice",
+      "lines": [
+        "#include <iostream>",
+        "using namespace std;",
+        "int main() {",
+        "    int a, b;",
+        "    cin >> a >> b;",
+        "    int p = 2 * (a + b);",
+        "    cout << p;",
+        "    return 0;",
+        "}"
+      ],
+      "expected": "Введення:\n10 20\n\nВиведення:\n60",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "10 20"
+              ],
+              "output": "60"
+            },
+            {
+              "input": [
+                "1 1"
+              ],
+              "output": "4"
+            },
+            {
+              "input": [
+                "7 30"
+              ],
+              "output": "74"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    int a, b;\n    cin >> a >> b;\n    int p = 2 * (a + b);\n    cout << p;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_08",
+      "title": "🍬 Порівну",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дві відповіді</h2><p>Ділення <code style=\"color: #0ea5e9;\">/</code> каже, по скільки. Остача <code style=\"color: #0ea5e9;\">%</code> каже, скільки лишилось. Кілька відповідей виводять через пробіл: <code style=\"color: #0ea5e9;\">&lt;&lt; &quot; &quot; &lt;&lt;</code>.</p>",
+      "desc": "<div class=\"task-main\"><p><b>Задача Sweets.</b> У вазі n цукерок. Їх порівну ділять між k дітьми, а решту лишають у вазі.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення два цілі числа n і k (1 ≤ k ≤ n ≤ 1000).<br>Програма виводить на пристрій стандартного виведення два числа через пробіл: по скільки цукерок отримає кожен і скільки лишиться у вазі.</div>",
+      "hint": "cout << n / k << \" \" << n % k;",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n17 5\n\nВиведення:\n3 2",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "17 5"
+              ],
+              "output": "3 2"
+            },
+            {
+              "input": [
+                "20 4"
+              ],
+              "output": "5 0"
+            },
+            {
+              "input": [
+                "9 9"
+              ],
+              "output": "1 0"
+            },
+            {
+              "input": [
+                "1000 7"
+              ],
+              "output": "142 6"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k;\n    cout << n / k << \" \" << n % k;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_09",
+      "title": "🔢 Сума цифр",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Останню цифру дає % 10</h2><p>Для числа 47: <code style=\"color: #0ea5e9;\">47 % 10</code> — це 7, а <code style=\"color: #0ea5e9;\">47 / 10</code> — це 4. Так число розбирають на цифри.</p><p><b>Приклад:</b></p><div class=\"code-box\">int n = 47;<br>cout &lt;&lt; n / 10 &lt;&lt; &quot; і &quot; &lt;&lt; n % 10;</div><p><b>Виведе:</b></p><div class=\"output-box\">4 і 7</div>",
+      "desc": "<div class=\"task-main\"><p>Щасливе число дня.</p></div><div class=\"task-condition\"><b>Вводиться:</b> двоцифрове число n.<br><b>Вивести:</b> суму його цифр.</div>",
+      "hint": "n / 10 — перша цифра, n % 10 — друга.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n47\n\nВиведення:\n11",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "47"
+              ],
+              "output": "11"
+            },
+            {
+              "input": [
+                "10"
+              ],
+              "output": "1"
+            },
+            {
+              "input": [
+                "99"
+              ],
+              "output": "18"
+            },
+            {
+              "input": [
+                "85"
+              ],
+              "output": "13"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << n / 10 + n % 10;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_10",
+      "title": "🔮 З крапкою і без",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">double — дробові числа</h2><p>Дріб з’явиться, якщо хоч одне число дробове. Тоді <code style=\"color: #0ea5e9;\">7 / 2.0</code> — це 3.5. Для таких чисел є тип <code style=\"color: #0ea5e9;\">double</code>.</p>",
+      "desc": "<div class=\"task-main\"><p>Схожі рядки, різні відповіді.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Що виведе програма?</div>",
+      "hint": "Де стоїть крапка?",
+      "code": "cout << 9 / 2 << \" \" << 9 / 2.0;",
+      "question": "Що виведе програма?",
+      "options": [
+        "4 4.5",
+        "4.5 4.5",
+        "4 4",
+        "5 4.5"
+      ],
+      "answer": "4 4.5",
+      "explain": "Ліворуч обидва числа цілі — дріб відкинуто. Праворуч 2.0 дробове, тож ділення звичайне.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "cpp_2_11",
+      "title": "🌡️ Градуси",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Змінна типу double</h2><p>У <code style=\"color: #0ea5e9;\">double</code> зберігають температуру, вагу, ціну. Дробові числа пишуть <b>з крапкою</b>.</p><p><b>Приклад:</b></p><div class=\"code-box\">double x = 2.5;<br>cout &lt;&lt; x * 3;</div><p><b>Виведе:</b></p><div class=\"output-box\">7.5</div>",
+      "desc": "<div class=\"task-main\"><p>У США температуру міряють за Фаренгейтом. Формула: F = C · 1.8 + 32.</p></div><div class=\"task-condition\"><b>Вводиться:</b> температура C за Цельсієм (може бути дробовою).<br><b>Вивести:</b> температуру F.</div>",
+      "hint": "double c; cin >> c; cout << c * 1.8 + 32;",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n10\n\nВиведення:\n50",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "10"
+              ],
+              "output": "50"
+            },
+            {
+              "input": [
+                "36.6"
+              ],
+              "output": "97.88"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "32"
+            },
+            {
+              "input": [
+                "-40"
+              ],
+              "output": "-40"
+            },
+            {
+              "input": [
+                "21.5"
+              ],
+              "output": "70.7"
+            }
+          ]
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є тип double",
+          "pattern": "\\bdouble\\b"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double c;\n    cin >> c;\n    cout << c * 1.8 + 32;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_12",
+      "title": "🎯 Два знаки після крапки",
+      "xp": 60,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">fixed і setprecision</h2><p>Часто просять рівно дві цифри після крапки. Для цього підключають <code style=\"color: #0ea5e9;\">iomanip</code> і пишуть один раз перед виведенням.</p><p><b>Приклад:</b></p><div class=\"code-box\">#include &lt;iostream&gt;<br>#include &lt;iomanip&gt;<br>using namespace std;<br><br>int main() {<br>&nbsp;&nbsp;&nbsp;&nbsp;double x = 7.0 / 3;<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; x;<br>&nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>}</div><p><b>Виведе:</b></p><div class=\"output-box\">2.33</div>",
+      "desc": "<div class=\"task-main\"><p>Середній бал за три контрольні.</p></div><div class=\"task-condition\"><b>Вводиться:</b> три цілі числа — оцінки від 1 до 12.<br><b>Вивести:</b> середнє арифметичне з двома знаками після крапки.</div>",
+      "hint": "Діли на 3.0, а не на 3. І не забудь #include <iomanip>.",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\n10 11 11\n\nВиведення:\n10.67",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "10 11 11"
+              ],
+              "output": "10.67"
+            },
+            {
+              "input": [
+                "12 12 12"
+              ],
+              "output": "12.00"
+            },
+            {
+              "input": [
+                "7 8 8"
+              ],
+              "output": "7.67"
+            },
+            {
+              "input": [
+                "1 2 1"
+              ],
+              "output": "1.33"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << fixed << setprecision(2) << (a + b + c) / 3.0;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_13",
+      "title": "💥 Число не влізло",
+      "xp": 60,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">long long — для великих чисел</h2><p>У <code style=\"color: #0ea5e9;\">int</code> вміщується до 2 мільярдів. Більше число псується без жодного попередження. Для великих є <code style=\"color: #0ea5e9;\">long long</code>.</p><p><b>Приклад:</b></p><div class=\"code-box\">long long a = 1000000;<br>cout &lt;&lt; a * a;</div><p><b>Виведе:</b></p><div class=\"output-box\">1000000000000</div>",
+      "desc": "<div class=\"task-main\"><p>Програма рахує площу поля. На малих числах усе добре, а на великих виходить дурниця.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>1. Запусти й введи 100000 100000.<br>2. Виправ тип змінних так, щоб програма працювала і для великих чисел.</div>",
+      "hint": "Заміни int на long long.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << a * b;\n    return 0;\n}",
+      "expected": "Введення:\n100000 100000\n\nВиведення:\n10000000000",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "100000 100000"
+              ],
+              "output": "10000000000"
+            },
+            {
+              "input": [
+                "12 5"
+              ],
+              "output": "60"
+            },
+            {
+              "input": [
+                "1000000000 1000000000"
+              ],
+              "output": "1000000000000000000"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n    cout << a * b;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_14",
+      "title": "👋 Слово з клавіатури",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">string — для тексту</h2><p>Слово зберігають у змінній типу <code style=\"color: #0ea5e9;\">string</code>. <code style=\"color: #0ea5e9;\">cin</code> читає до першого пробілу.</p><p><b>Приклад:</b></p><div class=\"code-box\">string city = &quot;Шаргород&quot;;<br>cout &lt;&lt; &quot;Моє місто: &quot; &lt;&lt; city;</div><p><b>Виведе:</b></p><div class=\"output-box\">Моє місто: Шаргород</div>",
+      "desc": "<div class=\"task-main\"><p>Вітання для нового гравця.</p></div><div class=\"task-condition\"><b>Вводиться:</b> ім’я гравця (одне слово) і його рівень (ціле число) через пробіл.<br><b>Вивести:</b> рядок за зразком: <b>Привіт, Оля! Твій рівень: 5</b></div>",
+      "hint": "Дві змінні: string name; і int level;",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Введення:\nОля 5\n\nВиведення:\nПривіт, Оля! Твій рівень: 5",
+      "tests": [
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "Оля 5"
+              ],
+              "output": "Привіт, Оля! Твій рівень: 5"
+            },
+            {
+              "input": [
+                "Max 12"
+              ],
+              "output": "Привіт, Max! Твій рівень: 12"
+            },
+            {
+              "input": [
+                "Іван 1"
+              ],
+              "output": "Привіт, Іван! Твій рівень: 1"
+            }
+          ]
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є тип string",
+          "pattern": "\\bstring\\b"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    string name;\n    int level;\n    cin >> name >> level;\n    cout << \"Привіт, \" << name << \"! Твій рівень: \" << level;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_15",
+      "title": "⏰ Підсумкова 1: Електронний годинник",
+      "xp": 200,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Ділення й остача — усе, що тут потрібно.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Time.</b> Від півночі минуло n хвилин. Що показує годинник?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення одне ціле число n (0 ≤ n < 1440).<br>Програма виводить на пристрій стандартного виведення два числа через пробіл: години й хвилини.</div>",
+      "hint": "Години: n / 60. Хвилини: n % 60.",
+      "kind": "quiz",
+      "core": true,
+      "starter": "",
+      "expected": "Введення:\n125\n\nВиведення:\n2 5",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "125"
+              ],
+              "output": "2 5"
+            },
+            {
+              "input": [
+                "0"
+              ],
+              "output": "0 0"
+            },
+            {
+              "input": [
+                "1439"
+              ],
+              "output": "23 59"
+            },
+            {
+              "input": [
+                "60"
+              ],
+              "output": "1 0"
+            },
+            {
+              "input": [
+                "59"
+              ],
+              "output": "0 59"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << n / 60 << \" \" << n % 60;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_16",
+      "title": "🔁 Підсумкова 2: Число навпаки",
+      "xp": 250,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Трицифрове число має три цифри: <code style=\"color: #0ea5e9;\">n / 100</code>, <code style=\"color: #0ea5e9;\">n / 10 % 10</code> і <code style=\"color: #0ea5e9;\">n % 10</code>.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Mirror.</b> Чарівне дзеркало показує трицифрове число навпаки: з 472 виходить 274.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення трицифрове число n. Остання цифра не нуль.<br>Програма виводить на пристрій стандартного виведення число, записане тими самими цифрами у зворотному порядку.</div>",
+      "hint": "Нове число: c * 100 + b * 10 + a, де c — остання цифра.",
+      "kind": "quiz",
+      "starter": "",
+      "expected": "Введення:\n472\n\nВиведення:\n274",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "472"
+              ],
+              "output": "274"
+            },
+            {
+              "input": [
+                "101"
+              ],
+              "output": "101"
+            },
+            {
+              "input": [
+                "999"
+              ],
+              "output": "999"
+            },
+            {
+              "input": [
+                "205"
+              ],
+              "output": "502"
+            },
+            {
+              "input": [
+                "381"
+              ],
+              "output": "183"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int a = n / 100, b = n / 10 % 10, c = n % 10;\n    cout << c * 100 + b * 10 + a;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_2_17",
+      "title": "👑 БОС: Шкільний буфет",
+      "xp": 700,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Іспит модуля</h2><p>Гривні й копійки зручно перевести в копійки, порахувати, а потім розкласти назад.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Buffet.</b> Пиріжок коштує a гривень і b копійок. Клас купує n пиріжків. Скільки заплатити?</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення три цілі числа a, b і n (0 ≤ a ≤ 10<sup>6</sup>, 0 ≤ b ≤ 99, 1 ≤ n ≤ 10<sup>6</sup>).<br>Програма виводить на пристрій стандартного виведення два числа через пробіл: гривні й копійки (копійок має бути менше ніж 100).</div><div class=\"task-note\">Подумай, чи вистачить int.</div>",
+      "hint": "all = (a * 100 + b) * n; потім all / 100 і all % 100. Тип — long long.",
+      "kind": "boss",
+      "starter": "",
+      "expected": "Введення:\n18 50 3\n\nВиведення:\n55 50",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "cases",
+          "name": "Відповідь",
+          "normalize": "friendly",
+          "cases": [
+            {
+              "input": [
+                "18 50 3"
+              ],
+              "output": "55 50"
+            },
+            {
+              "input": [
+                "0 99 100"
+              ],
+              "output": "99 0"
+            },
+            {
+              "input": [
+                "25 0 1"
+              ],
+              "output": "25 0"
+            },
+            {
+              "input": [
+                "1000000 99 1000000"
+              ],
+              "output": "1000000990000 0"
+            },
+            {
+              "input": [
+                "7 5 20"
+              ],
+              "output": "141 0"
+            }
+          ]
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a, b, n;\n    cin >> a >> b >> n;\n    long long all = (a * 100 + b) * n;\n    cout << all / 100 << \" \" << all % 100;\n    return 0;\n}"
+    }
+  ]
+}

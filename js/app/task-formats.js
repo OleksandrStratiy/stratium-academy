@@ -163,7 +163,7 @@ window.App.taskFormats = (function () {
       buttons.forEach((b) => b.classList.toggle("right", b.dataset.opt === answer));
       if (task.explain) note.innerHTML = `💡 ${task.explain}`;
       // У веб-курсі показуємо й саму сторінку: ось що зробив браузер
-      if (mode !== "python") window.App.webRunner?.showSample(box.querySelector(".tf-page"), String(task.code || ""), "Ось що показує браузер");
+      if (mode === "htmlmixed") window.App.webRunner?.showSample(box.querySelector(".tf-page"), String(task.code || ""), "Ось що показує браузер");
     };
 
     if (done) showRight();
@@ -178,7 +178,7 @@ window.App.taskFormats = (function () {
           showRight();
         } else {
           btn.classList.add("wrong");
-          note.textContent = `Ні, не так. Прочитай код рядок за рядком, ніби ти — ${mode === "python" ? "Python" : "браузер"}.`;
+          note.textContent = `Ні, не так. Прочитай код рядок за рядком, ніби ти — ${mode === "python" ? "Python" : mode === "htmlmixed" ? "браузер" : "комп’ютер"}.`;
         }
         run();
       };

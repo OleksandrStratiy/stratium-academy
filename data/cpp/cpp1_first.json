@@ -1,0 +1,495 @@
+{
+  "id": "cpp1_first",
+  "circle": 1,
+  "order": 10,
+  "unit": "Основи C++",
+  "title": "Перша програма",
+  "icon": "ri-terminal-box-line",
+  "color": "#0ea5e9",
+  "desc": "Скелет програми, cout, новий рядок, обчислення, ділення й остача — і перша розв’язана задача.",
+  "tasks": [
+    {
+      "id": "cpp_1_01",
+      "title": "⚡ Привіт, C++",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Що є в кожній програмі</h2><p>C++ виконує те, що стоїть у <code style=\"color: #0ea5e9;\">main()</code> між фігурними дужками. Текст друкує <code style=\"color: #0ea5e9;\">cout</code>: стрілки <code style=\"color: #0ea5e9;\">&lt;&lt;</code> показують, куди він іде.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; &quot;Добрий день!&quot;;</div><p><b>Виведе:</b></p><div class=\"output-box\">Добрий день!</div><p>Команда закінчується <b>крапкою з комою</b>.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>Твоя перша програма на C++.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Знайди порожній рядок усередині <code style=\"color: #0ea5e9;\">main()</code>.<br>2. Напиши команду, яка виведе: <b>Привіт, C++!</b></div>",
+      "hint": "cout << \"Привіт, C++!\"; — подвійні лапки й крапка з комою.",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "Привіт, C++!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Привіт, C++!",
+          "normalize": "friendly"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Привіт, C++!\";\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_02",
+      "title": "🧱 Скелет програми",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">П’ять рядків, які треба пам’ятати</h2><p>Цей скелет однаковий у всіх програмах. Набери його кілька разів, і руки запам’ятають.</p><p><b>Приклад:</b></p><div class=\"code-box\">#include &lt;iostream&gt;<br>using namespace std;<br><br>int main() {<br>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; &quot;Я пам’ятаю скелет&quot;;<br>&nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>}</div><p><code style=\"color: #0ea5e9;\">#include &lt;iostream&gt;</code> — підключає cout. <code style=\"color: #0ea5e9;\">using namespace std;</code> — дозволяє писати просто cout. <code style=\"color: #0ea5e9;\">return 0;</code> — програма закінчилась добре.</p>",
+      "desc": "<div class=\"task-main\"><p>Тепер без підказок у редакторі: набери всю програму сам.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Перепиши скелет із прикладу.<br>2. Програма має вивести: <b>Я пишу на C++</b></div>",
+      "hint": "Рядки йдуть так: #include, using, порожній, int main() {, команда, return 0; і }.",
+      "kind": "practice",
+      "core": true,
+      "starter": "",
+      "expected": "Я пишу на C++",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Я пишу на C++",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є using namespace std;",
+          "pattern": "using\\s+namespace\\s+std\\s*;"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є return 0;",
+          "pattern": "return\\s+0\\s*;"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Я пишу на C++\";\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_03",
+      "title": "↵ Новий рядок",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">endl — це Enter</h2><p>cout сам не переходить на новий рядок. Для цього є <code style=\"color: #0ea5e9;\">endl</code>.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; &quot;Понеділок&quot; &lt;&lt; endl;<br>cout &lt;&lt; &quot;Вівторок&quot; &lt;&lt; endl;</div><p><b>Виведе:</b></p><div class=\"output-box\">Понеділок<br>Вівторок</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>Старт ракети.</p></div><div class=\"task-condition\"><b>Умова:</b><br>Виведи чотири рядки: <b>3</b>, <b>2</b>, <b>1</b>, <b>Пуск!</b></div>",
+      "hint": "Чотири команди cout, у кінці кожної << endl;",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "3\n2\n1\nПуск!",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "3\n2\n1\nПуск!",
+          "normalize": "friendly"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 3 << endl;\n    cout << 2 << endl;\n    cout << 1 << endl;\n    cout << \"Пуск!\" << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_04",
+      "title": "🔮 Разом чи окремо?",
+      "xp": 40,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">cout не додає нічого зайвого</h2><p>Ні пробілу, ні нового рядка. Друкується рівно те, що ти написав.</p>",
+      "desc": "<div class=\"task-main\"><p>Прочитай програму очима.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Що з’явиться на екрані?</div>",
+      "hint": "Чи є тут endl?",
+      "code": "cout << \"Сніго\";\ncout << \"пад\";",
+      "question": "Що виведе програма?",
+      "options": [
+        "Снігопад",
+        "Сніго пад",
+        "Сніго\nпад",
+        "Помилка"
+      ],
+      "answer": "Снігопад",
+      "explain": "Немає ні пробілу, ні endl — тож слова зліпилися.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "cpp_1_05",
+      "title": "🔗 Ланцюжок",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Кілька частин в одному cout</h2><p>Через <code style=\"color: #0ea5e9;\">&lt;&lt;</code> можна з’єднати текст, числа й обчислення. Усе, що <b>без лапок</b>, C++ спершу порахує.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; &quot;5 + 3 = &quot; &lt;&lt; 5 + 3 &lt;&lt; endl;</div><p><b>Виведе:</b></p><div class=\"output-box\">5 + 3 = 8</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>Таблиця множення для молодшого брата.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Рядок 1: <b>7 * 8 = 56</b><br>2. Рядок 2: <b>9 * 6 = 54</b><br>3. Відповіді (56 і 54) має порахувати програма.</div>",
+      "hint": "cout << \"7 * 8 = \" << 7 * 8 << endl; — ліворуч текст у лапках, праворуч обчислення.",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "7 * 8 = 56\n9 * 6 = 54",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "7 * 8 = 56\n9 * 6 = 54",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "7 * 8 рахує програма",
+          "pattern": "7\\s*\\*\\s*8|8\\s*\\*\\s*7"
+        },
+        {
+          "type": "codeRegex",
+          "name": "9 * 6 рахує програма",
+          "pattern": "9\\s*\\*\\s*6|6\\s*\\*\\s*9"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"7 * 8 = \" << 7 * 8 << endl;\n    cout << \"9 * 6 = \" << 9 * 6 << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_06",
+      "title": "🐞 Де крапка з комою?",
+      "xp": 50,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Компілятор скаже рядок</h2><p>Якщо забути <code style=\"color: #0ea5e9;\">;</code>, програма не запуститься. Портал покаже рядок. Помилка часто <b>в кінці попереднього</b> рядка.</p>",
+      "desc": "<div class=\"task-main\"><p>Програма не запускається.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Знайди три помилки й виправ їх. Має вийти чотири рядки вірша про кота.</div>",
+      "hint": "Перша: бракує ; у кінці. Друга: лапка. Третя: бракує << перед endl.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Кіт заліз\" << endl\n    cout << \"на підвіконня,\" << endl;\n    cout << \"дивиться << endl;\n    cout << \"на сніг.\" endl;\n    return 0;\n}",
+      "expected": "Кіт заліз\nна підвіконня,\nдивиться\nна сніг.",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Кіт заліз\nна підвіконня,\nдивиться\nна сніг.",
+          "normalize": "friendly"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Кіт заліз\" << endl;\n    cout << \"на підвіконня,\" << endl;\n    cout << \"дивиться\" << endl;\n    cout << \"на сніг.\" << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_07",
+      "title": "🧩 Збери програму",
+      "xp": 50,
+      "format": "parsons",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Порядок рядків</h2><p>Спершу бібліотека, потім <code style=\"color: #0ea5e9;\">using</code>, тоді <code style=\"color: #0ea5e9;\">main</code>. Дужка <code style=\"color: #0ea5e9;\">}</code> закриває все в самому кінці.</p>",
+      "desc": "<div class=\"task-main\"><p>Рядки перемішались.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Збери програму, яка виведе <b>Старт</b>, а під ним <b>Фініш</b>.</div>",
+      "hint": "Перший рядок — #include, останній — }.",
+      "kind": "practice",
+      "lines": [
+        "#include <iostream>",
+        "using namespace std;",
+        "int main() {",
+        "    cout << \"Старт\" << endl;",
+        "    cout << \"Фініш\" << endl;",
+        "    return 0;",
+        "}"
+      ],
+      "expected": "Старт\nФініш",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Старт\nФініш",
+          "normalize": "friendly"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"Старт\" << endl;\n    cout << \"Фініш\" << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_08",
+      "title": "➗ Калькулятор",
+      "xp": 40,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Усі знаки знайомі</h2><p>Додати <code style=\"color: #0ea5e9;\">+</code>, відняти <code style=\"color: #0ea5e9;\">-</code>, помножити <code style=\"color: #0ea5e9;\">*</code>. Спершу виконується те, що в дужках.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; (2 + 3) * 10;</div><p><b>Виведе:</b></p><div class=\"output-box\">50</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>У залі 12 рядів по 18 крісел і ще 9 рядів по 24 крісла.</p></div><div class=\"task-condition\"><b>Умова:</b><br>Виведи, скільки всього крісел. Нехай рахує програма.</div>",
+      "hint": "12 * 18 + 9 * 24",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "432",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "432",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Рахує перші ряди",
+          "pattern": "12\\s*\\*\\s*18|18\\s*\\*\\s*12"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Рахує інші ряди",
+          "pattern": "24\\s*\\*\\s*9|9\\s*\\*\\s*24"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 12 * 18 + 9 * 24;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_09",
+      "title": "🔮 Дивне ділення",
+      "xp": 50,
+      "format": "predict",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ціле на ціле — буде ціле</h2><p>У C++ 7 / 2 — це <b>3</b>, а не 3.5. Дробова частина відкидається. Так буває, коли обидва числа цілі.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; 20 / 6;</div><p><b>Виведе:</b></p><div class=\"output-box\">3</div>",
+      "desc": "<div class=\"task-main\"><p>У Python було б інакше.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Що виведе ця програма?</div>",
+      "hint": "Скільки разів 5 повністю вміщається в 17? А 10 у 9?",
+      "code": "cout << 17 / 5 << \" \" << 9 / 10;",
+      "question": "Що виведе програма?",
+      "options": [
+        "3 0",
+        "3.4 0.9",
+        "3 1",
+        "4 1"
+      ],
+      "answer": "3 0",
+      "explain": "17 / 5 = 3 (решту відкинуто), а 9 / 10 — це 0 цілих.",
+      "kind": "practice",
+      "expected": "(обери варіант відповіді)"
+    },
+    {
+      "id": "cpp_1_10",
+      "title": "🍎 Остача",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Знак % — що лишилось</h2><p><code style=\"color: #0ea5e9;\">%</code> дає остачу. Разом із <code style=\"color: #0ea5e9;\">/</code> це улюблена пара олімпіадних задач.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; 17 / 5 &lt;&lt; endl;<br>cout &lt;&lt; 17 % 5;</div><p><b>Виведе:</b></p><div class=\"output-box\">3<br>2</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>47 яблук ділять порівну між 6 друзями.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Рядок 1: по скільки яблук отримає кожен.<br>2. Рядок 2: скільки яблук лишиться.<br>3. Обидва числа має порахувати програма.</div>",
+      "hint": "Ділення: 47 / 6. Остача: 47 % 6.",
+      "kind": "practice",
+      "core": true,
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "7\n5",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "7\n5",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є 47 / 6",
+          "pattern": "47\\s*/\\s*6"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є 47 % 6",
+          "pattern": "47\\s*%\\s*6"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 47 / 6 << endl;\n    cout << 47 % 6 << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_11",
+      "title": "✏️ Новий рядок посеред тексту",
+      "xp": 40,
+      "format": "fill",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">\\n у лапках</h2><p>Два символи <code style=\"color: #0ea5e9;\">\\n</code> <b>усередині лапок</b> теж переносять рядок. Це швидше, ніж <code style=\"color: #0ea5e9;\">endl</code>, тому на олімпіаді беруть його.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; &quot;Раз\\nДва\\n&quot;;</div><p><b>Виведе:</b></p><div class=\"output-box\">Раз<br>Два</div>",
+      "desc": "<div class=\"task-main\"><p>Квиток у кіно.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Замість кожного <code style=\"color: #0ea5e9;\">___</code> допиши те, що перенесе рядок.</div>",
+      "hint": "Зворотна риска й літера n: \\n",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Зал 3___Ряд 5___Місце 12\\n\";\n    return 0;\n}",
+      "expected": "Зал 3\nРяд 5\nМісце 12",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Зал 3\nРяд 5\nМісце 12",
+          "normalize": "friendly"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Зал 3\\nРяд 5\\nМісце 12\\n\";\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_12",
+      "title": "🙈 Коментар",
+      "xp": 40,
+      "format": "modify",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Нотатки для людей</h2><p>Усе після <code style=\"color: #0ea5e9;\">//</code> програма не виконує. Так пишуть пояснення або вимикають рядок.</p><p><b>Приклад:</b></p><div class=\"code-box\">// тут рахуємо площу<br>cout &lt;&lt; 5 * 4;</div><p><b>Виведе:</b></p><div class=\"output-box\">20</div><p>💡 Постав курсор на рядок і натисни <b>Ctrl + /</b>.</p>",
+      "desc": "<div class=\"task-main\"><p>У списку покупок одна річ зайва.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Перетвори рядок із піаніно на коментар. Не видаляй його.</div>",
+      "hint": "Постав // на початку рядка.",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Хліб\\n\";\n    cout << \"Піаніно\\n\";\n    cout << \"Молоко\\n\";\n    return 0;\n}",
+      "expected": "Хліб\nМолоко",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Хліб\nМолоко",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Рядок із піаніно став коментарем",
+          "pattern": "(//|/\\*)\\s*cout\\s*<<\\s*\"Піаніно",
+          "checkRaw": true
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Хліб\\n\";\n    // cout << \"Піаніно\\n\";\n    cout << \"Молоко\\n\";\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_13",
+      "title": "🐍 Звички з Python",
+      "xp": 60,
+      "format": "fix",
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">C++ — не Python</h2><p>Тут немає <code style=\"color: #0ea5e9;\">print()</code>. Текст беруть лише в <b>подвійні</b> лапки. У кінці команди — крапка з комою.</p>",
+      "desc": "<div class=\"task-main\"><p>Цей код писав той, хто щойно з Python.</p></div><div class=\"task-condition\"><b>Завдання:</b><br>Переклади програму на C++. Має вивести <b>Рівень 1</b>, а нижче <b>Очки: 300</b>, де 300 — це 3 * 100.</div>",
+      "hint": "print(\"a\", b) стає cout << \"a \" << b << endl;",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    print('Рівень 1')\n    print('Очки:', 3 * 100)\n    return 0;\n}",
+      "expected": "Рівень 1\nОчки: 300",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Рівень 1\nОчки: 300",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "300 рахує програма",
+          "pattern": "3\\s*\\*\\s*100|100\\s*\\*\\s*3"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Рівень 1\" << endl;\n    cout << \"Очки: \" << 3 * 100 << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_14",
+      "title": "🎄 Ялинка",
+      "xp": 50,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Пробіли теж малюють</h2><p>cout друкує й пробіли на початку рядка. Перший рядок ялинки починається з трьох пробілів.</p><p><b>Приклад:</b></p><div class=\"code-box\">cout &lt;&lt; &quot;&nbsp;&nbsp;/|&quot; &lt;&lt; endl;<br>cout &lt;&lt; &quot; /_|&quot; &lt;&lt; endl;</div><p><b>Виведе:</b></p><div class=\"output-box\">&nbsp;&nbsp;/|<br> /_|</div>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Скелет програми вже в редакторі — пиши всередині <code>main()</code>.</div><div class=\"task-main\"><p>Намалюй ялинку зірочками.</p></div><div class=\"task-condition\"><b>Умова:</b><br>Рядки: 1 зірочка, 3, 5, 7. Унизу — стовбур з однієї зірочки. Усе по центру, як у зразку.</div>",
+      "hint": "Пробілів зліва: 3, 2, 1, 0 і 3. Перший рядок: \"   *\".",
+      "kind": "practice",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "expected": "   *\n  ***\n *****\n*******\n   *",
+      "tests": [
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "   *\n  ***\n *****\n*******\n   *",
+          "normalize": "soft"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"   *\\n\";\n    cout << \"  ***\\n\";\n    cout << \" *****\\n\";\n    cout << \"*******\\n\";\n    cout << \"   *\\n\";\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_15",
+      "title": "🧾 Підсумкова 1: Чек",
+      "xp": 200,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Тут усе разом: скелет, cout, обчислення й нові рядки.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p>Каса друкує чек. Ціни: зошит 18 грн, ручка 12 грн, лінійка 25 грн.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Три рядки: <b>Зошит: 18</b>, <b>Ручка: 12</b>, <b>Лінійка: 25</b>.<br>2. Четвертий рядок: <b>Разом: 55</b>. Суму рахує програма.</div>",
+      "hint": "Останній рядок: cout << \"Разом: \" << 18 + 12 + 25 << endl;",
+      "kind": "quiz",
+      "core": true,
+      "starter": "",
+      "expected": "Зошит: 18\nРучка: 12\nЛінійка: 25\nРазом: 55",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Зошит: 18\nРучка: 12\nЛінійка: 25\nРазом: 55",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Суму рахує програма",
+          "pattern": "\\d+\\s*\\+\\s*\\d+\\s*\\+\\s*\\d+"
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Зошит: \" << 18 << endl;\n    cout << \"Ручка: \" << 12 << endl;\n    cout << \"Лінійка: \" << 25 << endl;\n    cout << \"Разом: \" << 18 + 12 + 25 << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_16",
+      "title": "📦 Підсумкова 2: Коробки",
+      "xp": 250,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перевір себе</h2><p>Ціле ділення й остача відповідають на два різні питання: скільки повних і скільки лишилось.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p>1000 олівців складають у коробки по 24.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Рядок 1: <b>Повних коробок: </b> і число.<br>2. Рядок 2: <b>Лишилось олівців: </b> і число.<br>3. Рядок 3: <b>Бракує до повної: </b> і число — скільки ще олівців треба, щоб заповнити останню коробку.</div>",
+      "hint": "Бракує: 24 - 1000 % 24",
+      "kind": "quiz",
+      "starter": "",
+      "expected": "Повних коробок: 41\nЛишилось олівців: 16\nБракує до повної: 8",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "Повних коробок: 41\nЛишилось олівців: 16\nБракує до повної: 8",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Коробки рахує програма",
+          "pattern": "1000\\s*/\\s*24"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Остачу рахує програма",
+          "pattern": "1000\\s*%\\s*24",
+          "flags": "g",
+          "min": 1
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Повних коробок: \" << 1000 / 24 << endl;\n    cout << \"Лишилось олівців: \" << 1000 % 24 << endl;\n    cout << \"Бракує до повної: \" << 24 - 1000 % 24 << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "cpp_1_17",
+      "title": "👑 БОС: Космічний годинник",
+      "xp": 600,
+      "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Іспит модуля</h2><p>Розклади число на частини. Спершу великі, потім остача, а з остачі — менші.</p>",
+      "desc": "<div class=\"task-note\" style=\"margin:8px 0;font-size:13px;opacity:.85;\">⚡ Програму пишеш сам від першого рядка. Знак <code>!</code> і <b>Tab</b> поставлять скелет.</div><div class=\"task-main\"><p><b>Задача Clock.</b> Корабель летить уже 100000 секунд. Капітан хоче знати, скільки це діб, годин, хвилин і секунд.</p></div><div class=\"task-condition\"><b>Технічні умови.</b> Програма читає з пристрою стандартного введення нічого: усі дані вже в умові.<br>Програма виводить на пристрій стандартного виведення один рядок: <b>1 д 3 год 46 хв 40 с</b>.</div><div class=\"task-note\">Числа 1, 3, 46 і 40 має порахувати програма. Доба — 86400 секунд, година — 3600.</div>",
+      "hint": "Години: 100000 % 86400 / 3600. Хвилини: 100000 % 3600 / 60. Секунди: 100000 % 60.",
+      "kind": "boss",
+      "starter": "",
+      "expected": "1 д 3 год 46 хв 40 с",
+      "tests": [
+        {
+          "type": "codeRegex",
+          "name": "Є #include <iostream>",
+          "pattern": "#include\\s*<\\s*(iostream|bits/stdc\\+\\+\\.h)\\s*>"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є int main()",
+          "pattern": "\\bint\\s+main\\s*\\("
+        },
+        {
+          "type": "stdoutEquals",
+          "name": "Вивід правильний",
+          "value": "1 д 3 год 46 хв 40 с",
+          "normalize": "friendly"
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є ділення на 3600 і 60",
+          "pattern": "/\\s*(3600|60)",
+          "flags": "g",
+          "min": 2
+        },
+        {
+          "type": "codeRegex",
+          "name": "Є остача",
+          "pattern": "%",
+          "flags": "g",
+          "min": 2
+        }
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 100000 / 86400 << \" д \" << 100000 % 86400 / 3600 << \" год \" << 100000 % 3600 / 60 << \" хв \" << 100000 % 60 << \" с\";\n    return 0;\n}"
+    }
+  ]
+}
