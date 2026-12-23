@@ -1,12 +1,14 @@
 window.App = window.App || {};
 
 /**
- * Сторінка «Теорія» (рівень Junior).
- *   #/reference                 — усі теми
- *   #/reference/vars/box        — одна сторінка теми (одна думка)
- *   #/reference/sheet|errors|words — шпаргалка, помилки, словничок
+ * Сторінка «Теорія» (рівень Junior): Python і веб.
+ *   #/reference                 — усі теми курсу, який дивились востаннє
+ *   #/reference/py  |  /web     — усі теми Python або веб
+ *   #/reference/vars/box        — одна сторінка теми Python (одна думка)
+ *   #/reference/web/page/pair   — одна сторінка теми вебу
+ *   …/sheet|errors|words        — шпаргалка, помилки, словничок
  *
- * Зміст лежить у js/app/reference-data.js (генерується з tools/theory/content.js).
+ * Зміст: js/app/reference-data.js і reference-web-data.js (генеруються, див. tools/theory).
  */
 window.App.uiReference = (function () {
   "use strict";
@@ -17,22 +19,39 @@ window.App.uiReference = (function () {
       goto, state, canOpenModule, listTasks, explainPythonError
     } = deps;
 
-    const COURSE = "python_basics";
     const art = window.App.theoryArt;
     const runner = window.App.miniRunner;
-    const data = () => window.App.theoryData || { topics: [], errors: [], words: [] };
-    const TOOLS = [
-      { id: "sheet", title: "Шпаргалка", text: "Усі команди на одній сторінці", icon: "ri-file-list-3-line" },
-      { id: "errors", title: "Що означає помилка", text: "Прочитай, знайди, виправ", icon: "ri-bug-line" },
+    const EMPTY = { topics: [], errors: [], words: [] };
+    const COURSES = {
+      py: {
+        key: "py", id: "python_basics", mode: "python", name: "Python", icon: "ri-terminal-box-line", data: () => window.App.theoryData || EMPTY,
+        sub: "Усе з рівня Junior. Кожен приклад можна змінити й запустити.", find: "Що шукаєш? Наприклад: input", retry: ["текст", "цикл", "if"],
+        errors: ["Що означає помилка", "Прочитай, знайди, виправ", "Помилка — це підказка: Python каже, де йому незрозуміло. Спершу подивись на номер рядка, а тоді шукай тут назву."],
+        words: "Команди Python — це звичайні англійські слова. Знаєш переклад — легше запам’ятати."
+      },
+      web: {
+        key: "web", id: "web_basics", mode: "htmlmixed", name: "Веб", icon: "ri-html5-line", data: () => window.App.theoryWebData || EMPTY,
+        sub: "Перші сторінки на HTML. Міняй код і одразу дивись, що вийшло.", find: "Що шукаєш? Наприклад: br", retry: ["картинка", "рядок", "href"],
+        errors: ["Чому виглядає не так", "Подивись на сторінку, знайди причину", "Браузер не пише про помилки, а просто малює неправильно. Знайди тут, що бачиш на сторінці, і дізнайся чому."],
+        words: "Теги — це скорочені англійські слова. Знаєш слово — не забудеш тег."
+      }
+    };
+    let course = COURSES.py;
+    const isWeb = () => course.key === "web";
+    const data = () => course.data();
+    const tools = () => [
+      { id: "sheet", title: "Шпаргалка", text: isWeb() ? "Усі теги на одній сторінці" : "Усі команди на одній сторінці", icon: "ri-file-list-3-line" },
+      { id: "errors", title: course.errors[0], text: course.errors[1], icon: "ri-bug-line" },
       { id: "words", title: "Словничок", text: "Як читати англійські слова", icon: "ri-translate-2" }
     ];
+    const LAST = "stratium_theory_last";
 
     let root = null;
     let here = { topic: null, index: 0 };
 
     // ───────── Прочитані сторінки (дрібна зручність, лише в цьому браузері) ─────────
 
-    const seenKey = () => `stratium_theory_${state?.user?.role || "x"}_${state?.user?.name || "guest"}`;
+    const seenKey = () => `stratium_theory_${isWeb() ? "web_" : ""}${state?.user?.role || "x"}_${state?.user?.name || "guest"}`;
     function seen() {
       try { return JSON.parse(localStorage.getItem(seenKey()) || "{}"); } catch { return {}; }
     }
@@ -46,17 +65,90 @@ window.App.uiReference = (function () {
 
     // ───────── Код: підсвітка ─────────
 
-    function hl(code) {
-      const el = document.createElement("div");
-      if (window.CodeMirror?.runMode) window.CodeMirror.runMode(code, "python", el);
-      else el.textContent = code;
-      return el.innerHTML || "&nbsp;";
+    /** → масив рядків з підсвіткою (код читається цілим, тому тег може тягнутися на кілька рядків) */
+    function hlLines(code) {
+      if (!window.CodeMirror?.runMode) return code.split("\n").map(esc);
+      const out = [""];
+      window.CodeMirror.runMode(code, course.mode, (text, style) => {
+        text.split("\n").forEach((part, i) => {
+          if (i) out.push("");
+          if (part) out[out.length - 1] += style ? `<span class="${style.split(" ").map((s) => `cm-${s}`).join(" ")}">${esc(part)}</span>` : esc(part);
+        });
+      });
+      return out;
     }
+    const hl = (code) => hlLines(code).join("\n") || "&nbsp;";
     const pre = (code) => `<pre class="th-pre">${hl(code)}</pre>`;
-    const lines = (code, cls = () => "") => code.split("\n")
-      .map((l, i) => `<div class="th-line ${cls(i + 1)}" data-line="${i + 1}"><i>${i + 1}</i><span>${hl(l)}</span></div>`).join("");
+    const lines = (code, cls = () => "") => hlLines(code)
+      .map((l, i) => `<div class="th-line ${cls(i + 1)}" data-line="${i + 1}"><i>${i + 1}</i><span>${l || "&nbsp;"}</span></div>`).join("");
     /** Вивід: ⟦так⟧ позначено те, що ввела людина */
     const screenText = (t) => esc(t).replace(/⟦(.*?)⟧/g, '<b class="th-typed">$1</b>');
+
+    // ───────── Намальована сторінка (веб) ─────────
+
+    /** Малює HTML учня в окремій «пісочниці»: стилі порталу туди не потрапляють, скрипти вилучено */
+    function drawPage(host, code, onLink) {
+      const doc = new DOMParser().parseFromString(code, "text/html");
+      doc.querySelectorAll("script,iframe,object,embed,link,meta,base,form").forEach((e) => e.remove());
+      doc.querySelectorAll("*").forEach((e) => [...e.attributes].forEach((a) => {
+        if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
+      }));
+      const shadow = host.shadowRoot || host.attachShadow({ mode: "open" });
+      const sheet = document.createElement("div");
+      sheet.style.cssText = `all:initial;display:block;padding:4px 14px 8px;color:#000;font:${host.dataset.small ? 15 : 18}px/1.35 "Times New Roman",Times,serif;overflow-wrap:break-word`;
+      sheet.append(...[...doc.body.childNodes].map((n) => document.importNode(n, true)));
+      shadow.replaceChildren(sheet);
+      sheet.addEventListener("click", (e) => {
+        const a = e.target.closest?.("a");
+        if (!a) return;
+        e.preventDefault();
+        const href = (a.getAttribute("href") || "").trim();
+        if (href.startsWith("#")) {
+          const to = href.length > 1 && [...shadow.querySelectorAll("[id]")].find((x) => x.id === href.slice(1));
+          if (to) {
+            host.scrollTo({ top: to.getBoundingClientRect().top - host.getBoundingClientRect().top + host.scrollTop - 6, behavior: "smooth" });
+            to.animate?.([{ background: "#fde047" }, { background: "transparent" }], 1400);
+          }
+        } else if (href && onLink) onLink(href, a.target === "_blank");
+      });
+      return doc.title.trim();
+    }
+
+    /** Маленький браузер з вкладкою: показує сторінку й те, що станеться після кліку на посилання */
+    function browser(el, { scroll = false } = {}) {
+      el.classList.add("th-browser");
+      el.innerHTML = `<div class="th-tabs"></div><div class="th-paper ${scroll ? "scroll" : ""}"></div><div class="th-away" hidden></div>`;
+      const [tabs, paper, away] = el.children;
+      let title = "", other = null, watch = 0;
+      const paint = () => {
+        const mine = esc(title || "Без назви"), to = other && esc(other.name);
+        tabs.innerHTML = !other ? `<span class="on">${mine}</span>`
+          : other.tab ? `<button type="button" data-home>${mine}</button><span class="on">${to}</span>` : `<span class="on">${to}</span>`;
+        paper.hidden = !!other; away.hidden = !other;
+        if (other) {
+          away.innerHTML = other.ok
+            ? `<b>Тут відкрився сайт ${to}</b><p>${other.tab ? "Він у новій вкладці. Твоя сторінка чекає в сусідній." : "Він став на місце твоєї сторінки. Її більше не видно!"}</p>
+               <div class="th-bar"><button type="button" class="th-btn main" data-home><span>${other.tab ? "До моєї вкладки" : "Повернутися"}</span></button><a href="${esc(other.href)}" target="_blank" rel="noopener noreferrer">Відкрити справжній сайт</a></div>`
+            : `<b>Не знайдено: ${to}</b><p>Браузер шукав такий файл на твоєму сайті. Якщо це інший сайт, почни адресу з https://</p>
+               <div class="th-bar"><button type="button" class="th-btn main" data-home><span>Повернутися</span></button></div>`;
+        }
+        el.querySelectorAll("[data-home]").forEach((b) => { b.onclick = () => { other = null; paint(); }; });
+      };
+      const onLink = (href, tab) => {
+        let url = null;
+        try { url = /^https?:\/\//i.test(href) ? new URL(href) : null; } catch {}
+        other = { ok: !!url, name: url ? url.host.replace(/^www\./, "") : href, href: url ? url.href : "", tab };
+        paint();
+      };
+      return (code) => {
+        const was = title;
+        title = drawPage(paper, code, onLink);
+        other = null; paint();
+        if (was && was !== title) { tabs.classList.add("new"); clearTimeout(watch); watch = setTimeout(() => tabs.classList.remove("new"), 900); }
+      };
+    }
+
+    const paper = (code) => `<div class="th-paper" data-small="1" ${keep("paper", code)}></div>`;
 
     // ───────── Блоки ─────────
 
@@ -69,14 +161,14 @@ window.App.uiReference = (function () {
       table: (rows) => `<table class="th-table"><tbody>${rows.map(([a, b]) => `<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>`,
       parts: (ps) => `<div class="th-parts">${ps.map(([c, l]) => `<div><code>${esc(c)}</code><span>${esc(l)}</span></div>`).join("")}</div>`,
       zones: ({ code, marks }) => {
-        const ls = code.split("\n");
-        return `<div class="th-zones">${marks.map(([a, b, l], i) => `<div class="z${i % 5}"><pre class="th-pre">${hl(ls.slice(a - 1, b).join("\n"))}</pre><span>${esc(l)}</span></div>`).join("")}</div>`;
+        const ls = hlLines(code);
+        return `<div class="th-zones">${marks.map(([a, b, l], i) => `<div class="z${i % 5}"><pre class="th-pre">${ls.slice(a - 1, b).join("\n")}</pre><span>${esc(l)}</span></div>`).join("")}</div>`;
       },
       vs: (vs) => `<div class="th-vs ${vs.length === 1 ? "one" : ""} ${vs.some((v) => v.code.split("\n").some((l) => l.length > 25)) ? "long" : ""}">${vs.map((v) => `
         <div class="${v.ok === true ? "good" : v.ok === false ? "bad" : ""}">
           <h4>${v.ok === true ? '<i class="ri-check-line"></i>' : v.ok === false ? '<i class="ri-close-line"></i>' : ""}${esc(v.t)}</h4>
           ${pre(v.code)}
-          ${v.out ? `<pre class="th-out">${screenText(v.out)}</pre>` : ""}
+          ${isWeb() ? paper(v.code) : v.out ? `<pre class="th-out">${screenText(v.out)}</pre>` : ""}
           ${v.err ? `<p class="th-err">${esc(errorName(v.err))}</p>` : ""}
           ${v.note ? `<p>${esc(v.note)}</p>` : ""}
         </div>`).join("")}</div>`,
@@ -122,6 +214,24 @@ window.App.uiReference = (function () {
           <div class="th-jars">${[["int", "цілі"], ["float", "дроби"], ["str", "текст"], ["bool", "так або ні"]].map(([a, b]) => `<div><div></div><code>${a}</code><span>${b}</span></div>`).join("")}</div>
           <p class="th-why" aria-live="polite"></p>
         </div>`,
+      html: (h) => `
+        <div class="th-run th-html ${h.code.split("\n").length > 9 ? "flip" : ""}" ${keep("html", h)}>
+          <div class="th-edit"><textarea spellcheck="false" aria-label="Код сторінки">${esc(h.code)}</textarea></div>
+          <div data-page></div>
+          ${h.ask ? `<p class="th-ask"><b>Спробуй.</b> ${esc(h.ask)} <button type="button" class="th-link" data-back hidden>Повернути як було</button></p>` : ""}
+        </div>`,
+      build: (b) => `
+        <div class="th-trace th-build" ${keep("build", b)}>
+          <div class="th-bar"><button type="button" class="th-btn main" data-step="1"></button><button type="button" class="th-btn" data-step="-1">Назад</button><span class="th-count"></span></div>
+          <p class="th-say" aria-live="polite"></p>
+          <div class="th-code"></div><div data-page></div>
+        </div>`,
+      nest: (n) => `<div class="th-pick th-nests" ${keep("nest", n)}><div data-tree></div><p class="th-why" aria-live="polite">Натисни на будь-яку коробку.</p></div>`,
+      turn: (t) => `
+        <div class="th-flow" ${keep("turn", t)}>
+          <label><code>${esc(t.v)}</code><input type="range" min="${t.from}" max="${t.to}" step="${t.step || 1}" value="${t.at}" aria-label="Значення ${esc(t.v)}"><output></output></label>
+          <div data-out></div><div class="th-paper"></div>
+        </div>`,
       divide: (d) => `<div class="th-pick" ${keep("divide", { ...d })}></div>`,
       compare: (d) => `<div class="th-pick" ${keep("compare", { ...d })}></div>`,
       range: (d) => `<div class="th-pick" ${keep("range", { ...d })}></div>`,
@@ -156,6 +266,69 @@ window.App.uiReference = (function () {
     }
 
     const LIVE = {
+      paper: (el, code) => drawPage(el, code),
+
+      html(el, h) {
+        const ta = el.querySelector("textarea"), back = el.querySelector("[data-back]");
+        const show = browser(el.querySelector("[data-page]"), { scroll: h.scroll });
+        const cm = window.CodeMirror?.fromTextArea?.(ta, {
+          mode: "htmlmixed", indentUnit: 2, viewportMargin: Infinity, lineWrapping: true, lineNumbers: h.code.includes("\n"), autoCloseBrackets: true,
+          autoCloseTags: { whenOpening: true, whenClosing: true, indentTags: ["ul", "ol"] },
+          extraKeys: { Tab: (c) => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("  "), Esc: (c) => c.getInputField().blur() }
+        });
+        const get = () => cm ? cm.getValue() : ta.value;
+        const paint = () => { show(get()); if (back) back.hidden = get() === h.code; };
+        cm ? cm.on("change", paint) : (ta.oninput = paint);
+        if (back) back.onclick = () => { cm ? cm.setValue(h.code) : (ta.value = h.code); paint(); };
+        paint();
+        setTimeout(() => cm?.refresh(), 0);
+      },
+
+      build(el, b) {
+        const code = el.querySelector(".th-code"), say = el.querySelector(".th-say"), cnt = el.querySelector(".th-count");
+        const next = el.querySelector('[data-step="1"]'), prev = el.querySelector('[data-step="-1"]'), last = b.say.length;
+        const show = browser(el.querySelector("[data-page]"));
+        let n = 0;
+        const paint = () => {
+          const vis = b.lines.filter((l) => l[0] <= n), text = vis.map((l) => l[1]).join("\n");
+          code.innerHTML = n ? lines(text, (i) => vis[i - 1][0] === n ? "on" : "") : `<div class="th-line"><span class="th-soft">Поки порожньо</span></div>`;
+          show(text);
+          say.textContent = n ? b.say[n - 1] : "Чистий аркуш. Натисни «Крок».";
+          cnt.textContent = n ? `Крок ${n} з ${last}` : "";
+          next.innerHTML = n === last ? `<i class="ri-restart-line"></i><span>Спочатку</span>` : `<i class="ri-skip-forward-fill"></i><span>Крок</span>`;
+          prev.disabled = !n;
+        };
+        next.onclick = () => { n = n === last ? 0 : n + 1; paint(); };
+        prev.onclick = () => { n = Math.max(0, n - 1); paint(); };
+        paint();
+      },
+
+      nest(el, d) {
+        const doc = new DOMParser().parseFromString(d.code, "text/html");
+        const top = /<html/i.test(d.code) ? [doc.documentElement] : /<body/i.test(d.code) ? [doc.body] : [...doc.body.children];
+        const box = (e) => {
+          const t = e.tagName.toLowerCase();
+          const kids = [...e.childNodes].map((k) => k.nodeType === 1 ? box(k) : k.nodeType === 3 && k.data.trim() ? `<em>${esc(k.data.trim())}</em>` : "").join("");
+          return `<div class="th-nest" data-t="${t}" tabindex="0" role="button" aria-label="Тег ${t}"><code>&lt;${t}&gt;</code>${kids}</div>`;
+        };
+        el.querySelector("[data-tree]").innerHTML = top.map(box).join("");
+        const why = el.querySelector(".th-why"), all = [...el.querySelectorAll(".th-nest")];
+        const pickBox = (b) => {
+          all.forEach((x) => x.classList.toggle("on", x === b));
+          why.innerHTML = `<b>&lt;${b.dataset.t}&gt;</b> ${esc(d.say[b.dataset.t] || "")}`;
+        };
+        all.forEach((b) => {
+          b.onclick = (e) => { e.stopPropagation(); pickBox(b); };
+          b.onkeydown = (e) => { if (e.target === b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickBox(b); } };
+        });
+      },
+
+      turn(el, t) {
+        const r = el.querySelector("input"), o = el.querySelector("output"), out = el.querySelector("[data-out]"), pg = el.querySelector(".th-paper");
+        const paint = () => { const c = t.code.replace("{v}", r.value); o.textContent = r.value; out.innerHTML = pre(c); drawPage(pg, c); };
+        r.oninput = paint; paint();
+      },
+
       run(el, r) {
         const ta = el.querySelector("textarea");
         const go = el.querySelector("[data-go]"), back = el.querySelector("[data-back]");
@@ -260,7 +433,8 @@ window.App.uiReference = (function () {
         const out = el.querySelector("[data-out]"), bs = [...el.querySelectorAll("[data-i]")];
         const set = (i) => {
           bs.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-          out.innerHTML = `${pre(p.opts[i][1])}<div class="th-screen"><small>На екрані:</small><pre>${screenText(p.opts[i][2])}</pre></div>`;
+          out.innerHTML = `${pre(p.opts[i][1])}${isWeb() ? '<div class="th-paper"></div>' : `<div class="th-screen"><small>На екрані:</small><pre>${screenText(p.opts[i][2])}</pre></div>`}`;
+          if (isWeb()) drawPage(out.querySelector(".th-paper"), p.opts[i][1]);
         };
         bs.forEach((b, i) => { b.onclick = () => set(i); });
         set(0);
@@ -383,7 +557,7 @@ window.App.uiReference = (function () {
         if (n === qs.length) return finish();
         const q = qs[n];
         el.innerHTML = `<p class="th-count">Запитання ${n + 1} з ${qs.length}</p><h2>${esc(q.q)}</h2>${q.code ? pre(q.code) : ""}
-          <div class="th-answers">${q.a.map((a, i) => `<button type="button" data-a="${i}">${/[a-z(]/i.test(a) && !/[а-яіїєґ]/i.test(a) ? `<code>${esc(a)}</code>` : esc(a)}</button>`).join("")}</div>
+          <div class="th-answers">${q.a.map((a, i) => `<button type="button" data-a="${i}">${/^<|="/.test(a) || (/[a-z(]/i.test(a) && !/[а-яіїєґ]/i.test(a)) ? `<code>${esc(a)}</code>` : esc(a)}</button>`).join("")}</div>
           <div class="th-verdict" aria-live="polite"></div>`;
         el.querySelectorAll("[data-a]").forEach((b) => {
           b.onclick = () => {
@@ -391,7 +565,8 @@ window.App.uiReference = (function () {
             if (ok) good++;
             el.querySelectorAll("[data-a]").forEach((x) => { x.disabled = true; if (Number(x.dataset.a) === q.ok) x.classList.add("yes"); });
             if (!ok) b.classList.add("no");
-            el.querySelector(".th-verdict").innerHTML = `${art.bit(ok ? "happy" : "think")}<p><b>${ok ? "Правильно!" : "Не зовсім."}</b> ${esc(q.why)}</p><button type="button" class="th-btn main"><span>${n + 1 === qs.length ? "Підсумок" : "Далі"}</span></button>`;
+            el.querySelector(".th-verdict").innerHTML = `${art.bit(ok ? "happy" : "think")}<p><b>${ok ? "Правильно!" : "Не зовсім."}</b> ${esc(q.why)}</p><button type="button" class="th-btn main"><span>${n + 1 === qs.length ? "Підсумок" : "Далі"}</span></button>${isWeb() && q.code ? '<div class="th-paper"></div>' : ""}`;
+            if (isWeb() && q.code) drawPage(el.querySelector(".th-paper"), q.code);
             const nx = el.querySelector(".th-verdict button"); nx.onclick = () => { n++; ask(); }; nx.focus({ preventScroll: true });
             nx.scrollIntoView({ block: "nearest" });
           };
@@ -411,42 +586,51 @@ window.App.uiReference = (function () {
     }
 
     function moduleOpen(topic) {
-      try { return listTasks(COURSE, topic.module).length > 0 && canOpenModule(COURSE, topic.module); } catch { return false; }
+      try { return listTasks(course.id, topic.module).length > 0 && canOpenModule(course.id, topic.module); } catch { return false; }
     }
     function practice(topic) {
-      const ts = listTasks(COURSE, topic.module);
+      const ts = listTasks(course.id, topic.module);
       const t = ts.find((x) => !x.done) || ts[0];
-      if (t) goto(`/lesson/${COURSE}/${topic.module}/${t.taskId}`);
+      if (t) goto(`/lesson/${course.id}/${topic.module}/${t.taskId}`);
     }
 
     // ───────── Пошук ─────────
 
     const norm = (s) => String(s || "").toLowerCase().replace(/[’ʼ`´]/g, "'").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-    let index = null;
+    const indexes = {};
     function search(q) {
+      let index = indexes[course.key];
       if (!index) {
-        index = [];
+        index = indexes[course.key] = [];
         data().topics.forEach((t) => t.cards.forEach((c) => {
           if (c.quiz) return;
           const text = (c.left || []).map((b) => typeof b === "string" ? b : b.rule || b.tip || (b.table || []).flat().join(" ")).join(" ");
           index.push({ to: `${t.id}/${c.id}`, title: c.title, sub: t.title, rgb: t.rgb, a: norm(`${c.title} ${c.find || ""} ${(c.words || []).map((w) => `${w.en} ${w.ua}`).join(" ")}`), b: norm(text) });
         }));
-        data().errors.forEach((e) => index.push({ to: "errors", title: e.id, sub: "Помилки", rgb: "239 68 68", a: norm(`${e.id} ${e.ua} помилка`), b: norm(e.why) }));
+        data().errors.forEach((e) => index.push({ to: "errors", title: isWeb() ? e.ua : e.id, sub: course.errors[0], rgb: "239 68 68", a: norm(`${e.id} ${e.ua} помилка`), b: norm(e.why) }));
       }
-      const parts = norm(q).split(/\s+/).filter(Boolean);
-      return index.map((x) => ({ x, r: parts.reduce((s, p) => s + (x.a.includes(p) ? 3 : x.b.includes(p) ? 1 : -99), 0) }))
-        .filter((o) => o.r > 0).sort((m, n) => n.r - m.r).slice(0, 9).map((o) => o.x);
+      // Українські закінчення не важать: «картинка» знайде й «картинки».
+      // Короткі слова («не», «в») пропускаємо, а короткі команди (br, if, =) — ні.
+      const words = norm(q).split(/\s+/).filter(Boolean);
+      const parts = words.filter((w) => w.length > 2 || !/^[а-яіїєґ']+$/.test(w)).map((w) => /[а-яіїєґ]/.test(w) && w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w);
+      return index.map((x) => {
+        const s = parts.map((p) => x.a.includes(p) ? 3 : x.b.includes(p) ? 1 : 0);
+        return { x, r: s.reduce((m, n) => m + n, 0), hit: s.filter(Boolean).length };
+      }).filter((o) => o.hit && o.hit >= parts.length / 2)
+        .sort((m, n) => n.hit - m.hit || n.r - m.r).slice(0, 9).map((o) => o.x);
     }
 
     // ───────── Екрани ─────────
+
+    const toolsHtml = () => `<div class="th-tools">${tools().map((t) => `<button type="button" data-to="${t.id}"><i class="${t.icon}"></i><span><b>${t.title}</b><small>${t.text}</small></span></button>`).join("")}</div>`;
 
     function homeHtml() {
       const s = seen();
       return `
         <div class="th-home">
           <header class="th-top">
-            <div><h1>Теорія Python</h1><p>Усе з рівня Junior. Кожен приклад можна змінити й запустити.</p></div>
-            <label class="th-find"><i class="ri-search-line"></i><input id="theorySearch" type="search" placeholder="Що шукаєш? Наприклад: input" autocomplete="off" aria-label="Пошук у теорії"></label>
+            <div><div class="th-name"><h1>Теорія</h1><div class="th-switch" role="group" aria-label="Курс">${Object.values(COURSES).map((c) => `<button type="button" data-course="${c.key}" aria-pressed="${c === course}"><i class="${c.icon}"></i><span>${c.name}</span></button>`).join("")}</div></div><p>${course.sub}</p></div>
+            <label class="th-find"><i class="ri-search-line"></i><input id="theorySearch" type="search" placeholder="${course.find}" autocomplete="off" aria-label="Пошук у теорії"></label>
           </header>
           <div id="theoryFound" hidden></div>
           <div id="theoryAll">
@@ -456,8 +640,8 @@ window.App.uiReference = (function () {
                 <span class="th-art">${art.scene(t.id)}</span>
                 <span class="th-tile__b"><b>${esc(t.title)}</b><code>${esc(t.cmd)}</code><small>${r ? (r === n ? "Прочитано" : `${r} з ${n}`) : `Сторінок: ${n}`}</small></span>
                 <span class="th-line-p"><i style="width:${(r / n) * 100}%"></i></span></button>`;
-            }).join("")}</div>
-            <div class="th-tools">${TOOLS.map((t) => `<button type="button" data-to="${t.id}"><i class="${t.icon}"></i><span><b>${t.title}</b><small>${t.text}</small></span></button>`).join("")}</div>
+            }).join("")}${data().topics.length % 4 ? toolsHtml() : ""}</div>
+            ${data().topics.length % 4 ? "" : toolsHtml()}
           </div>
         </div>`;
     }
@@ -485,10 +669,10 @@ window.App.uiReference = (function () {
     const SCREENS = {
       sheet: () => `<div class="th-home th-sheet">${toolHead("Шпаргалка", "Забув, як пишеться? Глянь сюди. Клацни на назву теми, щоб прочитати пояснення.", `<button type="button" class="th-btn main" data-print><i class="ri-printer-line"></i><span>Роздрукувати</span></button>`)}
         <div class="th-sheet__g">${data().topics.map((t) => `<section style="--c:${t.rgb}"><h2><button type="button" data-to="${t.id}">${esc(t.title)}</button></h2>${BLOCKS.table(t.sheet)}</section>`).join("")}</div></div>`,
-      errors: () => `<div class="th-home">${toolHead("Що означає помилка", "Помилка — це підказка: Python каже, де йому незрозуміло. Спершу подивись на номер рядка, а тоді шукай тут назву.")}
+      errors: () => `<div class="th-home">${toolHead(course.errors[0], course.errors[2])}
         <div class="th-errors">${data().errors.map((e) => `<section><h2>${esc(e.ua)}</h2><code class="th-ename">${esc(e.id)}</code><p>${esc(e.why)}</p>
           ${BLOCKS.vs([{ t: "Було", ok: false, code: e.bad }, { t: "Стало", ok: true, code: e.good }])}<h4>Що перевірити</h4><ul>${e.look.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>`).join("")}</div></div>`,
-      words: () => `<div class="th-home">${toolHead("Словничок", "Команди Python — це звичайні англійські слова. Знаєш переклад — легше запам’ятати.")}
+      words: () => `<div class="th-home">${toolHead("Словничок", course.words)}
         <div class="th-dict">${data().words.map(([en, say, ua, to]) => `<${to ? `button type="button" data-to="${to}"` : "div"}><b>${esc(en)}</b><i>[${esc(say)}]</i><span>${esc(ua)}</span></${to ? "button" : "div"}>`).join("")}</div></div>`
     };
 
@@ -508,7 +692,8 @@ window.App.uiReference = (function () {
       sb.querySelector(".now")?.scrollIntoView({ block: "nearest" });
     }
 
-    const open = (to) => goto(to ? `/reference/${to}` : "/reference");
+    /** Адреса всередині поточного курсу; сторінки Python лишилися без префікса */
+    const open = (to) => goto(`/reference/${isWeb() ? "web" : to ? "" : "py"}${isWeb() && to ? "/" : ""}${to || ""}`);
 
     /** @param {string[]} [path] частини адреси після /reference */
     function renderReference(path = []) {
@@ -519,11 +704,17 @@ window.App.uiReference = (function () {
       live = {};
       setActiveView(viewReference);
 
+      let key = path[0] === "web" || path[0] === "py" ? path[0] : path.length ? "py" : "";
+      if (path[0] === key) path = path.slice(1);
+      if (!key) { try { key = localStorage.getItem(LAST) || "py"; } catch { key = "py"; } }
+      course = COURSES[key] || COURSES.py;
+      try { localStorage.setItem(LAST, course.key); } catch {}
+
       const topic = data().topics.find((t) => t.id === path[0]);
       const tool = !topic && SCREENS[path[0]] ? path[0] : null;
       const crumbs = $("breadcrumbs");
-      const crumb = topic ? topic.title : tool ? TOOLS.find((t) => t.id === tool).title : "";
-      if (crumbs) crumbs.innerHTML = `<span style="color: var(--text-dim);"><i class="ri-book-open-line"></i> Теорія${crumb ? ` / ${esc(crumb)}` : ""}</span>`;
+      const crumb = topic ? topic.title : tool ? tools().find((t) => t.id === tool).title : "";
+      if (crumbs) crumbs.innerHTML = `<span style="color: var(--text-dim);"><i class="ri-book-open-line"></i> Теорія / ${course.name}${crumb ? ` / ${esc(crumb)}` : ""}</span>`;
 
       if (topic) {
         const i = Math.max(0, topic.cards.findIndex((c) => c.id === path[1]));
@@ -537,10 +728,13 @@ window.App.uiReference = (function () {
         here = { topic: null, index: 0 };
         root.innerHTML = tool ? SCREENS[tool]() : homeHtml();
         renderSidebarHome();
+        bindBlocks();
         bindSearch();
       }
+      root.classList.toggle("th-is-web", isWeb());
       viewReference.scrollTop = 0;
       root.querySelectorAll("[data-to]").forEach((b) => { b.onclick = () => open(b.dataset.to); });
+      root.querySelectorAll("[data-course]").forEach((b) => { b.onclick = () => goto(`/reference/${b.dataset.course}`); });
       const pr = root.querySelector("[data-print]");
       if (pr) pr.onclick = () => window.print();
     }
@@ -556,7 +750,7 @@ window.App.uiReference = (function () {
         const res = search(q);
         found.innerHTML = res.length
           ? `<div class="th-results">${res.map((r) => `<button type="button" data-to="${r.to}" style="--c:${r.rgb}"><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></button>`).join("")}</div>`
-          : `<div class="th-tip">${art.bit("think")}<p>Нічого не знайшов. Спробуй коротше слово: <b>текст</b>, <b>цикл</b>, <b>if</b>.</p></div>`;
+          : `<div class="th-tip">${art.bit("think")}<p>Нічого не знайшов. Спробуй коротше слово: ${course.retry.map((w) => `<b>${w}</b>`).join(", ")}.</p></div>`;
         found.querySelectorAll("[data-to]").forEach((b) => { b.onclick = () => open(b.dataset.to); });
       };
       i.onkeydown = (e) => { if (e.key === "Enter") found.querySelector("[data-to]")?.click(); };

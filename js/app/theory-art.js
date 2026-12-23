@@ -80,6 +80,37 @@ window.App.theoryArt = (function () {
       <path d="M40 40l8 8M52 26l3 11M28 58l11 3" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`
   };
 
+  const win = (x, y, w, h, body, tab = "") => `<rect x="${x + 4}" y="${y + 7}" width="${w}" height="${h}" rx="13" fill="#0b1324" opacity=".2"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13" fill="#fff"/><path d="M${x} ${y + 24}V${y + 13}q0-13 13-13h${w - 26}q13 0 13 13v11z" fill="#cbd5e6"/><circle cx="${x + 14}" cy="${y + 12}" r="4" fill="#f87171"/><circle cx="${x + 27}" cy="${y + 12}" r="4" fill="#fbbf24"/><circle cx="${x + 40}" cy="${y + 12}" r="4" fill="#4ade80"/>${tab ? `<path d="M${x + 54} ${y + 24}v-12q0-6 6-6h56q6 0 6 6v12z" fill="#fff"/><text x="${x + 88}" y="${y + 19}" text-anchor="middle" font-size="11" ${sans} fill="#0b1324">${tab}</text>` : ""}${body}`;
+  const bar = (x, y, w, h = 9, c = "#cbd5e6") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${c}"/>`;
+  const label = (x, y, t, w) => `<rect x="${x}" y="${y}" width="${w}" height="34" rx="10" fill="#0b1324"/><text x="${x + w / 2}" y="${y + 23}" text-anchor="middle" font-size="17" ${mono} fill="#fde047">${t}</text>`;
+
+  Object.assign(S, {
+    page: `${ground}${win(104, 26, 186, 130, `<text x="122" y="86" font-size="27" ${sans} fill="#0b1324">Котики</text>${bar(122, 101, 146)}${bar(122, 118, 128)}${bar(122, 135, 90)}`)}
+      ${shade(62, 162, 32)}${bitAt(6, 52, .94, "happy")}`,
+
+    skeleton: `${ground}${shade(160, 170, 42)}${bitAt(91, 26, 1.17, "idle")}
+      <path d="M96 78H76M224 142h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M200 142h44" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      ${label(10, 61, "&lt;head&gt;", 82)}${label(228, 125, "&lt;body&gt;", 82)}`,
+
+    text: `${ground}<g transform="rotate(-4 160 90)"><rect x="42" y="38" width="236" height="112" rx="10" fill="#0b1324" opacity=".18" transform="translate(4 7)"/><rect x="42" y="38" width="236" height="112" rx="10" fill="#fff"/>
+      <rect x="56" y="54" width="118" height="33" rx="5" fill="#fde047"/><text x="63" y="79" font-size="24" font-weight="900" font-family="Nunito,Segoe UI,sans-serif" fill="#0b1324">важливо</text>
+      <text x="190" y="80" font-size="25" font-style="italic" font-weight="500" font-family="Georgia,serif" fill="#0b1324">чуєш?</text>
+      ${bar(58, 101, 200)}${bar(58, 118, 132)}<rect x="58" y="136" width="204" height="3" fill="#0b1324"/></g>
+      <g transform="rotate(38 262 118)"><path d="M250 78h22v64l-11 20-11-20z" fill="#38bdf8"/><path d="M261 78h11v64l-11 20z" fill="#0284c7"/><path d="M250 142h22l-11 20z" fill="#fde68a"/><path d="M257.500 155.500h7l-3.500 6.500z" fill="#0b1324"/><rect x="250" y="68" width="22" height="12" rx="4" fill="#f9a8d4"/></g>`,
+
+    lists: `${ground}<rect x="88" y="26" width="148" height="142" rx="13" fill="#0b1324" opacity=".2" transform="translate(4 6)"/><rect x="88" y="26" width="148" height="142" rx="13" fill="#b4793a"/><rect x="98" y="38" width="128" height="122" rx="6" fill="#fff"/><path d="M134 34q0-14 28-14t28 14v12h-56z" fill="#cbd5e6"/><circle cx="162" cy="29" r="4" fill="#64748b"/>
+      ${[0, 1, 2].map((i) => `<rect x="110" y="${60 + i * 31}" width="20" height="20" rx="6" fill="${i < 2 ? "#22c55e" : "#e2e8f0"}"/>${i < 2 ? `<path d="M115 ${70 + i * 31}l4 5 7-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>` : ""}${bar(140, 65 + i * 31, [72, 58, 66][i], 10)}`).join("")}
+      ${[1, 2, 3].map((n, i) => `<circle cx="${44 + i * 3}" cy="${56 + i * 38}" r="15" fill="#fff"/><text x="${44 + i * 3}" y="${62 + i * 38}" text-anchor="middle" font-size="18" ${sans} fill="#3f6212">${n}</text>`).join("")}
+      ${[0, 1, 2].map((i) => `<circle cx="${274 + i * 3}" cy="${60 + i * 36}" r="8" fill="#fde047"/>`).join("")}`,
+
+    links: `${ground}${win(18, 34, 118, 94, `${bar(32, 72, 74)}<text x="32" y="104" font-size="17" ${sans} fill="#1d4ed8" text-decoration="underline">Далі</text>`)}${win(184, 62, 118, 94, `<rect x="198" y="98" width="42" height="42" rx="8" fill="#fdba74"/>${bar(248, 102, 40)}${bar(248, 118, 32)}`)}
+      <path d="M100 96C150 60 150 34 206 48" fill="none" stroke="#fde047" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 12"/><path d="M203 36l22 17-27 8z" fill="#fde047"/>
+      <path d="M72 100l4 34 8-7 8 15 8-4-8-15 11-2z" fill="#fff" stroke="#0b1324" stroke-width="3.500" stroke-linejoin="round"/>`,
+
+    images: `${ground}<g transform="rotate(5 160 92)"><rect x="82" y="26" width="164" height="132" rx="8" fill="#0b1324" opacity=".2" transform="translate(4 7)"/><rect x="82" y="26" width="164" height="132" rx="8" fill="#fff"/><path d="M92 36h144v88H92z" fill="#7dd3fc"/><circle cx="208" cy="58" r="14" fill="#fde047"/><path d="M92 124V98l34-34 26 28 18-20 66 52z" fill="#15803d"/><path d="M126 64l12 13-7-2-6 6-6-7-6 3z" fill="#fff"/><path d="M92 124v-12q42-16 78-4t66-2v18z" fill="#4ade80"/><text x="164" y="147" text-anchor="middle" font-size="16" ${sans} fill="#0b1324">Карпати</text></g>
+      <g transform="rotate(-10 52 96)"><rect x="18" y="58" width="68" height="78" rx="6" fill="#fff"/><path d="M24 64h56v50H24z" fill="#fef3c7"/><path d="M34 78l7 12h22l7-12-11 6h-14z" fill="#f97316"/><ellipse cx="52" cy="96" rx="18" ry="14" fill="#f97316"/><circle cx="46" cy="94" r="2.500" fill="#0b1324"/><circle cx="58" cy="94" r="2.500" fill="#0b1324"/></g>`
+  });
+
   const scene = (id) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[id] || ground}</svg>`;
 
   return { scene, bit };

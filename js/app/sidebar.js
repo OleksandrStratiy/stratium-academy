@@ -41,7 +41,7 @@ window.App.sidebar = (function () {
     function commonNavButtons(active = "") {
       return `
         <button class="menu-btn ${active === "reference" ? "active" : ""}" data-nav="reference">
-          <i class="ri-book-open-line"></i> Теорія Python
+          <i class="ri-book-open-line"></i> Теорія
         </button>
 
         <button class="menu-btn ${active === "leaderboard" ? "active" : ""}" data-nav="leaderboard">

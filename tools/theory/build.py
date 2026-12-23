@@ -1,9 +1,11 @@
-"""Збирає теорію: виконує кожен приклад з content.js справжнім Python
-і записує готовий файл js/app/reference-data.js.
+"""Збирає теорію.
+  content.js      → js/app/reference-data.js      (кожен приклад виконується справжнім Python)
+  content-web.js  → js/app/reference-web-data.js  (перевіряються теги й картинки)
 
 Запуск із кореня проєкту:  python3 tools/theory/build.py
 """
-import io, json, os, random, subprocess, sys
+import json, os, random, subprocess, sys
+from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -137,16 +139,88 @@ for w in SRC["words"]:
         problems.append(f"словничок: немає сторінки {w[3]}")
 
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
-topics = ",\n".join(
-    "{" + ",".join(f"{J(k)}:{J(v)}" for k, v in t.items() if k not in ("cards", "sheet"))
-    + ',\n"cards":[\n' + ",\n".join(J(c) for c in t["cards"]) + '\n],\n"sheet":' + J(t["sheet"]) + "}"
-    for t in SRC["topics"])
-body = ('{"topics":[\n' + topics + '\n],\n"errors":[\n' + ",\n".join(map(J, SRC["errors"]))
-        + '\n],\n"words":[\n' + ",\n".join(map(J, SRC["words"])) + "\n]}")
-json.loads(body)
-with open(os.path.join(ROOT, "js/app/reference-data.js"), "w", encoding="utf-8") as fh:
-    fh.write("/* Згенеровано: tools/theory/build.py. Зміст редагується в tools/theory/content.js */\n"
-             "window.App = window.App || {};\nwindow.App.theoryData = " + body + ";\n")
-print("Сторінок:", len(ids), "| розмір:", len(body) // 1024, "КБ")
+
+
+def pack(src):
+    topics = ",\n".join(
+        "{" + ",".join(f"{J(k)}:{J(v)}" for k, v in t.items() if k not in ("cards", "sheet"))
+        + ',\n"cards":[\n' + ",\n".join(J(c) for c in t["cards"]) + '\n],\n"sheet":' + J(t["sheet"]) + "}"
+        for t in src["topics"])
+    body = ('{"topics":[\n' + topics + '\n],\n"errors":[\n' + ",\n".join(map(J, src["errors"]))
+            + '\n],\n"words":[\n' + ",\n".join(map(J, src["words"])) + "\n]}")
+    json.loads(body)
+    return body
+
+
+def save(name, var, source, src):
+    body = pack(src)
+    with open(os.path.join(ROOT, "js/app", name), "w", encoding="utf-8") as fh:
+        fh.write(f"/* Згенеровано: tools/theory/build.py. Зміст редагується в tools/theory/{source} */\n"
+                 f"window.App = window.App || {{}};\nwindow.App.{var} = {body};\n")
+    print(name, "| сторінок:", sum(len(t["cards"]) for t in src["topics"]), "|", len(body) // 1024, "КБ")
+
+
+# ───────── Веб: перевіряємо теги, картинки й посилання словничка ─────────
+
+class Tags(HTMLParser):
+    VOID = {"br", "hr", "img", "meta", "input", "link"}
+
+    def __init__(self):
+        super().__init__(); self.open, self.bad, self.imgs = [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.open.append(tag)
+        if tag == "img":
+            a = dict(attrs)
+            self.imgs.append(a.get("src"))
+            if not a.get("alt"):
+                self.bad.append("img без alt")
+
+    def handle_endtag(self, tag):
+        if not self.open or self.open.pop() != tag:
+            self.bad.append(f"зайвий або переплутаний </{tag}>")
+
+
+def tidy(where, code, strict=True):
+    p = Tags(); p.feed(code); p.close()
+    if strict and (p.bad or p.open):
+        problems.append(f"{where}: {p.bad or ''} не закрито {p.open or ''}: {code[:60]!r}")
+    for src in p.imgs if strict else []:   # nema.png у прикладі про alt відсутня навмисно
+        if src != "nema.png" and not os.path.exists(os.path.join(ROOT, src or "?")):
+            problems.append(f"{where}: немає картинки {src}")
+
+
+WEB = json.loads(subprocess.check_output(
+    ["node", "-e", f"process.stdout.write(JSON.stringify(require({json.dumps(HERE + '/content-web.js')})))"]))
+for t in WEB["topics"]:
+    for c in t["cards"]:
+        w = f"{t['id']}/{c['id']}"
+        for b in c.get("left", []) + c.get("right", []):
+            if not isinstance(b, dict):
+                continue
+            if "html" in b:
+                tidy(w, b["html"]["code"], "олагодь" not in b["html"].get("ask", "") and "виправ" not in b["html"].get("ask", ""))
+            if "nest" in b:
+                tidy(w, b["nest"]["code"])
+            if "turn" in b:
+                tidy(w, b["turn"]["code"].replace("{v}", "1"))
+            if "build" in b:
+                ls = b["build"]["lines"]
+                if max(n for n, _ in ls) != len(b["build"]["say"]):
+                    problems.append(f"{w}: кроків і фраз різна кількість")
+                for k in range(1, len(b["build"]["say"]) + 1):
+                    tidy(f"{w} крок {k}", "\n".join(l for n, l in ls if n <= k))
+            for v in b.get("vs", []):
+                tidy(w, v["code"], v.get("ok") is not False)
+for e in WEB["errors"]:
+    tidy("помилки: " + e["ua"], e["good"])
+web_ids = {f"{t['id']}/{c['id']}" for t in WEB["topics"] for c in t["cards"]}
+for w in WEB["words"]:
+    if len(w) > 3 and w[3] not in web_ids:
+        problems.append(f"веб-словничок: немає сторінки {w[3]}")
+
+save("reference-data.js", "theoryData", "content.js", SRC)
+save("reference-web-data.js", "theoryWebData", "content-web.js", WEB)
 print("\n".join(["ПРОБЛЕМИ:"] + problems) if problems else "Усе гаразд.")
 sys.exit(bool(problems))
