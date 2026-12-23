@@ -951,7 +951,11 @@ const uiReferenceApi = window.App.uiReference.create({
   viewReference,
   renderSidebarHome,
   escapeHtml,
-  toast
+  goto,
+  state,
+  canOpenModule,
+  listTasks,
+  explainPythonError
 });
 
 const renderReference = uiReferenceApi.renderReference;
@@ -3610,12 +3614,16 @@ function renderByRoute() {
     // звільняємо термінал, інакше він лишається заблокованим.
     if (root !== "lesson") abortPendingRun();
 
+    // На сторінці теорії Біт живе в самому поясненні, тож плаваючий ховаємо
+    document.body.classList.toggle("theory-mode", root === "reference");
+    if (root !== "reference") uiReferenceApi.stop();
+
     setTeacherModeChrome(root === "teacher");
     if (root === "home") return renderHome();
     if ((root === "course" || root === "modules") && parts[1]) return renderCourseModules(parts[1]);
     if (root === "lesson" && parts.length === 4) return renderLesson(parts[1], parts[2], parts[3]);
 if (root === "leaderboard") return renderLeaderboard();
-if (root === "reference") return renderReference();
+if (root === "reference") return renderReference(parts.slice(1));
 if (root === "teacher") return renderTeacher();
 
     goto("/home");
