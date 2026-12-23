@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/theory.css" />
+  <link rel="stylesheet" href="css/lesson.css" />
   <link rel="stylesheet" href="css/light.css" />
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -153,7 +154,8 @@
     <div id="breadcrumbs" class="breadcrumbs" style="font-weight: 700;">Головна</div>
   </div>
 
-  <div style="display:flex; align-items:center; gap: 20px; flex-wrap: wrap;">
+  <div class="top-bar__r" style="display:flex; align-items:center; gap: 20px; flex-wrap: wrap;">
+    <button id="btnThemeTop" class="btn-icon" title="Світла або темна тема"><i class="ri-contrast-2-line"></i></button>
     
     <div style="position: relative; margin-right: 10px;">
       <button id="uiNotificationBell" style="background: var(--fill-05); border: 1px solid var(--line-10); width: 38px; height: 38px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; position: relative;">
@@ -172,7 +174,7 @@
     </div>
 
     <div style="display:flex; gap: 16px; align-items:center; font-size: 13px; font-weight: 700; border-right: 1px solid var(--line-10); padding-right: 20px;">
-      <span style="color: var(--accent); display:flex; align-items:center; gap: 4px;">
+      <span class="top-bar__rank" style="color: var(--accent); display:flex; align-items:center; gap: 4px;">
         <i class="ri-medal-fill" style="font-size: 16px;"></i> <span id="uiRank">Beginner</span>
       </span>
       <span style="color: var(--primary); display:flex; align-items:center; gap: 4px;">
@@ -255,47 +257,46 @@
         <div class="grid-courses" id="modulesList"></div>
       </div>
 
-      <!-- LESSON VIEW -->
+      <!-- LESSON VIEW: ліворуч завдання, праворуч код і результат (css/lesson.css, js/app/lesson-ui.js) -->
       <div id="view-lesson" class="view">
-        <div class="lesson-vertical">
+        <div class="ws" id="ws">
 
-          <div class="lesson-head">
-            <div class="lesson-head-left">
+          <section class="ws-left">
+            <div class="ws-head">
+              <div class="ws-progress">
+                <button type="button" class="ws-list" id="btnTaskList" title="Усі завдання модуля"><i class="ri-list-check-2"></i> <span id="wsCount">1 з 1</span></button>
+                <div class="ws-steps" id="wsSteps"></div>
+              </div>
               <h2 id="lessonTitle" class="lesson-title">...</h2>
               <div class="lesson-meta">
                 <span class="badge" id="badgeKind">Завдання</span>
                 <span class="badge badge-muted" id="badgeAttempts">Спроби: 0/10</span>
-                <span class="badge badge-muted" id="badgeSaved">Saved</span>
                 <span class="badge badge-warn" id="badgeNoXP" style="display:none;">Без XP</span>
+              </div>
+              <div class="ws-tabs" role="tablist">
+                <button type="button" role="tab" data-ws-tab="theory"><i class="ri-book-open-line"></i> Теорія</button>
+                <button type="button" role="tab" data-ws-tab="task"><i class="ri-focus-3-line"></i> Завдання</button>
+                <button type="button" role="tab" data-ws-tab="hint" id="btnHint"><i class="ri-lightbulb-line"></i> Підказка</button>
               </div>
             </div>
 
-            <div class="lesson-head-actions">
-              <button class="btn-chip" id="btnHint"><i class="ri-lightbulb-line"></i> Підказка</button>
-              <button class="btn-chip" id="btnClear"><i class="ri-eraser-line"></i> Очистити</button>
-            </div>
-          </div>
+            <div class="ws-body" id="wsBody">
+              <div class="ws-pane" data-ws-pane="theory">
+                <div id="lessonContent" class="typography"></div>
+                <button type="button" class="ws-go" id="btnToTask">До завдання <i class="ri-arrow-right-line"></i></button>
+              </div>
 
-          <div id="examWarnBox" class="warnbox" style="display:none;"></div>
+              <div class="ws-pane" data-ws-pane="task" hidden>
+                <div id="examWarnBox" class="warnbox" style="display:none;"></div>
+                <div id="lessonTask" class="task-text"></div>
+                <div class="expected-box">
+                  <div class="expected-head">Має вийти</div>
+                  <pre id="lessonExpected" class="expected-pre"></pre>
+                </div>
+              </div>
 
-          <!-- Theory card -->
-          <section class="cardx">
-            <div class="cardx-head"><span class="cardx-ico">📚</span><span>Теорія</span></div>
-            <div id="lessonContent" class="typography"></div>
-          </section>
-
-          <!-- Task card -->
-          <section class="cardx">
-            <div class="cardx-head"><span class="cardx-ico">🎯</span><span>Завдання</span></div>
-            <div id="lessonTask" class="task-text"></div>
-
-            <div class="expected-box">
-              <div class="expected-head">✅ Очікуваний результат</div>
-              <pre id="lessonExpected" class="expected-pre"></pre>
-            </div>
-
-            <div id="hintBox" class="hint-body"></div>
-
+              <div class="ws-pane" data-ws-pane="hint" hidden>
+                <div id="hintBox" class="hint-body"></div>
             <div id="solutionBox" class="solution-box" style="display:none;">
               <div class="solution-head">🧩 Приклад рішення (після 10 спроб)</div>
               <pre id="solutionPre" class="solution-pre"></pre>
@@ -303,8 +304,54 @@
                 Після відкриття рішення ця задача буде зарахована <b>без XP</b>.
               </div>
             </div>
+              </div>
+            </div>
+
+            <div class="lesson-nav ws-nav">
+              <button class="btn-prev" id="btnPrev">← Назад</button>
+              <button class="btn-next" id="btnNext">Далі →</button>
+            </div>
           </section>
 
+          <div class="ws-split" data-ws-split="left" title="Потягни, щоб змінити ширину"></div>
+
+          <div class="ws-right">
+            <div class="ws-extra" id="wsExtra"></div>
+
+            <section class="io-row">
+              <div class="cardx editor-card">
+                <div class="editor-head">
+                  <span>main.py</span>
+                  <span class="ws-saved" id="badgeSaved"></span>
+                  <div class="editor-actions">
+                    <button type="button" class="btn-chip" id="btnClear"><i class="ri-restart-line"></i> <span>Спочатку</span></button>
+                    <button class="btn-run" id="btnRun" title="Ctrl + Enter"><i class="ri-play-fill"></i> Запустити</button>
+                  </div>
+                </div>
+
+                <div class="code-wrap">
+                  <textarea id="codeEditor" placeholder="# Пиши код тут..."></textarea>
+                </div>
+              </div>
+
+              <div class="ws-split" data-ws-split="term" title="Потягни, щоб змінити розмір"></div>
+
+              <div class="cardx term-card">
+                <div class="term-head">
+                  <span class="term-title"><i class="ri-terminal-box-line"></i> Термінал</span>
+                  <span class="tiny mutedish" id="termStatus">Готово</span>
+                </div>
+                <pre class="terminal" id="terminal">>>> Готово</pre>
+
+              <div class="term-input-row">
+  <div id="terminalPromptLabel" class="term-prompt-label"></div>
+  <span class="term-prompt">&gt;</span>
+  <input id="terminalInput" class="term-input" type="text" autocomplete="off"
+        placeholder="Введи значення і натисни Enter." disabled>
+</div>
+              </div>
+            </section>
+          </div>
 
           <div id="successOverlay" class="overlay">
             <div class="modal" style="max-width: 420px; text-align: center;">
@@ -341,43 +388,6 @@
       <button id="btnSuccessStay" class="full" style="margin-top: 10px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); padding: 12px; border-radius: 14px; cursor: pointer; font-weight: 700;">👀 Переглянути мій код</button>
     </div>
   </div>
-
-          <!-- IO row -->
-          <section class="io-row">
-            <div class="cardx editor-card">
-              <div class="editor-head">
-                <span>main.py</span>
-                <div class="editor-actions">
-                  <span class="tiny mutedish"><span class="kbd">Ctrl</span>+<span class="kbd">Enter</span></span>
-                  <button class="btn-run" id="btnRun"><i class="ri-play-fill"></i> Run</button>
-                </div>
-              </div>
-
-              <div class="code-wrap">
-                <textarea id="codeEditor" placeholder="# Пиши код тут..."></textarea>
-              </div>
-            </div>
-
-            <div class="cardx term-card">
-              <div class="term-head">
-                <span class="term-title"><i class="ri-terminal-box-line"></i> Terminal</span>
-                <span class="tiny mutedish" id="termStatus">Ready</span>
-              </div>
-              <pre class="terminal" id="terminal">>>> Ready...</pre>
-
-              <div class="term-input-row">
-  <div id="terminalPromptLabel" class="term-prompt-label"></div>
-  <span class="term-prompt">&gt;</span>
-  <input id="terminalInput" class="term-input" type="text" autocomplete="off"
-        placeholder="Введи значення і натисни Enter." disabled>
-</div>
-            </div>
-          </section>
-
-          <div class="lesson-nav">
-            <button class="btn-prev" id="btnPrev">← Назад</button>
-            <button class="btn-next" id="btnNext">Далі →</button>
-          </div>
 
         </div>
       </div>
@@ -556,7 +566,8 @@
 <script src="js/app/progress.js"></script>
 <script src="js/app/levels.js"></script>
 <script src="js/app/ui-home.js"></script>
-<script src="js/app/task-formats.js"></script>
+<script src="js/app/lesson-ui.js"></script>
+  <script src="js/app/task-formats.js"></script>
 <script src="js/app/css-lint.js"></script>
 <script src="js/app/color-dots.js"></script>
 <script src="js/app/web-runner.js"></script>

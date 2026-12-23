@@ -298,7 +298,7 @@ window.App.webRunner = (function () {
     const st = document.createElement("style");
     st.id = "webRunnerStyles";
     st.textContent = `
-      #webPreview { display:none; width:100%; min-height:300px; height:340px; border:0; border-radius:10px; background:#fff; }
+      #webPreview, #webSample { display:none; width:100%; border:0; background:#fff; }
       .web-expected { width:100%; height:170px; border:1px solid var(--border); border-radius:10px; background:#fff; }
       .cm-color-dot { width:13px; height:13px; margin:0 5px 0 0; padding:0; border:1.5px solid var(--text); border-radius:3px; background:none; vertical-align:-1px; cursor:pointer; -webkit-appearance:none; appearance:none; }
       .cm-color-dot::-webkit-color-swatch-wrapper { padding:0; }
@@ -363,6 +363,29 @@ window.App.webRunner = (function () {
       tabReport.parentElement.insertBefore(tab, tabReport);
     }
     return tab;
+  }
+
+  /** «Зразок» — на тому ж місці, що й сторінка учня: перемкнув туди-сюди й видно різницю */
+  function sampleTab(html, switchTab) {
+    let tab = document.getElementById("tabSample"), frame = document.getElementById("webSample");
+    const report = document.getElementById("tabReport");
+    if (!tab && report) {
+      tab = document.createElement("button");
+      tab.type = "button";
+      tab.id = "tabSample";
+      tab.className = "term-tab";
+      tab.innerHTML = `<i class="ri-image-line"></i> Зразок`;
+      report.before(tab);
+      frame = document.createElement("iframe");
+      frame.id = "webSample";
+      frame.setAttribute("sandbox", "allow-same-origin");
+      frame.title = "Зразок сторінки";
+      document.getElementById("terminal").before(frame);
+      wireLinks(frame);
+      tab.onclick = () => switchTab("sample");
+    }
+    if (tab) tab.style.display = html ? "" : "none";
+    if (frame) { frame.style.display = "none"; frame.srcdoc = html || ""; }
   }
 
   function showPreview(code) {
@@ -454,6 +477,8 @@ window.App.webRunner = (function () {
       tab.style.display = isWeb ? "" : "none";
       tab.onclick = () => switchTab("preview");
     }
+
+    sampleTab(isWeb && task.format !== "predict" ? task.expectedHtml : "", switchTab);
 
     // Зразок «як має виглядати» — справжня сторінка замість тексту
     const pre = document.getElementById("lessonExpected");

@@ -95,14 +95,16 @@ window.App.taskFormats = (function () {
     document.head.appendChild(st);
   }
 
-  function host() {
+  /** «Передбач» займає місце коду, рядки «збери» — місце редактора */
+  function host(format) {
     let el = document.getElementById("taskExtra");
     if (!el) {
       el = document.createElement("div");
       el.id = "taskExtra";
-      const after = document.getElementById("lessonTask");
-      after?.parentElement?.insertBefore(el, after.nextSibling);
     }
+    const code = document.querySelector("#view-lesson .code-wrap");
+    if (format === "parsons" && code) code.before(el);
+    else document.getElementById("wsExtra")?.appendChild(el);
     return el;
   }
 
@@ -120,14 +122,16 @@ window.App.taskFormats = (function () {
     ensureStyles();
     predictAnswer = null;
 
-    const box = host();
+    const format = task.format || "write";
+    const box = host(format);
     box.innerHTML = "";
 
-    const ioRow = document.querySelector(".io-row");
-    const format = task.format || "write";
+    const ioRow = document.querySelector("#view-lesson .io-row");
+    ioRow?.classList.toggle("is-parsons", format === "parsons");
+    document.getElementById("wsExtra")?.classList.toggle("on", format === "predict");
 
     if (ioRow) ioRow.style.display = format === "predict" ? "none" : "";
-    const expected = document.querySelector(".expected-box");
+    const expected = document.querySelector("#view-lesson .expected-box");
     if (expected) expected.style.display = format === "predict" ? "none" : "";
     cm.setOption("readOnly", format === "parsons" ? "nocursor" : false);
     setTimeout(() => cm.refresh(), 0);

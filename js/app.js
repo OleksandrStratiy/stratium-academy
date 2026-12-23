@@ -1240,7 +1240,7 @@ function ensureTerminalTabs() {
       tabs.style.cssText = "display:flex; gap:4px; align-items:center;";
       tabs.innerHTML = `
         <button type="button" id="tabTerminal" class="term-tab active">
-          <i class="ri-terminal-box-line"></i> Terminal
+          <i class="ri-terminal-box-line"></i> Термінал
         </button>
         <button type="button" id="tabReport" class="term-tab">
           <i class="ri-list-check-2"></i> Результат
@@ -1310,8 +1310,7 @@ function termFinishMarker({ ok, seconds, errorLine }) {
     ? `\n>>> Програма завершилась${time}`
     : `\n>>> Завершено з помилкою${errorLine ? ` (рядок ${errorLine})` : ""}`;
 
-  _termBuffer += text + "\n";
-
+  // у _termBuffer рядок не додаємо: інакше він з’явиться в терміналі вдруге
   const terminal = document.getElementById("terminal");
   if (!terminal) return;
 
@@ -1346,7 +1345,8 @@ function switchTermTab(which) {
   const panes = {
     terminal: [document.getElementById("terminal"), document.getElementById("tabTerminal")],
     report: [document.getElementById("checkReport"), document.getElementById("tabReport")],
-    preview: [document.getElementById("webPreview"), document.getElementById("tabPreview")]
+    preview: [document.getElementById("webPreview"), document.getElementById("tabPreview")],
+    sample: [document.getElementById("webSample"), document.getElementById("tabSample")]
   };
 
   Object.entries(panes).forEach(([key, [pane, tab]]) => {
@@ -2157,7 +2157,7 @@ async function runTaskTestsSmart(task, code) {
       const pass = targetCodeCompact.includes(compactWS(needle));
       results.push({
         name, pass,
-        reason: pass ? "OK" : "Код не містить потрібний фрагмент",
+        reason: pass ? "OK" : "У твоєму коді цього поки немає",
         want: needle,
         got: ""
       });
@@ -2198,7 +2198,7 @@ async function runTaskTestsSmart(task, code) {
       results.push({
         name, pass,
         reason: pass ? "OK" : "Не знайдено жодного з дозволених варіантів",
-        want: `oneOf: ${values.join(" | ")}`,
+        want: values.join("  або  "),
         got: ""
       });
       continue;
@@ -2214,7 +2214,7 @@ async function runTaskTestsSmart(task, code) {
       results.push({
         name, pass,
         reason: pass ? "OK" : "Кількість входжень не підходить",
-        want: (max === Infinity ? `>= ${min}` : `between ${min}..${max}`),
+        want: (max === Infinity ? `щонайменше ${min}` : `від ${min} до ${max}`),
         got: String(cnt)
       });
       continue;
@@ -2235,7 +2235,7 @@ async function runTaskTestsSmart(task, code) {
 
       results.push({
         name, pass, reason,
-        want: min === max ? `${min} matches` : (max === Infinity ? `${min}+ matches` : `від ${min} до ${max} matches`),
+        want: min === max ? `рівно ${min}` : (max === Infinity ? `щонайменше ${min}` : `від ${min} до ${max}`),
         got: String(cnt)
       });
       continue;
@@ -2441,102 +2441,58 @@ function explainPythonError(rawError = "") {
 }
 
 
-function buildTerminalReport(runResult) {
-    const { exec, results } = runResult;
-    
-    // Починаємо формувати HTML-рядок
-    const passedAll = (runResult.results || []).every(r => r.pass) && runResult.exec?.ok;
+/**
+ * Звіт: спершу одна головна причина, поруч «моє» і «має бути», а пройдені пункти — одним рядком.
+ */
+function buildTerminalReport({ exec, results = [] }) {
+  const failed = results.filter((r) => !r.pass);
+  const passed = results.filter((r) => r.pass);
+  const line = (icon, text) => `<strong><i class="${icon}"></i> ${text}</strong>`;
 
-    let html = `<div style="padding:16px;">`;
-
-    // Коротке підсумкове повідомлення замість другого заголовка
-    html += `
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;
-                  padding:9px 13px; border-radius:10px; font-size:13px; font-weight:800;
-                  background:${passedAll ? "rgba(34,197,94,.1)" : "rgba(251,191,36,.09)"};
-                  color:${passedAll ? "var(--success)" : "var(--warn)"};">
-        ${passedAll
-          ? `<i class="ri-checkbox-circle-fill"></i> Усе вірно — можна йти далі`
-          : `<i class="ri-error-warning-line"></i> Ще не все — дивись деталі нижче`}
+  if (!exec.ok) {
+    const f = explainPythonError(exec.error);
+    return `<div class="rp">
+      <div class="rp-card bad">
+        ${line("ri-close-circle-fill", escapeHtml(f.short) + (exec.errorLine ? ` <span class="rp-line">рядок ${exec.errorLine}</span>` : ""))}
+        <p>${escapeHtml(f.help)}</p>
+        <p class="rp-tip"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(f.tip)}</p>
+        <details><summary>Що сказав Python</summary><code>${escapeHtml(exec.error)}</code></details>
       </div>
-    `;
-
-    // ==========================================
-    // БЛОК 1: ЩО НАДРУКУВАЛА ПРОГРАМА (ВИВІД)
-    // ==========================================
-    html += `<div style="margin-bottom: 20px;">`;
-
-// Успішний вивід уже видно в терміналі — не дублюємо.
-// Показуємо тільки пояснення помилки, якщо вона була.
-if (!exec.ok) {
-  const friendly = explainPythonError(exec.error);
-
-  // Номер рядка допомагає знайти помилку швидше за будь-яке пояснення
-  const lineBadge = exec.errorLine
-    ? `<span style="display:inline-block; margin-left:8px; padding:1px 8px; border-radius:999px;
-                    background:rgba(248,113,113,.2); color:var(--ink-red2); font-size:11px; font-weight:900;">
-         рядок ${exec.errorLine}
-       </span>`
-    : "";
-
-  html += `<div style="background:rgba(239,68,68,0.10);border-left:3px solid #ef4444;padding:8px 10px;border-radius:6px;white-space:normal;line-height:1.25;"><div style="color:var(--ink-red2);font-weight:800;font-size:13px;margin:0 0 4px 0;"><i class="ri-error-warning-fill"></i> ${escapeHtml(friendly.short)}${lineBadge}</div><div style="color:var(--ink-red6);font-size:12px;margin:0 0 4px 0;">${escapeHtml(friendly.help)}</div><div style="color:var(--ink-red);font-size:12px;margin:0 0 6px 0;"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(friendly.tip)}</div><details style="margin:0;white-space:normal;"><summary style="cursor:pointer;color:var(--ink-rose2);font-weight:700;font-size:12px;"><i class="ri-code-line"></i> Показати технічну помилку</summary><div style="margin-top:5px;color:var(--ink-red);font-family:var(--mono);font-size:11px;line-height:1.3;white-space:pre-wrap;">${escapeHtml(exec.error)}</div></details></div>`;
-}
-    html += `</div>`;
-
-    // ==========================================
-    // БЛОК 2: ПЕРЕВІРКА ТЕСТІВ (ЗВІТ)
-    // ==========================================
-    html += `<div>`;
-    html += `<div style="font-size:12px; color:var(--primary); font-weight:900; margin-bottom:6px;">Перевірка по пунктах:</div>`;
-
-    // Визначаємо загальний колір блоку перевірки
-    const allPass = results.length ? results.every(r => r.pass) : true;
-    const testBg = allPass ? "rgba(34, 197, 94, 0.1)" : "rgba(251, 191, 36, 0.1)"; // Зелений або Жовтий
-    const testBorder = allPass ? "var(--success)" : "var(--warn)";
-
-    html += `<div style="background: ${testBg}; border-left: 3px solid ${testBorder}; padding: 12px 14px; border-radius: 6px;">`;
-
-    for (const r of results) {
-      const icon = r.pass
-        ? `<i class="ri-checkbox-circle-fill"></i>`
-        : `<i class="ri-close-circle-fill"></i>`;
-      const color = r.pass ? "var(--success)" : "var(--warn)";
-      
-      html += `<div style="margin-bottom: 8px;">`;
-      html += `<strong style="color:${color}; font-size:14px;">${icon} ${escapeHtml(r.name)}</strong>`;
-
-      if (!r.pass) {
-        // Якщо тест впав, показуємо деталі з відступом
-        html += `<div style="margin-left: 24px; margin-top: 6px; font-size: 13px; color: var(--ink-strong); background: var(--shade-25); padding: 8px 12px; border-radius: 8px;">`;
-        if (r.reason) html += `<div style="margin-bottom:4px;"><span style="color:var(--danger); font-weight:700;">Помилка:</span> ${escapeHtml(r.reason)}</div>`;
-        if (r.want !== undefined && String(r.want) !== "") html += `<div style="margin-bottom:2px;"><span style="color:var(--text-dim);">Очікувалось:</span> <code style="color:var(--success); font-weight:900; white-space:pre-wrap;">${escapeHtml(String(r.want))}</code></div>`;
-        if (r.got !== undefined && String(r.got) !== "") html += `<div><span style="color:var(--text-dim);">Отримано:</span> <code style="color:var(--danger); font-weight:900; white-space:pre-wrap;">${escapeHtml(String(r.got))}</code></div>`;
-
-        // Розумні підказки (якщо є проблеми з пробілами чи апострофами)
-        const hints = r.meta?.hints || [];
-        for (const h of hints) {
-           html += `<div style="margin-top:6px; color: var(--ink-amber3); font-weight:700;"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(h)}</div>`;
-        }
-        html += `</div>`;
-      }
-      html += `</div>`;
-    }
-
-    // Блок для візуалізації невидимих пробілів (якщо потрібно)
-    const firstStdFail = results.find(r => !r.pass && r.meta && r.meta.gotRaw !== undefined);
-    if (firstStdFail) {
-      html += `<hr style="border:none; border-top:1px dashed var(--line-20); margin: 12px 0;">`;
-      html += `<div style="font-size: 12px; color: var(--text-dim); margin-bottom: 6px;">🔎 Аналіз невидимих символів (пробіли, переноси):</div>`;
-      html += `<div style="font-size: 13px; background: var(--shade-40); padding: 10px; border-radius: 6px; font-family: var(--mono);">`;
-      html += `<div style="color: var(--success); margin-bottom:4px;">[Твоя мета]➔ ${escapeHtml(visualizeWhitespace(firstStdFail.meta.wantRaw))}</div>`;
-      html += `<div style="color: var(--ink-red);">[Твій код] ➔ ${escapeHtml(visualizeWhitespace(firstStdFail.meta.gotRaw))}</div>`;
-      html += `</div>`;
-    }
-
-    html += `</div></div>`; // Закриваємо тест-блок
-    html += `</div>`;
-    return html;
+    </div>`;
   }
+
+  if (!failed.length) {
+    return `<div class="rp"><div class="rp-sum ok"><i class="ri-checkbox-circle-fill"></i> Усе правильно — можна йти далі</div>
+      <div class="rp-done">${passed.map((r) => line("ri-checkbox-circle-fill", escapeHtml(r.name))).join("")}</div></div>`;
+  }
+
+  let compared = false; // порівняння показуємо лише для першої невдачі, щоб не губитись
+  const cards = failed.map((r) => {
+    const isOutput = r.meta?.gotRaw !== undefined || r.reason === "Вивід не збігається";
+    let body = "";
+    if (isOutput && !compared) {
+      compared = true;
+      body = window.App.lessonUi.compare(r.got, r.want);
+    } else if (!isOutput) {
+      const want = String(r.want ?? "");
+      const isPattern = /^\/.*\/[a-z]*$/s.test(want);        // шаблон перевірки учневі нічого не скаже
+      const extra = want.startsWith("NOT ") ? want.slice(4) : ""; // такого в коді бути не повинно
+      body = `<p>${isPattern ? "Цього у твоєму коді поки немає" : escapeHtml(r.reason || "")}</p>`
+        + (extra ? `<p>Прибери: <code class="bad">${escapeHtml(extra)}</code></p>` : "")
+        + (want && !isPattern && !extra ? `<p>Треба: <code class="good">${escapeHtml(want)}</code></p>` : "")
+        + (String(r.got ?? "") ? `<p>Зараз: <code class="bad">${escapeHtml(String(r.got))}</code></p>` : "");
+    }
+    const hints = (r.meta?.hints || []).map((h) => `<p class="rp-tip"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(h)}</p>`).join("");
+    const title = r.meta?.gotRaw !== undefined ? "Вивід поки інший" : r.name;
+    return `<div class="rp-card">${line("ri-close-circle-fill", escapeHtml(title))}${body}${hints}</div>`;
+  }).join("");
+
+  return `<div class="rp">
+    <div class="rp-sum">Пройдено ${passed.length} з ${results.length}</div>
+    ${cards}
+    ${passed.length ? `<div class="rp-done">${passed.map((r) => line("ri-checkbox-circle-fill", escapeHtml(r.name))).join("")}</div>` : ""}
+  </div>`;
+}
 
   // ===========================
   // Settings modal
@@ -2670,7 +2626,7 @@ let myCodeMirror = null;
   function renderDebtButton({ id, ref, course, mod, task }) {
     ensureDebtStyles();
 
-    const host = $("hintBox")?.parentElement || $("lessonTask")?.parentElement;
+    const host = $("lessonTask")?.parentElement;
     if (!host) return;
 
     let btn = $("btnTaskDebt");
@@ -2678,7 +2634,7 @@ let myCodeMirror = null;
       btn = document.createElement("button");
       btn.id = "btnTaskDebt";
       btn.type = "button";
-      host.appendChild(btn);
+      host.prepend(btn); // нагорі — щоб побачив той, хто застряг
     }
 
     const done = !!completionState(id);
@@ -2904,9 +2860,7 @@ try {
 
     // hint
     $("hintBox").innerHTML = task.hint || "";
-    $("hintBox").style.display = "none";
-    $("btnHint").style.opacity = task.hint ? "1" : "0.5";
-    $("btnHint").style.pointerEvents = task.hint ? "auto" : "none";
+    $("hintBox").style.display = task.hint ? "block" : "none";
 
     // solution availability + button behavior
     const solBox = $("solutionBox");
@@ -3041,8 +2995,7 @@ try {
 
     const savedBadge = $("badgeSaved");
     if (savedBadge) {
-      savedBadge.textContent = draft ? "Збережено" : "Не збережено";
-      savedBadge.style.opacity = draft ? "1" : ".75";
+      savedBadge.textContent = draft ? "Збережено" : "";
     }
 
     // 4. Створюємо іменований обробник (щоб потім його можна було видалити)
@@ -3091,15 +3044,25 @@ try {
       if (!confirm(starter ? "Повернути початковий код задачі?" : "Очистити редактор?")) return;
       myCodeMirror.setValue(starter);
       setDraft(id, "");
-      if (savedBadge) savedBadge.textContent = "Не збережено";
+      if (savedBadge) savedBadge.textContent = "";
       termSet(">>> Редактор очищено.");
       toast("🧼 Очищено");
     };
 
-    $("btnHint").onclick = () => {
-      const hb = $("hintBox");
-      hb.style.display = hb.style.display === "block" ? "none" : "block";
-    };
+    window.App.lessonUi?.open({
+      key: id,
+      started: !!(draft || pastSolution !== undefined || tries || completionState(id)),
+      exam: kind !== "practice",
+      web: course?.lang === "web",
+      hasHint: !!task.hint,
+      activeId: taskId,
+      rows: refs.map((r) => ({
+        taskId: r.taskId, title: r.task.title, core: r.core, done: !!completionState(r.key), debt: hasActiveDebt(r.key),
+        locked: !canOpenTask(courseId, moduleId, r.taskId)
+      })),
+      onPick: (tid) => goto(`/lesson/${course.id}/${mod.id}/${tid}`)
+    });
+    $("btnClear").querySelector("span").textContent = starter ? "Спочатку" : "Очистити";
 
 if (isAssignedAutoTask) {
   $("btnPrev").style.display = "none";
@@ -3168,6 +3131,7 @@ if (isAssignedAutoTask) {
       }
 
       btn.dataset.running = "1";
+      window.App.lessonUi?.running();
       _stopRequested = false;
       btn.style.opacity = "1";
       btn.innerHTML = `<i class="ri-stop-circle-line"></i> Зупинити`;
@@ -3218,6 +3182,8 @@ if (isAssignedAutoTask) {
         errorLine: run.exec?.errorLine || null
       });
 
+      setTermStatus("Готово");
+
       const failedCount = (run.results || []).filter(r => !r.pass).length
         + (execOk ? 0 : 1);
 
@@ -3227,6 +3193,7 @@ if (isAssignedAutoTask) {
       // вікно перемоги. Якщо ні — одразу показуємо, чого бракує.
       if (failedCount > 0) {
         switchTermTab("report");
+        window.App.lessonUi?.toResult();
       }
 
       // ✅ ВСТАВЛЯЄМО РОЗБЛОКУВАННЯ ТУТ (одразу як код відпрацював)
@@ -3272,22 +3239,10 @@ if (isAssignedAutoTask) {
           clearErrorLine();
         }
 
-        const failMessage = runtimeFriendly
-          ? `❌ ${runtimeFriendly.short}`
-          : task.format === "predict"
-            ? "❌ Не та відповідь — спробуй ще"
-            : "❌ Не всі тести пройдені";
-
         const alreadyDone = !!completionState(id);
 
-        // Біт пояснює помилку простими словами; без нього — звичайне сповіщення
-        const coach = () => {
-          const m = window.App.mascot;
-          if (runtimeFriendly && m?.say(`${runtimeFriendly.short} ${runtimeFriendly.tip}`, { mood: "worried" })) return;
-          if (!runtimeFriendly && task.format !== "predict" &&
-              m?.say("Майже! Відкрий вкладку «Результат» — там видно, яка перевірка не пройшла.", { mood: "think" })) return;
-          toast(failMessage);
-        };
+        // Пояснення вже видно у вкладці «Результат» — Біт лише реагує обличчям, щоб не повторюватись
+        const coach = () => window.App.mascot?.react(runtimeFriendly ? "worried" : "think");
 
         if (!alreadyDone) {
           const n = incAttempts(id);
@@ -3299,6 +3254,7 @@ if (isAssignedAutoTask) {
               solPre.textContent = `Рішення доступне після ${DEBT_ATTEMPTS} спроб. Натисни кнопку, щоб відкрити (буде без XP).`;
               if (btnShowSol) btnShowSol.style.display = "inline-flex";
             }
+            window.App.lessonUi?.solutionReady();
             toast(`🧩 Рішення стало доступним після ${DEBT_ATTEMPTS} спроб`);
           } else if (ref.core && n === DEBT_BUTTON_MIN_ATTEMPTS &&
                      window.App.mascot?.say("Застряг? Відкрий 💡 Підказку або натисни «Не виходить» — підеш далі, а сюди повернешся пізніше.", { mood: "think" })) {
@@ -3644,6 +3600,7 @@ function renderByRoute() {
 
     // На сторінці теорії Біт живе в самому поясненні, тож плаваючий ховаємо
     document.body.classList.toggle("theory-mode", root === "reference");
+    document.body.classList.toggle("lesson-mode", root === "lesson");
     if (root !== "reference") uiReferenceApi.stop();
 
     setTeacherModeChrome(root === "teacher");

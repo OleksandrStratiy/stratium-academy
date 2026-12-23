@@ -196,7 +196,8 @@ window.App.mascot = (function () {
       .pk-close:hover { background: rgba(255,255,255,.08); }
 
       body.teacher-mode .pk { display: none; }
-      .main-content { padding-bottom: 100px; }
+      /* місце під Біта — в кінці вмісту, а не порожня смуга внизу екрана */
+      #view-home, #view-modules, #view-leaderboard { padding-bottom: 110px; }
 
       @media (max-width: 720px) {
         .pk { right: 8px; bottom: 8px; }
@@ -365,5 +366,11 @@ window.App.mascot = (function () {
     if (on) say("Я знову з тобою! 👋", { mood: "happy" });
   }
 
-  return { init, say, handleToast, greet, refresh, setEnabled, enabled, NAME };
+  /** Лише міміка, без слів: коли все й так написано на екрані */
+  function react(mood) {
+    hide();
+    setMood(mood);
+  }
+
+  return { init, say, react, hide, handleToast, greet, refresh, setEnabled, enabled, NAME };
 })();
