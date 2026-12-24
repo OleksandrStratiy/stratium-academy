@@ -51,7 +51,7 @@ window.App.bitStage = (function () {
    */
   function create(host, level, name) {
     const t = THEMES[name] || THEMES.meadow, world = THEMES[name] ? name : "meadow";
-    host.innerHTML = art.scene(world, Math.max(320, host.clientWidth || 800), Math.max(240, host.clientHeight || 600));
+    host.innerHTML = ""; art.backdrop(host, world);
     const svg = el("svg", { class: "bg-board", role: "img", "aria-label": "Карта рівня" });
     host.append(svg);
 

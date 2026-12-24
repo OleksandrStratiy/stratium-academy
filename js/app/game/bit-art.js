@@ -150,6 +150,19 @@ window.App.bitArt = (function () {
     return `<svg class="bg-sky" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(WORLDS[name] || WORLDS.meadow)(W, H, s, wide, map && !wide, map && wide && W < 900)}</svg>`;
   }
 
+  /** Кладе тло в елемент і перемальовує, коли той помітно змінив розмір: повернули телефон, розтягли вікно */
+  function backdrop(host, name, map = false) {
+    let w = 0, h = 0, timer = 0;
+    const draw = () => {
+      const W = Math.max(320, host.clientWidth || 800), H = Math.max(200, host.clientHeight || 600);
+      if (Math.abs(W - w) < 24 && Math.abs(H - h) < 24) return;
+      w = W; h = H; host.querySelector(".bg-sky")?.remove(); host.insertAdjacentHTML("afterbegin", scene(name, W, H, map));
+    };
+    draw(); if (!window.ResizeObserver) return;
+    const watch = new ResizeObserver(() => { if (!host.isConnected) return watch.disconnect(); clearTimeout(timer); timer = setTimeout(() => host.isConnected && draw(), 160); });
+    watch.observe(host);
+  }
+
   // =========================================================
   // ПРЕДМЕТИ НА КЛІТИНКАХ (0, 0 — середина клітинки)
   // =========================================================
@@ -212,5 +225,5 @@ window.App.bitArt = (function () {
     return d === 2 ? `<g transform="matrix(-1 0 0 1 100 0)">${side}</g>` : side;
   }
 
-  return { scene, robot, detail, seeded, newId, linear, THEMES, PAINT, WALLS, crystal, flag };
+  return { scene, backdrop, robot, detail, seeded, newId, linear, THEMES, PAINT, WALLS, crystal, flag };
 })();

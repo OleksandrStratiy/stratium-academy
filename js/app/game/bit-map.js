@@ -60,7 +60,7 @@ window.App.bitMap = (function () {
     </div>`;
 
     // Тло малюємо під справжній розмір смуги
-    host.querySelectorAll(".bm-sky").forEach((n) => { n.innerHTML = art.scene(n.dataset.themeName, Math.max(320, n.clientWidth), Math.max(200, n.clientHeight), true); });
+    host.querySelectorAll(".bm-sky").forEach((n) => art.backdrop(n, n.dataset.themeName, true));
     host.querySelectorAll("[data-go]").forEach((b) => { b.onclick = () => o.onPick(...b.dataset.go.split("|")); });
 
     window.App.bitStage.watchSpeed(host);
