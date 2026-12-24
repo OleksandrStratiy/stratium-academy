@@ -256,6 +256,7 @@ window.App.sidebar = (function () {
 
       const tasks = listTasks(courseId, moduleId);
       const mp = moduleProgress(courseId, moduleId);
+      const scrolled = sb.scrollTop;
 
       const tasksHtml = tasks.map((row) => {
         const locked = typeof canOpenTask === "function"
@@ -335,6 +336,11 @@ window.App.sidebar = (function () {
       `;
 
       bindNav(sb);
+
+      // Панель стоїть поруч із завданням: список не стрибає вгору, а поточне завдання завжди видно
+      sb.scrollTop = scrolled;
+      const now = sb.querySelector(".task-link.active")?.getBoundingClientRect(), box = sb.getBoundingClientRect();
+      if (now && (now.top < box.top + 50 || now.bottom > box.bottom - 50)) sb.scrollTop += (now.top + now.bottom - box.top - box.bottom) / 2;
 
       sb.querySelectorAll("[data-nav='modules']").forEach((el) => {
         el.onclick = () => goto(`/course/${courseId}`);

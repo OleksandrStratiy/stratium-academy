@@ -135,8 +135,8 @@ html[data-theme="light"] .tf-option:hover{ background: #eef3fd; border-color: va
 html[data-theme="light"] .tf-option.right{ background: #dcf5e6; border-color: #15924f; }
 html[data-theme="light"] .tf-option.wrong{ background: #fdedf0; border-color: #d43755; }
 
-/* термінал лишається темним — як справжній */
-html[data-theme="light"] .terminal, html[data-theme="light"] #tcCodeTerminal{ background: #17213a; color: #dfe8fb; --text: #ffffff; --text-dim: #a9b7d3; --primary: #82caff; --success: #5ee08d; --danger: #ff9aa8; --warn: #fbbf24; }
+/* термінали в кабінеті темні — як справжні; у завданні вивід стоїть під кодом і має той самий тон (css/lesson.css) */
+html[data-theme="light"] .terminal:not(#terminal), html[data-theme="light"] #tcCodeTerminal{ background: #17213a; color: #dfe8fb; --text: #ffffff; --text-dim: #a9b7d3; --primary: #82caff; --success: #5ee08d; --danger: #ff9aa8; --warn: #fbbf24; }
 html[data-theme="light"] .term-input-row{ margin: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: var(--quiet); }
 html[data-theme="light"] .term-input-row .term-input{ background: none; border: 0; }
 html[data-theme="light"] #studentManualTerminal input{ background: none; color: #fff !important; }

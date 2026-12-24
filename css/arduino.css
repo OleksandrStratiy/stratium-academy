@@ -18,9 +18,6 @@
 .ar-num{ fill: #b36b00; font-size: 20px; font-weight: 900; } .ar-goal.on circle{ fill: #22c55e; fill-opacity: .3; stroke: #15803d; stroke-dasharray: none; } .ar-goal.on text{ fill: #15803d; }
 .ar-eye{ fill: #fff; stroke: #0b1830; stroke-width: 2; } .ar-eye.on{ fill: #ff2f2f; }
 
-/* рівний шрифт у редакторі: у println не сплутаєш l та I, а відступи видно */
-#view-lesson [data-lang="arduino"] .CodeMirror *{ font-family: var(--mono); font-variant-ligatures: none; } #view-lesson [data-lang="arduino"] .CodeMirror{ font-size: 16px; letter-spacing: 0; word-spacing: 0; }
-
 /* ───── вікно з платою ───── */
 .ar-win .pg-view{ background: #1d2a49; } .ar-scene{ position: absolute; inset: 0; }
 .ar-win .pg-view:focus-visible{ box-shadow: inset 0 0 0 3px #ffd23f; } .ar-win [data-state="run"] .pg-view:focus::after, #arStage .pg-view:focus::after{ display: none; } #arStage[data-state="run"] .pg-view:focus:not(:focus-visible){ box-shadow: none; }
@@ -44,7 +41,7 @@
 .ar-tl__r span{ position: relative; height: 19px; border-radius: 5px; background: var(--ws-soft); overflow: hidden; } .ar-tl__r i{ position: absolute; top: 0; bottom: 0; overflow: hidden; border-radius: 3px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); color: #14203a; font: 700 11.5px/19px var(--mono); text-align: center; } .ar-tl__r u{ position: absolute; top: 0; bottom: 0; width: 2px; background: #ff2d55; }
 .ar-tl .is-in span{ height: 11px; } .ar-tl__x span{ height: 15px; background: none; overflow: visible; } .ar-tl__x em{ position: absolute; transform: translateX(-50%); font: 600 11.5px/15px var(--mono); font-style: normal; color: var(--text-dim); white-space: nowrap; }
 
-@media (min-width: 981px) and (max-width: 1179px){ #arStage .pg-slot{ width: min(100%, calc((54vh - 134px - var(--ar-more, 0px)) * 1.5)); } .ar-tip{ display: none; } }
+@media (min-width: 981px){ .is-pg:not(.is-row) #arStage .pg-slot{ width: min(100%, calc((54vh - 134px - var(--ar-more, 0px)) * 1.5)); } .is-pg:not(.is-row) .ar-tip{ display: none; } }
 @media (max-width: 980px){ #arStage .pg-slot{ width: 100%; } }
 @media (max-width: 560px){ .ar-tip{ display: none; } }
 .ar-win:fullscreen .ar-body{ flex: 1; min-height: 0; } .ar-win:fullscreen .pg-view{ height: 100%; }

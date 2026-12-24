@@ -314,7 +314,7 @@ window.App.uiReference = (function () {
       ends: (d) => `<div class="th-pick th-card" ${keep("ends", { ...d })}></div>`,
       letters: (d) => `<div class="th-pick th-card" ${keep("letters", { ...d })}></div>`,
       switches: (d) => `<div class="th-pick th-card" ${keep("switches", { ...d })}></div>`,
-      dice: () => `<div class="th-pick th-card th-dice" ${keep("dice", {})}><div class="th-die"></div><div><button type="button" class="th-btn main"><i class="ri-dice-line"></i><span>Кинути</span></button><p class="th-why">Клацни і подивись, що випаде.</p></div></div>`,
+      dice: () => `<div class="th-pick th-card th-dice" ${keep("dice", {})}><div class="th-die"></div><div><button type="button" class="th-btn main"><i class="ri-shuffle-line"></i><span>Кинути</span></button><p class="th-why">Клацни і подивись, що випаде.</p></div></div>`,
       chance: (d) => `<div class="th-pick th-card" ${keep("chance", { ...d })}></div>`
     };
 

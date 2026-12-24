@@ -471,7 +471,7 @@ window.App.webRunner = (function () {
 
     if (isWeb || isCpp) focusBody(cm);
 
-    const fileLabel = document.querySelector(".editor-head > span");
+    const fileLabel = document.getElementById("wsFile");
     if (fileLabel) fileLabel.textContent = isWeb ? "index.html" : isSketch ? "sketch.ino" : isCpp ? "main.cpp" : "main.py";
 
     if (changeHandler) { cm.off("change", changeHandler); changeHandler = null; }

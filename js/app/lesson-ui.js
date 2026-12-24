@@ -4,7 +4,7 @@ window.App = window.App || {};
  * lesson-ui.js — сторінка завдання: ліворуч «Теорія → Завдання → Підказка»,
  * праворуч код і результат. Усе видно одразу, сторінку не треба прокручувати.
  *
- * Тут лише вигляд: вкладки, смужка кроків і розміри панелей.
+ * Тут лише вигляд: вкладки, смужка кроків, бокова панель і розміри частин.
  * Перевірка, бали й збереження — в app.js.
  */
 window.App.lessonUi = (function () {
@@ -15,7 +15,8 @@ window.App.lessonUi = (function () {
   const seen = new Set();             // де учень уже натиснув «До завдання»
   let current = "";
   let ready = false;
-  let size = { left: 0, term: 0, page: 0 };
+  let size = { left: 0, term: 0, page: 0 }; // side: 1 — список завдань стоїть поруч, 0 — згорнутий, немає — учень ще не вибирав
+  let two = false;                          // поруч із кодом є ще одне вікно: сторінка (веб) або гра (Pygame)
 
   function load() {
     try { size = { ...size, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; } catch { /* приватний режим */ }
@@ -35,19 +36,51 @@ window.App.lessonUi = (function () {
   }
 
   const wide = () => matchMedia("(min-width: 981px)").matches;
-  const sideBySide = () => $("ws")?.classList.contains("is-web") && matchMedia("(min-width: 1180px)").matches;
+  const sideBySide = () => $("ws")?.classList.contains("is-row");
+
+  // ───── бокова панель зі списком завдань ─────
+
+  /** Вужче панель не влізе поруч із завданням: там вона виїжджає поверх, як на телефоні */
+  const canDock = () => document.body.classList.contains("lesson-mode") && matchMedia("(min-width: 1180px)").matches;
+
+  /** Відкрита, доки учень її не згорне. Біля двох вікон (веб, Pygame) місця менше, тож там — лише на широкому екрані */
+  const wantSide = () => size.side ?? Number(matchMedia(`(min-width: ${two ? 1600 : 1280}px)`).matches);
+
+  function applySide() {
+    const dock = canDock(), on = dock && !!wantSide(), btn = $("btnMobileMenu");
+    document.body.classList.toggle("side-on", on);
+    if (on) { document.querySelector(".sidebar")?.classList.remove("open"); document.querySelector(".sidebar-overlay")?.classList.remove("active"); }
+    if (!btn) return;
+    btn.title = !dock ? "Меню" : on ? "Згорнути бокову панель" : "Розгорнути бокову панель";
+    btn.setAttribute("aria-label", btn.title);
+    if (dock) btn.setAttribute("aria-expanded", String(on)); else btn.removeAttribute("aria-expanded");
+    btn.querySelector("i").className = !dock ? "ri-menu-line" : on ? "ri-menu-fold-line" : "ri-menu-unfold-line";
+  }
+
+  /** Кнопка меню вгорі. @returns {boolean} false — панель треба показати поверх сторінки */
+  function toggleSide() {
+    if (!canDock()) return false;
+    size.side = wantSide() ? 0 : 1;
+    store();
+    applySize();
+    return true;
+  }
+
+  // ───── розміри ─────
 
   function applySize() {
     const ws = $("ws");
     if (!ws) return;
+    applySide();
     const total = ws.clientWidth;
+    ws.classList.toggle("is-row", two && total >= 1180);
     const left = size.left ? Math.min(Math.max(size.left, 300), Math.max(320, total - 460)) : 0;
     ws.style.setProperty("--ws-left", left ? `${left}px` : "");
     ws.style.setProperty("--ws-term", size.term ? `${size.term}%` : "");
     ws.style.setProperty("--ws-page", size.page ? `${size.page}%` : "");
     // Біт стоїть під лівою колонкою, між «Назад» і «Далі»
-    const col = ws.querySelector(".ws-left");
-    if (col) document.documentElement.style.setProperty("--ws-col", `${Math.round(col.getBoundingClientRect().width)}px`);
+    const col = ws.querySelector(".ws-left")?.getBoundingClientRect(), root = document.documentElement.style;
+    if (col) { root.setProperty("--ws-col", `${Math.round(col.width)}px`); root.setProperty("--ws-x", `${Math.round(col.left)}px`); }
     document.querySelector("#view-lesson .CodeMirror")?.CodeMirror?.refresh();
   }
 
@@ -56,10 +89,12 @@ window.App.lessonUi = (function () {
       e.preventDefault();
       handle.setPointerCapture(e.pointerId);
       document.body.classList.add("ws-dragging"); // щоб перегляд сторінки не перехоплював мишку
+      handle.classList.add("drag");
       const go = (ev) => { move(ev); applySize(); };
       const end = () => {
         handle.removeEventListener("pointermove", go);
         document.body.classList.remove("ws-dragging");
+        handle.classList.remove("drag");
         store();
       };
       handle.addEventListener("pointermove", go);
@@ -91,7 +126,10 @@ window.App.lessonUi = (function () {
       });
       term.addEventListener("dblclick", () => { size.term = 0; size.page = 0; applySize(); store(); });
     }
-    window.addEventListener("resize", applySize);
+    window.addEventListener("resize", () => { if (document.body.classList.contains("lesson-mode")) applySize(); else applySide(); });
+    // Порожній редактор підказує, куди писати
+    const cm = document.querySelector("#view-lesson .CodeMirror")?.CodeMirror;
+    if (cm) { const mark = () => cm.getWrapperElement().classList.toggle("is-empty", !cm.getValue()); cm.on("change", mark); mark(); }
   }
 
   /** Смужка кроків: зелений — зроблено, з крапкою — обов’язкове */
@@ -120,7 +158,8 @@ window.App.lessonUi = (function () {
     init();
     const ws = $("ws");
     if (!ws) return;
-    ws.classList.toggle("is-web", !!o.web);
+    two = !!o.web;
+    ws.classList.toggle("is-web", two);
     steps(o.rows, o.activeId, o.onPick);
     $("btnHint").disabled = !o.hasHint && $("solutionBox")?.style.display === "none";
     if (current !== o.key) {
@@ -196,5 +235,5 @@ window.App.lessonUi = (function () {
     return `<div class="cmp">${col("Твоя програма", "mine", left)}${col("Має бути", "want", right)}</div>`;
   }
 
-  return { open, show, running, solutionReady, toResult, compare };
+  return { open, show, running, solutionReady, toResult, side: applySide, toggleSide, compare };
 })();

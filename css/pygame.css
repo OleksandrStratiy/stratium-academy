@@ -58,7 +58,7 @@ html:not([data-theme="light"]) .pg-win{ --pg-bar: #24314f; --pg-ink: #e9effc; }
 .is-pg .typography .pg-colors{ display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; } .pg-colors span{ display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 5px; border-radius: 10px; background: var(--ws-soft); font: 600 14px/1.4 var(--mono); color: var(--text); } .pg-colors span::before{ content: ""; width: 22px; height: 22px; border-radius: 6px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
 
 @media (min-width: 981px){
-  .is-pg.ws{ grid-template-columns: var(--ws-left, clamp(330px, 28vw, 520px)) 12px minmax(0, 1fr); }
+  .is-pg.ws{ grid-template-columns: var(--ws-left, clamp(320px, 28%, 520px)) 1px minmax(0, 1fr); }
   .is-pg .pg-stage{ flex: none; } #view-lesson .is-pg .term-head{ min-height: 42px; border-top: 1px solid var(--ws-line); }
 }
 /* невисокий екран: зразок, завдання й умова мають бути видні разом */
@@ -67,12 +67,12 @@ html:not([data-theme="light"]) .pg-win{ --pg-bar: #24314f; --pg-ink: #e9effc; }
   .is-pg .pg-sample{ width: 86%; margin: 0 auto; } .pg-ex__w{ max-width: 270px; } .is-pg .pg-sample .pg-title{ height: 26px; } #view-lesson .is-pg .expected-box{ margin-bottom: 10px; }
   #view-lesson .is-pg .task-text .task-main{ margin-bottom: 10px; font-size: 17px; line-height: 1.35; } #view-lesson .is-pg .task-text .task-condition{ padding: 9px 13px; line-height: 1.5; }
 }
-@media (min-width: 1180px){ #view-lesson .is-pg .term-card{ flex-basis: var(--ws-page, 46%); } }
-/* код угорі, під ним вікно й поруч результат */
-@media (min-width: 981px) and (max-width: 1179px){
-  #view-lesson .is-pg .term-card{ flex-basis: var(--ws-term, 54%); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr); }
-  .is-pg .pg-stage{ grid-row: 1 / 3; border-right: 1px solid var(--ws-line); overflow: auto; } .is-pg .pg-slot{ width: min(100%, calc((54vh - 130px) * 1.5)); } #view-lesson .is-pg .term-head{ border-top: 0; }
-  #view-lesson .is-pg .terminal, #view-lesson .is-pg #checkReport{ grid-column: 2; } .is-pg #termStatus{ display: none; } .pg-bar [data-pg="png"]{ font-size: 0; }
+@media (min-width: 981px){ #view-lesson .is-pg.is-row .term-card{ flex-basis: var(--ws-page, 46%); } }
+/* місця поруч бракує: код угорі, під ним вікно й поруч результат */
+@media (min-width: 981px){
+  #view-lesson .is-pg:not(.is-row) .term-card{ flex-basis: var(--ws-term, 54%); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr); }
+  .is-pg:not(.is-row) .pg-stage{ grid-row: 1 / 3; border-right: 1px solid var(--ws-line); overflow: auto; } .is-pg:not(.is-row) .pg-slot{ width: min(100%, calc((54vh - 130px) * 1.5)); } #view-lesson .is-pg:not(.is-row) .term-head{ border-top: 0; }
+  #view-lesson .is-pg:not(.is-row) .terminal, #view-lesson .is-pg:not(.is-row) #checkReport{ grid-column: 2; } .is-pg:not(.is-row) #termStatus{ display: none; } .is-pg:not(.is-row) .pg-bar [data-pg="png"]{ font-size: 0; }
 }
 @media (max-width: 980px){ .pg-slot{ width: 100%; } }
 @media (prefers-reduced-motion: reduce){ .pg-cursor.hit::before{ animation: none; } }
