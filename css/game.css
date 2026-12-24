@@ -14,7 +14,6 @@
 }
 html[data-theme="light"]{ --bk-in: rgb(30 60 130 / .05); --bg-codebg: #14203a; }
 
-#view-game.active{ height: auto; overflow: visible; }
 body.game-mode .pk{ display: none; }
 .bg-page{ display: grid; gap: 12px; padding: 12px; }
 .bg-left, .bg-right{ display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--ws-card); border: 1px solid var(--ws-line); border-radius: 18px; box-shadow: var(--ws-shadow); }
@@ -127,7 +126,7 @@ body.game-mode .pk{ display: none; }
   body.game-mode .top-bar{ padding: 7px 14px; } body.game-mode .mobile-menu-btn{ display: flex; }
   body.game-mode .sidebar{ position: fixed; left: -320px; top: 0; height: 100%; transition: left .25s ease; z-index: 95; box-shadow: 0 0 40px rgb(0 0 0 / .4); background: var(--ws-card); }
   body.game-mode .sidebar.open{ left: 0; } body.game-mode .sidebar-overlay{ z-index: 94; }
-  #view-game.active{ flex: 1; min-height: 0; display: flex; overflow: hidden; }
+  #view-game.active{ flex: 1; min-height: 0; height: auto; display: flex; overflow: hidden; }
   .bg-page{ flex: 1; min-width: 0; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(400px, 34vw, 540px); }
   .bg-stage{ flex: 1; height: auto; min-height: 0; } .bg-right{ overflow: hidden; }
   .bg-program{ min-height: 0; } .bg-editor, .bg-editor .CodeMirror{ min-height: 0; }

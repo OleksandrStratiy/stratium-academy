@@ -159,6 +159,9 @@ window.App.bitGame = (function () {
       } catch {}
     }
 
+    /** Гортає лише список блоків. На телефоні гортається вся сторінка — там карту з очей не забираємо */
+    const reveal = (n) => { if (n && window.innerWidth > 980) n.scrollIntoView({ block: "nearest" }); };
+
     // ---------- програма з блоків ----------
     const isBox = (x) => !!x.b;
     const tag = (list) => { list.forEach((x) => { x.id = ++ids; if (x.b) tag(x.b); if (x.e) tag(x.e); }); return list; };
@@ -200,7 +203,7 @@ window.App.bitGame = (function () {
     function load(code) { program = tag(core.fromPython(code) || []); caret = { list: program, i: program.length }; }
 
     function insert(x, list, i) { list.splice(i, 0, x); caret = isBox(x) && !x.b.length ? { list: x.b, i: 0 } : { list, i: i + 1 }; }
-    function add(t) { change(() => insert(make(t), caret.list, caret.i)); q(".bg-caret")?.scrollIntoView({ block: "nearest" }); }
+    function add(t) { change(() => insert(make(t), caret.list, caret.i)); reveal(q(".bg-caret")); }
     function remove(id) { const f = find(id); if (!f) return; change(() => { f.list.splice(f.i, 1); caret = { list: f.list, i: f.i }; }); }
 
     function blockHtml(x, inPalette) {
@@ -333,7 +336,7 @@ window.App.bitGame = (function () {
       $$(host, ".bg-now, .bg-bad").forEach((n) => n.classList.remove("bg-now", "bg-bad"));
       if (isCode) { if (cm._bgLine !== undefined) { cm.removeLineClass(cm._bgLine, "background"); cm._bgLine = undefined; } if (src) { cm._bgLine = src - 1; cm.addLineClass(src - 1, "background", cls === "now" ? "bg-line-now" : "bg-line-bad"); } return; }
       if (!src) return;
-      const n = q(`.bg-program [data-id="${src}"]`); n?.classList.add(`bg-${cls}`); n?.scrollIntoView({ block: "nearest" });
+      const n = q(`.bg-program [data-id="${src}"]`); n?.classList.add(`bg-${cls}`); reveal(n);
       const l = $$(host, ".bg-python pre span").filter((s) => s.dataset.src === String(src)); l[0]?.classList.add(`bg-${cls}`);
     };
     function buttons() {
