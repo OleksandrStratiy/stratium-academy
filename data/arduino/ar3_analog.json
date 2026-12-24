@@ -1,0 +1,402 @@
+{
+ "id": "ar3_analog",
+ "circle": 1,
+ "order": 30,
+ "unit": "Світло й кнопки",
+ "title": "Плавно",
+ "icon": "ri-equalizer-line",
+ "color": "#f97316",
+ "desc": "Не лише «ввімкнено» й «вимкнено»: яскравість, крутилка, датчик світла, кольори.",
+ "tasks": [
+  {
+   "id": "ar3_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "🕯️ Три свічки",
+   "xp": 60,
+   "core": true,
+   "circuit": "led:11:orange, led:10:orange, led:9:orange",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Сила світла</h2><p><code style=\"color: #0ea5e9;\">analogWrite(9, 128);</code> вмикає ніжку не на повну. Друге число — сила від <code style=\"color: #0ea5e9;\">0</code> (темно) до <code style=\"color: #0ea5e9;\">255</code> (найяскравіше).</p><p>Так уміють лише ніжки зі значком <code style=\"color: #0ea5e9;\">~</code>: 3, 5, 6, 9, 10 і 11.</p><div class=\"ar-ex\" data-parts=\"led:6:green, led:5:green\">analogWrite(6, 8);\nanalogWrite(5, 200);</div>",
+   "desc": "<div class=\"task-main\"><p>Три свічки мають світити по-різному: ледь-ледь, помірно й на повну.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Ніжка 11 — сила <code style=\"color: #0ea5e9;\">10</code>.<br>2. Ніжка 10 — сила <code style=\"color: #0ea5e9;\">80</code>.<br>3. Ніжка 9 — сила <code style=\"color: #0ea5e9;\">255</code>.</div>",
+   "hint": "Перший рядок уже є. Додай ще два такі самі: <code>analogWrite(10, 80);</code> і <code>analogWrite(9, 255);</code>",
+   "starter": "void setup() {\n  pinMode(11, OUTPUT);\n  pinMode(10, OUTPUT);\n  pinMode(9, OUTPUT);\n\n  analogWrite(11, 10);\n}\n\nvoid loop() {\n}\n",
+   "solution": "void setup() {\n  pinMode(11, OUTPUT);\n  pinMode(10, OUTPUT);\n  pinMode(9, OUTPUT);\n\n  analogWrite(11, 10);\n  analogWrite(10, 80);\n  analogWrite(9, 255);\n}\n\nvoid loop() {\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Кожна свічка світить по-своєму",
+     "ms": 800,
+     "pwm": true,
+     "off": 2
+    }
+   ]
+  },
+  {
+   "id": "ar3_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "🌬️ Дихання",
+   "xp": 80,
+   "core": true,
+   "circuit": "led:9:blue",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Плавно — це багато кроків</h2><p>Якщо додавати до яскравості по одиниці й щоразу трохи чекати, світло розгоряється плавно:</p><div class=\"ar-ex\" data-parts=\"led:9:green\">for (int b = 0; b &lt;= 255; b++) {\n  analogWrite(9, b);\n  delay(6);\n}</div><p><code style=\"color: #0ea5e9;\">b++</code> додає одиницю, а <code style=\"color: #0ea5e9;\">b--</code> — віднімає. Щоб рахувати назад, починають з <code style=\"color: #0ea5e9;\">255</code> і йдуть, доки <code style=\"color: #0ea5e9;\">b &gt;= 0</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Світлодіод плавно розгоряється, але гасне різко. Нехай гасне так само плавно.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Додай другий цикл: <code style=\"color: #0ea5e9;\">b</code> зменшується від <code style=\"color: #0ea5e9;\">255</code> до <code style=\"color: #0ea5e9;\">0</code>.<br>2. Пауза та сама — <code style=\"color: #0ea5e9;\">8</code> мс.</div>",
+   "hint": "Другий цикл — дзеркало першого: <code>for (int b = 255; b >= 0; b--)</code>, а всередині ті самі два рядки.",
+   "starter": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  // Розгоряється\n  for (int b = 0; b <= 255; b++) {\n    analogWrite(9, b);\n    delay(8);\n  }\n  // Гасне\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  // Розгоряється\n  for (int b = 0; b <= 255; b++) {\n    analogWrite(9, b);\n    delay(8);\n  }\n  // Гасне\n  for (int b = 255; b >= 0; b--) {\n    analogWrite(9, b);\n    delay(8);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arFade",
+     "name": "Розгоряється й гасне плавно",
+     "ms": 9500,
+     "pin": 9
+    }
+   ]
+  },
+  {
+   "id": "ar3_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎚️ Крутилка",
+   "xp": 70,
+   "core": true,
+   "circuit": "pot:A0:200",
+   "demo": {
+    "play": [
+     [
+      600,
+      "pot",
+      1023,
+      1500
+     ],
+     [
+      2600,
+      "pot",
+      0,
+      1800
+     ]
+    ],
+    "ms": 5000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Датчик дає число</h2><p>Крутилку під’єднано до ніжки <code style=\"color: #0ea5e9;\">A0</code>. Її читає <code style=\"color: #0ea5e9;\">analogRead</code>:</p><div class=\"code-box\">int value = analogRead(A0);</div><ul style=\"padding-left: 20px;\"><li>ліворуч до упору — <code style=\"color: #0ea5e9;\">0</code></li><li>посередині — приблизно <code style=\"color: #0ea5e9;\">512</code></li><li>праворуч до упору — <code style=\"color: #0ea5e9;\">1023</code></li></ul><p>Так само працює багато датчиків: світла, температури, вологості.</p>",
+   "desc": "<div class=\"task-main\"><p>Подивись, які числа дає крутилка.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Прочитай <code style=\"color: #0ea5e9;\">A0</code> у змінну <code style=\"color: #0ea5e9;\">value</code>.<br>2. Надрукуй її: <code style=\"color: #0ea5e9;\">Serial.println(value);</code><br>3. Зачекай <code style=\"color: #0ea5e9;\">200</code> мс, щоб числа не летіли надто швидко.</div><div class=\"task-note\">Крути мишкою просто на малюнку або повзунком під платою.</div>",
+   "hint": "Три рядки в <code>loop()</code>: прочитай, надрукуй, зачекай.",
+   "starter": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  \n}\n",
+   "solution": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  Serial.println(value);\n  delay(200);\n}\n",
+   "tests": [
+    {
+     "type": "arSerial",
+     "name": "Числа з крутилки в моніторі",
+     "ms": 5000,
+     "play": [
+      [
+       0,
+       "pot",
+       0
+      ],
+      [
+       1000,
+       "pot",
+       480
+      ],
+      [
+       2200,
+       "pot",
+       1023
+      ],
+      [
+       3600,
+       "pot",
+       90
+      ]
+     ],
+     "last": true,
+     "lag": 700,
+     "say": "Читай і друкуй у loop(): тоді число оновлюватиметься."
+    }
+   ]
+  },
+  {
+   "id": "ar3_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "💡 Яскравість",
+   "xp": 80,
+   "core": true,
+   "circuit": "led:9:yellow, pot:A0:300",
+   "demo": {
+    "play": [
+     [
+      500,
+      "pot",
+      1023,
+      1600
+     ],
+     [
+      2700,
+      "pot",
+      0,
+      1800
+     ]
+    ],
+    "ms": 5200
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Перерахувати</h2><p>Крутилка дає числа від 0 до 1023, а <code style=\"color: #0ea5e9;\">analogWrite</code> чекає від 0 до 255. Це рівно <b>в 4 рази менше</b>:</p><div class=\"code-box\">int light = value / 4;</div><p>Ділення цілих чисел дає ціле: <code style=\"color: #0ea5e9;\">1023 / 4</code> — це <code style=\"color: #0ea5e9;\">255</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Керуй яскравістю світлодіода крутилкою.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Прочитай крутилку (<code style=\"color: #0ea5e9;\">A0</code>).<br>2. Поділи на <code style=\"color: #0ea5e9;\">4</code> і передай силу на ніжку 9.</div>",
+   "hint": "Три рядки: <code>int value = analogRead(A0);</code>, тоді <code>int light = value / 4;</code>, тоді <code>analogWrite(9, light);</code>",
+   "starter": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  int light = value / 4;\n  analogWrite(9, light);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Яскравість слухається крутилки",
+     "ms": 4000,
+     "pwm": true,
+     "off": 6,
+     "play": [
+      [
+       0,
+       "pot",
+       0
+      ],
+      [
+       700,
+       "pot",
+       400
+      ],
+      [
+       1600,
+       "pot",
+       1023
+      ],
+      [
+       2600,
+       "pot",
+       120
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar3_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "🏎️ Швидкість",
+   "xp": 90,
+   "core": true,
+   "circuit": "led:13:red, pot:A0:500",
+   "demo": {
+    "play": [
+     [
+      0,
+      "pot",
+      1023
+     ],
+     [
+      3200,
+      "pot",
+      0,
+      900
+     ],
+     [
+      5600,
+      "pot",
+      500,
+      600
+     ]
+    ],
+    "ms": 8000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Команда map</h2><p><code style=\"color: #0ea5e9;\">map</code> перераховує число з одних меж в інші:</p><div class=\"code-box\">int pause = map(value, 0, 1023, 50, 1000);</div><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">value</code> дорівнює 0 — <code style=\"color: #0ea5e9;\">pause</code> буде 50</li><li><code style=\"color: #0ea5e9;\">value</code> дорівнює 1023 — <code style=\"color: #0ea5e9;\">pause</code> буде 1000</li><li>посередині — приблизно 525</li></ul><p>А в <code style=\"color: #0ea5e9;\">delay</code> можна писати не лише число, а й змінну: <code style=\"color: #0ea5e9;\">delay(pause);</code></p>",
+   "desc": "<div class=\"task-main\"><p>Крутилка керує швидкістю блимання.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Прочитай крутилку й перерахуй у паузу від <code style=\"color: #0ea5e9;\">50</code> до <code style=\"color: #0ea5e9;\">1000</code> мс.<br>2. Світлодіод (13) світить одну паузу, а тоді одну паузу ні.</div>",
+   "hint": "Спершу <code>value</code> і <code>pause</code>, як у теорії. Далі звичайне блимання, лише замість числа — <code>delay(pause);</code>",
+   "starter": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  int pause = map(value, 0, 1023, 50, 1000);\n\n  digitalWrite(13, HIGH);\n  delay(pause);\n  digitalWrite(13, LOW);\n  delay(pause);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Крутилка праворуч — блимає повільно",
+     "ms": 5000,
+     "mode": "rhythm",
+     "play": [
+      [
+       0,
+       "pot",
+       1023
+      ]
+     ]
+    },
+    {
+     "type": "arLed",
+     "name": "Крутилка ліворуч — швидко",
+     "ms": 900,
+     "mode": "rhythm",
+     "slack": 12,
+     "play": [
+      [
+       0,
+       "pot",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar3_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "🌙 Нічник",
+   "xp": 90,
+   "core": true,
+   "circuit": "led:9:white, light:A0:800",
+   "demo": {
+    "play": [
+     [
+      900,
+      "light",
+      60,
+      1300
+     ],
+     [
+      4200,
+      "light",
+      900,
+      1300
+     ]
+    ],
+    "ms": 6500
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Датчик світла</h2><p>Датчик світла теж дає число: у темряві мале, на сонці велике. Щоб прийняти рішення, порівнюємо його з <b>межею</b>:</p><div class=\"code-box\">int light = analogRead(A0);<br><br>if (light &gt; 700) {<br>  // дуже ясно<br>}</div><p>Межу підбирають на місці: у різних кімнатах світло різне.</p>",
+   "desc": "<div class=\"task-main\"><p>Зроби нічник: стемніло — засвітився сам.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Світла (<code style=\"color: #0ea5e9;\">A0</code>) менше ніж <code style=\"color: #0ea5e9;\">300</code> — увімкни світлодіод (9).<br>2. Інакше — вимкни.</div><div class=\"task-note\">Потягни повзунок «Світло» ліворуч — і в кімнаті стемніє.</div>",
+   "hint": "Прочитай датчик у змінну, а далі <code>if (light < 300)</code> … <code>else</code> …",
+   "starter": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(A0);\n\n  if (light < 300) {\n    digitalWrite(9, HIGH);\n  } else {\n    digitalWrite(9, LOW);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Світить лише в темряві",
+     "ms": 4200,
+     "play": [
+      [
+       0,
+       "light",
+       800
+      ],
+      [
+       700,
+       "light",
+       100
+      ],
+      [
+       1500,
+       "light",
+       360
+      ],
+      [
+       2300,
+       "light",
+       240
+      ],
+      [
+       3200,
+       "light",
+       1000
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar3_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "🌈 Шість кольорів",
+   "xp": 110,
+   "circuit": "rgb:11:10:9",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Три світлодіоди в одному</h2><p>RGB-світлодіод — це червоний, зелений і синій разом. Змішуючи їх, дістанеш будь-який колір:</p><ul style=\"padding-left: 20px;\"><li>червоний і зелений — жовтий</li><li>зелений і синій — блакитний</li><li>червоний і синій — пурпуровий</li></ul><p>Щоб не писати щоразу три команди, зроби функцію. У дужках — сила кожного кольору:</p><div class=\"ar-ex\" data-parts=\"rgb:11:10:9\">void color(int r, int g, int b) {\n  analogWrite(11, r);\n  analogWrite(10, g);\n  analogWrite(9, b);\n}\n\nvoid loop() {\n  color(255, 60, 0);\n}</div>",
+   "desc": "<div class=\"task-main\"><p>Нехай світлодіод міняє кольори веселки.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Допиши функцію <code style=\"color: #0ea5e9;\">color</code>: червоний — ніжка 11, зелений — 10, синій — 9.<br>2. Покажи по <code style=\"color: #0ea5e9;\">500</code> мс: червоний, жовтий, зелений, блакитний, синій, пурпуровий.<br>3. Кожна сила — або <code style=\"color: #0ea5e9;\">0</code>, або <code style=\"color: #0ea5e9;\">255</code>.</div>",
+   "hint": "Червоний — <code>color(255, 0, 0);</code>, жовтий — <code>color(255, 255, 0);</code>. Після кожного кольору <code>delay(500);</code>",
+   "starter": "void setup() {\n  pinMode(11, OUTPUT);\n  pinMode(10, OUTPUT);\n  pinMode(9, OUTPUT);\n}\n\nvoid color(int r, int g, int b) {\n  \n}\n\nvoid loop() {\n  color(255, 0, 0);\n  delay(500);\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(11, OUTPUT);\n  pinMode(10, OUTPUT);\n  pinMode(9, OUTPUT);\n}\n\nvoid color(int r, int g, int b) {\n  analogWrite(11, r);\n  analogWrite(10, g);\n  analogWrite(9, b);\n}\n\nvoid loop() {\n  color(255, 0, 0);\n  delay(500);\n  color(255, 255, 0);\n  delay(500);\n  color(0, 255, 0);\n  delay(500);\n  color(0, 255, 255);\n  delay(500);\n  color(0, 0, 255);\n  delay(500);\n  color(255, 0, 255);\n  delay(500);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Шість кольорів по черзі",
+     "ms": 6600,
+     "pwm": true
+    }
+   ]
+  },
+  {
+   "id": "ar3_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "📊 Стовпчик",
+   "xp": 120,
+   "circuit": "led:6:red, led:5:orange, led:4:yellow, led:3:green, led:2:green, pot:A0:300",
+   "demo": {
+    "play": [
+     [
+      400,
+      "pot",
+      1023,
+      1800
+     ],
+     [
+      2800,
+      "pot",
+      0,
+      1800
+     ]
+    ],
+    "ms": 5400
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Скільки засвітити</h2><p>Порівняння теж дає «так» або «ні», тож його можна віддати просто в <code style=\"color: #0ea5e9;\">digitalWrite</code>:</p><div class=\"code-box\">digitalWrite(2, 0 &lt; n);<br>digitalWrite(3, 1 &lt; n);<br>digitalWrite(4, 2 &lt; n);</div><p>Якщо <code style=\"color: #0ea5e9;\">n</code> дорівнює 2, засвітяться перші два. А щоб не писати схожі рядки, візьми цикл: номер ніжки — <code style=\"color: #0ea5e9;\">2 + i</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Що далі крутиш, то більше світлодіодів світить.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Світлодіоди — на ніжках від 2 до 6.<br>2. Перерахуй крутилку (<code style=\"color: #0ea5e9;\">A0</code>) в кількість <code style=\"color: #0ea5e9;\">n</code> від <code style=\"color: #0ea5e9;\">0</code> до <code style=\"color: #0ea5e9;\">5</code>.<br>3. Засвіти перші <code style=\"color: #0ea5e9;\">n</code> світлодіодів, починаючи з ніжки 2, а решту вимкни.</div>",
+   "hint": "<code>int n = map(value, 0, 1023, 0, 5);</code>, а в циклі <code>for (int i = 0; i < 5; i++)</code> один рядок: <code>digitalWrite(2 + i, i < n);</code>",
+   "starter": "void setup() {\n  for (int i = 0; i < 5; i++) {\n    pinMode(2 + i, OUTPUT);\n  }\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  \n}\n",
+   "solution": "void setup() {\n  for (int i = 0; i < 5; i++) {\n    pinMode(2 + i, OUTPUT);\n  }\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  int n = map(value, 0, 1023, 0, 5);\n\n  for (int i = 0; i < 5; i++) {\n    digitalWrite(2 + i, i < n);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Стовпчик росте з крутилкою",
+     "ms": 5000,
+     "play": [
+      [
+       0,
+       "pot",
+       0
+      ],
+      [
+       700,
+       "pot",
+       330
+      ],
+      [
+       1500,
+       "pot",
+       700
+      ],
+      [
+       2300,
+       "pot",
+       1023
+      ],
+      [
+       3200,
+       "pot",
+       520
+      ],
+      [
+       4100,
+       "pot",
+       230
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

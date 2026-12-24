@@ -1,0 +1,642 @@
+{
+ "id": "ar5_robot",
+ "circle": 1,
+ "order": 50,
+ "unit": "Датчики й рух",
+ "title": "Робот",
+ "icon": "ri-robot-2-line",
+ "color": "#ef4444",
+ "desc": "Мотори, датчики й поле: об’їзд перешкод, чорна лінія, слалом і сумо.",
+ "tasks": [
+  {
+   "id": "ar5_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "🏁 До прапорця",
+   "xp": 70,
+   "core": true,
+   "circuit": "robot",
+   "world": {
+    "start": [
+     25,
+     60,
+     0
+    ],
+    "goals": [
+     [
+      150,
+      60,
+      11
+     ]
+    ]
+   },
+   "demo": {
+    "ms": 6500
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Два мотори</h2><p>Кожне колесо робота крутить свій мотор. Керує ними готова функція <code style=\"color: #0ea5e9;\">motors</code> — вона внизу скетча:</p><div class=\"ar-ex\" data-parts=\"robot\" data-world=\"{&quot;start&quot;:[60,60,0]}\" data-ms=\"6000\">motors(200, 200);\ndelay(1500);\nmotors(-200, -200);\ndelay(1500);</div><p>Перше число — сила лівого мотора, друге — правого, від <code style=\"color: #0ea5e9;\">-255</code> до <code style=\"color: #0ea5e9;\">255</code>. Мінус — це назад, а <code style=\"color: #0ea5e9;\">motors(0, 0);</code> — стоп.</p><p>Те, що робиться один раз, пишемо в <code style=\"color: #0ea5e9;\">setup()</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Довези робота до прапорця й зупини.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Зараз він їде лише секунду. Підбери число в <code style=\"color: #0ea5e9;\">delay</code>.<br>2. Зупинитись треба в колі.</div>",
+   "hint": "За секунду робот проїжджає близько 30 см, а до прапорця 125 см. Спробуй <code>4000</code> і підправ.",
+   "starter": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n\n  motors(200, 200);\n  delay(1000);\n  motors(0, 0);\n}\n\nvoid loop() {\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "solution": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n\n  motors(200, 200);\n  delay(4300);\n  motors(0, 0);\n}\n\nvoid loop() {\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "tests": [
+    {
+     "type": "arRobot",
+     "name": "Зупинився біля прапорця",
+     "ms": 12000,
+     "reach": [
+      150,
+      60,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar5_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "↪️ Поворот",
+   "xp": 80,
+   "core": true,
+   "circuit": "robot",
+   "world": {
+    "start": [
+     30,
+     28,
+     0
+    ],
+    "goals": [
+     [
+      142,
+      92,
+      13
+     ]
+    ]
+   },
+   "demo": {
+    "ms": 8200
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Поворот на місці</h2><p>Якщо колеса крутяться в різні боки, робот обертається на місці:</p><div class=\"ar-ex\" data-parts=\"robot\" data-world=\"{&quot;start&quot;:[90,60,0]}\" data-ms=\"5240\">motors(150, -150);\ndelay(410);\nmotors(0, 0);\ndelay(900);</div><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">motors(150, -150);</code> — праворуч</li><li><code style=\"color: #0ea5e9;\">motors(-150, 150);</code> — ліворуч</li></ul><p>За <code style=\"color: #0ea5e9;\">410</code> мс виходить чверть оберту — 90 градусів.</p>",
+   "desc": "<div class=\"task-main\"><p>Проїдь прямо, поверни праворуч і доїдь до прапорця.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Перший рядок руху вже є: робот доїжджає до місця повороту.<br>2. Поверни праворуч.<br>3. Їдь уперед <code style=\"color: #0ea5e9;\">2300</code> мс і зупинись.</div>",
+   "hint": "Після готових рядків: <code>motors(150, -150); delay(410);</code>, тоді <code>motors(200, 200); delay(2300);</code>, тоді <code>motors(0, 0);</code>",
+   "starter": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n\n  // Уперед\n  motors(200, 200);\n  delay(3850);\n\n  // Праворуч\n  \n  // Уперед і стоп\n  motors(0, 0);\n}\n\nvoid loop() {\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "solution": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n\n  // Уперед\n  motors(200, 200);\n  delay(3850);\n\n  // Праворуч\n  motors(150, -150);\n  delay(410);\n\n  // Уперед і стоп\n  motors(200, 200);\n  delay(2300);\n  motors(0, 0);\n}\n\nvoid loop() {\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "tests": [
+    {
+     "type": "arRobot",
+     "name": "Повернув і доїхав до прапорця",
+     "ms": 14000,
+     "reach": [
+      142,
+      92,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar5_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "⬛ Квадрат",
+   "xp": 90,
+   "core": true,
+   "circuit": "robot",
+   "world": {
+    "start": [
+     55,
+     25,
+     0
+    ],
+    "goals": [
+     [
+      125,
+      25,
+      11
+     ],
+     [
+      125,
+      95,
+      11
+     ],
+     [
+      55,
+      95,
+      11
+     ],
+     [
+      55,
+      25,
+      11
+     ]
+    ]
+   },
+   "demo": {
+    "ms": 14500
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Своя команда</h2><p>Рядки, що повторюються, збирають у функцію. Виходить нова команда:</p><div class=\"code-box\">void forward() {<br>  motors(200, 200);<br>  delay(2400);<br>  motors(0, 0);<br>  delay(200);<br>}</div><p>Далі досить написати <code style=\"color: #0ea5e9;\">forward();</code>. Коротка зупинка наприкінці потрібна, щоб робот не ковзав.</p><p>А щоб повторити кілька разів, візьми цикл <code style=\"color: #0ea5e9;\">for</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Об’їдь чотири точки по квадрату.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Функція <code style=\"color: #0ea5e9;\">forward()</code> уже є. Допиши <code style=\"color: #0ea5e9;\">turnRight()</code>: <code style=\"color: #0ea5e9;\">motors(150, -150)</code> на <code style=\"color: #0ea5e9;\">410</code> мс, тоді стоп і <code style=\"color: #0ea5e9;\">200</code> мс паузи.<br>2. У <code style=\"color: #0ea5e9;\">setup()</code> повтори чотири рази: уперед, праворуч.</div>",
+   "hint": "У циклі <code>for (int i = 0; i < 4; i++)</code> два рядки: <code>forward();</code> і <code>turnRight();</code>",
+   "starter": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n\n  // Чотири рази: уперед і праворуч\n  forward();\n}\n\nvoid loop() {\n}\n\nvoid forward() {\n  motors(200, 200);\n  delay(2400);\n  motors(0, 0);\n  delay(200);\n}\n\nvoid turnRight() {\n  \n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "solution": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n\n  // Чотири рази: уперед і праворуч\n  for (int i = 0; i < 4; i++) {\n    forward();\n    turnRight();\n  }\n}\n\nvoid loop() {\n}\n\nvoid forward() {\n  motors(200, 200);\n  delay(2400);\n  motors(0, 0);\n  delay(200);\n}\n\nvoid turnRight() {\n  motors(150, -150);\n  delay(410);\n  motors(0, 0);\n  delay(200);\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "tests": [
+    {
+     "type": "arRobot",
+     "name": "Об’їхав усі чотири точки",
+     "ms": 18000,
+     "visit": [
+      [
+       125,
+       25,
+       11
+      ],
+      [
+       125,
+       95,
+       11
+      ],
+      [
+       55,
+       95,
+       11
+      ],
+      [
+       55,
+       25,
+       11
+      ]
+     ],
+     "stop": true
+    }
+   ]
+  },
+  {
+   "id": "ar5_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "🧱 Стіна попереду",
+   "xp": 90,
+   "core": true,
+   "circuit": "robot",
+   "world": {
+    "start": [
+     22,
+     60,
+     0
+    ],
+    "boxes": [
+     [
+      140,
+      35,
+      16,
+      50
+     ]
+    ]
+   },
+   "demo": {
+    "ms": 6000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Робот бачить</h2><p>Очі робота — датчик відстані. Готова функція <code style=\"color: #0ea5e9;\">distance()</code> каже, скільки сантиметрів до перешкоди.</p><p>Щоб їхати, <b>доки</b> попереду вільно, бери цикл <code style=\"color: #0ea5e9;\">while</code>:</p><div class=\"ar-ex\" data-parts=\"robot\" data-world=\"{&quot;start&quot;:[25,60,0],&quot;boxes&quot;:[[150,35,16,50]]}\" data-ms=\"5200\">motors(180, 180);\nwhile (distance() &gt; 50) {\n}\nmotors(0, 0);\ndelay(1500);</div><p>Цикл порожній: робот уже їде, треба лише дочекатись.</p>",
+   "desc": "<div class=\"task-main\"><p>Під’їдь до коробки й зупинись, не торкнувшись її.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Їдь, доки до перешкоди більше ніж <code style=\"color: #0ea5e9;\">20</code> см.<br>2. Тоді стоп.</div><div class=\"task-note\">Під час перевірки коробка стоятиме в різних місцях, тож підібрати час не вийде.</div>",
+   "hint": "Після <code>motors(200, 200);</code> чекай: <code>while (distance() > 20) { }</code>. А тоді <code>motors(0, 0);</code>",
+   "starter": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n  pinMode(12, OUTPUT);\n\n  motors(200, 200);\n  \n  motors(0, 0);\n}\n\nvoid loop() {\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n\n// Готова функція: скільки сантиметрів до перешкоди\nint distance() {\n  digitalWrite(12, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(12, LOW);\n  return pulseIn(11, HIGH) / 58;\n}\n",
+   "solution": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n  pinMode(12, OUTPUT);\n\n  motors(200, 200);\n  while (distance() > 20) {\n  }\n  motors(0, 0);\n}\n\nvoid loop() {\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n\n// Готова функція: скільки сантиметрів до перешкоди\nint distance() {\n  digitalWrite(12, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(12, LOW);\n  return pulseIn(11, HIGH) / 58;\n}\n",
+   "tests": [
+    {
+     "type": "arRobot",
+     "name": "Зупинився перед коробкою",
+     "ms": 9000,
+     "gap": [
+      5,
+      26
+     ],
+     "noHit": true,
+     "worlds": [
+      {
+       "start": [
+        22,
+        60,
+        0
+       ],
+       "boxes": [
+        [
+         140,
+         35,
+         16,
+         50
+        ]
+       ]
+      },
+      {
+       "start": [
+        22,
+        60,
+        0
+       ],
+       "boxes": [
+        [
+         95,
+         35,
+         16,
+         50
+        ]
+       ]
+      },
+      {
+       "start": [
+        22,
+        60,
+        0
+       ],
+       "boxes": [
+        [
+         160,
+         35,
+         16,
+         50
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar5_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "🧭 Сам собі водій",
+   "xp": 110,
+   "core": true,
+   "circuit": "robot",
+   "world": {
+    "start": [
+     25,
+     60,
+     -20
+    ],
+    "boxes": [
+     [
+      62,
+      34,
+      16,
+      16
+     ],
+     [
+      112,
+      70,
+      16,
+      16
+     ]
+    ]
+   },
+   "demo": {
+    "ms": 26000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Подивився — вирішив — поїхав</h2><p>Робот без водія весь час повторює те саме: міряє відстань, вибирає й рухається. Для цього й потрібен <code style=\"color: #0ea5e9;\">loop()</code>:</p><div class=\"code-box\">if (distance() &lt; 25) {<br>  // перешкода: повертай<br>} else {<br>  // вільно: вперед<br>}</div><p>Паузи тут не потрібні: <code style=\"color: #0ea5e9;\">loop()</code> повторюється так швидко, що робот устигає помітити все.</p>",
+   "desc": "<div class=\"task-main\"><p>Нехай робот сам їздить кімнатою й нікуди не врізається.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. До перешкоди менше ніж <code style=\"color: #0ea5e9;\">25</code> см — повертай на місці: <code style=\"color: #0ea5e9;\">motors(150, -150)</code>.<br>2. Інакше — вперед: <code style=\"color: #0ea5e9;\">motors(180, 180)</code>.</div>",
+   "hint": "Один <code>if … else</code> у <code>loop()</code>, у кожній гілці по одному рядку <code>motors</code>.",
+   "starter": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  \n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n\n// Готова функція: скільки сантиметрів до перешкоди\nint distance() {\n  digitalWrite(12, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(12, LOW);\n  return pulseIn(11, HIGH) / 58;\n}\n",
+   "solution": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  if (distance() < 25) {\n    motors(150, -150);\n  } else {\n    motors(180, 180);\n  }\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n\n// Готова функція: скільки сантиметрів до перешкоди\nint distance() {\n  digitalWrite(12, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(12, LOW);\n  return pulseIn(11, HIGH) / 58;\n}\n",
+   "tests": [
+    {
+     "type": "arRobot",
+     "name": "Їздить і не врізається",
+     "ms": 26000,
+     "noHit": true,
+     "far": 220
+    }
+   ]
+  },
+  {
+   "id": "ar5_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "➰ По лінії",
+   "xp": 120,
+   "core": true,
+   "circuit": "robot",
+   "world": {
+    "start": [
+     34,
+     62,
+     -90
+    ],
+    "line": [
+     [
+      34,
+      60
+     ],
+     [
+      45,
+      28
+     ],
+     [
+      80,
+      22
+     ],
+     [
+      104,
+      40
+     ],
+     [
+      134,
+      24
+     ],
+     [
+      160,
+      44
+     ],
+     [
+      156,
+      86
+     ],
+     [
+      122,
+      98
+     ],
+     [
+      92,
+      82
+     ],
+     [
+      56,
+      100
+     ]
+    ],
+    "closed": true
+   },
+   "demo": {
+    "ms": 30000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Датчики лінії</h2><p>Під носом у робота два датчики, лівий і правий. <code style=\"color: #0ea5e9;\">digitalRead</code> каже <code style=\"color: #0ea5e9;\">HIGH</code>, якщо під датчиком чорне, і <code style=\"color: #0ea5e9;\">LOW</code>, якщо біле.</p><ul style=\"padding-left: 20px;\"><li>обидва бачать біле — лінія між ними, їдь прямо</li><li>лівий побачив чорне — повертай ліворуч</li><li>правий побачив чорне — повертай праворуч</li></ul><p>Щоб повернути ліворуч, зупини ліве колесо, а правим їдь: <code style=\"color: #0ea5e9;\">motors(0, 150);</code></p>",
+   "desc": "<div class=\"task-main\"><p>Проїдь повне коло по чорній лінії.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Лівий датчик (ніжка 2) бачить чорне — <code style=\"color: #0ea5e9;\">motors(0, 150)</code>.<br>2. Правий (ніжка 3) бачить чорне — <code style=\"color: #0ea5e9;\">motors(150, 0)</code>.<br>3. Інакше — вперед: <code style=\"color: #0ea5e9;\">motors(150, 150)</code>.</div>",
+   "hint": "<code>if (digitalRead(2) == HIGH)</code> … <code>else if (digitalRead(3) == HIGH)</code> … <code>else</code> …",
+   "starter": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  \n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "solution": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  if (digitalRead(2) == HIGH) {\n    motors(0, 150);\n  } else if (digitalRead(3) == HIGH) {\n    motors(150, 0);\n  } else {\n    motors(150, 150);\n  }\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "tests": [
+    {
+     "type": "arRobot",
+     "name": "Проїхав повне коло",
+     "ms": 40000,
+     "laps": 1
+    }
+   ]
+  },
+  {
+   "id": "ar5_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "⛷️ Слалом",
+   "xp": 140,
+   "circuit": "robot",
+   "world": {
+    "start": [
+     12,
+     60,
+     0
+    ],
+    "line": [
+     [
+      8,
+      60
+     ],
+     [
+      26,
+      60
+     ],
+     [
+      44,
+      38
+     ],
+     [
+      66,
+      34
+     ],
+     [
+      84,
+      60
+     ],
+     [
+      102,
+      86
+     ],
+     [
+      124,
+      82
+     ],
+     [
+      142,
+      60
+     ],
+     [
+      160,
+      60
+     ],
+     [
+      170,
+      60
+     ]
+    ],
+    "marks": [
+     [
+      166,
+      50,
+      4,
+      20
+     ]
+    ],
+    "cones": [
+     [
+      45,
+      62
+     ],
+     [
+      66,
+      60
+     ],
+     [
+      102,
+      60
+     ],
+     [
+      124,
+      58
+     ]
+    ]
+   },
+   "demo": {
+    "ms": 14000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Особливий випадок — першим</h2><p>Умови перевіряються згори вниз, і спрацьовує <b>перша</b>, що справдилась. Тому рідкісний випадок ставлять на початок:</p><div class=\"code-box\">if (digitalRead(2) == HIGH &amp;&amp;<br>    digitalRead(3) == HIGH) {<br>  // обидва бачать чорне<br>} else if (digitalRead(2) == HIGH) {<br>  // лише лівий<br>}</div><p>Якби спершу стояла перевірка лівого датчика, до фінішу черга ніколи б не дійшла: робот завжди просто повертав би ліворуч.</p>",
+   "desc": "<div class=\"task-main\"><p>Як на змаганнях: пройди змійку й стань на фініші.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Їдь по лінії, як у попередньому завданні.<br>2. Фініш — широка чорна смуга: чорне бачать <b>обидва</b> датчики. Там зупинись.</div>",
+   "hint": "Умову про обидва датчики став <b>першою</b>: <code>if (digitalRead(2) == HIGH && digitalRead(3) == HIGH)</code>. Інакше спрацює поворот.",
+   "starter": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  \n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "solution": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  if (digitalRead(2) == HIGH && digitalRead(3) == HIGH) {\n    motors(0, 0);\n  } else if (digitalRead(2) == HIGH) {\n    motors(0, 150);\n  } else if (digitalRead(3) == HIGH) {\n    motors(150, 0);\n  } else {\n    motors(150, 150);\n  }\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n",
+   "tests": [
+    {
+     "type": "arRobot",
+     "name": "Пройшов змійку й став на фініші",
+     "ms": 26000,
+     "visit": [
+      [
+       55,
+       35,
+       9
+      ],
+      [
+       84,
+       60,
+       9
+      ],
+      [
+       113,
+       85,
+       9
+      ]
+     ],
+     "reach": [
+      160,
+      60,
+      9
+     ],
+     "stop": true
+    }
+   ]
+  },
+  {
+   "id": "ar5_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "🤼 Сумо",
+   "xp": 150,
+   "circuit": "robot",
+   "world": {
+    "open": true,
+    "start": [
+     66,
+     60,
+     180
+    ],
+    "ring": [
+     90,
+     60,
+     50
+    ],
+    "opp": [
+     116,
+     60,
+     180
+    ],
+    "boxes": [
+     [
+      26,
+      3,
+      16,
+      12
+     ]
+    ],
+    "cone": 0.16
+   },
+   "demo": {
+    "ms": 9000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Правила сумо</h2><p>Двоє роботів у чорному колі з білим краєм. Програє той, хто перший опиниться за краєм.</p><ul style=\"padding-left: 20px;\"><li>датчик бачить біле (<code style=\"color: #0ea5e9;\">LOW</code>) — це край, треба назад</li><li>суперник близько — штовхай щосили</li><li>нікого не видно — крутись і шукай</li></ul><p>Порядок умов важливий: спершу власна безпека, а вже тоді атака.</p>",
+   "desc": "<div class=\"task-main\"><p>Знайди суперника й виштовхни його з кола. Сам не вилети.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Хоч один датчик лінії (2 або 3) бачить <code style=\"color: #0ea5e9;\">LOW</code> — назад: <code style=\"color: #0ea5e9;\">motors(-200, -200)</code> на <code style=\"color: #0ea5e9;\">400</code> мс, тоді відвернись: <code style=\"color: #0ea5e9;\">motors(150, -150)</code> на <code style=\"color: #0ea5e9;\">300</code> мс.<br>2. Інакше, якщо <code style=\"color: #0ea5e9;\">distance()</code> менша за <code style=\"color: #0ea5e9;\">60</code>, — уперед на повну: <code style=\"color: #0ea5e9;\">motors(255, 255)</code>.<br>3. Інакше — крутись: <code style=\"color: #0ea5e9;\">motors(110, -110)</code>.</div><div class=\"task-note\">Датчик бачить і коробку за колом, тож без перевірки краю робот вилетить. А суперник під час перевірки стоятиме в різних місцях.</div>",
+   "hint": "Перша умова: <code>if (digitalRead(2) == LOW || digitalRead(3) == LOW)</code>, а після неї <code>else if (distance() < 60)</code> і <code>else</code>.",
+   "starter": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  \n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n\n// Готова функція: скільки сантиметрів до перешкоди\nint distance() {\n  digitalWrite(12, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(12, LOW);\n  return pulseIn(11, HIGH) / 58;\n}\n",
+   "solution": "void setup() {\n  for (int pin = 5; pin <= 10; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW || digitalRead(3) == LOW) {\n    motors(-200, -200);\n    delay(400);\n    motors(150, -150);\n    delay(300);\n  } else if (distance() < 60) {\n    motors(255, 255);\n  } else {\n    motors(110, -110);\n  }\n}\n\n// Готова функція: сила лівого й правого моторів, від -255 до 255\nvoid motors(int left, int right) {\n  digitalWrite(7, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(5, abs(left));\n  digitalWrite(9, right > 0);\n  digitalWrite(10, right < 0);\n  analogWrite(6, abs(right));\n}\n\n// Готова функція: скільки сантиметрів до перешкоди\nint distance() {\n  digitalWrite(12, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(12, LOW);\n  return pulseIn(11, HIGH) / 58;\n}\n",
+   "tests": [
+    {
+     "type": "arRobot",
+     "name": "Виштовхнув суперника",
+     "ms": 25000,
+     "push": true,
+     "worlds": [
+      {
+       "open": true,
+       "start": [
+        66,
+        60,
+        180
+       ],
+       "ring": [
+        90,
+        60,
+        50
+       ],
+       "opp": [
+        116,
+        60,
+        180
+       ],
+       "boxes": [
+        [
+         26,
+         3,
+         16,
+         12
+        ]
+       ],
+       "cone": 0.16
+      },
+      {
+       "open": true,
+       "start": [
+        66,
+        60,
+        180
+       ],
+       "ring": [
+        90,
+        60,
+        50
+       ],
+       "opp": [
+        100,
+        92,
+        270
+       ],
+       "boxes": [
+        [
+         26,
+         3,
+         16,
+         12
+        ]
+       ],
+       "cone": 0.16
+      },
+      {
+       "open": true,
+       "start": [
+        66,
+        60,
+        180
+       ],
+       "ring": [
+        90,
+        60,
+        50
+       ],
+       "opp": [
+        84,
+        26,
+        90
+       ],
+       "boxes": [
+        [
+         26,
+         3,
+         16,
+         12
+        ]
+       ],
+       "cone": 0.16
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

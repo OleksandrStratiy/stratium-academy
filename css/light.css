@@ -78,6 +78,7 @@ html[data-theme="light"] [data-open-course="web_basics"]{ --cc: 196 74 12; }
 html[data-theme="light"] [data-open-course="cpp_basics"]{ --cc: 0 104 139; }
 html[data-theme="light"] [data-open-course="bit_game"]{ --cc: 22 128 74; }
 html[data-theme="light"] [data-open-course^="pygame"]{ --cc: 109 58 224; }
+html[data-theme="light"] [data-open-course^="arduino"]{ --cc: 190 24 93; }
 html[data-theme="light"] [data-open-course="practice"]{ --cc: 10 122 67; }
 
 /* ───── рівні та модулі ───── */

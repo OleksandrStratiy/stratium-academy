@@ -1,0 +1,50 @@
+/* ==========================
+   КУРС ARDUINO
+   Плата й деталі праворуч біля коду, живий зразок над умовою, приклади в теорії.
+   Вікно, смужки й кнопки — ті самі, що в курсі Pygame (css/pygame.css); малюнок — js/app/arduino/ar-draw.js
+========================== */
+.ar-svg{ display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.ar-shade{ stroke: #0a0f1e; stroke-opacity: .38; stroke-linecap: round; transform: translate(1.5px, 2.5px); } .ar-shade ~ path{ stroke-linecap: round; } .ar-shine{ stroke: #fff; stroke-opacity: .45; stroke-linecap: round; transform: translate(-1px, -.8px); }
+.ar-trace{ stroke: #2aa3b7; stroke-opacity: .55; stroke-width: 2; } .ar-leg{ stroke: #aab3c2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .ar-gloss{ stroke: #fff; stroke-opacity: .5; stroke-width: 3; stroke-linecap: round; }
+.ar-svg text{ font-family: var(--font, inherit); text-anchor: middle; }
+.ar-silk text{ fill: #dff5f9; font-size: 7.6px; font-weight: 700; } .ar-uno{ fill: #fff; font-size: 23px; font-weight: 900; font-style: italic; letter-spacing: -.5px; } .ar-chipname{ fill: #9aa4b8; font-size: 9.5px; font-weight: 700; letter-spacing: .5px; }
+.ar-chip rect{ fill: #fff; stroke-width: 2.4; } .ar-chip text{ fill: #14203a; font-size: 13px; font-weight: 800; }
+.ar-btn{ cursor: pointer; } .ar-cap{ transition: transform .06s; transform-box: fill-box; transform-origin: center; } .ar-cap text{ fill: #fff; font-size: 17px; font-weight: 800; } .ar-btn.on .ar-cap{ transform: translateY(2px) scale(.9); filter: brightness(.82); }
+.ar-turn, .ar-thing{ cursor: grab; } .ar-turn:active, .ar-thing:active{ cursor: grabbing; }
+.ar-mix{ fill: var(--mix); } .ar-mixstop{ stop-color: var(--mix); }
+.ar-waves circle{ stroke: #ffc53d; stroke-width: 3; } .ar-waves rect{ fill: #0d1730; } .ar-waves text{ fill: #ffe08a; font-size: 13px; font-weight: 800; }
+.ar-deg{ fill: #c7d3ee; font-size: 13px; font-weight: 700; } .ar-cm{ fill: #4c3b0c; font-size: 12px; font-weight: 800; } .ar-dist{ fill: #ffe08a; font-size: 14px; font-weight: 800; }
+.ar-beam{ fill: #38bdf8; fill-opacity: .22; stroke: #38bdf8; stroke-opacity: .5; } .ar-trail{ stroke: #2f7dff; stroke-opacity: .45; stroke-width: 4; stroke-dasharray: 1 9; stroke-linecap: round; }
+.ar-num{ fill: #b36b00; font-size: 20px; font-weight: 900; } .ar-goal.on circle{ fill: #22c55e; fill-opacity: .3; stroke: #15803d; stroke-dasharray: none; } .ar-goal.on text{ fill: #15803d; }
+.ar-eye{ fill: #fff; stroke: #0b1830; stroke-width: 2; } .ar-eye.on{ fill: #ff2f2f; }
+
+/* рівний шрифт у редакторі: у println не сплутаєш l та I, а відступи видно */
+#view-lesson [data-lang="arduino"] .CodeMirror *{ font-family: var(--mono); font-variant-ligatures: none; } #view-lesson [data-lang="arduino"] .CodeMirror{ font-size: 16px; letter-spacing: 0; word-spacing: 0; }
+
+/* ───── вікно з платою ───── */
+.ar-win .pg-view{ background: #1d2a49; } .ar-scene{ position: absolute; inset: 0; }
+.ar-win .pg-view:focus-visible{ box-shadow: inset 0 0 0 3px #ffd23f; } .ar-win [data-state="run"] .pg-view:focus::after, #arStage .pg-view:focus::after{ display: none; } #arStage[data-state="run"] .pg-view:focus:not(:focus-visible){ box-shadow: none; }
+.ar-body{ display: grid; } .ar-tip{ font-size: 12.5px; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px; }
+#arStage .pg-slot{ width: min(100%, calc((100vh - 392px - var(--ar-more, 0px)) * 1.5)); }
+#arStage.has-ins{ --ar-more: 44px; } #arStage.has-mon{ --ar-more: 84px; } #arStage.has-ins.has-mon{ --ar-more: 128px; }
+.ar-mon{ position: relative; height: 84px; background: #0d1426; color: #d7f5e3; } .ar-mon:has(form:not([hidden])){ height: 122px; } .ar-mon[hidden]{ display: none; }
+.ar-mon__h{ position: absolute; z-index: 1; top: 6px; right: 14px; display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 8px; background: rgb(255 255 255 / .07); font-size: 12px; font-weight: 700; color: #a9b8d8; pointer-events: none; }
+.ar-mon pre{ position: absolute; inset: 0; margin: 0; padding: 7px 13px; overflow: auto; font: 600 14.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; } .ar-mon:has(form:not([hidden])) pre{ bottom: 38px; }
+.ar-mon form{ position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 38px; border-top: 1px solid rgb(255 255 255 / .12); } .ar-mon form[hidden]{ display: none; } .ar-mon input{ flex: 1; min-width: 0; padding: 0 10px; border: 0; background: none; color: #fff; font: 600 14px var(--mono); } .ar-mon input:focus{ outline: none; background: rgb(255 255 255 / .06); } .ar-mon form button{ width: 40px; border: 0; background: none; color: #7dd3fc; font-size: 17px; cursor: pointer; }
+.ar-out{ margin: 0; padding: 6px 12px; height: calc(3 * 1.45em + 12px); overflow: hidden; background: #0d1426; color: #d7f5e3; font: 600 13px/1.45 var(--mono); white-space: pre-wrap; }
+.ar-ins{ background: var(--pg-bar); color: var(--pg-ink); } .ar-in{ display: grid; grid-template-columns: auto minmax(0, 1fr) 56px; align-items: center; gap: 12px; min-height: 44px; padding: 0 13px; font-size: 14px; font-weight: 700; } .ar-in + .ar-in{ border-top: 1px solid rgb(128 144 180 / .25); } .ar-in input{ width: 100%; height: 22px; margin: 0; padding: 0; accent-color: #2f7dff; cursor: pointer; } .ar-in output{ font: 700 14px var(--mono); text-align: right; white-space: nowrap; }
+.ar-hud{ display: flex; flex-wrap: wrap; gap: 3px 18px; align-items: center; min-height: 38px; padding: 5px 13px; font-size: 13.5px; font-weight: 600; } .ar-hud b{ display: inline-block; font-family: var(--mono); font-weight: 800; } .ar-hud b[data-h="l"], .ar-hud b[data-h="r"]{ min-width: 2.5em; }
+.ar-wires{ margin-top: 6px; padding: 10px 14px; border-radius: 13px; background: var(--ws-soft); font-size: 14px; line-height: 1.5; } .ar-wires[hidden]{ display: none; } .ar-wires ul{ margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .ar-wires b{ display: block; }
+.ar-ear{ display: inline-flex; align-items: center; gap: 5px; height: 25px; padding: 0 10px; border: 0; border-radius: 8px; background: #ffd23f; color: #2b2000; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; } .pg-sample .pg-title .ar-ear i{ display: inline-block; font-size: 15px; opacity: 1; }
+.ar-win.mini .pg-title:has(.ar-ear){ display: flex; }
+
+/* ───── «Має бути / У тебе» у звіті ───── */
+.ar-tl{ display: grid; gap: 4px; margin-top: 9px; } .ar-tl p{ margin: 5px 0 0; font-size: 13px; font-weight: 700; color: var(--text-dim); }
+.ar-tl__r{ display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 8px; } .ar-tl__r b{ font: 700 12.5px/1 var(--mono); text-align: right; white-space: nowrap; }
+.ar-tl__r span{ position: relative; height: 19px; border-radius: 5px; background: var(--ws-soft); overflow: hidden; } .ar-tl__r i{ position: absolute; top: 0; bottom: 0; overflow: hidden; border-radius: 3px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); color: #14203a; font: 700 11.5px/19px var(--mono); text-align: center; } .ar-tl__r u{ position: absolute; top: 0; bottom: 0; width: 2px; background: #ff2d55; }
+.ar-tl .is-in span{ height: 11px; } .ar-tl__x span{ height: 15px; background: none; overflow: visible; } .ar-tl__x em{ position: absolute; transform: translateX(-50%); font: 600 11.5px/15px var(--mono); font-style: normal; color: var(--text-dim); white-space: nowrap; }
+
+@media (min-width: 981px) and (max-width: 1179px){ #arStage .pg-slot{ width: min(100%, calc((54vh - 134px - var(--ar-more, 0px)) * 1.5)); } .ar-tip{ display: none; } }
+@media (max-width: 980px){ #arStage .pg-slot{ width: 100%; } }
+@media (max-width: 560px){ .ar-tip{ display: none; } }
+.ar-win:fullscreen .ar-body{ flex: 1; min-height: 0; } .ar-win:fullscreen .pg-view{ height: 100%; }

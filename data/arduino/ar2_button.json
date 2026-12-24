@@ -1,0 +1,691 @@
+{
+ "id": "ar2_button",
+ "circle": 1,
+ "order": 20,
+ "unit": "Світло й кнопки",
+ "title": "Кнопка",
+ "icon": "ri-toggle-line",
+ "color": "#22c55e",
+ "desc": "Плата слухає, що ти робиш: ліхтарик, сейф, лічильник, вимикач і гра на реакцію.",
+ "tasks": [
+  {
+   "id": "ar2_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "👆 Ліхтарик",
+   "xp": 60,
+   "core": true,
+   "circuit": "led:9:white, button:4:blue",
+   "demo": {
+    "play": [
+     [
+      900,
+      "b1",
+      1
+     ],
+     [
+      2200,
+      "b1",
+      0
+     ],
+     [
+      3300,
+      "b1",
+      1
+     ],
+     [
+      4200,
+      "b1",
+      0
+     ]
+    ],
+    "ms": 5200
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Кнопка</h2><p>Кнопку читає команда <code style=\"color: #0ea5e9;\">digitalRead</code>. Ніжку для неї налаштовують так: <code style=\"color: #0ea5e9;\">pinMode(2, INPUT_PULLUP);</code></p><ul style=\"padding-left: 20px;\"><li>кнопку відпущено — <code style=\"color: #0ea5e9;\">HIGH</code></li><li>кнопку натиснуто — <code style=\"color: #0ea5e9;\">LOW</code></li></ul><p>Запам’ятай: натиснуто — це <code style=\"color: #0ea5e9;\">LOW</code>. А вибирає, що робити, умова <code style=\"color: #0ea5e9;\">if</code>. Порівнюють <b>двома</b> знаками рівності:</p><div class=\"ar-ex\" data-parts=\"led:13:yellow, button:2:green\" data-play=\"[[700,&quot;b1&quot;,1],[1700,&quot;b1&quot;,0]]\" data-ms=\"2800\">if (digitalRead(2) == LOW) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}</div>",
+   "desc": "<div class=\"task-main\"><p>Зроби ліхтарик: світить, лише поки тримаєш кнопку.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Кнопка — на ніжці 4, світлодіод — на ніжці 9.<br>2. Натиснуто — світить, відпущено — ні.</div><div class=\"task-note\">Тисни на кнопку просто на малюнку або клавішею 1.</div>",
+   "hint": "Візьми умову з прикладу, але номери ніжок інші: кнопка <code>4</code>, світлодіод <code>9</code>.",
+   "starter": "void setup() {\n  pinMode(9, OUTPUT);\n  pinMode(4, INPUT_PULLUP);\n}\n\nvoid loop() {\n  // Якщо кнопку натиснуто — світи, інакше ні\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(9, OUTPUT);\n  pinMode(4, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(4) == LOW) {\n    digitalWrite(9, HIGH);\n  } else {\n    digitalWrite(9, LOW);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Світить, лише поки тримаєш",
+     "ms": 4000,
+     "play": [
+      [
+       600,
+       "b1",
+       1
+      ],
+      [
+       1400,
+       "b1",
+       0
+      ],
+      [
+       2200,
+       "b1",
+       1
+      ],
+      [
+       3000,
+       "b1",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar2_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "🧊 Холодильник",
+   "xp": 60,
+   "core": true,
+   "circuit": "led:13:yellow, button:2:white",
+   "demo": {
+    "play": [
+     [
+      0,
+      "b1",
+      1
+     ],
+     [
+      1500,
+      "b1",
+      0
+     ],
+     [
+      3200,
+      "b1",
+      1
+     ]
+    ],
+    "ms": 4700
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Значення у змінній</h2><p>У холодильнику теж є кнопка: зачинені двері тиснуть на неї.</p><p>Прочитане можна зберегти у змінну. Тоді умова читається як речення:</p><div class=\"code-box\">int door = digitalRead(2);<br><br>if (door == LOW) {<br>  // двері зачинено<br>}</div><p><code style=\"color: #0ea5e9;\">int</code> створює змінну для цілого числа. А <code style=\"color: #0ea5e9;\">HIGH</code> і <code style=\"color: #0ea5e9;\">LOW</code> — це якраз числа: 1 і 0.</p>",
+   "desc": "<div class=\"task-main\"><p>Лампа в холодильнику світить, коли двері <b>відчинено</b>.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Двері зачинено — кнопку (2) натиснуто — лампа (13) не світить.<br>2. Двері відчинено — кнопку відпущено — світить.</div>",
+   "hint": "Це ліхтарик навпаки: за <code>LOW</code> лампу вимкни, інакше ввімкни.",
+   "starter": "void setup() {\n  pinMode(13, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int door = digitalRead(2);\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(13, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int door = digitalRead(2);\n\n  if (door == LOW) {\n    digitalWrite(13, LOW);\n  } else {\n    digitalWrite(13, HIGH);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Світить лише з відчиненими дверима",
+     "ms": 4000,
+     "play": [
+      [
+       600,
+       "b1",
+       1
+      ],
+      [
+       1600,
+       "b1",
+       0
+      ],
+      [
+       2400,
+       "b1",
+       1
+      ],
+      [
+       3200,
+       "b1",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar2_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎛️ Увімкни й вимкни",
+   "xp": 70,
+   "core": true,
+   "circuit": "led:13:white, button:2:green, button:3:red",
+   "demo": {
+    "play": [
+     [
+      700,
+      "b1",
+      1
+     ],
+     [
+      950,
+      "b1",
+      0
+     ],
+     [
+      2300,
+      "b2",
+      1
+     ],
+     [
+      2550,
+      "b2",
+      0
+     ]
+    ],
+    "ms": 4000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Світлодіод пам’ятає</h2><p>Увімкнений світлодіод світить, доки інша команда його не вимкне. Тому тут <code style=\"color: #0ea5e9;\">else</code> зайвий: кнопку вже відпустили, а світло лишилось.</p><div class=\"ar-ex\" data-parts=\"led:13:blue, button:2:yellow\" data-play=\"[[900,&quot;b1&quot;,1],[1200,&quot;b1&quot;,0]]\" data-ms=\"2600\">if (digitalRead(2) == LOW) {\n  digitalWrite(13, HIGH);\n}</div>",
+   "desc": "<div class=\"task-main\"><p>Зелена кнопка вмикає лампу, червона — вимикає.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Натиснули зелену (2) — лампа (13) світить і далі.<br>2. Натиснули червону (3) — гасне.</div>",
+   "hint": "Два окремі <code>if</code> без <code>else</code>: один для <code>GREEN</code>, другий для <code>RED</code>.",
+   "starter": "const int LAMP = 13;\nconst int GREEN = 2;\nconst int RED = 3;\n\nvoid setup() {\n  pinMode(LAMP, OUTPUT);\n  pinMode(GREEN, INPUT_PULLUP);\n  pinMode(RED, INPUT_PULLUP);\n}\n\nvoid loop() {\n  // Зелена кнопка\n  \n  // Червона кнопка\n  \n}\n",
+   "solution": "const int LAMP = 13;\nconst int GREEN = 2;\nconst int RED = 3;\n\nvoid setup() {\n  pinMode(LAMP, OUTPUT);\n  pinMode(GREEN, INPUT_PULLUP);\n  pinMode(RED, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(GREEN) == LOW) {\n    digitalWrite(LAMP, HIGH);\n  }\n  if (digitalRead(RED) == LOW) {\n    digitalWrite(LAMP, LOW);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Зелена вмикає, червона вимикає",
+     "ms": 5000,
+     "play": [
+      [
+       500,
+       "b1",
+       1
+      ],
+      [
+       700,
+       "b1",
+       0
+      ],
+      [
+       1700,
+       "b2",
+       1
+      ],
+      [
+       1900,
+       "b2",
+       0
+      ],
+      [
+       2800,
+       "b1",
+       1
+      ],
+      [
+       3000,
+       "b1",
+       0
+      ],
+      [
+       3500,
+       "b1",
+       1
+      ],
+      [
+       3700,
+       "b1",
+       0
+      ],
+      [
+       4200,
+       "b2",
+       1
+      ],
+      [
+       4400,
+       "b2",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar2_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "🔐 Сейф",
+   "xp": 80,
+   "core": true,
+   "circuit": "led:13:red, led:12:green, button:3:yellow, button:2:yellow",
+   "demo": {
+    "play": [
+     [
+      700,
+      "b1",
+      1
+     ],
+     [
+      1300,
+      "b1",
+      0
+     ],
+     [
+      1900,
+      "b2",
+      1
+     ],
+     [
+      2500,
+      "b2",
+      0
+     ],
+     [
+      3100,
+      "b1",
+      1
+     ],
+     [
+      3400,
+      "b2",
+      1
+     ],
+     [
+      4900,
+      "b1",
+      0
+     ],
+     [
+      4900,
+      "b2",
+      0
+     ]
+    ],
+    "ms": 6000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дві умови разом</h2><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">a &amp;&amp; b</code> — «і»: мають справдитись обидві</li><li><code style=\"color: #0ea5e9;\">a || b</code> — «або»: досить однієї</li></ul><div class=\"ar-ex\" data-parts=\"led:13:blue, button:3:white, button:2:white\" data-play=\"[[600,&quot;b1&quot;,1],[1200,&quot;b1&quot;,0],[1800,&quot;b2&quot;,1],[2400,&quot;b2&quot;,0]]\" data-ms=\"3200\">if (digitalRead(3) == LOW || digitalRead(2) == LOW) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}</div><p>Кожну кнопку порівнюємо окремо, навіть якщо умова одна.</p>",
+   "desc": "<div class=\"task-main\"><p>Сейф відчиняється, лише коли натиснуто <b>обидві</b> кнопки разом.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Обидві натиснуто — світить зелений (12), червоний (13) гасне.<br>2. Інакше — світить червоний, зелений ні.</div><div class=\"task-note\">Мишкою дві кнопки разом не натиснеш: тримай клавіші 1 і 2.</div>",
+   "hint": "У прикладі «або» <code>||</code>, а тут потрібне «і»: <code>&&</code>. У кожній гілці дві команди: один увімкни, другий вимкни.",
+   "starter": "void setup() {\n  pinMode(13, OUTPUT);\n  pinMode(12, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n  pinMode(3, INPUT_PULLUP);\n}\n\nvoid loop() {\n  // Обидві кнопки: 3 і 2\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(13, OUTPUT);\n  pinMode(12, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n  pinMode(3, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(3) == LOW && digitalRead(2) == LOW) {\n    digitalWrite(12, HIGH);\n    digitalWrite(13, LOW);\n  } else {\n    digitalWrite(12, LOW);\n    digitalWrite(13, HIGH);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Зелений — лише коли обидві",
+     "ms": 5000,
+     "play": [
+      [
+       500,
+       "b1",
+       1
+      ],
+      [
+       1000,
+       "b1",
+       0
+      ],
+      [
+       1500,
+       "b2",
+       1
+      ],
+      [
+       2000,
+       "b2",
+       0
+      ],
+      [
+       2500,
+       "b1",
+       1
+      ],
+      [
+       2900,
+       "b2",
+       1
+      ],
+      [
+       3500,
+       "b1",
+       0
+      ],
+      [
+       4000,
+       "b2",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar2_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "🔢 Скільки натискань?",
+   "xp": 80,
+   "core": true,
+   "circuit": "button:2:red",
+   "demo": {
+    "play": [
+     [
+      600,
+      "b1",
+      1
+     ],
+     [
+      850,
+      "b1",
+      0
+     ],
+     [
+      1500,
+      "b1",
+      1
+     ],
+     [
+      1750,
+      "b1",
+      0
+     ],
+     [
+      2400,
+      "b1",
+      1
+     ],
+     [
+      2650,
+      "b1",
+      0
+     ]
+    ],
+    "ms": 4000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Монітор порту</h2><p>Плата вміє надсилати текст на комп’ютер. Його видно в <b>моніторі порту</b> — він праворуч від плати.</p><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">Serial.begin(9600);</code> — увімкнути зв’язок, один раз у <code style=\"color: #0ea5e9;\">setup()</code></li><li><code style=\"color: #0ea5e9;\">Serial.println(count);</code> — надіслати число й перейти на новий рядок</li></ul><p>Плата читає кнопку тисячі разів на секунду. Щоб одне натискання не рахувалось багато разів, чекають, доки кнопку відпустять:</p><div class=\"code-box\">while (digitalRead(2) == LOW) {<br>  delay(10);<br>}</div><p><code style=\"color: #0ea5e9;\">while</code> повторює команди, <b>доки</b> умова справджується.</p>",
+   "desc": "<div class=\"task-main\"><p>Лічильник рахує натискання, але збожеволів: одне натискання — і десятки чисел.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Натисни «Запустити» й потримай кнопку: подивись, що друкується.<br>2. Після <code style=\"color: #0ea5e9;\">Serial.println</code> дочекайся, доки кнопку відпустять.<br>3. Одне натискання — одне число.</div>",
+   "hint": "Встав цикл <code>while</code> із теорії всередину <code>if</code>, після друку.",
+   "starter": "int count = 0;\n\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    count = count + 1;\n    Serial.println(count);\n    // Дочекайся, доки кнопку відпустять\n    \n  }\n}\n",
+   "solution": "int count = 0;\n\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    count = count + 1;\n    Serial.println(count);\n    // Дочекайся, доки кнопку відпустять\n    while (digitalRead(2) == LOW) {\n      delay(10);\n    }\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arSerial",
+     "name": "Три натискання — числа 1, 2, 3",
+     "ms": 3500,
+     "play": [
+      [
+       400,
+       "b1",
+       1
+      ],
+      [
+       900,
+       "b1",
+       0
+      ],
+      [
+       1500,
+       "b1",
+       1
+      ],
+      [
+       1700,
+       "b1",
+       0
+      ],
+      [
+       2300,
+       "b1",
+       1
+      ],
+      [
+       2900,
+       "b1",
+       0
+      ]
+     ],
+     "exact": true,
+     "say": "Поки кнопку тримають, число має лишатись тим самим: чекай у циклі while."
+    }
+   ]
+  },
+  {
+   "id": "ar2_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "💡 Вимикач",
+   "xp": 100,
+   "core": true,
+   "circuit": "led:13:yellow, button:2:blue",
+   "demo": {
+    "play": [
+     [
+      600,
+      "b1",
+      1
+     ],
+     [
+      850,
+      "b1",
+      0
+     ],
+     [
+      1900,
+      "b1",
+      1
+     ],
+     [
+      2150,
+      "b1",
+      0
+     ],
+     [
+      3200,
+      "b1",
+      1
+     ],
+     [
+      3450,
+      "b1",
+      0
+     ]
+    ],
+    "ms": 4600
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Так або ні</h2><p>Змінна <code style=\"color: #0ea5e9;\">bool</code> пам’ятає лише два значення: <code style=\"color: #0ea5e9;\">true</code> — так, <code style=\"color: #0ea5e9;\">false</code> — ні. Знак оклику робить навпаки:</p><div class=\"code-box\">bool on = false;<br>on = !on;   // тепер true<br>on = !on;   // знову false</div><p><code style=\"color: #0ea5e9;\">digitalWrite(13, on);</code> теж працює: <code style=\"color: #0ea5e9;\">true</code> — це <code style=\"color: #0ea5e9;\">HIGH</code>, а <code style=\"color: #0ea5e9;\">false</code> — <code style=\"color: #0ea5e9;\">LOW</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Одна кнопка, як на стіні: натиснув — світить, натиснув ще раз — згасло.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Кожне натискання міняє <code style=\"color: #0ea5e9;\">on</code> на протилежне.<br>2. Світлодіод (13) показує, що зараз у <code style=\"color: #0ea5e9;\">on</code>.<br>3. Дочекайся, доки кнопку відпустять, як у попередньому завданні.</div>",
+   "hint": "Усередині <code>if</code> три кроки: <code>on = !on;</code>, тоді <code>digitalWrite(13, on);</code>, тоді цикл <code>while</code>, який чекає на відпускання.",
+   "starter": "bool on = false;\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    \n  }\n}\n",
+   "solution": "bool on = false;\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    on = !on;\n    digitalWrite(13, on);\n    while (digitalRead(2) == LOW) {\n      delay(10);\n    }\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Кожне натискання перемикає",
+     "ms": 5200,
+     "lag": 100,
+     "play": [
+      [
+       500,
+       "b1",
+       1
+      ],
+      [
+       750,
+       "b1",
+       0
+      ],
+      [
+       1500,
+       "b1",
+       1
+      ],
+      [
+       2100,
+       "b1",
+       0
+      ],
+      [
+       2900,
+       "b1",
+       1
+      ],
+      [
+       3100,
+       "b1",
+       0
+      ],
+      [
+       4000,
+       "b1",
+       1
+      ],
+      [
+       4333,
+       "b1",
+       0
+      ]
+     ],
+     "say": "Поки кнопку тримають, on не має мінятися: дочекайся, доки її відпустять."
+    }
+   ]
+  },
+  {
+   "id": "ar2_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "⚡ Хто швидший?",
+   "xp": 120,
+   "circuit": "led:13:white, led:12:red, led:11:blue, button:3:red, button:2:blue",
+   "demo": {
+    "play": [
+     [
+      3600,
+      "b1",
+      1
+     ],
+     [
+      3900,
+      "b1",
+      0
+     ]
+    ],
+    "ms": 6500
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Дочекатися натискання</h2><p><code style=\"color: #0ea5e9;\">random(1000, 3000)</code> дає випадкове число від 1000 до 2999: наперед не вгадаєш.</p><p>А щоб зачекати, доки хтось натисне, крутять порожній цикл:</p><div class=\"code-box\">while (digitalRead(3) == HIGH &amp;&amp;<br>       digitalRead(2) == HIGH) {<br>}</div><p>Поки обидві кнопки відпущено, плата крутиться тут. Хтось натиснув — цикл закінчився, і можна перевірити, хто саме.</p>",
+   "desc": "<div class=\"task-main\"><p>Гра для двох: загорілось біле світло — хто перший натисне?</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Зачекай випадковий час від <code style=\"color: #0ea5e9;\">1000</code> до <code style=\"color: #0ea5e9;\">3000</code> мс і засвіти білий (13).<br>2. Дочекайся першого натискання й вимкни білий.<br>3. Переміг червоний (кнопка 3) — засвіти червоний (12). Синій (кнопка 2) — синій (11).<br>4. За <code style=\"color: #0ea5e9;\">2000</code> мс усе гасне, і гра починається знову.</div>",
+   "hint": "Порядок такий: пауза з <code>random</code>, білий, порожній <code>while</code>, білий гасне, <code>if</code> з кнопкою 3, <code>delay(2000)</code>, обидва гаснуть.",
+   "starter": "const int START = 13;\nconst int RED = 12;\nconst int BLUE = 11;\n\nvoid setup() {\n  pinMode(START, OUTPUT);\n  pinMode(RED, OUTPUT);\n  pinMode(BLUE, OUTPUT);\n  pinMode(3, INPUT_PULLUP);\n  pinMode(2, INPUT_PULLUP);\n  randomSeed(analogRead(A5));\n}\n\nvoid loop() {\n  // Пауза й білий сигнал\n  \n  // Чекаємо першого натискання\n  \n  // Хто переміг?\n  \n  // Готуємось до нової гри\n  \n}\n",
+   "solution": "const int START = 13;\nconst int RED = 12;\nconst int BLUE = 11;\n\nvoid setup() {\n  pinMode(START, OUTPUT);\n  pinMode(RED, OUTPUT);\n  pinMode(BLUE, OUTPUT);\n  pinMode(3, INPUT_PULLUP);\n  pinMode(2, INPUT_PULLUP);\n  randomSeed(analogRead(A5));\n}\n\nvoid loop() {\n  // Пауза й білий сигнал\n  delay(random(1000, 3000));\n  digitalWrite(START, HIGH);\n\n  // Чекаємо першого натискання\n  while (digitalRead(3) == HIGH && digitalRead(2) == HIGH) {\n  }\n  digitalWrite(START, LOW);\n\n  // Хто переміг?\n  if (digitalRead(3) == LOW) {\n    digitalWrite(RED, HIGH);\n  } else {\n    digitalWrite(BLUE, HIGH);\n  }\n  delay(2000);\n\n  // Готуємось до нової гри\n  digitalWrite(RED, LOW);\n  digitalWrite(BLUE, LOW);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Червоний натиснув першим",
+     "ms": 7000,
+     "steps": 4,
+     "limits": [
+      [
+       1000,
+       3000
+      ],
+      [
+       400,
+       400
+      ],
+      null,
+      null
+     ],
+     "why": [
+      null,
+      "Білий має згаснути, щойно хтось натисне.",
+      "Переможець світить 2000 мс, а тоді все гасне."
+     ],
+     "react": [
+      {
+       "pin": 13,
+       "after": 400,
+       "id": "b1",
+       "value": 1
+      },
+      {
+       "pin": 13,
+       "after": 700,
+       "id": "b1",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "type": "arLed",
+     "name": "Синій натиснув першим",
+     "ms": 7000,
+     "steps": 4,
+     "limits": [
+      [
+       1000,
+       3000
+      ],
+      [
+       400,
+       400
+      ],
+      null,
+      null
+     ],
+     "why": [
+      null,
+      "Білий має згаснути, щойно хтось натисне.",
+      "Переможець світить 2000 мс, а тоді все гасне."
+     ],
+     "react": [
+      {
+       "pin": 13,
+       "after": 400,
+       "id": "b2",
+       "value": 1
+      },
+      {
+       "pin": 13,
+       "after": 700,
+       "id": "b2",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar2_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "🚶 Перехід",
+   "xp": 130,
+   "circuit": "led:13:red, led:12:yellow, led:11:green, led:6:red, led:5:green, button:2:blue",
+   "demo": {
+    "play": [
+     [
+      1200,
+      "b1",
+      1
+     ],
+     [
+      1450,
+      "b1",
+      0
+     ]
+    ],
+    "ms": 9000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Власні команди</h2><p>Коли команд багато, їх збирають у <b>функцію</b>. Далі досить написати її назву:</p><div class=\"code-box\">void cars(int red, int yellow, int green) {<br>  digitalWrite(13, red);<br>  digitalWrite(12, yellow);<br>  digitalWrite(11, green);<br>}</div><p><code style=\"color: #0ea5e9;\">cars(LOW, LOW, HIGH);</code> — машинам зелений.</p><p>Значення в дужках потрапляють у <code style=\"color: #0ea5e9;\">red</code>, <code style=\"color: #0ea5e9;\">yellow</code> і <code style=\"color: #0ea5e9;\">green</code> — у тому самому порядку. Функція <code style=\"color: #0ea5e9;\">people</code> працює так само, лише світлодіодів два.</p>",
+   "desc": "<div class=\"task-main\"><p>Перехід із кнопкою: машини їдуть, доки пішохід не натисне.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Спершу машинам зелений, пішоходам червоний.<br>2. Натиснули кнопку (2): машинам жовтий на <code style=\"color: #0ea5e9;\">1000</code> мс, тоді червоний.<br>3. Щойно машинам червоний, пішоходам зелений — на <code style=\"color: #0ea5e9;\">3000</code> мс.<br>4. Пішоходам знову червоний, машинам жовтий на <code style=\"color: #0ea5e9;\">1000</code> мс. Далі все як спершу.</div><div class=\"task-note\">Функції <code style=\"color: #0ea5e9;\">cars</code> і <code style=\"color: #0ea5e9;\">people</code> вже готові.</div>",
+   "hint": "На початку <code>loop()</code>: <code>cars(LOW, LOW, HIGH); people(HIGH, LOW);</code>. Уся решта — всередині <code>if</code>, який чекає на кнопку.",
+   "starter": "void setup() {\n  pinMode(13, OUTPUT);\n  pinMode(12, OUTPUT);\n  pinMode(11, OUTPUT);\n  pinMode(6, OUTPUT);\n  pinMode(5, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n}\n\n// Світло для машин: що ввімкнути, а що ні\nvoid cars(int red, int yellow, int green) {\n  digitalWrite(13, red);\n  digitalWrite(12, yellow);\n  digitalWrite(11, green);\n}\n\n// Світло для пішоходів\nvoid people(int red, int green) {\n  digitalWrite(6, red);\n  digitalWrite(5, green);\n}\n\nvoid loop() {\n  // Машини їдуть, пішоходи чекають\n  \n  // Натиснули кнопку\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(13, OUTPUT);\n  pinMode(12, OUTPUT);\n  pinMode(11, OUTPUT);\n  pinMode(6, OUTPUT);\n  pinMode(5, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n}\n\n// Світло для машин: що ввімкнути, а що ні\nvoid cars(int red, int yellow, int green) {\n  digitalWrite(13, red);\n  digitalWrite(12, yellow);\n  digitalWrite(11, green);\n}\n\n// Світло для пішоходів\nvoid people(int red, int green) {\n  digitalWrite(6, red);\n  digitalWrite(5, green);\n}\n\nvoid loop() {\n  // Машини їдуть, пішоходи чекають\n  cars(LOW, LOW, HIGH);\n  people(HIGH, LOW);\n\n  // Натиснули кнопку\n  if (digitalRead(2) == LOW) {\n    cars(LOW, HIGH, LOW);\n    delay(1000);\n    cars(HIGH, LOW, LOW);\n    people(LOW, HIGH);\n    delay(3000);\n    people(HIGH, LOW);\n    cars(LOW, HIGH, LOW);\n    delay(1000);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Машини чекають, пішоходи йдуть",
+     "ms": 8500,
+     "mode": "rhythm",
+     "play": [
+      [
+       1000,
+       "b1",
+       1
+      ],
+      [
+       1250,
+       "b1",
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

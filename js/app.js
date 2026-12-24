@@ -1178,6 +1178,10 @@ function stopRunClock() {
   }
 }
 
+/** Курси, де поруч із кодом живе вікно: гра Pygame чи плата Arduino */
+const liveLessons = () => ({ pygame: window.App.pgLesson, arduino: window.App.arLesson });
+const liveLesson = (course = currentCourse) => liveLessons()[course?.lang] || null;
+
 /**
  * Зупиняє програму, що виконується.
  *
@@ -1193,7 +1197,7 @@ function requestStopRun() {
     Sk.execStart = new Date(Date.now() - 3600000);
   } catch {}
 
-  window.App.pgLesson?.stop(); // гра у вікні pygame
+  liveLesson()?.stop(); // гра у вікні pygame або плата Arduino
 
   // якщо програма зависла на очікуванні вводу — звільняємо його
   if (_pendingInputResolve) {
@@ -1354,8 +1358,8 @@ function emptyReportHtml() {
  * @param {boolean} [byHand] вкладку натиснув учень
  */
 function switchTermTab(which, byHand = false) {
-  // У Pygame результат видно завжди: сама гра — у своєму вікні над вкладками
-  if (which === "terminal" && !byHand && currentCourse?.lang === "pygame") which = "report";
+  // У Pygame й Arduino результат видно завжди: гра чи плата — у своєму вікні над вкладками
+  if (which === "terminal" && !byHand && liveLesson()) which = "report";
   // У веб-курсі замість терміналу — перегляд сторінки
   if (which === "terminal" && window.App.webRunner?.isWebMode()) which = "preview";
 
@@ -2119,12 +2123,12 @@ async function runTaskTestsSmart(task, code) {
     return window.App.webRunner.run(task, code);
   }
 
-  // Pygame: програму швидко проганяє рушій, картинку й рух порівнюють його перевірки (типи pg…)
-  const pgRun = currentCourse?.lang === "pygame" ? await window.App.pgLesson.check(task, code) : null;
+  // Pygame й Arduino: програму швидко проганяє рушій, а те, що видно, порівнюють його перевірки (типи pg… та ar…)
+  const liveRun = liveLesson() ? await liveLesson().check(task, code) : null;
 
   const isCpp = currentCourse?.lang === "cpp" && !!window.App.cpp;
   const sample = isCpp && (task.tests || []).find((t) => t.type === "cases")?.cases?.[0]?.input;
-  const exec = pgRun ? pgRun.exec : isCpp ? await runCppLive(code, [].concat(sample || [])) : await runPythonSkulpt(code);
+  const exec = liveRun ? liveRun.exec : isCpp ? await runCppLive(code, [].concat(sample || [])) : await runPythonSkulpt(code);
 
   // Програма навіть не запустилась — перевіряти ще нічого
   if (isCpp && exec.compile) return { allPass: false, results: [], exec };
@@ -2139,7 +2143,7 @@ async function runTaskTestsSmart(task, code) {
   const results = [];
   const tests = task.tests || [];
   const rawStdout = String(exec.stdout ?? "");
-  const safeCode = stripStringsAndComments(code, isCpp ? "cpp" : "");
+  const safeCode = stripStringsAndComments(code, isCpp || currentCourse?.lang === "arduino" ? "cpp" : "");
 
   // ✅ Автовибір: коли треба дивитись raw (лапки / f-string / {var} / escape)
   function shouldUseRaw(t) {
@@ -2181,8 +2185,8 @@ async function runTaskTestsSmart(task, code) {
     const type = t.type || "stdoutEquals";
     const name = t.name || type;
 
-    if (pgRun && type.startsWith("pg")) {
-      results.push(pgRun.results.get(t) || { name, pass: false, reason: "Спершу виправ помилку", want: "", got: "" });
+    if (liveRun && /^(pg|ar)[A-Z]/.test(type)) {
+      results.push(liveRun.results.get(t) || { name, pass: false, reason: "Спершу виправ помилку", want: "", got: "" });
       continue;
     }
 
@@ -2569,7 +2573,7 @@ function buildTerminalReport({ exec, results = [] }) {
     }
     const hints = (r.meta?.hints || []).map((h) => `<p class="rp-tip"><i class="ri-lightbulb-flash-line"></i> ${escapeHtml(h)}</p>`).join("");
     const title = r.meta?.gotRaw !== undefined ? "Вивід поки інший" : r.name;
-    return `<div class="rp-card">${line("ri-close-circle-fill", escapeHtml(title))}${body}${hints}</div>`;
+    return `<div class="rp-card">${line("ri-close-circle-fill", escapeHtml(title))}${body}${hints}${r.meta?.view || ""}</div>`; // view — готові смужки «має бути / у тебе» з ar-checks.js
   }).join("");
 
   return `<div class="rp">
@@ -2911,7 +2915,7 @@ try {
     $("lessonContent").innerHTML = task.theory || "";
  // === ПІДСВІТКА КОДУ В ТЕОРІЇ ===
     const currentTheme = state.settings.theme === "light" ? "default" : "dracula";
-    const editorMode = { web: "htmlmixed", cpp: "text/x-c++src" }[course?.lang] || "python";
+    const editorMode = { web: "htmlmixed", cpp: "text/x-c++src", arduino: "text/x-c++src" }[course?.lang] || "python";
     
     $("lessonContent").querySelectorAll('.code-box').forEach(box => {
       // 1. Правильно дістаємо текст (зберігаємо твої <br> як нові рядки)
@@ -3133,7 +3137,11 @@ try {
       switchTab: switchTermTab
     });
 
-    window.App.pgLesson?.mount({ on: course?.lang === "pygame", task, cm: myCodeMirror, theme: currentTheme });
+    // 8. Курси з живим вікном поруч із кодом: Pygame — гра, Arduino — плата
+    const live = liveLesson(course);
+    $("ws")?.classList.toggle("is-pg", !!live); $("ws")?.classList.toggle("has-free", !!live && task.sample === false);
+    if ($("ws")) $("ws").dataset.lang = course?.lang || "py";
+    Object.entries(liveLessons()).forEach(([lang, l]) => l?.mount({ on: course?.lang === lang, task, cm: myCodeMirror, theme: currentTheme }));
 
     window.App.taskFormats?.mount({
       task,
@@ -3160,7 +3168,7 @@ try {
       key: id,
       started: !!(draft || pastSolution !== undefined || tries || completionState(id)),
       exam: kind !== "practice",
-      web: course?.lang === "web" || course?.lang === "pygame", // код і вікно поруч
+      web: course?.lang === "web" || !!live, // код і вікно поруч
       hasHint: !!task.hint,
       activeId: taskId,
       rows: refs.map((r) => ({
@@ -3228,15 +3236,14 @@ if (isAssignedAutoTask) {
   _pendingInputResolve = null;
   setTermStatus("Готово");
 // RUN
-    const isPygame = course.lang === "pygame";
     $("btnRun").onclick = async (ev) => {
       const btn = $("btnRun");
 
       // Друге натискання під час виконання = зупинити програму
       if (btn.dataset.running === "1") {
         requestStopRun();
-        // Ctrl + Enter у редакторі, поки гра працює: учень щось змінив і хоче глянути ще раз
-        if (isPygame && !ev?.isTrusted) setTimeout(() => { if (btn.dataset.running !== "1") btn.click(); }, 150);
+        // Ctrl + Enter у редакторі, поки гра чи плата працює: учень щось змінив і хоче глянути ще раз
+        if (live && !ev?.isTrusted) setTimeout(() => { if (btn.dataset.running !== "1") btn.click(); }, 150);
         return;
       }
 
@@ -3293,7 +3300,7 @@ if (isAssignedAutoTask) {
       else if (run.exec && !execOk && !run.exec.friendly) explainExactly(run.exec, code);
 
       // Маркер завершення — як у Thonny, щоб було видно, що програма стала
-      if (isPygame) termSet(""); else termFinishMarker({
+      if (live) termSet(""); else termFinishMarker({
         ok: execOk,
         seconds,
         errorLine: run.exec?.errorLine || null
@@ -3319,10 +3326,10 @@ if (isAssignedAutoTask) {
       btn.style.opacity = "1";
       btn.innerHTML = `<i class="ri-play-fill"></i> Запустити`;
 
-      // Перевірка pygame вже позаду, тепер показуємо саму гру — навіть якщо щось не так: видно, що саме
-      if (isPygame && execOk) {
+      // Перевірка вже позаду, тепер показуємо саму гру чи плату — навіть якщо щось не так: видно, що саме
+      if (live && execOk) {
         window.App.lessonUi?.toResult();
-        window.App.pgLesson.play(code, {
+        live.play(code, {
           btn, print: termAppend, status: setTermStatus,
           onError: (exec) => { setReport(buildTerminalReport({ exec }), { failed: 1 }); if (exec.errorLine) markErrorLine(exec.errorLine); }
         });
@@ -3371,7 +3378,7 @@ if (isAssignedAutoTask) {
         const coach = () => window.App.mascot?.react(runtimeFriendly ? "worried" : "think");
 
         if (!alreadyDone) {
-          const counted = !(isPygame && window.App.pgLesson.progressed(task, code, run));
+          const counted = !live?.progressed(task, code, run);
           const n = counted ? incAttempts(id) : getAttempts(id);
           $("badgeAttempts").textContent = `Спроби: ${Math.min(n, DEBT_ATTEMPTS)}/${DEBT_ATTEMPTS}`;
 
@@ -3414,15 +3421,15 @@ if (isAssignedAutoTask) {
       // SUCCESS (Всі тести пройдені)
       // ==============================
 const already = !!completionState(id);
-// Pygame: вітальне вікно закрило б саму гру, тож замість нього — смужка під нею
-let pgText = "", pgNext = () => goto(idx < refs.length - 1 ? `/lesson/${course.id}/${mod.id}/${refs[idx + 1].taskId}` : `/course/${course.id}`);
+// Вітальне вікно закрило б саму гру чи плату, тож замість нього — смужка під нею
+let liveText = "", liveNext = () => goto(idx < refs.length - 1 ? `/lesson/${course.id}/${mod.id}/${refs[idx + 1].taskId}` : `/course/${course.id}`);
 if (isTeacherPreview) {
   playSuccessSound(!!state.settings.sound);
   fireConfetti();
 
   toast("👀 Режим перегляду вчителя: перевірка виконана без збереження прогресу");
   $("btnNext").classList.add("unlocked");
-  if (isPygame) window.App.pgLesson.won({ next: pgNext });
+  live?.won({ next: liveNext });
   return;
 }
 
@@ -3461,7 +3468,7 @@ if (!already) {
       });
     }
 
-    if (isPygame) { pgText = `${score.total} з 12 балів`; pgNext = () => showAssignedAutoSuccessOverlay(task.title, score); }
+    if (live) { liveText = `${score.total} з 12 балів`; liveNext = () => showAssignedAutoSuccessOverlay(task.title, score); }
     else showAssignedAutoSuccessOverlay(task.title, score);
   }
 
@@ -3516,8 +3523,8 @@ if (!already) {
     }
 
     const successOverlay = $("successOverlay");
-    if (isPygame) {
-      pgText = `+${grandTotal} XP`;
+    if (live) {
+      liveText = `+${grandTotal} XP`;
     } else if (successOverlay) {
       successOverlay.classList.add("active");
 
@@ -3569,8 +3576,8 @@ if (!already) {
       console.error("Auto assignment sync error:", e);
     }
 
-    if (score && isPygame) {
-      pgText = `${score.total} з 12 балів`; pgNext = () => showAssignedAutoSuccessOverlay(task.title, score);
+    if (score && live) {
+      liveText = `${score.total} з 12 балів`; liveNext = () => showAssignedAutoSuccessOverlay(task.title, score);
     } else if (score) {
       showAssignedAutoSuccessOverlay(task.title, score);
     } else {
@@ -3581,7 +3588,7 @@ if (!already) {
     $("btnNext").classList.add("unlocked");
   }
 }
-      if (isPygame) window.App.pgLesson.won({ text: pgText, next: pgNext });
+      live?.won({ text: liveText, next: liveNext });
 
       // Відкрився новий рівень (іспитом або закритими модулями)
       if (examBefore && levelsApi.isAvailable(course.id, examBefore.to.id)) {
@@ -3847,7 +3854,7 @@ function renderByRoute() {
     document.body.classList.toggle("lesson-mode", root === "lesson" && !isGame);
     document.body.classList.toggle("game-mode", isGame);
     document.body.classList.toggle("game-map", root === "course" && DB.find((c) => String(c.id) === parts[1])?.lang === "game");
-    window.App.bitGame?.close(); window.App.pgLesson?.close();
+    window.App.bitGame?.close(); Object.values(liveLessons()).forEach((l) => l?.close());
     if (root !== "reference") uiReferenceApi.stop();
 
     setTeacherModeChrome(root === "teacher");

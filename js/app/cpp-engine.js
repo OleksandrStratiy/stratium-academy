@@ -1446,5 +1446,8 @@ window.App.cpp = (function () {
     return done({ ok: true });
   }
 
-  return { run, compile, version: 1 };
+  // Для Arduino: та сама мова, але свої типи, команди й плата (js/app/arduino/ar-engine.js)
+  const kit = { lex, Parser, Gen, runtime, T, RANK, NAME, CppError, fail, similar, tn, isNum, isFlt, isText, isBox, show };
+
+  return { run, compile, kit, version: 1 };
 })();

@@ -1,0 +1,502 @@
+{
+ "id": "ar4_sensor",
+ "circle": 1,
+ "order": 40,
+ "unit": "Датчики й рух",
+ "title": "Звук і рух",
+ "icon": "ri-volume-up-line",
+ "color": "#a855f7",
+ "desc": "Дзвінок і «Щедрик», шлагбаум, рулетка, парктронік і смітник, що відчиняється сам.",
+ "tasks": [
+  {
+   "id": "ar4_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "🔔 Дзвінок",
+   "xp": 60,
+   "core": true,
+   "circuit": "buzzer:8, button:2:yellow",
+   "demo": {
+    "play": [
+     [
+      800,
+      "b1",
+      1
+     ],
+     [
+      1900,
+      "b1",
+      0
+     ],
+     [
+      2900,
+      "b1",
+      1
+     ],
+     [
+      3400,
+      "b1",
+      0
+     ]
+    ],
+    "ms": 4400
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Команда tone</h2><p>П’єзопищалка гуде, коли їй кажуть <b>частоту</b> — скільки коливань зробити за секунду. Більше число — вищий звук.</p><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">tone(8, 440);</code> — гуди на ніжці 8</li><li><code style=\"color: #0ea5e9;\">noTone(8);</code> — замовкни</li></ul><div class=\"ar-ex\" data-parts=\"buzzer:8\">tone(8, 880);\ndelay(250);\nnoTone(8);\ndelay(900);</div>",
+   "desc": "<div class=\"task-main\"><p>Зроби дверний дзвінок: гуде, поки тримаєш кнопку.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Кнопку (2) натиснуто — звук <code style=\"color: #0ea5e9;\">600</code> Гц на ніжці 8.<br>2. Відпущено — тиша.</div>",
+   "hint": "Це ліхтарик, лише замість світла звук: <code>tone(8, 600);</code> і <code>noTone(8);</code>",
+   "starter": "void setup() {\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    tone(8, 600);\n  } else {\n    noTone(8);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arTone",
+     "name": "Гуде, лише поки тримаєш",
+     "ms": 3600,
+     "play": [
+      [
+       600,
+       "b1",
+       1
+      ],
+      [
+       1400,
+       "b1",
+       0
+      ],
+      [
+       2200,
+       "b1",
+       1
+      ],
+      [
+       2800,
+       "b1",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar4_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎶 Щедрик",
+   "xp": 90,
+   "core": true,
+   "circuit": "buzzer:8",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Масив</h2><p><b>Масив</b> — це кілька чисел під однією назвою. Їхні номери починаються з нуля:</p><div class=\"code-box\">int notes[] = {523, 659, 784};<br>// notes[0] — це 523<br>// notes[2] — це 784</div><p>Цикл проходить по всіх номерах:</p><div class=\"ar-ex\" data-parts=\"buzzer:8\" data-top=\"int notes[] = {523, 659, 784};\">for (int i = 0; i &lt; 3; i++) {\n  tone(8, notes[i]);\n  delay(250);\n}\nnoTone(8);\ndelay(1000);</div>",
+   "desc": "<div class=\"task-main\"><p>Зіграй наспів «Щедрика». Ноти та їхні тривалості вже лежать у двох масивах.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Цикл <code style=\"color: #0ea5e9;\">for</code> проходить по чотирьох нотах.<br>2. Для кожної: <code style=\"color: #0ea5e9;\">tone(8, notes[i]);</code>, а тоді пауза <code style=\"color: #0ea5e9;\">times[i]</code>.<br>3. Наспів повторюється без зупинки, <code style=\"color: #0ea5e9;\">noTone</code> не потрібен.</div>",
+   "hint": "Лічильник <code>i</code> іде від 0, доки <code>i < 4</code>. Усередині два рядки: <code>tone</code> і <code>delay(times[i]);</code>",
+   "starter": "int notes[] = {932, 880, 932, 784};\nint times[] = {400, 200, 200, 400};\n\nvoid setup() {\n}\n\nvoid loop() {\n  \n}\n",
+   "solution": "int notes[] = {932, 880, 932, 784};\nint times[] = {400, 200, 200, 400};\n\nvoid setup() {\n}\n\nvoid loop() {\n  for (int i = 0; i < 4; i++) {\n    tone(8, notes[i]);\n    delay(times[i]);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arTone",
+     "name": "Чотири ноти «Щедрика»",
+     "ms": 4000
+    }
+   ]
+  },
+  {
+   "id": "ar4_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "🦾 Сервомотор",
+   "xp": 80,
+   "core": true,
+   "circuit": "servo:9",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Мотор, який знає кути</h2><p>Сервомотор повертається рівно на стільки градусів, скільки скажеш: від <code style=\"color: #0ea5e9;\">0</code> до <code style=\"color: #0ea5e9;\">180</code>. Його команди живуть у <b>бібліотеці</b>, тож її підключають на початку:</p><div class=\"code-box\">#include &lt;Servo.h&gt;<br><br>Servo servo;<br><br>servo.attach(9);  // у setup()<br>servo.write(45);  // стати на 45°</div>",
+   "desc": "<div class=\"task-main\"><p>Нехай стрілка обходить три положення.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. <code style=\"color: #0ea5e9;\">0</code>, <code style=\"color: #0ea5e9;\">90</code> і <code style=\"color: #0ea5e9;\">180</code> градусів, по порядку.<br>2. На кожному чекай <code style=\"color: #0ea5e9;\">1000</code> мс.</div>",
+   "hint": "Шість рядків у <code>loop()</code>: <code>servo.write(0);</code>, пауза, <code>servo.write(90);</code>, пауза, <code>servo.write(180);</code>, пауза.",
+   "starter": "#include <Servo.h>\n\nServo servo;\n\nvoid setup() {\n  servo.attach(9);\n}\n\nvoid loop() {\n  \n}\n",
+   "solution": "#include <Servo.h>\n\nServo servo;\n\nvoid setup() {\n  servo.attach(9);\n}\n\nvoid loop() {\n  servo.write(0);\n  delay(1000);\n  servo.write(90);\n  delay(1000);\n  servo.write(180);\n  delay(1000);\n}\n",
+   "tests": [
+    {
+     "type": "arServo",
+     "name": "Стрілка на 0, 90 і 180 градусах",
+     "ms": 6600,
+     "slack": 60
+    }
+   ]
+  },
+  {
+   "id": "ar4_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "🚧 Шлагбаум",
+   "xp": 100,
+   "core": true,
+   "circuit": "servo:9:gate, button:2:green",
+   "demo": {
+    "play": [
+     [
+      700,
+      "b1",
+      1
+     ],
+     [
+      950,
+      "b1",
+      0
+     ]
+    ],
+    "ms": 7200
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Повільно й плавно</h2><p>Після <code style=\"color: #0ea5e9;\">servo.write(90)</code> мотор смикне шлагбаум щосили. Плавно — це по одному градусу в циклі:</p><div class=\"ar-ex\" data-parts=\"servo:9:gate\" data-top=\"#include &lt;Servo.h&gt;\nServo servo;\" data-setup=\"servo.attach(9);\">for (int a = 0; a &lt;= 60; a++) {\n  servo.write(a);\n  delay(20);\n}\ndelay(500);\nservo.write(0);\ndelay(1200);</div>",
+   "desc": "<div class=\"task-main\"><p>Машина під’їхала — охоронець тисне кнопку (2).</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Плавно підніми шлагбаум від <code style=\"color: #0ea5e9;\">0</code> до <code style=\"color: #0ea5e9;\">90</code>, по <code style=\"color: #0ea5e9;\">15</code> мс на градус.<br>2. Зачекай <code style=\"color: #0ea5e9;\">2000</code> мс, доки машина проїде.<br>3. Так само плавно опусти до <code style=\"color: #0ea5e9;\">0</code>.</div>",
+   "hint": "Два цикли, а між ними <code>delay(2000);</code>. Другий рахує назад: <code>for (int a = 90; a >= 0; a--)</code>",
+   "starter": "#include <Servo.h>\n\nServo servo;\n\nvoid setup() {\n  servo.attach(9);\n  servo.write(0);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    \n  }\n}\n",
+   "solution": "#include <Servo.h>\n\nServo servo;\n\nvoid setup() {\n  servo.attach(9);\n  servo.write(0);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    for (int a = 0; a <= 90; a++) {\n      servo.write(a);\n      delay(15);\n    }\n    delay(2000);\n    for (int a = 90; a >= 0; a--) {\n      servo.write(a);\n      delay(15);\n    }\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arServo",
+     "name": "Піднявся, зачекав, опустився",
+     "ms": 7000,
+     "play": [
+      [
+       500,
+       "b1",
+       1
+      ],
+      [
+       750,
+       "b1",
+       0
+      ]
+     ],
+     "at": [
+      400,
+      1150,
+      2300,
+      3500,
+      4600,
+      6500
+     ],
+     "off": 14,
+     "say": "Кут міняй по одному градусу в циклі for, а між підйомом і спуском зачекай 2000 мс."
+    }
+   ]
+  },
+  {
+   "id": "ar4_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "📏 Рулетка",
+   "xp": 90,
+   "core": true,
+   "circuit": "sonar:3:2:42",
+   "demo": {
+    "play": [
+     [
+      500,
+      "sonar",
+      90,
+      1200
+     ],
+     [
+      2300,
+      "sonar",
+      15,
+      1500
+     ]
+    ],
+    "ms": 4800
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Датчик відстані</h2><p>Датчик працює, як кажан: посилає писк і слухає луну. Що далі перешкода, то довше летить звук.</p><p>За <code style=\"color: #0ea5e9;\">58</code> мікросекунд він долає сантиметр туди й назад. Тож відстань у сантиметрах — це час, поділений на 58:</p><div class=\"code-box\">long time = echo();<br>long cm = time / 58;</div><p><code style=\"color: #0ea5e9;\">long</code> — теж ціле число, лише більше за <code style=\"color: #0ea5e9;\">int</code>: час у мікросекундах буває великим.</p>",
+   "desc": "<div class=\"task-main\"><p>Виміряй відстань до коробки й надрукуй її в сантиметрах.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Функція <code style=\"color: #0ea5e9;\">echo()</code> вже вміє питати датчик: вона повертає час.<br>2. Порахуй <code style=\"color: #0ea5e9;\">cm</code> і надрукуй: <code style=\"color: #0ea5e9;\">Serial.println(cm);</code><br>3. Зачекай <code style=\"color: #0ea5e9;\">200</code> мс.</div><div class=\"task-note\">Коробку можна тягнути мишкою.</div>",
+   "hint": "Чотири рядки в <code>loop()</code>: два з теорії, друк і <code>delay(200);</code>",
+   "starter": "void setup() {\n  pinMode(3, OUTPUT);\n  pinMode(2, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  \n}\n\n// Готова функція: скільки мікросекунд летів звук\nlong echo() {\n  digitalWrite(3, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(3, LOW);\n  return pulseIn(2, HIGH);\n}\n",
+   "solution": "void setup() {\n  pinMode(3, OUTPUT);\n  pinMode(2, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  long time = echo();\n  long cm = time / 58;\n  Serial.println(cm);\n  delay(200);\n}\n\n// Готова функція: скільки мікросекунд летів звук\nlong echo() {\n  digitalWrite(3, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(3, LOW);\n  return pulseIn(2, HIGH);\n}\n",
+   "tests": [
+    {
+     "type": "arSerial",
+     "name": "Відстань у моніторі",
+     "ms": 4500,
+     "play": [
+      [
+       0,
+       "sonar",
+       60
+      ],
+      [
+       1300,
+       "sonar",
+       18
+      ],
+      [
+       2800,
+       "sonar",
+       95
+      ]
+     ],
+     "last": true,
+     "lag": 700,
+     "off": 1
+    }
+   ]
+  },
+  {
+   "id": "ar4_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "🅿️ Парктронік",
+   "xp": 110,
+   "core": true,
+   "circuit": "sonar:3:2:80, buzzer:8",
+   "demo": {
+    "play": [
+     [
+      600,
+      "sonar",
+      8,
+      4200
+     ],
+     [
+      5600,
+      "sonar",
+      80,
+      500
+     ]
+    ],
+    "ms": 7000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Пауза, що змінюється</h2><p>У <code style=\"color: #0ea5e9;\">delay</code> можна писати вираз. Тоді пауза залежить від датчика:</p><div class=\"code-box\">delay(cm * 10);</div><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">20</code> см — пауза <code style=\"color: #0ea5e9;\">200</code> мс</li><li><code style=\"color: #0ea5e9;\">80</code> см — пауза <code style=\"color: #0ea5e9;\">800</code> мс</li></ul><p>А готова функція <code style=\"color: #0ea5e9;\">distance()</code> одразу повертає сантиметри: ділити на 58 уже не треба.</p>",
+   "desc": "<div class=\"task-main\"><p>Датчик на бампері: що ближче стіна, то частіше пищить.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Запиши <code style=\"color: #0ea5e9;\">distance()</code> у змінну <code style=\"color: #0ea5e9;\">cm</code>.<br>2. Пискни: звук <code style=\"color: #0ea5e9;\">1000</code> Гц на <code style=\"color: #0ea5e9;\">50</code> мс, тоді тиша.<br>3. Пауза до наступного писку — <code style=\"color: #0ea5e9;\">cm * 10</code> мс.</div>",
+   "hint": "П’ять рядків: <code>int cm = distance();</code>, <code>tone(8, 1000);</code>, <code>delay(50);</code>, <code>noTone(8);</code>, <code>delay(cm * 10);</code>",
+   "starter": "void setup() {\n  pinMode(3, OUTPUT);\n  pinMode(2, INPUT);\n}\n\nvoid loop() {\n  \n}\n\n// Готова функція: відстань у сантиметрах\nint distance() {\n  digitalWrite(3, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(3, LOW);\n  return pulseIn(2, HIGH) / 58;\n}\n",
+   "solution": "void setup() {\n  pinMode(3, OUTPUT);\n  pinMode(2, INPUT);\n}\n\nvoid loop() {\n  int cm = distance();\n  tone(8, 1000);\n  delay(50);\n  noTone(8);\n  delay(cm * 10);\n}\n\n// Готова функція: відстань у сантиметрах\nint distance() {\n  digitalWrite(3, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(3, LOW);\n  return pulseIn(2, HIGH) / 58;\n}\n",
+   "tests": [
+    {
+     "type": "arTone",
+     "name": "Стіна далеко — пищить зрідка",
+     "ms": 4200,
+     "mode": "rhythm",
+     "play": [
+      [
+       0,
+       "sonar",
+       70
+      ]
+     ]
+    },
+    {
+     "type": "arTone",
+     "name": "Стіна близько — пищить часто",
+     "ms": 1500,
+     "mode": "rhythm",
+     "play": [
+      [
+       0,
+       "sonar",
+       12
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar4_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎹 Піаніно",
+   "xp": 110,
+   "circuit": "buzzer:8, button:5:red, button:4:yellow, button:3:green, button:2:blue",
+   "demo": {
+    "play": [
+     [
+      500,
+      "b1",
+      1
+     ],
+     [
+      850,
+      "b1",
+      0
+     ],
+     [
+      920,
+      "b2",
+      1
+     ],
+     [
+      1270,
+      "b2",
+      0
+     ],
+     [
+      1340,
+      "b3",
+      1
+     ],
+     [
+      1690,
+      "b3",
+      0
+     ],
+     [
+      1760,
+      "b4",
+      1
+     ],
+     [
+      2110,
+      "b4",
+      0
+     ],
+     [
+      2180,
+      "b3",
+      1
+     ],
+     [
+      2530,
+      "b3",
+      0
+     ],
+     [
+      2600,
+      "b2",
+      1
+     ],
+     [
+      2950,
+      "b2",
+      0
+     ],
+     [
+      3020,
+      "b1",
+      1
+     ],
+     [
+      3370,
+      "b1",
+      0
+     ]
+    ],
+    "ms": 4600
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Багато умов</h2><p>Кілька перевірок підряд з’єднують через <code style=\"color: #0ea5e9;\">else if</code>. Спрацює перша, що справдилась, а <code style=\"color: #0ea5e9;\">else</code> — якщо жодна:</p><div class=\"code-box\">if (digitalRead(7) == LOW) {<br>  tone(8, 523);<br>} else if (digitalRead(6) == LOW) {<br>  tone(8, 587);<br>} else {<br>  noTone(8);<br>}</div>",
+   "desc": "<div class=\"task-main\"><p>Чотири кнопки — чотири ноти.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Червона (5) — <code style=\"color: #0ea5e9;\">262</code>, жовта (4) — <code style=\"color: #0ea5e9;\">294</code>, зелена (3) — <code style=\"color: #0ea5e9;\">330</code>, синя (2) — <code style=\"color: #0ea5e9;\">349</code>.<br>2. Нічого не натиснуто — тиша.</div><div class=\"task-note\">Грати зручно клавішами 1, 2, 3 і 4.</div>",
+   "hint": "Один <code>if</code>, три <code>else if</code> і <code>else</code> наприкінці з <code>noTone(8);</code>",
+   "starter": "void setup() {\n  pinMode(5, INPUT_PULLUP);\n  pinMode(4, INPUT_PULLUP);\n  pinMode(3, INPUT_PULLUP);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(5, INPUT_PULLUP);\n  pinMode(4, INPUT_PULLUP);\n  pinMode(3, INPUT_PULLUP);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(5) == LOW) {\n    tone(8, 262);\n  } else if (digitalRead(4) == LOW) {\n    tone(8, 294);\n  } else if (digitalRead(3) == LOW) {\n    tone(8, 330);\n  } else if (digitalRead(2) == LOW) {\n    tone(8, 349);\n  } else {\n    noTone(8);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arTone",
+     "name": "Кожна кнопка грає свою ноту",
+     "ms": 4600,
+     "play": [
+      [
+       500,
+       "b1",
+       1
+      ],
+      [
+       1000,
+       "b1",
+       0
+      ],
+      [
+       1500,
+       "b2",
+       1
+      ],
+      [
+       2000,
+       "b2",
+       0
+      ],
+      [
+       2500,
+       "b3",
+       1
+      ],
+      [
+       3000,
+       "b3",
+       0
+      ],
+      [
+       3500,
+       "b4",
+       1
+      ],
+      [
+       4000,
+       "b4",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar4_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "🗑️ Розумний смітник",
+   "xp": 130,
+   "circuit": "sonar:3:2:70, servo:9:lid",
+   "demo": {
+    "play": [
+     [
+      800,
+      "sonar",
+      9,
+      700
+     ],
+     [
+      2300,
+      "sonar",
+      70,
+      500
+     ]
+    ],
+    "ms": 6000
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Датчик і мотор разом</h2><p>Більшість розумних речей працює однаково: <b>датчик</b> помічає, <b>умова</b> вирішує, <b>мотор</b> робить. Автоматичні двері, кран без ручки, сушарка для рук — усе це той самий скетч.</p><div class=\"ar-ex\" data-parts=\"led:13:green, sonar:3:2:80\" data-play=\"[[700,&quot;sonar&quot;,12,900],[2900,&quot;sonar&quot;,80,700]]\" data-ms=\"4400\">if (distance() &lt; 30) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}</div>",
+   "desc": "<div class=\"task-main\"><p>Піднеси руку — і кришка відчиниться сама.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. До руки менше ніж <code style=\"color: #0ea5e9;\">15</code> см — відчини: <code style=\"color: #0ea5e9;\">90</code> градусів.<br>2. Потримай <code style=\"color: #0ea5e9;\">2000</code> мс і зачини: <code style=\"color: #0ea5e9;\">0</code> градусів.<br>3. Руки немає — кришка зачинена.</div>",
+   "hint": "Усередині <code>if (distance() < 15)</code> чотири кроки: <code>servo.write(90);</code>, <code>delay(2000);</code>, <code>servo.write(0);</code> і коротка пауза, щоб кришка встигла впасти.",
+   "starter": "#include <Servo.h>\n\nServo servo;\n\nvoid setup() {\n  servo.attach(9);\n  servo.write(0);\n  pinMode(3, OUTPUT);\n  pinMode(2, INPUT);\n}\n\nvoid loop() {\n  \n}\n\n// Готова функція: відстань у сантиметрах\nint distance() {\n  digitalWrite(3, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(3, LOW);\n  return pulseIn(2, HIGH) / 58;\n}\n",
+   "solution": "#include <Servo.h>\n\nServo servo;\n\nvoid setup() {\n  servo.attach(9);\n  servo.write(0);\n  pinMode(3, OUTPUT);\n  pinMode(2, INPUT);\n}\n\nvoid loop() {\n  if (distance() < 15) {\n    servo.write(90);\n    delay(2000);\n    servo.write(0);\n    delay(500);\n  }\n}\n\n// Готова функція: відстань у сантиметрах\nint distance() {\n  digitalWrite(3, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(3, LOW);\n  return pulseIn(2, HIGH) / 58;\n}\n",
+   "tests": [
+    {
+     "type": "arServo",
+     "name": "Відчиняється на руку й зачиняється сама",
+     "ms": 7000,
+     "play": [
+      [
+       0,
+       "sonar",
+       70
+      ],
+      [
+       1000,
+       "sonar",
+       40
+      ],
+      [
+       2000,
+       "sonar",
+       9
+      ],
+      [
+       2600,
+       "sonar",
+       70
+      ]
+     ],
+     "at": [
+      900,
+      1900,
+      2300,
+      3600,
+      5200,
+      6800
+     ]
+    }
+   ]
+  }
+ ]
+}

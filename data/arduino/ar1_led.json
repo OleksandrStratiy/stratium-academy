@@ -1,0 +1,179 @@
+{
+ "id": "ar1_led",
+ "circle": 1,
+ "order": 10,
+ "unit": "Світло й кнопки",
+ "title": "Світлодіод",
+ "icon": "ri-lightbulb-flash-line",
+ "color": "#0ea5e9",
+ "desc": "Перше світло, блимання, мигалка й світлофор. Плата намальована просто на сторінці.",
+ "tasks": [
+  {
+   "id": "ar1_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "💡 Перше світло",
+   "xp": 40,
+   "core": true,
+   "circuit": "led:13:red",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Плата й скетч</h2><p>Arduino — це маленький комп’ютер. До його ніжок під’єднують світлодіоди, кнопки й мотори, а програма каже, що їм робити. Програму для Arduino звуть <b>скетч</b>.</p><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">void setup() { … }</code> — виконується один раз, коли плата вмикається</li><li><code style=\"color: #0ea5e9;\">void loop() { … }</code> — повторюється без кінця</li><li><code style=\"color: #0ea5e9;\">pinMode(13, OUTPUT);</code> — ніжка 13 керуватиме світлодіодом</li><li><code style=\"color: #0ea5e9;\">digitalWrite(13, HIGH);</code> — увімкнути, з <code style=\"color: #0ea5e9;\">LOW</code> — вимкнути</li></ul><p>Кожна команда закінчується крапкою з комою.</p>",
+   "desc": "<div class=\"task-main\"><p>До ніжки 13 під’єднано світлодіод, але він не світить. Увімкни його.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Знайди рядок <code style=\"color: #0ea5e9;\">digitalWrite(13, LOW);</code><br>2. Заміни <code style=\"color: #0ea5e9;\">LOW</code> на <code style=\"color: #0ea5e9;\">HIGH</code>.<br>3. Натисни «Запустити».</div>",
+   "hint": "Міняється лише одне слово: <code>digitalWrite(13, HIGH);</code>. Великі літери тут важливі.",
+   "starter": "void setup() {\n  pinMode(13, OUTPUT);\n  digitalWrite(13, LOW);\n}\n\nvoid loop() {\n}\n",
+   "solution": "void setup() {\n  pinMode(13, OUTPUT);\n  digitalWrite(13, HIGH);\n}\n\nvoid loop() {\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Світлодіод світить",
+     "ms": 1000
+    }
+   ]
+  },
+  {
+   "id": "ar1_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "✨ Блимає",
+   "xp": 50,
+   "core": true,
+   "circuit": "led:13:red",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Пауза</h2><p>Плата виконує команди в <code style=\"color: #0ea5e9;\">loop()</code> згори вниз, а тоді починає спочатку. І так без кінця.</p><p><code style=\"color: #0ea5e9;\">delay(1000);</code> — зачекати 1000 мілісекунд. Це рівно одна секунда, а <code style=\"color: #0ea5e9;\">delay(200);</code> — п’ята частина секунди.</p><div class=\"ar-ex\" data-parts=\"led:13:green\">digitalWrite(13, HIGH);\ndelay(200);\ndigitalWrite(13, LOW);\ndelay(200);</div>",
+   "desc": "<div class=\"task-main\"><p>Нехай світлодіод блимає: секунду світить, секунду ні.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. У <code style=\"color: #0ea5e9;\">loop()</code> увімкни ніжку 13 і зачекай <code style=\"color: #0ea5e9;\">1000</code> мс.<br>2. Вимкни її й зачекай ще <code style=\"color: #0ea5e9;\">1000</code> мс.</div>",
+   "hint": "Чотири рядки між фігурними дужками <code>loop()</code>: увімкни, зачекай, вимкни, зачекай. У прикладі так само, лише паузи коротші.",
+   "starter": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  // Увімкни, зачекай, вимкни, зачекай\n  \n}\n",
+   "solution": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Секунду світить, секунду ні",
+     "ms": 5500
+    }
+   ]
+  },
+  {
+   "id": "ar1_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "🐞 Чому не гасне?",
+   "xp": 50,
+   "core": true,
+   "format": "fix",
+   "circuit": "led:13:yellow",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Плата дуже швидка</h2><p>Одну команду плата виконує за кілька <b>мільйонних</b> часток секунди. Якщо після команди немає паузи, плата одразу береться до наступної.</p><p>Світло, що згасло на таку мить, око не помічає: здається, що світлодіод горить весь час.</p><div class=\"ar-ex\" data-parts=\"led:13:blue\">digitalWrite(13, HIGH);\ndigitalWrite(13, LOW);\ndelay(500);</div><p>Тут навпаки: світлодіод вмикається так ненадовго, що його майже не видно.</p>",
+   "desc": "<div class=\"task-main\"><p>Світлодіод мав блимати, а світить без упину. Знайди, чого бракує.</p></div><div class=\"task-condition\"><b>Умова:</b><br>Має бути так: пів секунди світить, пів секунди ні.</div><div class=\"task-note\">Подивись, що відбувається після останнього рядка <code style=\"color: #0ea5e9;\">loop()</code>.</div>",
+   "hint": "Після <code>LOW</code> плата одразу повертається на початок і знову вмикає світло. Потрібна друга пауза.",
+   "starter": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n}\n",
+   "solution": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Пів секунди світить, пів секунди ні",
+     "ms": 3200
+    }
+   ]
+  },
+  {
+   "id": "ar1_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "🗼 Маяк",
+   "xp": 60,
+   "core": true,
+   "circuit": "led:8:white",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Назва замість числа</h2><p>Номер ніжки трапляється в скетчі багато разів. Дай йому назву — і мінятимеш число лише в одному місці:</p><div class=\"ar-ex\" data-parts=\"led:7:green\">const int LED = 7;\n\ndigitalWrite(LED, HIGH);\ndelay(800);\ndigitalWrite(LED, LOW);\ndelay(200);</div><p><code style=\"color: #0ea5e9;\">int</code> — це ціле число, а <code style=\"color: #0ea5e9;\">const</code> — що воно не змінюється.</p>",
+   "desc": "<div class=\"task-main\"><p>Світлодіод перенесли на іншу ніжку. Полагодь скетч і зроби з нього маяк.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Світлодіод тепер на ніжці 8: зміни число в <code style=\"color: #0ea5e9;\">LED</code>.<br>2. Маяк спалахує на <code style=\"color: #0ea5e9;\">200</code> мс, а тоді <code style=\"color: #0ea5e9;\">1500</code> мс темно.</div>",
+   "hint": "Три зміни: <code>LED = 8</code>, перша пауза <code>200</code>, друга <code>1500</code>.",
+   "starter": "const int LED = 13;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  delay(1000);\n  digitalWrite(LED, LOW);\n  delay(1000);\n}\n",
+   "solution": "const int LED = 8;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  delay(200);\n  digitalWrite(LED, LOW);\n  delay(1500);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Короткий спалах, довга темрява",
+     "ms": 5500
+    }
+   ]
+  },
+  {
+   "id": "ar1_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "🚨 Мигалка",
+   "xp": 70,
+   "core": true,
+   "circuit": "led:13:red, led:12:blue",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Два світлодіоди</h2><p>Кожен світлодіод сидить на своїй ніжці. Щоб вони змінювали один одного, вимикаємо перший, вмикаємо другий — і лише тоді чекаємо:</p><div class=\"ar-ex\" data-parts=\"led:13:green, led:12:yellow\">digitalWrite(13, HIGH);\ndigitalWrite(12, LOW);\ndelay(800);\ndigitalWrite(13, LOW);\ndigitalWrite(12, HIGH);\ndelay(800);</div>",
+   "desc": "<div class=\"task-main\"><p>Зроби поліцейську мигалку: червоний і синій світять по черзі.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Вони змінюються кожні <code style=\"color: #0ea5e9;\">300</code> мс.<br>2. Разом не світять ніколи.</div>",
+   "hint": "Шість рядків: два <code>digitalWrite</code> і пауза, ще два <code>digitalWrite</code> і пауза. Замість чисел пиши <code>RED</code> і <code>BLUE</code>.",
+   "starter": "const int RED = 13;\nconst int BLUE = 12;\n\nvoid setup() {\n  pinMode(RED, OUTPUT);\n  pinMode(BLUE, OUTPUT);\n}\n\nvoid loop() {\n  // Світить червоний\n  \n  // Світить синій\n  \n}\n",
+   "solution": "const int RED = 13;\nconst int BLUE = 12;\n\nvoid setup() {\n  pinMode(RED, OUTPUT);\n  pinMode(BLUE, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(RED, HIGH);\n  digitalWrite(BLUE, LOW);\n  delay(300);\n\n  digitalWrite(RED, LOW);\n  digitalWrite(BLUE, HIGH);\n  delay(300);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Червоний і синій по черзі",
+     "ms": 2600
+    }
+   ]
+  },
+  {
+   "id": "ar1_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "🚦 Світлофор",
+   "xp": 80,
+   "core": true,
+   "circuit": "led:13:red, led:12:yellow, led:11:green",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Спершу план, тоді код</h2><p>Перш ніж писати довгий скетч, перелічи словами, що й скільки світить:</p><ul style=\"padding-left: 20px;\"><li>червоний — 3 секунди</li><li>жовтий — 1 секунда</li><li>зелений — 3 секунди</li></ul><p>Кожен рядок плану — це три команди: вимкни попередній світлодіод, увімкни потрібний, зачекай.</p>",
+   "desc": "<div class=\"task-main\"><p>Зроби світлофор.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Червоний світить <code style=\"color: #0ea5e9;\">3000</code> мс, жовтий <code style=\"color: #0ea5e9;\">1000</code> мс, зелений <code style=\"color: #0ea5e9;\">3000</code> мс.<br>2. Далі все спочатку.<br>3. Одночасно світить лише один.</div>",
+   "hint": "Почни з червоного: <code>digitalWrite(GREEN, LOW); digitalWrite(RED, HIGH); delay(3000);</code>. Далі так само для жовтого й зеленого.",
+   "starter": "const int RED = 13;\nconst int YELLOW = 12;\nconst int GREEN = 11;\n\nvoid setup() {\n  pinMode(RED, OUTPUT);\n  pinMode(YELLOW, OUTPUT);\n  pinMode(GREEN, OUTPUT);\n}\n\nvoid loop() {\n  // Червоний\n  \n  // Жовтий\n  \n  // Зелений\n  \n}\n",
+   "solution": "const int RED = 13;\nconst int YELLOW = 12;\nconst int GREEN = 11;\n\nvoid setup() {\n  pinMode(RED, OUTPUT);\n  pinMode(YELLOW, OUTPUT);\n  pinMode(GREEN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(GREEN, LOW);\n  digitalWrite(RED, HIGH);\n  delay(3000);\n\n  digitalWrite(RED, LOW);\n  digitalWrite(YELLOW, HIGH);\n  delay(1000);\n\n  digitalWrite(YELLOW, LOW);\n  digitalWrite(GREEN, HIGH);\n  delay(3000);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Червоний, жовтий, зелений",
+     "ms": 15500
+    }
+   ]
+  },
+  {
+   "id": "ar1_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "🆘 SOS",
+   "xp": 110,
+   "circuit": "led:13:red",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Повторити тричі</h2><p>Цикл <code style=\"color: #0ea5e9;\">for</code> повторює команди стільки разів, скільки треба:</p><div class=\"ar-ex\" data-parts=\"led:13:green\">for (int i = 0; i &lt; 3; i++) {\n  digitalWrite(13, HIGH);\n  delay(150);\n  digitalWrite(13, LOW);\n  delay(150);\n}\ndelay(900);</div><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">int i = 0</code> — лічильник починає з нуля</li><li><code style=\"color: #0ea5e9;\">i &lt; 3</code> — повторювати, доки він менший за 3</li><li><code style=\"color: #0ea5e9;\">i++</code> — щоразу додавати одиницю</li></ul>",
+   "desc": "<div class=\"task-main\"><p>Корабель кличе на допомогу: три короткі спалахи, три довгі, три короткі.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Короткий спалах — <code style=\"color: #0ea5e9;\">200</code> мс, довгий — <code style=\"color: #0ea5e9;\">600</code> мс.<br>2. Після кожного спалаху <code style=\"color: #0ea5e9;\">200</code> мс темно.<br>3. Наприкінці всього сигналу — ще <code style=\"color: #0ea5e9;\">1500</code> мс темряви.</div>",
+   "hint": "Потрібні три цикли <code>for</code> підряд, а після них <code>delay(1500);</code>. Перший і третій однакові.",
+   "starter": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  // Три короткі\n  \n  // Три довгі\n  \n  // Три короткі\n  \n  // Тиша\n  delay(1500);\n}\n",
+   "solution": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  // Три короткі\n  for (int i = 0; i < 3; i++) {\n    digitalWrite(13, HIGH);\n    delay(200);\n    digitalWrite(13, LOW);\n    delay(200);\n  }\n  // Три довгі\n  for (int i = 0; i < 3; i++) {\n    digitalWrite(13, HIGH);\n    delay(600);\n    digitalWrite(13, LOW);\n    delay(200);\n  }\n  // Три короткі\n  for (int i = 0; i < 3; i++) {\n    digitalWrite(13, HIGH);\n    delay(200);\n    digitalWrite(13, LOW);\n    delay(200);\n  }\n  // Тиша\n  delay(1500);\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Три короткі, три довгі, три короткі",
+     "ms": 13500
+    }
+   ]
+  },
+  {
+   "id": "ar1_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎄 Гірлянда",
+   "xp": 120,
+   "circuit": "led:7:red, led:6:yellow, led:5:green, led:4:blue, led:3:orange, led:2:white",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ніжка — це теж число</h2><p>Лічильник циклу може бути номером ніжки. Тоді один рядок працює для всіх світлодіодів:</p><div class=\"ar-ex\" data-parts=\"led:4:red, led:3:yellow, led:2:green\">for (int pin = 2; pin &lt;= 4; pin++) {\n  digitalWrite(pin, HIGH);\n  delay(400);\n}\nfor (int pin = 2; pin &lt;= 4; pin++) {\n  digitalWrite(pin, LOW);\n}\ndelay(400);</div><p>Так само в <code style=\"color: #0ea5e9;\">setup()</code>: один цикл налаштує всі ніжки.</p>",
+   "desc": "<div class=\"task-main\"><p>Шість світлодіодів сидять на ніжках від 2 до 7. Нехай вогник біжить гірляндою.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. У <code style=\"color: #0ea5e9;\">setup()</code> налаштуй усі шість ніжок одним циклом.<br>2. У <code style=\"color: #0ea5e9;\">loop()</code> кожен світлодіод по черзі світить <code style=\"color: #0ea5e9;\">150</code> мс і гасне. Першим — на ніжці 2.</div>",
+   "hint": "У циклі <code>for (int pin = 2; pin <= 7; pin++)</code> три команди: увімкни <code>pin</code>, зачекай, вимкни <code>pin</code>.",
+   "starter": "void setup() {\n  // Усі ніжки від 2 до 7\n  \n}\n\nvoid loop() {\n  // Вогник біжить\n  \n}\n",
+   "solution": "void setup() {\n  for (int pin = 2; pin <= 7; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  for (int pin = 2; pin <= 7; pin++) {\n    digitalWrite(pin, HIGH);\n    delay(150);\n    digitalWrite(pin, LOW);\n  }\n}\n",
+   "tests": [
+    {
+     "type": "arLed",
+     "name": "Вогник біжить від 2 до 7",
+     "ms": 2900
+    }
+   ]
+  }
+ ]
+}

@@ -396,7 +396,7 @@ window.App.webRunner = (function () {
 
   /**
    * Налаштовує урок під курс: для вебу — редактор HTML і живий перегляд, для Python і C++ — термінал.
-   * @param {{lang:"py"|"web"|"cpp", task:object, cm:object, ensureTabs:Function, switchTab:Function}} ctx
+   * @param {{lang:"py"|"web"|"cpp"|"arduino", task:object, cm:object, ensureTabs:Function, switchTab:Function}} ctx
    */
   const SKELETON_LINES = [
     "<!DOCTYPE html>",
@@ -412,26 +412,27 @@ window.App.webRunner = (function () {
   ];
 
   const CPP_LINES = ["#include <iostream>", "using namespace std;", "", "int main() {", "    ", "    return 0;", "}"];
+  const SKETCH_LINES = ["void setup() {", "  ", "}", "", "void loop() {", "  ", "}"];
 
   /**
-   * Скорочення як у VS Code (Emmet): «!» + Tab → скелет сторінки або програми C++.
+   * Скорочення як у VS Code (Emmet): «!» + Tab → скелет сторінки, програми C++ або скетча Arduino.
    * @returns {boolean} true, якщо скорочення спрацювало
    */
   function expandAbbr(cm) {
-    if ((!webMode && lang !== "cpp") || cm.somethingSelected()) return false;
+    if ((!webMode && lang !== "cpp" && lang !== "arduino") || cm.somethingSelected()) return false;
     const cur = cm.getCursor();
     const line = cm.getLine(cur.line);
     if (line.trim() !== "!" || cur.ch !== line.length) return false;
-    cm.replaceRange((webMode ? SKELETON_LINES : CPP_LINES).join("\n"), { line: cur.line, ch: 0 }, { line: cur.line, ch: line.length });
-    cm.setCursor({ line: cur.line + 4, ch: webMode ? 9 : 4 }); // всередину <title></title> або main()
+    cm.replaceRange((webMode ? SKELETON_LINES : lang === "arduino" ? SKETCH_LINES : CPP_LINES).join("\n"), { line: cur.line, ch: 0 }, { line: cur.line, ch: line.length });
+    cm.setCursor(lang === "arduino" ? { line: cur.line + 1, ch: 2 } : { line: cur.line + 4, ch: webMode ? 9 : 4 }); // всередину <title></title>, main() або setup()
     return true;
   }
 
   /** Курсор — у порожнє місце, яке чекає на код: у стилях або в тілі сторінки. */
   function focusBody(cm) {
     const lines = cm.getValue().split("\n");
-    if (!webMode) { // C++: порожній рядок усередині main()
-      const m = lines.findIndex((l) => /\bmain\s*\(/.test(l)), e = lines.findIndex((l, i) => i > m && !l.trim());
+    if (!webMode) { // C++: порожній рядок усередині main(), Arduino: перший порожній рядок із готовим відступом
+      const sketch = lang === "arduino", m = sketch ? 0 : lines.findIndex((l) => /\bmain\s*\(/.test(l)), e = lines.findIndex((l, i) => i > m && !l.trim() && (!sketch || l));
       if (m >= 0 && e > 0) cm.setSelection({ line: e, ch: lines[e].length }, undefined, { scroll: false });
       return;
     }
@@ -454,7 +455,7 @@ window.App.webRunner = (function () {
 
   function mountLesson({ lang: courseLang, task, cm, ensureTabs, switchTab }) {
     ensureStyles();
-    const wasWeb = webMode, isWeb = courseLang === "web", isCpp = courseLang === "cpp";
+    const wasWeb = webMode, isWeb = courseLang === "web", isSketch = courseLang === "arduino", isCpp = courseLang === "cpp" || isSketch;
     lang = courseLang;
     webMode = isWeb;
 
@@ -466,12 +467,12 @@ window.App.webRunner = (function () {
       whenClosing: true,
       indentTags: ["html", "head", "body", "ul", "ol", "table", "tr", "div", "nav", "header", "main", "section", "footer", "form", "select", "style"]
     } : false);
-    cm.setOption("indentUnit", isWeb ? 2 : 4);
+    cm.setOption("indentUnit", isWeb || isSketch ? 2 : 4);
 
     if (isWeb || isCpp) focusBody(cm);
 
     const fileLabel = document.querySelector(".editor-head > span");
-    if (fileLabel) fileLabel.textContent = isWeb ? "index.html" : isCpp ? "main.cpp" : "main.py";
+    if (fileLabel) fileLabel.textContent = isWeb ? "index.html" : isSketch ? "sketch.ino" : isCpp ? "main.cpp" : "main.py";
 
     if (changeHandler) { cm.off("change", changeHandler); changeHandler = null; }
     dotsOn = !!isWeb && !["predict", "parsons"].includes(task.format);
@@ -481,7 +482,7 @@ window.App.webRunner = (function () {
     ensureTabs();
     const tabTerminal = document.getElementById("tabTerminal");
     const tab = previewTab();
-    if (tabTerminal) tabTerminal.style.display = isWeb ? "none" : "";
+    if (tabTerminal) tabTerminal.style.display = isWeb || isSketch ? "none" : ""; // в Arduino текст друкує монітор порту поруч із платою
     if (tab) {
       tab.style.display = isWeb ? "" : "none";
       tab.onclick = () => switchTab("preview");

@@ -119,7 +119,7 @@ window.App.pgLesson = (function () {
   function ensureStage() {
     if (stage?.host.isConnected) return stage;
     const card = document.querySelector("#view-lesson .term-card"), host = document.createElement("div");
-    host.id = "pgStage"; card.prepend(host);
+    host.id = "pgStage"; host.className = "pg-stage"; card.prepend(host);
     host.innerHTML = `<div class="pg-slot"></div>
       <div class="pg-won" hidden><span><i class="ri-checkbox-circle-fill"></i> Усе правильно!</span> <em></em><button type="button" data-pg="next">Далі <i class="ri-arrow-right-line"></i></button></div>
       <div class="pg-pad" hidden>${[["ArrowLeft", "←"], ["ArrowRight", "→"], ["ArrowUp", "↑"], ["ArrowDown", "↓"], ["Space", "Пробіл"]].map(([c, t]) => `<button type="button" data-key="${c}">${t}</button>`).join("")}</div>
@@ -172,8 +172,7 @@ window.App.pgLesson = (function () {
 
   /** Чи показуємо сторінку завдання для pygame. Викликається для кожного завдання всіх курсів */
   function mount({ on, task: t, cm: editor, theme }) {
-    close(); const ws = document.getElementById("ws"); ws?.classList.toggle("is-pg", on); ws?.classList.toggle("has-free", on && t.sample === false);
-    if (stage) stage.host.hidden = !on;
+    close(); if (stage) stage.host.hidden = !on;
     const pre = document.getElementById("lessonExpected"); let box = document.getElementById("pgSample");
     if (!on) { if (box) box.hidden = true; return; }
     task = t; cm = editor; ensureStage(); stage.host.hidden = false; stage.host.dataset.state = ""; stage.view.blur(); stage.size(600, 400); stage.clear(); stage.quiet = false;
@@ -181,7 +180,7 @@ window.App.pgLesson = (function () {
     stage.host.querySelector(".pg-won").hidden = stage.host.querySelector(".pg-pad").hidden = true;
     stage.host.querySelector('[data-pg="png"]').hidden = !!t.demo;
 
-    if (!box) { box = document.createElement("div"); box.id = "pgSample"; pre.before(box); }
+    if (!box) { box = document.createElement("div"); box.id = "pgSample"; box.className = "pg-sample"; pre.before(box); }
     pre.style.display = "none"; box.hidden = false; box.innerHTML = "";
     if (t.sample !== false && t.solution) {
       const win = makeWindow(box, { title: t.demo ? "Так має працювати" : "Так має вийти" }); win.clear(); const d = t.demo || {};

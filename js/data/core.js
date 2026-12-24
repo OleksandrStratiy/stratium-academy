@@ -254,4 +254,15 @@
     modules: []
   });
 
+  registerCourse({
+    id: "arduino_basics",
+    title: "Arduino",
+    icon: "🔌",
+    lang: "arduino",
+    desc: "Світлодіоди, кнопки, датчики й робот: плата працює просто на сторінці, а скетч підходить і до справжньої.",
+    status: "active",
+    hasCircles: false,
+    modules: []
+  });
+
 })();

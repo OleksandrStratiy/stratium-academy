@@ -1,0 +1,41 @@
+{
+ "course": "arduino_basics",
+ "version": 1,
+ "modules": [
+  {
+   "id": "ar1_led",
+   "circle": 1,
+   "order": 10,
+   "file": "ar1_led.json",
+   "tasks": 8
+  },
+  {
+   "id": "ar2_button",
+   "circle": 1,
+   "order": 20,
+   "file": "ar2_button.json",
+   "tasks": 8
+  },
+  {
+   "id": "ar3_analog",
+   "circle": 1,
+   "order": 30,
+   "file": "ar3_analog.json",
+   "tasks": 8
+  },
+  {
+   "id": "ar4_sensor",
+   "circle": 1,
+   "order": 40,
+   "file": "ar4_sensor.json",
+   "tasks": 8
+  },
+  {
+   "id": "ar5_robot",
+   "circle": 1,
+   "order": 50,
+   "file": "ar5_robot.json",
+   "tasks": 8
+  }
+ ]
+}
