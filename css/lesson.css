@@ -1,7 +1,7 @@
 /* ==========================
    СТОРІНКА ЗАВДАННЯ
-   Ліворуч — теорія, завдання, підказка. Праворуч — код і результат.
-   Усе на одному екрані: гортається лише вміст панелей.
+   Одне вікно від краю до краю: список завдань, теорія й умова, код, а під ним вивід.
+   Частини розділяють тонкі лінії, а не проміжки. Гортається лише вміст панелей.
    Поведінка — js/app/lesson-ui.js, кольори — css/tokens.css
 ========================== */
 
@@ -27,14 +27,20 @@ html[data-theme="light"]{
   --ws-ok: #0a7a43;    --ws-okbg: #dcf5e6;
   --ws-bad: #b3203a;   --ws-badbg: #fde3e8;
 }
+/* у завданні все стоїть упритул, тож відтінки спокійніші, а вивід — того ж тону, що й код */
+body.lesson-mode{ --ws-side: #0f182c; --ws-card: #121c33; --ws-head: #111a30; --ws-code: #0b1222; --ws-screen: #0e162a; --ws-out: #dfe8fb; --ws-line: #263558; }
+html[data-theme="light"] body.lesson-mode{ --ws-side: #f8faff; --ws-card: #ffffff; --ws-head: #f3f7fe; --ws-code: #ffffff; --ws-screen: #fafcff; --ws-out: #17213a; --ws-line: #d3ddf0; }
 
 /* ───── верхня смуга в завданні ───── */
 #btnThemeTop{ display: none; }
-.mobile-menu-btn{ align-items: center; justify-content: center; font-size: 17px; }
+.mobile-menu-btn{ flex: none; align-items: center; justify-content: center; font-size: 17px; }
+body.lesson-mode .breadcrumbs{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.lesson-mode .top-bar > div:first-child{ min-width: 0; }
+body.lesson-mode .top-bar__r{ flex: none; flex-wrap: nowrap !important; }
 body.lesson-mode #btnThemeTop{ display: grid; place-items: center; font-size: 17px; }
 
 /* ───── ліва колонка ───── */
-.ws-left, #view-lesson .cardx, #view-lesson .ws-extra{ background: var(--ws-card); border: 1px solid var(--ws-line); border-radius: 18px; box-shadow: var(--ws-shadow); }
+.ws-left, #view-lesson .cardx, #view-lesson .ws-extra{ background: var(--ws-card); border: 0; border-radius: 0; box-shadow: none; }
 .ws-head{ padding: 14px 18px 0; }
 .ws-progress{ display: flex; align-items: center; gap: 12px; }
 .ws-list{ flex: none; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--ws-soft); color: var(--text); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -59,8 +65,8 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
 #view-lesson .lesson-meta{ margin-top: 8px; gap: 6px; }
 #view-lesson .lesson-meta .badge{ padding: 4px 10px; }
 
-.ws-tabs{ display: flex; gap: 4px; margin: 14px -18px 0; padding: 0 12px; border-bottom: 1px solid var(--ws-line); }
-.ws-tabs button{ position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1; height: 44px; padding: 0 8px; border: 0; background: none; color: var(--text-dim); font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+.ws-tabs{ display: flex; gap: 2px; margin: 14px -18px 0; padding: 0 10px; border-bottom: 1px solid var(--ws-line); }
+.ws-tabs button{ position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1 1 auto; height: 44px; padding: 0 5px; border: 0; background: none; color: var(--text-dim); font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
 .ws-tabs button i{ font-size: 18px; }
 .ws-tabs button:hover:enabled{ color: var(--text); }
 .ws-tabs button:disabled{ opacity: .45; cursor: default; }
@@ -77,6 +83,7 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
 #view-lesson .task-text .task-main{ padding: 0; margin-bottom: 16px; font-size: 18px; font-weight: 700; line-height: 1.45; }
 #view-lesson .task-text .task-main p:last-child{ margin-bottom: 0; }
 #view-lesson .task-text .task-condition, #view-lesson .task-text .task-note{ padding: 12px 14px; }
+#view-lesson .task-text .task-condition, #view-lesson .task-text .task-note, #view-lesson .theory-alert{ border-radius: 0 12px 12px 0; }
 #view-lesson .expected-box{ padding: 0; margin-top: 18px; }
 #view-lesson .expected-head{ text-transform: none; font-size: 14px; color: var(--text); }
 #view-lesson .expected-pre{ font-size: 14.5px; line-height: 1.55; }
@@ -93,22 +100,31 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
 
 /* ───── код і результат ───── */
 #view-lesson .cardx{ margin: 0; overflow: hidden; }
-#view-lesson .editor-head, #view-lesson .term-head{ min-height: 50px; padding: 0 10px 0 16px; background: var(--ws-head); border-bottom: 1px solid var(--ws-line); flex-wrap: nowrap; }
-#view-lesson .editor-head > span:first-child{ font-family: var(--mono); font-weight: 600; color: var(--text); }
-.ws-saved{ margin-right: auto; font-size: 12.5px; font-weight: 700; color: var(--ws-ok); }
-#view-lesson .editor-actions{ flex-wrap: nowrap; }
+#view-lesson .editor-head, #view-lesson .term-head{ min-height: 50px; padding: 0 12px; background: var(--ws-head); border-bottom: 1px solid var(--ws-line); flex-wrap: nowrap; }
+#view-lesson .editor-card, #view-lesson .ws-extra{ background: var(--ws-code); }
+#view-lesson .editor-card{ container-type: inline-size; }
+.ws-file{ flex: none; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 9px; border: 1px solid var(--ws-line); border-radius: 9px; background: var(--ws-soft); color: var(--text); white-space: nowrap; }
+.ws-file i{ font-size: 16px; color: var(--primary); } .ws-file b{ font: 600 13.5px/1 var(--mono); }
+#termStatus{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-saved{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 700; color: var(--ws-ok); }
+#view-lesson .editor-actions{ flex: none; flex-wrap: nowrap; }
 #view-lesson .editor-actions .btn-chip{ padding: 8px 12px; background: none; border-color: transparent; box-shadow: none; font-size: 13.5px; font-weight: 700; color: var(--text-dim); }
 #view-lesson .editor-actions .btn-chip:hover{ background: var(--ws-soft); color: var(--text); }
 #view-lesson .btn-run{ padding: 0 18px 0 14px; height: 38px; border-radius: 11px; font-size: 14.5px; background: #16a34a; background: linear-gradient(90deg, #15803d, #16914a); color: #fff; }
 #view-lesson .btn-run:hover{ box-shadow: 0 6px 16px rgb(22 145 74 / .35); }
 #view-lesson .btn-run i{ font-size: 19px; }
-#view-lesson .term-head{ padding-left: 10px; }
+@container (max-width: 440px){ #view-lesson .btn-chip span{ display: none; } } /* вузько — лишаємо самий значок */
+@container (min-width: 520px){ #view-lesson .btn-run::after{ content: "Ctrl + Enter"; margin: 0 -8px 0 4px; padding: 5px 8px; border-radius: 7px; background: rgb(0 0 0 / .24); font: 600 11.5px/1 var(--mono); letter-spacing: -.3px; } }
 #view-lesson .code-wrap{ background: var(--ws-code); }
 #view-lesson .io-row.is-parsons .code-wrap{ display: none; }
 
 #view-lesson .CodeMirror{ background: var(--ws-code) !important; }
 #view-lesson .CodeMirror-gutters{ background: var(--ws-code) !important; border-right: 1px solid var(--ws-line) !important; }
 #view-lesson .CodeMirror-lines{ padding: 12px 0; }
+/* усі знаки однієї ширини: відступи й стовпчики стоять рівно, а != не зливається в один значок */
+#view-lesson .CodeMirror, #view-lesson .CodeMirror pre, #view-lesson .terminal, #view-lesson .code-box, #view-lesson .output-box, #view-lesson .expected-pre, #view-lesson .tf-code{ letter-spacing: 0; word-spacing: 0; font-variant-ligatures: none; }
+#view-lesson .CodeMirror *, #view-lesson .terminal *, #view-lesson .code-box *, #view-lesson .output-box *, #view-lesson .expected-pre *, #view-lesson .tf-code *{ font-family: var(--mono); }
+#view-lesson .CodeMirror.is-empty .CodeMirror-lines::before{ content: "Пиши код тут…"; position: absolute; z-index: 2; left: 5px; color: var(--text-dim); opacity: .7; pointer-events: none; }
 #view-lesson .cm-s-dracula .CodeMirror-activeline-background{ background: rgb(120 160 255 / .1); }
 #view-lesson .cm-s-dracula .cm-keyword, #view-lesson .cm-s-dracula .cm-attribute{ color: #c9a9ff; }
 #view-lesson .cm-s-dracula .cm-string{ color: #86efac; }
@@ -120,7 +136,10 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
 #view-lesson .cm-s-dracula .cm-qualifier, #view-lesson .cm-s-dracula .cm-variable-3{ color: #fde68a; }
 #view-lesson .cm-s-dracula .cm-tag.cm-bracket, #view-lesson .cm-s-dracula .cm-meta{ color: #9aaccb; }
 
-#view-lesson .terminal{ background: var(--ws-screen); color: #dfe8fb; font-size: 15.5px; }
+#view-lesson .terminal{ padding: 14px 16px; background: var(--ws-screen); color: var(--ws-out); font-size: 15.5px; }
+#view-lesson #checkReport{ background: var(--ws-screen); }
+html[data-theme="light"] #view-lesson .output-box, html[data-theme="light"] #view-lesson #lessonExpected{ background: var(--ws-head); color: var(--ws-out); border: 1px solid var(--ws-line); }
+html[data-theme="light"] #view-lesson .output-box{ border-left: 4px solid #5b9df0; }
 #checkReport{ font-size: 15px; line-height: 1.5; }
 
 /* ───── «передбач» і «збери» ───── */
@@ -129,7 +148,7 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
 #view-lesson #taskExtra{ margin: 0; padding: 20px; }
 #view-lesson .ws-extra #taskExtra{ max-width: 860px; margin: 0 auto; width: 100%; }
 #view-lesson .tf-code{ background: var(--ws-code); border-color: var(--ws-line); padding: 16px 18px; font-size: 16px; line-height: 1.6; }
-#view-lesson .tf-q{ margin: 18px 0 12px; font-size: 19px; }
+#view-lesson .tf-q{ margin: 18px 0 12px; font-size: 19px; } #view-lesson .tf-q:first-child{ margin-top: 0; }
 #view-lesson .tf-options{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 #view-lesson .tf-option{ padding: 14px 16px; font-size: 15.5px; }
 #view-lesson .tf-note{ font-size: 15.5px; line-height: 1.55; color: var(--text); }
@@ -164,52 +183,71 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
 .cmp mark.good{ background: var(--ws-okbg); color: var(--ws-ok); }
 .cmp-none{ color: var(--text-dim); font-size: 13px; }
 
-/* ───── комп’ютер: дві колонки на весь екран ───── */
+/* ───── комп’ютер: усе поруч на весь екран ───── */
 @media (min-width: 981px){
-  body.lesson-mode .top-bar{ padding: 7px 14px; }
+  body.lesson-mode .top-bar{ height: 52px; padding: 0 14px; background: var(--ws-head); border-color: var(--ws-line); backdrop-filter: none; }
   body.lesson-mode .mobile-menu-btn{ display: flex; }
-  /* список завдань виїжджає збоку, щоб не забирати місце в коду */
-  body.lesson-mode .sidebar{ position: fixed; left: -320px; top: 0; height: 100%; transition: left .25s ease; z-index: 95; box-shadow: 0 0 40px rgb(0 0 0 / .4); background: var(--ws-card); }
-  body.lesson-mode .sidebar.open{ left: 0; }
+
+  /* список завдань: стоїть поруч (side-on) або згорнутий і виїжджає поверх */
+  body.lesson-mode .sidebar{ background: var(--ws-side); border-color: var(--ws-line); backdrop-filter: none; }
+  body.lesson-mode:not(.side-on) .sidebar{ position: fixed; left: -320px; top: 0; height: 100%; transition: left .25s ease; z-index: 95; box-shadow: 0 0 40px rgb(0 0 0 / .4); }
+  body.lesson-mode:not(.side-on) .sidebar.open{ left: 0; }
   body.lesson-mode .sidebar-overlay{ z-index: 94; }
+  body.lesson-mode.side-on .sidebar{ flex: none; width: clamp(240px, 19vw, 290px); }
+  /* шапка панелі — врівень із верхньою смугою, логотип поруч із кодом не миготить */
+  body.lesson-mode.side-on .sidebar-header{ flex: none; height: 52px; padding: 0 16px; border-color: var(--ws-line); background: none; }
+  body.lesson-mode.side-on .sidebar-header:hover{ transform: none; filter: none; }
+  body.lesson-mode.side-on .sidebar-header .brand{ align-items: center; gap: 10px; }
+  body.lesson-mode.side-on .logo-shield{ width: 34px; height: 34px; box-shadow: none; }
+  body.lesson-mode.side-on .logo-letter{ font-size: 16px; }
+  body.lesson-mode.side-on .brand-main{ font-size: 16px; line-height: 1.1; }
+  body.lesson-mode.side-on .brand-sub{ margin-top: 1px; font-size: 9px; line-height: 1.2; }
+  body.lesson-mode .sidebar-header, body.lesson-mode .logo-shield, body.lesson-mode .logo-shield::before, body.lesson-mode .brand-main{ animation: none; }
+  body.lesson-mode.side-on .user-panel{ flex: none; padding: 10px 14px; border-top: 0; border-bottom: 1px solid var(--ws-line); background: none; }
+  body.lesson-mode.side-on .task-link{ border: 1px solid transparent; }
+  body.lesson-mode .task-tag.exam{ display: none; } /* «Підсумкова» й «Бос» уже є в самій назві */
+  body.lesson-mode.side-on .sidebar-footer{ flex: none; padding: 9px 12px; border-color: var(--ws-line); white-space: nowrap; }
+  body.lesson-mode.side-on .sidebar-footer br{ display: none; }
+  body.lesson-mode.side-on #btnThemeTop{ display: none; } /* така сама кнопка є в панелі */
 
   #view-lesson.active{ flex: 1; min-height: 0; height: auto; overflow: hidden; display: flex; }
-  .ws{ flex: 1; min-width: 0; display: grid; grid-template-columns: var(--ws-left, clamp(340px, 33vw, 540px)) 12px minmax(0, 1fr); padding: 12px; }
+  .ws{ flex: 1; min-width: 0; display: grid; grid-template-columns: var(--ws-left, clamp(330px, 35%, 560px)) 1px minmax(0, 1fr); }
   .ws-left{ display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   .ws-body{ flex: 1; min-height: 0; overflow: auto; }
-  .ws-nav{ min-height: 68px; align-items: center; }
-  .ws-right{ display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .ws-nav{ min-height: 64px; align-items: center; }
+  .ws-right{ display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--ws-code); }
   #view-lesson .ws-extra{ flex: 1; min-height: 0; overflow: auto; }
   #view-lesson .io-row{ flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0; margin: 0; }
   #view-lesson .cardx{ display: flex; flex-direction: column; min-height: 0; min-width: 0; }
   #view-lesson .editor-card{ flex: 1 1 0; }
-  #view-lesson .term-card{ flex: 0 0 var(--ws-term, 46%); }
+  #view-lesson .term-card{ flex: 0 0 var(--ws-term, 44%); }
   #view-lesson .code-wrap{ flex: 1; min-height: 0; height: auto; }
   #view-lesson .editor-head, #view-lesson .term-head{ flex: none; }
   #view-lesson .terminal, #view-lesson #checkReport, #view-lesson #webPreview, #view-lesson #webSample{ flex: 1; min-height: 0 !important; max-height: none !important; height: auto; }
   #view-lesson .io-row.is-parsons #taskExtra{ flex: 1; min-height: 0; overflow: auto; }
 
-  .ws-split{ position: relative; flex: none; touch-action: none; }
-  .ws-split[data-ws-split="left"]{ cursor: col-resize; }
-  .ws-split[data-ws-split="term"]{ height: 12px; cursor: row-resize; }
-  .ws-split::after{ content: ""; position: absolute; inset: 0; margin: auto; width: 44px; height: 4px; border-radius: 4px; background: var(--ws-line); opacity: 0; transition: opacity .15s; }
-  .ws-split[data-ws-split="left"]::after{ width: 4px; height: 44px; }
-  .ws-split:hover::after, body.ws-dragging .ws-split::after{ opacity: 1; background: var(--primary); }
+  /* межі між частинами: лінія тонка, а мишка ловить її з кількома точками запасу */
+  .ws-split{ position: relative; z-index: 3; flex: none; background: var(--ws-line); touch-action: none; cursor: col-resize; }
+  .ws-split::before, .ws-split::after{ content: ""; position: absolute; inset: 0 -6px 0 -2px; }
+  .ws-split::after{ inset: 0 -1px; background: var(--primary); opacity: 0; transition: opacity .15s; }
+  .ws-split:hover::after, .ws-split.drag::after{ opacity: 1; }
+  .ws-split[data-ws-split="term"]{ height: 1px; cursor: row-resize; }
+  .ws-split[data-ws-split="term"]::before{ inset: -4px 0 -6px; }
+  .ws-split[data-ws-split="term"]::after{ inset: -1px 0; }
   body.ws-dragging{ user-select: none; }
   body.ws-dragging iframe{ pointer-events: none; }
 
+  /* веб і Pygame: код і вікно поруч, якщо їм вистачає місця (is-row ставить lesson-ui.js) */
+  #view-lesson .is-row .io-row{ flex-direction: row; }
+  #view-lesson .is-row .term-card{ flex-basis: var(--ws-page, 48%); }
+  .is-row .ws-split[data-ws-split="term"]{ width: 1px; height: auto; cursor: col-resize; }
+  .is-row .ws-split[data-ws-split="term"]::before{ inset: 0 -6px 0 -2px; }
+  .is-row .ws-split[data-ws-split="term"]::after{ inset: 0 -1px; }
+
   /* Біт — між «Назад» і «Далі», щоб не закривати код */
-  body.lesson-mode .pk{ left: 12px; right: auto; bottom: 15px; width: var(--ws-col, 400px); flex-direction: column; align-items: center; gap: 0; }
+  body.lesson-mode .pk{ left: var(--ws-x, 0px); right: auto; bottom: 2px; width: var(--ws-col, 400px); flex-direction: column; align-items: center; gap: 0; }
   body.lesson-mode .pk-avatar{ width: 56px; height: 60px; }
   body.lesson-mode .pk-bubble{ margin-bottom: 4px; max-width: calc(var(--ws-col, 400px) - 36px); border-radius: 16px; transform-origin: bottom center; }
-}
-
-/* веб: код і сторінка поруч */
-@media (min-width: 1180px){
-  #view-lesson .is-web .io-row{ flex-direction: row; }
-  #view-lesson .is-web .term-card{ flex-basis: var(--ws-page, 48%); }
-  .is-web .ws-split[data-ws-split="term"]{ width: 12px; height: auto; cursor: col-resize; }
-  .is-web .ws-split[data-ws-split="term"]::after{ width: 4px; height: 44px; }
 }
 @media (min-width: 981px) and (max-height: 700px){
   .ws-head{ padding-top: 10px; }
@@ -225,18 +263,22 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
   .ws-split{ display: none; }
   .ws-right{ display: contents; }
   .ws-left{ display: contents; }
-  .ws-head, .ws-body, .ws-nav{ background: var(--ws-card); border: 1px solid var(--ws-line); }
+  .ws-head, .ws-body, .ws-nav, #view-lesson .ws-extra{ background: var(--ws-card); border: 1px solid var(--ws-line); }
   .ws-head{ border-radius: 18px 18px 0 0; border-bottom: 0; }
   .ws-body{ margin-top: -12px; border-radius: 0 0 18px 18px; border-top: 0; }
   .ws-nav{ order: 5; border-radius: 18px; }
+  #view-lesson .ws-extra{ border-radius: 18px; }
   .ws-go{ position: static; box-shadow: none; }
-  #view-lesson .io-row{ display: flex; flex-direction: column; gap: 12px; margin: 0; }
+  /* код і вивід — одна картка */
+  #view-lesson .io-row{ display: flex; flex-direction: column; gap: 0; margin: 0; border: 1px solid var(--ws-line); border-radius: 18px; overflow: hidden; background: var(--ws-code); }
+  #view-lesson .term-card{ border-top: 1px solid var(--ws-line); }
   #view-lesson .code-wrap{ height: 300px; min-height: 0; }
   #view-lesson .terminal{ min-height: 200px; max-height: 60vh; }
   #view-lesson #checkReport{ min-height: 200px !important; max-height: none !important; }
   #view-lesson #webPreview, #view-lesson #webSample{ height: 340px; }
 }
 /* на планшеті верхня смуга розходилась на два рядки: ховаємо шкалу рівня */
+@media (max-width: 1360px){ body.lesson-mode.side-on .top-bar .levelbar{ display: none; } }
 @media (max-width: 1120px){
   .top-bar .levelbar{ display: none !important; }
   .top-bar__r{ flex: none; flex-wrap: nowrap !important; }
@@ -252,6 +294,7 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
   .top-bar > div:first-child{ min-width: 0; }
   .breadcrumbs{ font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+@media (max-width: 480px){ #view-lesson .btn-chip span{ display: none; } .ws-file{ padding: 0 9px; } .ws-file i{ display: none; } #view-lesson .term-tab{ padding: 5px 9px; } #view-lesson .term-head{ padding: 0 8px; gap: 6px; } }
 @media (max-width: 620px){
   #view-lesson .tf-options{ grid-template-columns: minmax(0, 1fr); }
   .ws-tabs button{ font-size: 13.5px; }

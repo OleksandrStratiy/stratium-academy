@@ -3033,7 +3033,7 @@ try {
     const terminal = $("terminal");
     const status = $("termStatus");
     if (status) status.textContent = "Ready";
-    termSet(">>> Готовий до запуску.");
+    termSet(">>> Готовий до запуску. Натисни «Запустити».");
     setReport(emptyReportHtml());
     switchTermTab("terminal");
 
@@ -3170,6 +3170,7 @@ try {
       onPick: (tid) => goto(`/lesson/${course.id}/${mod.id}/${tid}`)
     });
     $("btnClear").querySelector("span").textContent = starter ? "Спочатку" : "Очистити";
+    $("btnClear").title = starter ? "Повернути початковий код" : "Очистити редактор";
 
 if (isAssignedAutoTask) {
   $("btnPrev").style.display = "none";
@@ -3847,7 +3848,7 @@ function renderByRoute() {
     document.body.classList.toggle("lesson-mode", root === "lesson" && !isGame);
     document.body.classList.toggle("game-mode", isGame);
     document.body.classList.toggle("game-map", root === "course" && DB.find((c) => String(c.id) === parts[1])?.lang === "game");
-    window.App.bitGame?.close(); window.App.pgLesson?.close();
+    window.App.bitGame?.close(); window.App.pgLesson?.close(); window.App.lessonUi?.side();
     if (root !== "reference") uiReferenceApi.stop();
 
     setTeacherModeChrome(root === "teacher");
@@ -3912,6 +3913,7 @@ if (root === "teacher") return renderTeacher();
 
     if (btnMobileMenu) {
       btnMobileMenu.onclick = () => {
+        if (window.App.lessonUi?.toggleSide()) return; // у завданні на широкому екрані меню стоїть поруч
         sidebar.classList.add("open");
         sbOverlay.classList.add("active");
       };
