@@ -236,6 +236,12 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
   #view-lesson #checkReport{ min-height: 200px !important; max-height: none !important; }
   #view-lesson #webPreview, #view-lesson #webSample{ height: 340px; }
 }
+/* на планшеті верхня смуга розходилась на два рядки: ховаємо шкалу рівня */
+@media (max-width: 1120px){
+  .top-bar .levelbar{ display: none !important; }
+  .top-bar__r{ flex: none; flex-wrap: nowrap !important; }
+  .top-bar > div:first-child{ min-width: 0; }
+}
 /* верхня смуга на телефоні займала чверть екрана: лишаємо найпотрібніше */
 @media (max-width: 720px){
   .top-bar{ padding: 8px 12px; gap: 10px; }

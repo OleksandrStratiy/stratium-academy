@@ -3,32 +3,40 @@ window.App = window.App || {};
 /**
  * bit-game.js — сторінка рівня гри «Пригоди Біта».
  *
- * Ліворуч карта, праворуч програма: блоки (їх натискають або перетягують),
- * а під ними той самий код мовою Python. У світі «Пишу на Python» замість блоків — редактор.
+ * Ліворуч світ і Біт, праворуч програма. Блоки натискають, перетягують або
+ * додають стрілками з клавіатури; біля кожного блока стоїть той самий рядок на Python.
+ * У світі «Пишу на Python» замість блоків — редактор.
  *
  * window.App.bitGame.open(host, options) — див. renderGame() у app.js
  */
 window.App.bitGame = (function () {
   "use strict";
 
-  const core = window.App.bitCore, stageApi = window.App.bitStage;
+  const core = window.App.bitCore, art = window.App.bitArt, stageApi = window.App.bitStage;
   const $$ = (root, s) => [...root.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get: (k) => { try { return localStorage.getItem(`bit_${k}`); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(`bit_${k}`, v); } catch {} }
+  };
 
   const BLOCKS = {
     forward: { icon: "ri-arrow-up-line", text: "Крок уперед", kind: "go" },
     left: { icon: "ri-arrow-go-back-line", text: "Ліворуч", kind: "go" },
     right: { icon: "ri-arrow-go-forward-line", text: "Праворуч", kind: "go" },
     take: { icon: "ri-vip-diamond-line", text: "Взяти", kind: "take" },
-    paint: { icon: "ri-brush-line", text: "Фарбуй", kind: "paint" },
+    paint: { icon: "ri-paint-brush-line", text: "Фарбуй", kind: "paint" },
     repeat: { icon: "ri-repeat-2-line", text: "Повтори", kind: "loop" },
     until: { icon: "ri-flag-line", text: "Поки не прапорець", kind: "loop" },
     if: { icon: "ri-question-line", text: "Якщо", kind: "if" },
     ifelse: { icon: "ri-git-branch-line", text: "Якщо … інакше", kind: "if" }
   };
+  const KEYS = { ArrowUp: ["forward"], ArrowLeft: ["left"], ArrowRight: ["right"], " ": ["take", "paint"] };
+  const COND_ICON = { path: "ri-arrow-up-line", path_left: "ri-arrow-left-line", path_right: "ri-arrow-right-line", crystal: "ri-vip-diamond-line", finish: "ri-flag-line" };
+  // Команди для редактора: код, що він робить, і скільки гілок має
   const CHIPS = {
-    forward: ["forward()"], left: ["left()"], right: ["right()"], take: ["take()"], paint: ['paint("red")'],
-    repeat: ["for i in range(3):", 1], until: ["while not finish():", 1], if: ["if crystal():", 1], ifelse: ["if path():", 2], def: ["def go():", 1]
+    forward: ["forward()", "крок"], left: ["left()", "ліворуч"], right: ["right()", "праворуч"], take: ["take()", "взяти"], paint: ['paint("red")', "фарбуй"],
+    repeat: ["for i in range(3):", "повтори", 1], until: ["while not finish():", "поки не прапорець", 1], if: ["if crystal():", "якщо тут кристал", 1], ifelse: ["if path():", "якщо вільно … інакше", 2], def: ["def go():", "своя команда", 1]
   };
   const COLOR_UA = { red: "червона", yellow: "жовта", blue: "блакитна", green: "зелена", black: "чорна" };
 
@@ -39,10 +47,11 @@ window.App.bitGame = (function () {
     long: () => "Я ходжу по колу й не можу зупинитися. Перевір, що стоїть у повторенні.",
     crystals: (r) => r.left === 1 ? "Майже! Лишився ще один кристал." : `Ще лишилися кристали: ${r.left}.`,
     flag: () => "Програма закінчилась, а я ще не на прапорці.",
-    paint: () => "Малюнок ще не збігається. Подивись, де лишилися кружечки.",
-    extra: () => "Є зайві пофарбовані клітинки. Фарбуй лише ті, що з кружечком.",
+    paint: () => "Малюнок ще не збігається. Подивись, де лишилися пунктирні клітинки.",
+    extra: () => "Є зайві пофарбовані клітинки. Фарбуй лише ті, що обведені пунктиром.",
     free: (r) => `Гарно виходить! Пофарбуй ще ${r.left}, і рівень зараховано.`
   };
+  const HAND = `<span class="bg-hand" aria-hidden="true"><svg viewBox="0 0 50 60"><path d="M17 8a6 6 0 0 1 12 0v18l11 3q7 2 7 9v5q0 15-15 15h-5q-8 0-13-7L4 35q-3-5 1-8t9 1l3 3z" fill="#fff" stroke="#14203a" stroke-width="3.500" stroke-linejoin="round"/></svg></span>`.replace("3.500", "3.5");
 
   let current = null; // відкритий рівень: щоб зупинити його, коли учень іде зі сторінки
 
@@ -61,7 +70,7 @@ window.App.bitGame = (function () {
         if (n in core.CONDS) return world.commands.check(line, n) ? Sk.builtin.bool.true$ : Sk.builtin.bool.false$;
         if (n === "paint") {
           const color = arg === undefined ? "" : Sk.ffi.remapToJs(arg);
-          if (!stageApi.PAINT[color]) throw new Sk.builtin.ValueError(`Немає фарби «${color}»`);
+          if (!art.PAINT[color]) throw new Sk.builtin.ValueError(`Немає фарби «${color}»`);
           world.commands.paint(line, color); return none;
         }
         world.commands[n](line); return none;
@@ -92,79 +101,130 @@ window.App.bitGame = (function () {
     return i < 0 ? null : { line: i + 1, name: /\w+/.exec(lines[i])[0] };
   }
 
+  const paintCode = (s) => esc(s).replace(/\b(for|in|while|not|if|else|pass|def)\b/g, "<b>$1</b>").replace(/(\d+)/g, "<u>$1</u>").replace(/&quot;(\w+)&quot;/g, '<s>"$1"</s>');
+  const starRow = (n) => [1, 2, 3].map((k) => `<i class="${k <= n ? "on" : ""}"></i>`).join("");
+  const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many;
+
   // =========================================================
   // СТОРІНКА РІВНЯ
   // =========================================================
   /**
    * @param {HTMLElement} host
-   * @param {object} o  level, theme, number, levels[{id,title,stars,done,locked,now}], code, saved, stars,
-   *                    sound(), goTo(id), back(), next(), save(code), win(code, stars), fail(), canSkip(), skip(), explain(err)
+   * @param {object} o  level, theme, world, number, levels[{id,title,stars,done,locked}], code, fresh[], guide,
+   *                    sound(), toggleSound(), goTo(id), back(), next(), save(code),
+   *                    win(code, stars) → {xp, medals[{text,xp}], opened, levels}, fail(), canSkip(), skip(), explain(err)
    */
   function open(host, o) {
     close();
-    const L = o.level, isCode = !!L.code;
-    let program = [], undo = [], caret = null, ids = 0, cm = null;
-    let running = null, paused = null, mapIndex = 0, fast = false, alive = true, dirty = false;
+    const L = o.level, isCode = !!L.code, wide = () => window.innerWidth > 980;
+    let program = [], undo = [], caret = null, ids = 0, cm = null, pop = null;
+    let running = null, paused = null, stepping = false, mapIndex = 0, fast = store.get("fast") === "1", alive = true;
+    let goal = null, taken = 0, paint = new Map();
+    const sample = o.guide ? core.fromPython(L.solution) : null;
 
     host.innerHTML = `
       <div class="bg-page ${isCode ? "is-code" : ""}">
         <section class="bg-left">
-          <header class="bg-head">
-            <button type="button" class="bg-round" data-a="back" title="До світів" aria-label="До світів"><i class="ri-arrow-left-line"></i></button>
-            <h2>${esc(L.title)}</h2>
-            <nav class="bg-levels" aria-label="Рівні">${o.levels.map((x, i) => `<button type="button" data-level="${esc(x.id)}" class="${x.now ? "now" : ""} ${x.done ? "done" : ""}" ${x.locked ? "disabled" : ""} title="${esc(x.title)}" aria-label="Рівень ${i + 1}: ${esc(x.title)}${x.stars ? `, зірок ${x.stars}` : ""}"><b>${i + 1}</b><span>${[1, 2, 3].map((k) => `<i class="${k <= x.stars ? "on" : ""}"></i>`).join("")}</span></button>`).join("")}</nav>
-          </header>
-          <div class="bg-stage ${L.maps.length > 1 ? "many" : ""}"><div class="bg-scene"></div>
-            ${L.maps.length > 1 ? `<div class="bg-maps" role="group" aria-label="Карти рівня">${L.maps.map((_, i) => `<button type="button" data-map="${i}">Карта ${i + 1}</button>`).join("")}</div>` : ""}
+          <div class="bg-view ${L.maps.length > 1 ? "many" : ""}">
+            <div class="bg-scene"></div>
+            <header class="bg-top">
+              <button type="button" class="bg-round" data-a="back" title="Мапа світів" aria-label="Мапа світів"><i class="ri-map-2-line"></i></button>
+              <h2><small>${o.number}</small>${esc(L.title)}</h2>
+              <nav class="bg-levels" aria-label="Рівні"></nav>
+            </header>
+            <div class="bg-hud"><div class="bg-goals" aria-label="Що треба зробити"></div>
+              ${L.maps.length > 1 ? `<div class="bg-maps" role="group" aria-label="Карти рівня">${L.maps.map((_, i) => `<button type="button" data-map="${i}">Карта ${i + 1}</button>`).join("")}</div>` : ""}</div>
           </div>
           <div class="bg-say" role="status" aria-live="polite">
-            <svg viewBox="0 0 100 78" aria-hidden="true">${stageApi.robot(1, "idle")}</svg>
-            <p></p>
-            <button type="button" class="bg-hint" data-a="hint"><i class="ri-lightbulb-line"></i> Підказка</button>
-          </div>
-          <div class="bg-controls">
-            <button type="button" class="bg-run" data-a="run" title="Ctrl + Enter"></button>
-            <button type="button" class="bg-btn" data-a="step" title="Виконати одну команду"><i class="ri-skip-forward-line"></i> Крок</button>
-            <button type="button" class="bg-btn" data-a="fast" aria-pressed="false" title="Швидкість"><i class="ri-speed-line"></i> <span>×1</span></button>
-            <button type="button" class="bg-btn bg-skip" data-a="skip" hidden>Пропустити рівень</button>
+            <svg viewBox="-4 -4 108 114" aria-hidden="true"></svg><p></p>
+            <div class="bg-help"><button type="button" class="bg-btn" data-a="hint"><i class="ri-lightbulb-flash-line"></i> Підказка</button><button type="button" class="bg-btn bg-skip" data-a="skip" hidden>Пропустити</button></div>
           </div>
         </section>
 
         <section class="bg-right">
           <div class="bg-palette" aria-label="${isCode ? "Команди" : "Блоки"}"></div>
-          <div class="bg-bar"><b>${isCode ? "Твій код" : "Програма"}</b><span class="bg-count"></span>
+          <div class="bg-bar"><h3>${isCode ? "Твій код" : "Програма"}</h3><span class="bg-count"></span>
+            ${isCode ? "" : `<button type="button" class="bg-py" data-a="python" title="Показати той самий код мовою Python"><i class="ri-code-s-slash-line"></i> Python</button>`}
             <button type="button" class="bg-round" data-a="undo" title="Скасувати (Ctrl + Z)" aria-label="Скасувати"><i class="ri-arrow-go-back-line"></i></button>
             <button type="button" class="bg-round" data-a="clear" title="Почати спочатку" aria-label="Почати спочатку"><i class="ri-delete-bin-6-line"></i></button></div>
-          ${isCode ? `<div class="bg-editor"></div>` : `<div class="bg-program" tabindex="0" aria-label="Програма"></div>
-          <details class="bg-python"><summary><i class="ri-code-s-slash-line"></i> Те саме мовою Python</summary><pre></pre></details>`}
+          ${isCode ? `<div class="bg-editor"></div>` : `<div class="bg-program" tabindex="0" aria-label="Програма"><div class="bg-flow"><div class="bg-blocks"></div><div class="bg-code" aria-label="Та сама програма мовою Python"></div></div></div>`}
+          <div class="bg-controls">
+            <button type="button" class="bg-run" data-a="run" title="Enter"></button>
+            <button type="button" class="bg-btn" data-a="step" title="Виконати одну команду"><i class="ri-skip-forward-line"></i> Крок</button>
+            <button type="button" class="bg-btn" data-a="fast" title="Швидкість Біта"></button>
+            <button type="button" class="bg-btn bg-sound" data-a="sound"></button>
+          </div>
         </section>
         <div class="bg-win" hidden></div>
       </div>`;
 
     const q = (s) => host.querySelector(s);
-    const say = (text, tone = "") => { q(".bg-say p").textContent = text; q(".bg-say").className = `bg-say ${tone}`; q(".bg-say svg").innerHTML = stageApi.robot(1, tone === "bad" ? "dizzy" : tone === "good" ? "happy" : "idle"); };
-    const stage = stageApi.create(q(".bg-scene"), L, o.theme);
+    /** Рівні світу: зірки й замки. Після перемоги перемальовуємо, бо наступний рівень відкрився */
+    const drawLevels = (list) => { q(".bg-levels").innerHTML = list.map((x, i) => `<button type="button" data-level="${esc(x.id)}" class="${x.id === L.id ? "now" : ""} ${x.done ? "done" : ""}" ${x.locked ? "disabled" : ""} title="${esc(x.title)}" aria-label="Рівень ${i + 1}: ${esc(x.title)}${x.stars ? `, зірок ${x.stars}` : ""}"><b>${i + 1}</b><span>${starRow(x.stars)}</span></button>`).join(""); };
+    drawLevels(o.levels);
+    const stage = stageApi.create(q(".bg-scene"), L, o.theme); stageApi.watchSpeed(host);
+    /** Гортає лише список блоків. На телефоні гортається вся сторінка — там карту з очей не забираємо */
+    const reveal = (n) => { if (n && wide()) n.scrollIntoView({ block: "nearest" }); };
+
+    function say(text, tone = "") {
+      const p = q(".bg-say p"); p.textContent = text; p.className = text.includes("\n") || /^\w+\(\)/.test(text) ? "mono" : "";
+      q(".bg-say").className = `bg-say ${tone}`;
+      q(".bg-say svg").innerHTML = art.robot(1, tone === "bad" ? "dizzy" : tone === "good" ? "happy" : "idle");
+    }
 
     // ---------- звуки ----------
     let audio = null;
-    const NOTES = { move: 330, turn: 262, take: 784, paint: 523, look: 440, bump: 130, fall: 110, miss: 150 };
-    function beep(k) {
+    /** Кілька коротких нот: [частота, коли, скільки, гучність] */
+    function sing(notes, type = "triangle") {
       if (!o.sound()) return;
       try {
         audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-        osc.type = "triangle"; osc.frequency.setValueAtTime(NOTES[k], t); if (k === "take") osc.frequency.setValueAtTime(1175, t + .07); if (k === "fall") osc.frequency.exponentialRampToValueAtTime(45, t + .4);
-        g.gain.setValueAtTime(.09, t); g.gain.exponentialRampToValueAtTime(.001, t + (k === "fall" ? .45 : .14));
-        osc.connect(g).connect(audio.destination); osc.start(t); osc.stop(t + .5);
+        notes.forEach(([f, at = 0, len = .12, vol = .08, to]) => {
+          const osc = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at;
+          osc.type = type; osc.frequency.setValueAtTime(f, t); if (to) osc.frequency.exponentialRampToValueAtTime(to, t + len);
+          g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+          osc.connect(g).connect(audio.destination); osc.start(t); osc.stop(t + len + .02);
+        });
       } catch {}
     }
+    const SOUND = {
+      move: () => sing([[300, 0, .09, .06, 420]]), turn: () => sing([[420, 0, .08, .04, 330]]), look: () => sing([[620, 0, .06, .03]]),
+      take: () => sing([[784, 0, .1], [1175, .08, .2]]), paint: () => sing([[240, 0, .13, .08, 520]], "sine"),
+      bump: () => sing([[150, 0, .16, .12, 80]], "square"), fall: () => sing([[520, 0, .5, .09, 90]]), miss: () => sing([[220, 0, .12], [175, .13, .18]]),
+      add: () => sing([[520, 0, .05, .035]]), win: () => sing([[523, 0, .14], [659, .11, .14], [784, .22, .14], [1047, .33, .34]])
+    };
 
-    /** Гортає лише список блоків. На телефоні гортається вся сторінка — там карту з очей не забираємо */
-    const reveal = (n) => { if (n && window.innerWidth > 980) n.scrollIntoView({ block: "nearest" }); };
+    // ---------- що треба зробити ----------
+    function drawGoals(done = false) {
+      const right = goal.wants.filter((x) => paint.get(`${x.r},${x.c}`) === x.want).length, pills = [];
+      const pill = (icon, text, ok) => pills.push(`<span class="${ok ? "ok" : ""}"><i class="${ok ? "ri-check-line" : icon}"></i> ${text}</span>`);
+      if (goal.crystals) pill("ri-vip-diamond-fill", `${taken} з ${goal.crystals}`, taken === goal.crystals);
+      if (goal.wants.length) pill("ri-paint-brush-fill", `${right} з ${goal.wants.length}`, right === goal.wants.length);
+      if (L.free) pill("ri-paint-brush-fill", `${Math.min(paint.size, L.free)} з ${L.free}`, paint.size >= L.free);
+      if (goal.flag) pill("ri-flag-fill", "прапорець", done);
+      q(".bg-goals").innerHTML = pills.join("");
+    }
+    function show(i) {
+      mapIndex = i; stage.reset(i);
+      const all = [...core.parseMap(L.maps[i], L.start).cells.values()];
+      goal = { crystals: all.filter((x) => x.crystal).length, flag: all.some((x) => x.flag), wants: all.filter((x) => x.want) };
+      taken = 0; paint = new Map(); drawGoals();
+      $$(host, "[data-map]").forEach((b, k) => b.classList.toggle("on", k === i));
+    }
 
     // ---------- програма з блоків ----------
     const isBox = (x) => !!x.b;
     const tag = (list) => { list.forEach((x) => { x.id = ++ids; if (x.b) tag(x.b); if (x.e) tag(x.e); }); return list; };
+    // Умови, які справді трапляються на цій карті
+    const condList = (now) => {
+      const all = L.maps.join("").includes("*") ? ["crystal"] : [];
+      if (L.blocks.includes("ifelse") || !all.length) all.push("path");
+      if (L.blocks.includes("left")) all.push("path_left");
+      if (L.blocks.includes("right")) all.push("path_right");
+      return now && !all.includes(now) ? [now, ...all] : all;
+    };
+    const colors = L.free ? Object.values(core.COLORS) : [...new Set(L.maps.join("").split("").map((c) => core.COLORS[c]).filter(Boolean))];
+    let lastColor = colors[0] || "red";
     const make = (t) => {
       const x = { t, id: ++ids };
       if (t === "repeat") x.n = 3;
@@ -174,95 +234,124 @@ window.App.bitGame = (function () {
       if (t === "repeat" || t === "until" || t === "if" || t === "ifelse") x.b = [];
       return x;
     };
-    // Умови, які справді трапляються на цій карті
-    const condList = () => {
-      const all = L.maps.join("").includes("*") ? ["crystal"] : [];
-      if (L.blocks.includes("ifelse") || !all.length) all.push("path");
-      if (L.blocks.includes("left")) all.push("path_left");
-      if (L.blocks.includes("right")) all.push("path_right");
-      return all;
-    };
-    const wantColors = () => { const s = [...new Set(L.maps.join("").split("").map((c) => core.COLORS[c]).filter(Boolean))]; return L.free ? Object.values(core.COLORS) : s; };
-    let lastColor = wantColors()[0] || "red";
 
-    /** Усі місця в дереві: [список, батько] */
-    function lists(list = program, out = [], parent = null) {
-      out.push([list, parent]);
-      list.forEach((x) => { if (x.b) lists(x.b, out, x); if (x.e) lists(x.e, out, x); });
+    /** Усі списки в дереві програми */
+    function lists(list = program, out = []) {
+      out.push(list);
+      list.forEach((x) => { if (x.b) lists(x.b, out); if (x.e) lists(x.e, out); });
       return out;
     }
-    const find = (id) => { for (const [list] of lists()) { const i = list.findIndex((x) => x.id === id); if (i >= 0) return { list, i, x: list[i] }; } return null; };
-    const inside = (x, list) => lists(x.b || [], []).concat(x.e ? lists(x.e, []) : []).some(([l]) => l === list);
+    const find = (id) => { for (const list of lists()) { const i = list.findIndex((x) => x.id === id); if (i >= 0) return { list, i, x: list[i] }; } return null; };
+    const holds = (x, list) => [...lists(x.b || []), ...lists(x.e || [])].includes(list);
 
+    const keep = () => o.save(isCode ? cm.getValue() : core.toPython(program));
     function change(f) {
-      halt(true);
-      undo.push(core.toPython(program)); if (undo.length > 60) undo.shift();
+      halt(true); closePick();
+      undo.push(core.toPython(program)); if (undo.length > 80) undo.shift();
       f(); draw(); keep();
     }
-    const keep = () => { dirty = true; o.save(isCode ? cm.getValue() : core.toPython(program)); };
     function load(code) { program = tag(core.fromPython(code) || []); caret = { list: program, i: program.length }; }
-
     function insert(x, list, i) { list.splice(i, 0, x); caret = isBox(x) && !x.b.length ? { list: x.b, i: 0 } : { list, i: i + 1 }; }
-    function add(t) { change(() => insert(make(t), caret.list, caret.i)); reveal(q(".bg-caret")); }
-    function remove(id) { const f = find(id); if (!f) return; change(() => { f.list.splice(f.i, 1); caret = { list: f.list, i: f.i }; }); }
+    function add(t) { change(() => insert(make(t), caret.list, caret.i)); SOUND.add(); reveal(q(".bg-caret")); }
+    function remove(id) { const f = find(id); if (f) change(() => { f.list.splice(f.i, 1); caret = { list: f.list, i: f.i }; }); }
+    function back() { if (!undo.length) return; halt(true); closePick(); load(undo.pop()); draw(); keep(); }
 
-    function blockHtml(x, inPalette) {
-      const d = BLOCKS[x.t], extra = inPalette ? "" : {
-        repeat: `<span class="bg-num"><button type="button" data-num="-1" aria-label="Менше">−</button><output>${x.n}</output><button type="button" data-num="1" aria-label="Більше">+</button></span><em>${x.n % 10 === 1 && x.n !== 11 ? "раз" : [2, 3, 4].includes(x.n % 10) && !(x.n > 11 && x.n < 15) ? "рази" : "разів"}</em>`,
-        paint: `<button type="button" class="bg-dot" data-color style="--c:${stageApi.PAINT[x.c]}" aria-label="Фарба: ${COLOR_UA[x.c]}. Змінити" title="${COLOR_UA[x.c]}"></button>`,
-        if: condSelect(x), ifelse: condSelect(x)
-      }[x.t] || "";
-      const name = x.t === "ifelse" && !inPalette ? "Якщо" : d.text;
-      return `<i class="${d.icon}"></i><span>${name}</span>${extra}`;
+    /** Значок блока; у блоках «Якщо» — значок самої умови, щоб її було видно здалеку */
+    const iconOf = (t, cond) => `<span class="bg-ico"><i class="${COND_ICON[cond] || BLOCKS[t].icon}"></i></span>`;
+    function valueHtml(x) {
+      if (x.t === "repeat") return `<button type="button" class="bg-val" data-pick="n" aria-label="Скільки разів: ${x.n}">${x.n}<i class="ri-arrow-down-s-line"></i></button><span>${plural(x.n, "раз", "рази", "разів")}</span>`;
+      if (x.t === "if" || x.t === "ifelse") return `<button type="button" class="bg-val" data-pick="c" ${condList(x.c).length < 2 ? "disabled" : ""}>${core.CONDS[x.c]}${condList(x.c).length < 2 ? "" : `<i class="ri-arrow-down-s-line"></i>`}</button>`;
+      if (x.t === "paint") return `<button type="button" class="bg-dot" data-pick="color" style="--c:${art.PAINT[x.c]}" ${colors.length < 2 ? "disabled" : ""} aria-label="Фарба ${COLOR_UA[x.c]}" title="Фарба ${COLOR_UA[x.c]}"></button>`;
+      return "";
     }
-    const condSelect = (x) => { const l = condList(); if (!l.includes(x.c)) l.unshift(x.c); return `<select data-cond aria-label="Умова">${l.map((c) => `<option value="${c}" ${c === x.c ? "selected" : ""}>${core.CONDS[c]}</option>`).join("")}</select>`; };
+    const headHtml = (x) => `${iconOf(x.t, x.c)}<span>${x.t === "ifelse" ? "Якщо" : BLOCKS[x.t].text}</span>${valueHtml(x)}<button type="button" class="bg-x" data-del title="Прибрати" aria-label="Прибрати блок «${BLOCKS[x.t].text}»"><i class="ri-close-line"></i></button>`;
 
     function listHtml(list, key) {
       const mark = (i) => caret && caret.list === list && caret.i === i ? `<div class="bg-caret"></div>` : "";
-      return `<div class="bg-list ${list.length ? "" : "empty"}" data-list="${key}">${list.map((x, i) => mark(i) + itemHtml(x)).join("")}${mark(list.length)}${list.length ? "" : `<div class="bg-empty">${key === "root" ? "Натисни на блок угорі або перетягни його сюди" : "сюди"}</div>`}</div>`;
+      if (!list.length) return `<div class="bg-list empty" data-list="${key}"><div class="bg-empty ${mark(0) ? "on" : ""}">${key === "root" ? `<b>Натисни на блок угорі</b> або перетягни його сюди${o.world === 1 ? `<small>Стрілки на клавіатурі <kbd>↑</kbd> <kbd>←</kbd> <kbd>→</kbd> теж додають блоки</small>` : ""}` : "блоки сюди"}</div></div>`;
+      return `<div class="bg-list" data-list="${key}">${list.map((x, i) => mark(i) + itemHtml(x)).join("")}${mark(list.length)}</div>`;
     }
     function itemHtml(x) {
-      const k = BLOCKS[x.t].kind, del = `<button type="button" class="bg-x" data-del aria-label="Прибрати блок">×</button>`;
-      if (!isBox(x)) return `<div class="bg-block k-${k}" data-id="${x.id}">${blockHtml(x)}${del}</div>`;
-      return `<div class="bg-box k-${k}" data-id="${x.id}"><div class="bg-block k-${k}" data-head>${blockHtml(x)}${del}</div>${listHtml(x.b, `${x.id}b`)}${x.e ? `<div class="bg-else">інакше</div>${listHtml(x.e, `${x.id}e`)}` : ""}<div class="bg-foot" data-foot title="Далі після цього блока"></div></div>`;
+      const k = `k-${BLOCKS[x.t].kind}`;
+      if (!isBox(x)) return `<div class="bg-block ${k}" data-id="${x.id}">${headHtml(x)}</div>`;
+      return `<div class="bg-box ${k}" data-id="${x.id}"><div class="bg-block ${k}" data-head>${headHtml(x)}</div>${listHtml(x.b, `${x.id}b`)}${x.e ? `<div class="bg-else">інакше</div>${listHtml(x.e, `${x.id}e`)}` : ""}<div class="bg-foot" data-foot title="Продовжити після цього блока"></div></div>`;
     }
     const listOf = (key) => { if (key === "root") return program; const f = find(parseInt(key, 10)); return key.endsWith("e") ? f.x.e : f.x.b; };
 
     function draw() {
-      if (isCode) { q(".bg-count").innerHTML = count(core.countLines(cm.getValue())); return; }
-      const box = q(".bg-program"), top = box.scrollTop;
-      box.innerHTML = listHtml(program, "root") + (program.length ? `<button type="button" class="bg-tail" data-tail>Далі — сюди</button>` : "");
-      box.scrollTop = top;
-      q(".bg-count").innerHTML = count(core.countBlocks(program));
-      q('[data-a="undo"]').disabled = !undo.length;
-      q(".bg-python pre").innerHTML = core.toLines(program).map((l) => `<span data-src="${l.src ?? ""}">${paintCode(l.text)}</span>`).join("") || `<span class="none"># тут з’явиться код</span>`;
+      const n = isCode ? core.countLines(cm.getValue()) : core.countBlocks(program), what = isCode ? "рядків" : "блоків";
+      q(".bg-count").innerHTML = L.free ? "" : `<span class="bg-stars3">${starRow(n ? core.stars(L, n) : 3)}</span> ${n ? `<b class="${n > L.par ? "over" : ""}">${n}</b> ${n > L.par ? `замість ${L.par}` : `з ${L.par}`}` : `до ${L.par} ${what}`}`;
+      q(".bg-count").title = `Три зірки, якщо ${what} не більше ніж ${L.par}`;
+      if (isCode) return;
+      q(".bg-blocks").innerHTML = listHtml(program, "root") + (program.length && caret.list !== program ? `<button type="button" class="bg-tail" data-tail>Продовжити тут</button>` : "");
+      q(".bg-code").innerHTML = core.toLines(program).map((l) => `<code data-src="${l.src ?? ""}" data-at="${l.at}" style="--d:${l.deep}"><span>${paintCode(l.text.trim())}</span></code>`).join("") || `<code class="none"># тут буде код</code>`;
+      q(".bg-code").dataset.code = core.toPython(program);
+      q('[data-a="undo"]').disabled = !undo.length; q('[data-a="clear"]').disabled = !program.length;
+      align(); point();
     }
-    const count = (n) => L.free ? "" : `${isCode ? "рядків" : "блоків"} <b class="${n > L.par ? "over" : ""}">${n}</b>, на 3 зірки ${L.par}`;
-    const paintCode = (s) => esc(s).replace(/\b(for|in|while|not|if|else|pass|def)\b/g, "<b>$1</b>").replace(/(\d+)/g, "<u>$1</u>").replace(/&quot;(\w+)&quot;/g, '<s>"$1"</s>');
+
+    /** Ставить кожен рядок Python навпроти його блока */
+    function align() {
+      if (isCode || !alive) return;
+      const top = q(".bg-flow").getBoundingClientRect().top;
+      $$(host, ".bg-code code[data-at]").forEach((n) => {
+        const k = n.dataset.at.slice(-1), item = q(`.bg-blocks [data-id="${parseInt(n.dataset.at, 10)}"]`); if (!item) return;
+        const a = k === "h" ? (item.matches(".bg-box") ? item.firstElementChild : item) : item.querySelector(k === "x" ? ":scope > .bg-else" : `:scope > [data-list="${n.dataset.at}"] > .bg-empty`);
+        const r = a?.getBoundingClientRect(); if (r) { n.style.setProperty("--y", `${r.top - top}px`); n.style.setProperty("--h", `${r.height}px`); }
+      });
+    }
+    const watch = window.ResizeObserver ? new ResizeObserver(align) : null;
+
+    // ---------- вибір числа, умови чи фарби ----------
+    function closePick() { pop?.remove(); pop = null; }
+    function openPick(btn) {
+      const id = +btn.closest("[data-id]").dataset.id, again = pop?.dataset.id === String(id); closePick(); if (again) return point();
+      const x = find(id).x, kind = btn.dataset.pick;
+      const list = kind === "n" ? Array.from({ length: 12 }, (_, i) => i + 2) : kind === "c" ? condList(x.c) : colors;
+      const now = kind === "n" ? x.n : x.c;
+      pop = document.createElement("div"); pop.className = `bg-pop p-${kind}`; pop.dataset.id = id; pop.setAttribute("role", "group"); pop.setAttribute("aria-label", kind === "n" ? "Скільки разів" : kind === "c" ? "Умова" : "Фарба");
+      pop.innerHTML = list.map((v) => `<button type="button" data-opt="${v}" aria-pressed="${v === now}">${kind === "n" ? v : kind === "c" ? `<i class="${COND_ICON[v]}"></i> ${core.CONDS[v]}` : `<i style="background:${art.PAINT[v]}"></i> ${COLOR_UA[v]}`}</button>`).join("");
+      q(".bg-page").append(pop);
+      const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      pop.style.left = `${Math.max(8, Math.min(r.left - 10, window.innerWidth - w - 8))}px`;
+      pop.style.top = `${r.bottom + 8 + h < window.innerHeight - (wide() ? 8 : 84) ? r.bottom + 8 : Math.max(8, r.top - h - 8)}px`;
+      point();
+    }
+    function choose(v) { const { x } = find(+pop.dataset.id); change(() => { if (x.t === "repeat") x.n = Number(v); else { x.c = v; if (x.t === "paint") lastColor = v; } }); }
+
+    /** Рука показує, що натиснути далі: лише на перших рівнях, де з’являється новий блок */
+    function point() {
+      $$(host, ".bg-hand").forEach((n) => n.remove());
+      if (!sample || running || host.classList.contains("bg-after") || !q(".bg-win").hidden) return;
+      const s = core.nextStep(program, sample); if (!s) return;
+      const target = s.run ? q('[data-a="run"]') : s.add ? (caret.list === s.list && caret.i === s.i ? q(`[data-new="${s.add}"]`) : null)
+        : pop ? pop.querySelector(`[data-opt="${s.value}"]`) : q(`.bg-blocks [data-id="${s.set}"] [data-pick]`);
+      target?.insertAdjacentHTML("beforeend", HAND);
+    }
 
     // ---------- палітра ----------
     q(".bg-palette").innerHTML = isCode
-      ? L.blocks.map((t) => `<button type="button" class="bg-chip" data-chip="${t}">${esc(CHIPS[t][0])}</button>`).join("")
-      : L.blocks.map((t) => `<button type="button" class="bg-block k-${BLOCKS[t].kind}" data-new="${t}">${blockHtml({ t }, true)}</button>`).join("");
+      ? L.blocks.map((t) => `<button type="button" class="bg-chip" data-chip="${t}"><code>${esc(CHIPS[t][0])}</code><small>${CHIPS[t][1]}</small></button>`).join("")
+      : L.blocks.map((t) => `<button type="button" class="bg-block k-${BLOCKS[t].kind}" data-new="${t}">${iconOf(t)}<span>${BLOCKS[t].text}</span>${o.fresh.includes(t) ? `<em class="bg-fresh">новий</em>` : ""}</button>`).join("");
 
     if (isCode) {
       cm = window.CodeMirror(q(".bg-editor"), { value: o.code ?? L.starter ?? "", mode: "python", lineNumbers: true, indentUnit: 4, tabSize: 4, autoCloseBrackets: true, matchBrackets: true, styleActiveLine: true, theme: document.documentElement.dataset.theme === "light" ? "default" : "dracula", lineWrapping: true,
         extraKeys: { "Ctrl-Enter": () => run(), "Cmd-Enter": () => run(), Tab: (c) => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("    "), "Shift-Tab": (c) => c.indentSelection("subtract") } });
-      cm.on("change", (_, ch) => { if (ch.origin === "setValue") return; halt(true); draw(); keep(); });
-      setTimeout(() => { if (alive) { cm.refresh(); cm.setCursor(cm.lineCount(), 0); if (window.innerWidth > 980) cm.focus(); } }, 30);
-      q('[data-a="undo"]').onclick = () => { cm.undo(); cm.focus(); };
+      cm.on("change", (_, ch) => { draw(); if (ch.origin === "setValue") return; halt(true); keep(); });
+      setTimeout(() => { if (alive) { cm.refresh(); cm.setCursor(cm.lineCount(), 0); if (wide()) cm.focus(); } }, 30);
     } else {
       load(o.code || "");
-      const py = q(".bg-python");
-      try { py.open = (localStorage.getItem("bit_python") ?? (o.world > 1 ? "1" : "0")) === "1"; } catch { py.open = o.world > 1; }
-      py.addEventListener("toggle", () => { try { localStorage.setItem("bit_python", py.open ? "1" : "0"); } catch {} });
-      q('[data-a="undo"]').onclick = back;
+      watch?.observe(q(".bg-blocks"));
+      python((store.get("python") ?? (o.world > 1 ? "1" : "0")) === "1");
     }
-    function back() { if (!undo.length) return; halt(true); load(undo.pop()); draw(); keep(); }
+    function python(on, remember) {
+      q(".bg-page").classList.toggle("with-py", on); q('[data-a="python"]').setAttribute("aria-pressed", on);
+      if (remember) store.set("python", on ? "1" : "0"); align();
+    }
 
     /** Кнопка-команда в редакторі: новий рядок з правильним відступом */
     function chip(t) {
-      const [text, body] = CHIPS[t], at = cm.getCursor().line, line = cm.getLine(at);
+      const [text, , body] = CHIPS[t], at = cm.getCursor().line, line = cm.getLine(at);
       let pad = /^ */.exec(line)[0]; if (/:\s*$/.test(line)) pad += "    ";
       const put = [pad + text]; if (body) put.push(pad + "    "); if (body === 2) put.push(pad + "else:", pad + "    ");
       const blank = !line.trim();
@@ -271,51 +360,58 @@ window.App.bitGame = (function () {
     }
 
     // ---------- перетягування ----------
-    let drag = null;
-    function gaps(x, y) { // найближче місце для блока під пальцем
+    let drag = null, noClick = 0;
+    /** Найближче місце для блока під пальцем або мишкою */
+    function gap(x, y) {
       const area = q(".bg-program").getBoundingClientRect();
-      if (x < area.left - 20 || x > area.right + 20 || y < area.top - 24 || y > area.bottom + 24) return null;
+      if (x < area.left - 20 || x > area.right + 20 || y < area.top - 10 || y > area.bottom + 24) return null;
       let best = null;
-      $$(q(".bg-program"), ".bg-list").forEach((n) => {
+      $$(host, ".bg-blocks .bg-list").forEach((n) => {
         const r = n.getBoundingClientRect(), list = listOf(n.dataset.list), root = n.dataset.list === "root";
-        if (drag.x && (drag.x.b === list || drag.x.e === list || inside(drag.x, list))) return;
+        if (drag.x && (drag.x.b === list || drag.x.e === list || holds(drag.x, list))) return;
         if (!root && (y < r.top - 6 || y > r.bottom + 6 || x < r.left - 14)) return;
         if (best && r.width >= best.w && !root) return;
         const kids = [...n.children].filter((k) => k.dataset.id); let i = kids.length;
         for (let k = 0; k < kids.length; k++) { const b = kids[k].getBoundingClientRect(); if (y < b.top + b.height / 2) { i = k; break; } }
-        const edge = kids[i]?.getBoundingClientRect().top ?? (kids.length ? kids[kids.length - 1].getBoundingClientRect().bottom + 4 : r.top + 8);
-        best = { list, i, w: r.width, left: r.left, y: edge };
+        best = { list, i, w: r.width, left: r.left, y: kids[i]?.getBoundingClientRect().top ?? (kids.length ? kids[kids.length - 1].getBoundingClientRect().bottom + 6 : r.top + 8) };
       });
       return best;
     }
     function dragStart(e) {
-      const d = drag; d.on = true; halt(true);
-      d.ghost = d.node.cloneNode(true); d.ghost.classList.add("bg-ghost"); d.ghost.style.width = `${Math.min(d.node.offsetWidth, 300)}px`; document.body.append(d.ghost);
+      const d = drag; d.on = true; halt(true); closePick(); $$(host, ".bg-hand").forEach((n) => n.remove());
+      d.ghost = d.node.cloneNode(true); d.ghost.classList.add("bg-ghost"); d.ghost.style.width = `${Math.min(d.node.offsetWidth, 330)}px`; document.body.append(d.ghost);
       d.line = document.createElement("div"); d.line.className = "bg-drop"; document.body.append(d.line);
-      d.node.classList.add("bg-lift"); host.classList.add("bg-dragging"); dragMove(e);
+      d.node.classList.add("bg-lift"); host.classList.add("bg-dragging"); host.classList.toggle("bg-moving", !!d.x); dragMove(e);
+      // Біля краю екрана список сам гортається, хоч палець і не рухається
+      const area = wide() ? q(".bg-program") : host, roll = () => {
+        if (drag !== d) return;
+        const r = area.getBoundingClientRect(), low = wide() ? r.bottom - 34 : window.innerHeight - 124, by = d.at.clientY > low ? 6 : d.at.clientY < r.top + 26 ? -6 : 0, was = area.scrollTop;
+        if (by) { area.scrollTop += by; if (area.scrollTop !== was) dragMove(d.at); }
+        requestAnimationFrame(roll);
+      };
+      requestAnimationFrame(roll);
     }
     function dragMove(e) {
-      const d = drag; d.ghost.style.transform = `translate(${e.clientX - d.dx}px, ${e.clientY - d.dy}px) rotate(1.5deg)`;
-      d.to = gaps(e.clientX, e.clientY); d.line.hidden = !d.to;
-      if (d.to) d.line.style.cssText = `left:${d.to.left + 4}px;top:${d.to.y - 4}px;width:${Math.max(60, d.to.w - 8)}px`;
+      const d = drag; d.at = { clientX: e.clientX, clientY: e.clientY }; d.ghost.style.transform = `translate(${e.clientX - d.dx}px, ${e.clientY - d.dy}px) rotate(2deg)`;
+      d.to = gap(e.clientX, e.clientY); d.line.hidden = !d.to;
+      if (d.to) d.line.style.cssText = `left:${d.to.left + 4}px;top:${d.to.y - 6}px;width:${Math.max(60, d.to.w - 8)}px`;
       host.classList.toggle("bg-trash", !d.to && !!d.x);
-      const box = q(".bg-program"), r = box.getBoundingClientRect(); if (e.clientY > r.bottom - 30) box.scrollTop += 8; else if (e.clientY < r.top + 30) box.scrollTop -= 8;
     }
     function dragEnd(ok) {
       const d = drag; drag = null; clearTimeout(d?.timer); if (!d?.on) return;
-      d.ghost.remove(); d.line.remove(); d.node.classList.remove("bg-lift"); host.classList.remove("bg-dragging", "bg-trash");
+      d.ghost.remove(); d.line.remove(); d.node.classList.remove("bg-lift"); host.classList.remove("bg-dragging", "bg-trash", "bg-moving");
       noClick = performance.now();
-      if (!ok) return;
-      if (!d.x) { if (d.to) change(() => insert(make(d.t), d.to.list, d.to.i)); return; }
+      if (!ok) return point();
+      if (!d.x) { if (d.to) { change(() => insert(make(d.t), d.to.list, d.to.i)); SOUND.add(); } else point(); return; }
       const from = find(d.x.id);
       if (!d.to) return change(() => { from.list.splice(from.i, 1); caret = { list: from.list, i: from.i }; });
-      if (from.list === d.to.list && (d.to.i === from.i || d.to.i === from.i + 1)) return;
+      if (from.list === d.to.list && (d.to.i === from.i || d.to.i === from.i + 1)) return point();
       change(() => { from.list.splice(from.i, 1); const i = from.list === d.to.list && d.to.i > from.i ? d.to.i - 1 : d.to.i; d.to.list.splice(i, 0, d.x); caret = { list: d.to.list, i: i + 1 }; });
+      SOUND.add();
     }
-    let noClick = 0;
     const down = (e) => {
-      if (e.button || isCode || e.target.closest(".bg-num, select, .bg-x, .bg-dot")) return;
-      const fresh = e.target.closest("[data-new]"), node = fresh || e.target.closest(".bg-program [data-id]"); if (!node) return;
+      if (e.button || isCode || e.target.closest("[data-pick], .bg-x")) return;
+      const fresh = e.target.closest("[data-new]"), node = fresh || e.target.closest(".bg-blocks [data-id]"); if (!node) return;
       const r = node.getBoundingClientRect();
       drag = { node, t: fresh?.dataset.new, x: fresh ? null : find(+node.dataset.id)?.x, dx: e.clientX - r.left, dy: Math.min(e.clientY - r.top, 24), sx: e.clientX, sy: e.clientY, touch: e.pointerType === "touch", pid: e.pointerId };
       if (drag.touch) drag.timer = setTimeout(() => { if (drag && !drag.on) { navigator.vibrate?.(15); dragStart({ clientX: drag.sx, clientY: drag.sy }); } }, 230);
@@ -324,67 +420,79 @@ window.App.bitGame = (function () {
       if (!drag || e.pointerId !== drag.pid) return;
       if (drag.on) return dragMove(e);
       if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 7) return;
-      if (drag.touch) { clearTimeout(drag.timer); drag = null; } else dragStart(e); // пальцем: провів одразу — це гортання
+      if (drag.touch) { clearTimeout(drag.timer); drag = null; } else dragStart(e); // пальцем провів одразу — це гортання
     };
     const up = () => drag && dragEnd(true), cancel = () => drag && dragEnd(false);
     const noScroll = (e) => { if (drag?.on) e.preventDefault(); };
     const noMenu = (e) => { if (drag?.touch) e.preventDefault(); };
 
     // ---------- запуск ----------
-    const show = (i) => { mapIndex = i; stage.reset(i); $$(host, "[data-map]").forEach((b, k) => b.classList.toggle("on", k === i)); };
+    let pace = 1;
+    /** Довгі цикли Біт поступово прискорює: перші кола видно добре, а чекати не доводиться */
+    const tempo = (k) => { pace = (fast ? 2.8 : 1) * k; stage.setSpeed(pace); };
     const light = (src, cls = "now") => {
       $$(host, ".bg-now, .bg-bad").forEach((n) => n.classList.remove("bg-now", "bg-bad"));
       if (isCode) { if (cm._bgLine !== undefined) { cm.removeLineClass(cm._bgLine, "background"); cm._bgLine = undefined; } if (src) { cm._bgLine = src - 1; cm.addLineClass(src - 1, "background", cls === "now" ? "bg-line-now" : "bg-line-bad"); } return; }
       if (!src) return;
-      const n = q(`.bg-program [data-id="${src}"]`); n?.classList.add(`bg-${cls}`); reveal(n);
-      const l = $$(host, ".bg-python pre span").filter((s) => s.dataset.src === String(src)); l[0]?.classList.add(`bg-${cls}`);
+      const n = q(`.bg-blocks [data-id="${src}"]`); n?.classList.add(`bg-${cls}`); reveal(n?.matches(".bg-box") ? n.firstElementChild : n);
+      q(`.bg-code [data-src="${src}"]`)?.classList.add(`bg-${cls}`);
     };
     function buttons() {
-      const b = q(".bg-run"), on = running && !paused;
+      const b = q(".bg-controls .bg-run"), on = running && !paused;
       b.classList.toggle("stop", !!on); b.innerHTML = on ? `<i class="ri-stop-fill"></i> Стоп` : paused ? `<i class="ri-play-fill"></i> Далі` : `<i class="ri-play-fill"></i> Пуск`;
+      const f = q('[data-a="fast"]'); f.innerHTML = `<i class="ri-speed-line"></i> ${fast ? "×3" : "×1"}`; f.setAttribute("aria-pressed", fast); tempo(1);
+      const s = q('[data-a="sound"]'); s.innerHTML = `<i class="${o.sound() ? "ri-volume-up-line" : "ri-volume-mute-line"}"></i>`; s.title = o.sound() ? "Вимкнути звук" : "Увімкнути звук"; s.setAttribute("aria-label", s.title);
+      point();
     }
-    /** Зупинити й повернути Біта на старт */
-    function halt(quiet) { if (!running && quiet) { if (host.classList.contains("bg-after")) { host.classList.remove("bg-after"); light(null); show(mapIndex); } return; } running = null; paused?.(false); paused = null; stage.stopAnim(); light(null); show(mapIndex); buttons(); host.classList.remove("bg-after"); }
+    /** Зупинити й повернути Біта на старт. soft — лише якщо є що повертати */
+    function halt(soft) {
+      if (soft && !running) { if (host.classList.contains("bg-after")) { host.classList.remove("bg-after"); light(null); show(mapIndex); } return; }
+      running = null; paused?.(); paused = null; stage.stopAnim(); light(null); show(mapIndex); host.classList.remove("bg-after"); buttons();
+    }
+    const rest = (ms) => new Promise((ok) => setTimeout(ok, ms / pace));
 
     async function run(step = false) {
-      if (paused) { const go = paused; stepping = step; paused = null; buttons(); return go(true); }
-      if (running) return step ? (stepping = true) : halt();
-      const code = isCode ? cm.getValue() : core.toPython(program), my = running = {};
-      if (isCode ? !core.countLines(code) : !program.length) { running = null; return say(isCode ? "Напиши хоч одну команду, і я рушу." : "Програма порожня. Додай хоч один блок, і я рушу.", "bad"); }
+      closePick();
+      if (paused) { const go = paused; stepping = step; paused = null; buttons(); return go(); }
+      if (running) { if (step) stepping = true; else halt(); return; }
+      const code = isCode ? cm.getValue() : core.toPython(program);
+      if (isCode ? !core.countLines(code) : !program.length) return say(isCode ? "Напиши хоч одну команду, і я рушу." : "Програма порожня. Додай хоч один блок, і я рушу.", "bad");
       const lost = isCode && forgotBrackets(code);
-      if (lost) { running = null; light(lost.line, "bad"); host.classList.add("bg-after"); return say(`У рядку ${lost.line} після ${lost.name} бракує дужок. Правильно: ${lost.name}()`, "bad"); }
+      if (lost) { light(lost.line, "bad"); host.classList.add("bg-after"); return say(`У рядку ${lost.line} після ${lost.name} бракує дужок. Правильно: ${lost.name}()`, "bad"); }
+      const my = running = {}, off = () => running !== my;
       stepping = step; host.classList.remove("bg-after"); q(".bg-win").hidden = true; buttons();
       say(step ? "Натискай «Крок» і дивись, що робить кожна команда." : L.desc);
-      if (window.innerWidth <= 980) q(".bg-stage").scrollIntoView({ block: "start", behavior: "smooth" });
+      if (!wide()) q(".bg-view").scrollIntoView({ block: "start", behavior: "smooth" });
 
-      for (let m = 0; m < L.maps.length; m++) {
+      for (let m = 0, beat = 0; m < L.maps.length; m++) {
         const world = core.createWorld(L, m); let end = {};
         if (isCode) end = await runPython(world, code); else try { core.runBlocks(world, program); } catch (e) { if (!(e instanceof core.Stop)) throw e; end = { why: e.why }; }
-        if (running !== my) return;
+        if (off()) return;
         show(m); light(null);
         if (end.error) return finish(my, explain(end), end.line);
-        const ev = end.why === "long" ? world.events.slice(0, 16) : world.events;
-        for (const [k, e] of ev.entries()) {
+        const events = end.why === "long" ? world.events.slice(0, 16) : world.events;
+        for (const [k, e] of events.entries()) {
           light(e.src);
-          if (stepping && (k || m)) { await new Promise((ok) => { paused = ok; buttons(); }); if (running !== my) return; }
-          beep(e.k); await stage.play(e);
-          if (running !== my) return;
-          await new Promise((ok) => setTimeout(ok, fast ? 15 : 70));
-          if (running !== my) return;
+          if (stepping && (k || m)) { await new Promise((ok) => { paused = ok; buttons(); }); if (off()) return; }
+          tempo(stepping ? 1 : 1 + Math.min(1.7, beat++ / 20));
+          SOUND[e.k](); if (e.k === "take") taken++; if (e.k === "paint") paint.set(`${e.r},${e.c}`, e.color);
+          if (e.k === "take" || e.k === "paint") drawGoals();
+          await stage.play(e); if (off()) return;
+          await rest(60); if (off()) return;
         }
         const res = end.why ? { ok: false, why: end.why } : world.result();
-        if (!res.ok) { if (!end.why) stage.sad(); return finish(my, (L.maps.length > 1 ? `Карта ${m + 1}. ` : "") + FAILS[res.why](res), end.why ? ev[ev.length - 1]?.src : null); }
-        if (m < L.maps.length - 1) { beep("take"); say(`Карту ${m + 1} пройдено! Та сама програма йде на карту ${m + 2}.`, "good"); await new Promise((ok) => setTimeout(ok, fast ? 250 : 650)); if (running !== my) return; }
+        if (!res.ok) { if (!end.why) stage.sad(); return finish(my, (L.maps.length > 1 ? `Карта ${m + 1}. ` : "") + FAILS[res.why](res), end.why ? events[events.length - 1]?.src : null); }
+        drawGoals(true);
+        if (m < L.maps.length - 1) { SOUND.take(); tempo(1); say(`Карту ${m + 1} пройдено! Та сама програма йде на карту ${m + 2}.`, "good"); await rest(750); if (off()) return; }
       }
-      running = null; light(null); buttons(); host.classList.add("bg-after");
+      running = null; light(null); host.classList.add("bg-after"); buttons();
       const n = isCode ? core.countLines(code) : core.countBlocks(program), got = core.stars(L, n);
-      const reward = o.win(code, got); say("Ура! Ми впоралися!", "good");
-      await stage.dance(); if (alive) victory(got, n, reward, code);
+      const prize = o.win(code, got); drawLevels(prize.levels); SOUND.win(); say("Ура! Ми впоралися!", "good");
+      await stage.dance(); if (alive && !running) victory(got, n, prize, code);
     }
-    let stepping = false;
     function finish(my, text, src) {
       if (running !== my) return;
-      running = null; paused = null; buttons(); light(src, "bad"); host.classList.add("bg-after"); say(text, "bad");
+      running = null; paused = null; host.classList.add("bg-after"); buttons(); light(src, "bad"); say(text, "bad");
       o.fail(); q(".bg-skip").hidden = !o.canSkip();
     }
     function explain(end) {
@@ -394,68 +502,85 @@ window.App.bitGame = (function () {
       const f = o.explain(end.error); return `${end.line ? `Рядок ${end.line}. ` : ""}${f.short}. ${f.tip || f.help || ""}`.replace("..", ".");
     }
 
-    function victory(got, n, reward, code) {
-      const w = q(".bg-win"), last = o.levels[o.levels.length - 1].now;
+    function victory(got, n, prize, code) {
+      const w = q(".bg-win"), last = o.levels[o.levels.length - 1].id === L.id, lines = code.split("\n");
+      const words = isCode ? plural(n, "рядок", "рядки", "рядків") : plural(n, "блок", "блоки", "блоків");
       w.innerHTML = `<div class="bg-card" role="dialog" aria-modal="true" aria-label="Рівень пройдено">
-        <div class="bg-stars">${[1, 2, 3].map((k) => `<svg viewBox="0 0 48 46" class="${k <= got ? "on" : ""}" style="--d:${k * .16}s"><path d="M24 1l6.7 14.3 15.3 1.9-11.3 10.7 2.9 15.3L24 35.7l-13.6 7.5 2.9-15.3L2 17.2l15.3-1.9z"/></svg>`).join("")}</div>
+        <svg class="bg-hero" viewBox="-6 -4 112 112" aria-hidden="true">${art.robot(1, "happy")}</svg>
+        <div class="bg-stars" aria-label="Зірок: ${got} з 3">${[1, 2, 3].map((k) => `<svg viewBox="0 0 48 46" class="${k <= got ? "on" : ""}" style="--d:${.12 + k * .17}s"><path d="M24 1l6.7 14.3 15.3 1.9-11.3 10.7 2.9 15.3L24 35.7l-13.6 7.5 2.9-15.3L2 17.2l15.3-1.9z"/></svg>`).join("")}</div>
         <h3>${last ? "Світ пройдено!" : got === 3 ? "Ідеально!" : "Рівень пройдено!"}</h3>
-        <p>${got < 3 ? `У програмі ${n} ${isCode ? "рядків" : "блоків"}. Спробуй вкластися в ${L.par}: шукай, що повторюється.` : isCode ? "Це справжній код на Python, і написав його ти." : "Коротше вже нікуди."}</p>
-        ${reward ? `<div class="bg-xp">+${reward} XP</div>` : ""}
-        ${!isCode && o.world > 1 ? `<div class="bg-mine"><small>Твоя програма мовою Python</small><pre>${code.split("\n").slice(0, 9).map(paintCode).join("\n")}${code.split("\n").length > 9 ? "\n…" : ""}</pre></div>` : ""}
-        <button type="button" class="bg-run" data-a="next">${last ? "До світів" : "Далі"} <i class="ri-arrow-right-line"></i></button>
-        <button type="button" class="bg-btn" data-a="again">${got < 3 ? "Зробити коротше" : "Лишитися тут"}</button></div>`;
+        <p>${L.free ? "Гарна картина! Можеш домалювати ще." : got < 3 ? `Тут ${n} ${words}. Спробуй вкластися в ${L.par}: шукай, що повторюється.` : isCode ? "Це справжній код на Python, і написав його ти." : "Коротше вже нікуди."}</p>
+        ${prize.opened ? `<div class="bg-open"><i class="ri-lock-unlock-line"></i> Відкрито світ «${esc(prize.opened)}»</div>` : ""}
+        ${prize.xp ? `<div class="bg-xp">+${prize.xp} XP</div>` : ""}${prize.medals.map((x) => `<div class="bg-medal">${esc(x.text)}${x.xp ? ` <b>+${x.xp} XP</b>` : ""}</div>`).join("")}
+        ${!isCode && o.world > 1 ? `<div class="bg-mine"><small>Твоя програма мовою Python</small><pre>${lines.map(paintCode).join("\n")}</pre></div>` : ""}
+        <button type="button" class="bg-run" data-a="next">${last ? "До мапи світів" : "Далі"} <i class="ri-arrow-right-line"></i></button>
+        <button type="button" class="bg-btn" data-a="again">${got < 3 && !L.free ? "Зробити коротше" : "Лишитися тут"}</button></div>`;
       w.hidden = false; w.querySelector('[data-a="next"]').focus({ preventScroll: true });
     }
 
     // ---------- події ----------
+    const ACTIONS = {
+      run: () => run(false), step: () => run(true), hint: () => say(L.hint, "tip"), back: () => o.back(), next: () => o.next(), skip: () => o.skip(),
+      again: () => { q(".bg-win").hidden = true; halt(true); say(L.desc); },
+      fast: () => { fast = !fast; store.set("fast", fast ? "1" : "0"); buttons(); },
+      sound: () => { o.toggleSound(); buttons(); SOUND.take(); },
+      python: () => python(!q(".bg-page").classList.contains("with-py"), true),
+      undo: () => { if (isCode) { cm.undo(); cm.focus(); } else back(); },
+      clear: () => { if (isCode) { cm.setValue(L.starter || ""); halt(true); keep(); cm.focus(); } else if (program.length) change(() => { program = []; caret = { list: program, i: 0 }; }); }
+    };
     const click = (e) => {
       if (performance.now() - noClick < 80 && e.target.closest(".bg-palette, .bg-program")) return;
-      const b = e.target.closest("button, [data-id], [data-foot], .bg-list, [data-tail]"); if (!b) return;
-      const a = b.dataset.a;
-      if (a === "run") return run(false);
-      if (a === "step") return run(true);
-      if (a === "fast") { fast = !fast; stage.setSpeed(fast ? 2.6 : 1); b.setAttribute("aria-pressed", fast); b.querySelector("span").textContent = fast ? "×3" : "×1"; return; }
-      if (a === "hint") return say(L.hint, "tip");
-      if (a === "back") return o.back();
-      if (a === "next") return o.next();
-      if (a === "again") { q(".bg-win").hidden = true; halt(true); return say(L.desc); }
-      if (a === "skip") return o.skip();
-      if (a === "clear") { if (isCode) { cm.setValue(L.starter || ""); halt(true); draw(); keep(); return cm.focus(); } if (program.length) change(() => { program = []; caret = { list: program, i: 0 }; }); return; }
-      if (b.dataset.level) return o.goTo(b.dataset.level);
-      if (b.dataset.map) { halt(); return show(+b.dataset.map); }
-      if (b.dataset.chip) return chip(b.dataset.chip);
-      if (b.dataset.new) return add(b.dataset.new);
-      if (isCode || !e.target.closest(".bg-program")) return;
-      const id = +e.target.closest("[data-id]")?.dataset.id;
-      if ("del" in b.dataset) return remove(id);
-      if (b.dataset.num) return change(() => { const x = find(id).x; x.n = Math.max(2, Math.min(20, x.n + Number(b.dataset.num))); });
-      if ("color" in b.dataset) return change(() => { const x = find(id).x, l = wantColors(); x.c = lastColor = l[(l.indexOf(x.c) + 1) % l.length]; });
-      if (e.target.closest("select")) return;
-      if (e.target.closest("[data-tail]")) caret = { list: program, i: program.length };
-      else if (e.target.closest("[data-foot]")) { const f = find(id); caret = { list: f.list, i: f.i + 1 }; }
-      else if (e.target.closest("[data-head]")) { const x = find(id).x; caret = { list: x.b, i: x.b.length }; }
-      else if (e.target.closest(".bg-block")) { const f = find(id); caret = { list: f.list, i: f.i + 1 }; }
+      const b = e.target.closest("button, [data-id], [data-foot], .bg-list"); if (!b || b.disabled) return;
+      const d = b.dataset;
+      if (e.detail && b.closest(".bg-palette, .bg-bar, .bg-controls")) b.blur(); // щоб Enter і пробіл далі керували грою, а не цією кнопкою
+      if (d.a) return ACTIONS[d.a]();
+      if (d.level) return o.goTo(d.level);
+      if (d.map) { halt(); return show(+d.map); }
+      if (d.chip) return chip(d.chip);
+      if (d.new) return add(d.new);
+      if (d.opt) return choose(d.opt);
+      if (d.pick) return openPick(b);
+      if (isCode || !b.closest(".bg-program")) return;
+      const item = e.target.closest("[data-id]"), f = item && find(+item.dataset.id);
+      if ("del" in d) return remove(f.x.id);
+      if ("tail" in d) caret = { list: program, i: program.length };
+      else if (e.target.closest("[data-head]")) caret = { list: f.x.b, i: f.x.b.length };
+      else if (e.target.closest(".bg-block, [data-foot]")) caret = { list: f.list, i: f.i + 1 };
       else { const l = listOf(e.target.closest(".bg-list").dataset.list); caret = { list: l, i: l.length }; }
-      draw();
+      closePick(); draw();
     };
-    const pick = (e) => { if (e.target.matches("[data-cond]")) { const id = +e.target.closest("[data-id]").dataset.id, v = e.target.value; change(() => { find(id).x.c = v; }); } };
     const key = (e) => {
-      if (e.key === "Escape" && !q(".bg-win").hidden) { q('[data-a="again"]').click(); return; }
-      if (isCode || e.target.closest?.("select, input, textarea")) return;
-      const ctrl = e.ctrlKey || e.metaKey;
-      if (ctrl && e.key === "Enter") { e.preventDefault(); run(false); }
-      else if (ctrl && e.code === "KeyZ") { e.preventDefault(); back(); }
+      const ctrl = e.ctrlKey || e.metaKey, field = e.target.closest?.("select, input, textarea"), button = e.target.closest?.("button, a");
+      if (e.key === "Escape") { if (pop) { closePick(); point(); } else if (!q(".bg-win").hidden) ACTIONS.again(); return; }
+      if (isCode || field || !q(".bg-win").hidden || document.querySelector(".overlay.active")) return;
+      if (ctrl && e.code === "KeyZ") { e.preventDefault(); back(); }
+      else if (e.key === "Enter" && (ctrl || !button)) { e.preventDefault(); run(false); }
+      else if (ctrl || e.altKey) return;
       else if (e.key === "Backspace" || e.key === "Delete") { if (caret.i > 0) { e.preventDefault(); remove(caret.list[caret.i - 1].id); } }
+      else if (KEYS[e.key] && !(e.key === " " && button) && !pop) { const t = KEYS[e.key].find((x) => L.blocks.includes(x)); if (t) { e.preventDefault(); add(t); } }
     };
-    host.addEventListener("click", click); host.addEventListener("change", pick); host.addEventListener("pointerdown", down); host.addEventListener("contextmenu", noMenu);
-    document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", cancel); document.addEventListener("touchmove", noScroll, { passive: false }); document.addEventListener("keydown", key);
+    /** Навів на блок — засвітився його рядок Python, і навпаки */
+    const hover = (e) => {
+      if (isCode || e.pointerType === "touch") return;
+      $$(host, ".hot").forEach((n) => n.classList.remove("hot"));
+      const id = e.target.closest?.(".bg-code [data-src]")?.dataset.src || e.target.closest?.(".bg-blocks [data-id]")?.dataset.id; if (!id) return;
+      q(`.bg-blocks [data-id="${id}"]`)?.classList.add("hot"); q(`.bg-code [data-src="${id}"]`)?.classList.add("hot");
+    };
+    const away = (e) => { if (pop && !e.target.closest(".bg-pop, [data-pick]")) { closePick(); point(); } };
+
+    const bind = (on) => {
+      const f = on ? "addEventListener" : "removeEventListener";
+      [["click", click], ["pointerdown", down], ["contextmenu", noMenu], ["pointerover", hover]].forEach(([n, h]) => host[f](n, h));
+      [["pointerdown", away], ["pointermove", move], ["pointerup", up], ["pointercancel", cancel], ["keydown", key]].forEach(([n, h]) => document[f](n, h));
+      document[f]("touchmove", noScroll, { passive: false });
+    };
+    bind(true);
 
     show(0); draw(); buttons(); say(L.desc); q(".bg-skip").hidden = !o.canSkip();
+    document.fonts?.ready.then(align);
     current = () => {
-      alive = false; running = null; paused = null; stage.stopAnim(); cancel();
-      host.removeEventListener("click", click); host.removeEventListener("change", pick); host.removeEventListener("pointerdown", down); host.removeEventListener("contextmenu", noMenu);
-      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", cancel); document.removeEventListener("touchmove", noScroll); document.removeEventListener("keydown", key);
-      host.classList.remove("bg-after", "bg-dragging", "bg-trash"); host.innerHTML = "";
+      alive = false; running = null; paused = null; stage.stopAnim(); cancel(); closePick(); watch?.disconnect(); bind(false);
+      host.classList.remove("bg-after", "bg-dragging", "bg-trash", "bg-moving"); host.innerHTML = "";
     };
   }
 

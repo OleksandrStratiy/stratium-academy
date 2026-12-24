@@ -411,7 +411,8 @@ const isAuto =
           if (isCompleted) { statusHtml = `<span style="color: var(--success); background: rgba(34,197,94,0.1); padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"><i class="ri-check-double-line"></i> Пройдено</span>`; }
           else if (isStarted) { statusHtml = `<span style="color: var(--warn); background: rgba(251,191,36,0.1); padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"><i class="ri-play-circle-line"></i> В процесі</span>`; }
           else { statusHtml = `<span style="color: var(--text-dim); background: var(--fill-05); padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"><i class="ri-star-line"></i> Новий</span>`; }
-          const btnText = isCompleted ? "Повторити матеріал" : (isStarted ? "Продовжити навчання" : "Почати курс");
+          const isGame = c.lang === "game";
+          const btnText = isGame ? (isCompleted ? "Грати ще" : isStarted ? "Грати далі" : "Почати гру") : isCompleted ? "Повторити матеріал" : (isStarted ? "Продовжити навчання" : "Почати курс");
           return `
             <div class="course-premium-card" data-open-course="${escapeHtml(c.id)}">
               <div style="position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--fill-15), transparent);"></div>
@@ -419,7 +420,7 @@ const isAuto =
               <h3 style="margin: 0 0 8px 0; font-size: 18px; color: var(--text); font-weight: 800; line-height: 1.3;">${escapeHtml(c.title)}</h3>
               <p class="course-desc-text">${escapeHtml(c.desc)}</p>
               <div style="margin-top: auto;">
-                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px;"><span style="color: var(--text-dim);">${p.done} / ${p.total} завдань</span><span style="color: var(--primary);">${p.pct}%</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px;"><span style="color: var(--text-dim);">${p.done} / ${p.total} ${isGame ? "рівнів" : "завдань"}</span><span style="color: var(--primary);">${p.pct}%</span></div>
                 <div style="height: 6px; background: var(--shade-40); border-radius: 3px; overflow: hidden; margin-bottom: 16px; box-shadow: inset 0 1px 2px var(--sh-50);"><div style="height: 100%; width: ${p.pct}%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 3px; box-shadow: 0 0 10px var(--primary);"></div></div>
                 <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line-05); padding-top: 16px;"><span style="font-size: 13px; font-weight: 700; color: var(--text);">${btnText}</span><i class="ri-arrow-right-line course-action-icon" style="font-size: 18px; color: var(--text-dim); transition: all 0.3s;"></i></div>
               </div>

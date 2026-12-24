@@ -1,148 +1,261 @@
 /* ==========================
    ГРА «ПРИГОДИ БІТА»
-   Ліворуч карта, праворуч блоки. Поведінка — js/app/game/, картки й лінії — токени --ws-* з css/lesson.css
+   Рівень: ліворуч світ, праворуч програма. Мапа: п’ять світів зі стежкою рівнів.
+   Поведінка — js/app/game/, картки й лінії — токени --ws-* з css/lesson.css
 ========================== */
 :root{
   /* кольори блоків: білий напис читається на кожному */
-  --bk-go: #1f6fe5;   --bk-go2: #1657ba;
-  --bk-take: #b4530a; --bk-take2: #8d3f05;
-  --bk-paint: #c2266f; --bk-paint2: #981a55;
-  --bk-loop: #7a3fe0; --bk-loop2: #5d2bb3;
-  --bk-if: #0e7c4c;   --bk-if2: #085e38;
+  --bk-go: #1f6fe5;    --bk-go2: #1650a8;
+  --bk-take: #b4530a;  --bk-take2: #843b04;
+  --bk-paint: #c2266f; --bk-paint2: #8e184f;
+  --bk-loop: #7a3fe0;  --bk-loop2: #5626a8;
+  --bk-if: #0e7c4c;    --bk-if2: #075635;
   --bk-in: rgb(255 255 255 / .06);
   --bg-codebg: #0b1426; --bg-codeink: #e6edfb;
+  --bg-star: #ffb81c;   --bg-caret: #f5a524;
 }
-html[data-theme="light"]{ --bk-in: rgb(30 60 130 / .05); --bg-codebg: #14203a; }
+html[data-theme="light"]{ --bk-in: rgb(30 60 130 / .055); --bg-codebg: #14203a; }
 
-body.game-mode .pk{ display: none; }
-.bg-page{ display: grid; gap: 12px; padding: 12px; }
-.bg-left, .bg-right{ display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--ws-card); border: 1px solid var(--ws-line); border-radius: 18px; box-shadow: var(--ws-shadow); }
-.bg-left{ overflow: hidden; }
-.bg-page button{ font: inherit; cursor: pointer; }
-.bg-page button:focus-visible, .bg-program:focus-visible, .bg-page select:focus-visible{ outline: 3px solid var(--primary); outline-offset: 2px; }
+.k-go{ --k: var(--bk-go); --k2: var(--bk-go2); } .k-take{ --k: var(--bk-take); --k2: var(--bk-take2); } .k-paint{ --k: var(--bk-paint); --k2: var(--bk-paint2); }
+.k-loop{ --k: var(--bk-loop); --k2: var(--bk-loop2); } .k-if{ --k: var(--bk-if); --k2: var(--bk-if2); }
 
-/* ───── шапка: назва й рівні ───── */
-.bg-head{ display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
-.bg-head h2{ margin: 0 auto 0 0; font-size: 21px; font-weight: 800; line-height: 1.2; color: var(--text); }
-.bg-round{ flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 12px; background: var(--ws-soft); color: var(--text); font-size: 19px !important; }
-.bg-round:hover:enabled{ background: var(--ws-line); } .bg-round:disabled{ opacity: .4; cursor: default; }
-.bg-levels{ display: flex; gap: 5px; }
-.bg-levels button{ display: grid; justify-items: center; align-content: center; gap: 3px; width: 40px; height: 44px; padding: 0; border: 2px solid transparent; border-radius: 12px; background: var(--ws-soft); color: var(--text); }
+body.game-mode .pk, body.game-map .pk{ display: none; } body.game-mode .toast{ bottom: 100px; z-index: 130; }
+#view-game button{ font: inherit; cursor: pointer; }
+#view-game button:disabled{ cursor: default; }
+#view-game button:focus-visible, .bg-program:focus-visible{ outline: 3px solid var(--bg-star); outline-offset: 2px; }
+.bg-page kbd{ display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border: 1px solid var(--ws-line); border-bottom-width: 3px; border-radius: 6px; background: var(--ws-card); font: 700 13px/1 var(--mono); }
+
+/* ───── кнопки ───── */
+.bg-run{ position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 26px; border: 0; border-radius: 16px; background: #15803d; color: #fff; font-size: 19px !important; font-weight: 800 !important; box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), 0 4px 0 #0b5226; transition: transform .08s, box-shadow .08s, background .15s; }
+.bg-run:hover{ background: #178a43; } .bg-run:active{ transform: translateY(3px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .2), 0 1px 0 #0b5226; } .bg-run i{ font-size: 24px; }
+.bg-run.stop{ background: #c2263d; box-shadow: inset 0 2px 0 rgb(255 255 255 / .22), 0 4px 0 #861426; }
+.bg-btn{ display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ws-line); border-radius: 14px; background: var(--ws-card); color: var(--text); font-size: 15px !important; font-weight: 700 !important; white-space: nowrap; }
+.bg-btn:hover{ background: var(--ws-soft); } .bg-btn i{ font-size: 19px; }
+.bg-btn[hidden]{ display: none; }
+.bg-btn[aria-pressed="true"]{ background: var(--bk-go); border-color: transparent; color: #fff; }
+.bg-round{ flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 13px; background: var(--ws-soft); color: var(--text); font-size: 20px !important; }
+.bg-round:hover:enabled{ background: var(--ws-line); } .bg-round:disabled{ opacity: .4; }
+
+/* ───── світ ───── */
+.bg-left{ position: relative; min-width: 0; min-height: 0; border-radius: 20px; background: var(--ws-card); box-shadow: var(--ws-shadow); overflow: hidden; }
+.bg-view{ position: relative; height: 54vh; overflow: hidden; }
+.bg-scene, .bg-sky{ position: absolute; inset: 0; width: 100%; height: 100%; }
+.bg-board{ position: absolute; left: 10px; top: 104px; width: calc(100% - 20px); height: calc(100% - 114px); overflow: visible; }
+
+.bg-top{ position: absolute; inset: 12px 12px auto; display: flex; align-items: center; gap: 8px; }
+.bg-top .bg-round{ width: 48px; height: 48px; border-radius: 15px; }
+.bg-top .bg-round, .bg-top h2, .bg-levels, .bg-goals span{ background: var(--ws-card); box-shadow: 0 4px 14px rgb(8 16 40 / .22); }
+.bg-top h2{ display: flex; align-items: center; gap: 10px; min-width: 0; height: 48px; margin: 0 auto 0 0; padding: 0 18px 0 8px; border-radius: 15px; font-size: 19px; font-weight: 800; line-height: 1.1; color: var(--text); }
+.bg-top h2 small{ flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--bk-go); color: #fff; font-size: 17px; font-weight: 800; }
+.bg-levels{ display: flex; gap: 2px; padding: 4px; border-radius: 15px; }
+.bg-levels button{ display: grid; justify-items: center; align-content: center; gap: 3px; width: 38px; height: 40px; padding: 0; border: 0; border-radius: 11px; background: none; color: var(--text); }
 .bg-levels b{ font-size: 15px; font-weight: 800; line-height: 1; }
-.bg-levels button:hover:enabled{ background: var(--ws-line); } .bg-levels button:disabled{ opacity: .4; }
-.bg-levels .done{ background: var(--ws-okbg); color: var(--ws-ok); }
-.bg-levels .now{ border-color: var(--primary); }
-.bg-levels span{ display: flex; gap: 2px; } .bg-levels span i{ width: 7px; height: 7px; border-radius: 50%; background: var(--ws-line); } .bg-levels span i.on{ background: #f5a524; }
+.bg-levels button:hover:enabled{ background: var(--ws-soft); } .bg-levels button:disabled{ opacity: .38; }
+.bg-levels .done b{ color: var(--ws-ok); } .bg-levels .now{ background: var(--bk-go) !important; } .bg-levels .now b{ color: #fff; }
+.bg-levels span{ display: flex; gap: 2px; } .bg-levels span i{ width: 6px; height: 6px; border-radius: 50%; background: var(--ws-line); } .bg-levels span i.on{ background: var(--bg-star); }
 
-/* ───── карта ───── */
-.bg-stage{ position: relative; height: min(58vh, 90vw); overflow: hidden; }
-.bg-scene, .bg-sky, .bg-board{ position: absolute; inset: 0; width: 100%; height: 100%; }
-.bg-board{ padding: 6px; } .bg-stage.many .bg-board{ padding-top: 46px; }
-.bg-face{ fill: #5eead4; } .bg-face .ln{ fill: none; stroke: #5eead4; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.bg-bob{ animation: bgBob 1.8s ease-in-out infinite; } @keyframes bgBob{ 50%{ transform: translateY(-6px); } }
-.bg-look{ animation: bgPop .16s ease-out; } @keyframes bgPop{ from{ opacity: 0; } }
-.bg-maps{ position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; }
-.bg-maps button{ height: 36px; padding: 0 14px; border: 0; border-radius: 99px; background: rgb(10 16 36 / .6); color: #fff; font-size: 14px; font-weight: 700; }
-.bg-maps button.on{ background: #fff; color: #14203a; }
+.bg-hud{ position: absolute; inset: 70px 12px auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; pointer-events: none; }
+.bg-goals, .bg-maps{ display: flex; gap: 6px; pointer-events: auto; }
+.bg-goals span{ display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px 0 9px; border-radius: 99px; color: var(--text); font-size: 15px; font-weight: 800; }
+.bg-goals i{ font-size: 18px; color: var(--bk-go); } .bg-goals .ri-vip-diamond-fill{ color: #0e93b0; } .bg-goals .ri-flag-fill{ color: #dc3545; } .bg-goals .ri-paint-brush-fill{ color: #d0397f; }
+.bg-goals .ok{ background: #15803d; color: #fff; } .bg-goals .ok i{ color: #fff; }
+.bg-maps button{ height: 32px; padding: 0 13px; border: 0; border-radius: 99px; background: rgb(8 14 34 / .62); color: #fff; font-size: 14px !important; font-weight: 700 !important; }
+.bg-maps button.on{ background: #fff; color: #14203a; box-shadow: 0 4px 14px rgb(8 16 40 / .22); }
 
-/* ───── що каже Біт ───── */
-.bg-say{ display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 10px 14px; background: var(--ws-head); border-top: 1px solid var(--ws-line); }
-.bg-say > svg{ flex: none; width: 56px; height: 46px; overflow: visible; }
-.bg-say p{ flex: 1; margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--text); white-space: pre-wrap; }
-.bg-say.bad{ background: var(--ws-badbg); } .bg-say.good{ background: var(--ws-okbg); }
-.bg-hint, .bg-btn{ flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ws-line); border-radius: 12px; background: var(--ws-card); color: var(--text); font-size: 15px !important; font-weight: 700 !important; }
-.bg-hint:hover, .bg-btn:hover{ background: var(--ws-soft); } .bg-hint i{ color: #f5a524; font-size: 19px; }
-.bg-btn[aria-pressed="true"]{ background: var(--primary); border-color: transparent; color: #fff; }
-.bg-controls{ display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid var(--ws-line); }
-.bg-run{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 150px; min-height: 50px; padding: 0 24px; border: 0; border-radius: 14px; background: #15803d; color: #fff; font-size: 18px !important; font-weight: 800 !important; box-shadow: 0 4px 0 #0d5a2a; }
-.bg-run:hover{ background: #178a43; } .bg-run:active{ transform: translateY(3px); box-shadow: 0 1px 0 #0d5a2a; } .bg-run i{ font-size: 22px; }
-.bg-run.stop{ background: #c2263d; box-shadow: 0 4px 0 #8c1628; }
-.bg-controls .bg-btn{ min-height: 50px; } .bg-skip{ margin-left: auto; } .bg-skip[hidden]{ display: none; }
+/* Біт говорить */
+.bg-say{ position: relative; display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 10px 12px 10px 10px; background: var(--ws-card); }
+.bg-say > svg{ flex: none; align-self: flex-end; width: 76px; height: 84px; margin: -26px 0 -6px; overflow: visible; }
+.bg-say p{ flex: 1; margin: 0; font-size: 17px; font-weight: 700; line-height: 1.38; color: var(--text); white-space: pre-wrap; }
+.bg-say p.mono{ font-family: var(--mono); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.bg-say::after{ content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.bg-say.bad::after{ box-shadow: inset 0 0 0 3px #e2475c; } .bg-say.good::after{ box-shadow: inset 0 0 0 3px #22a55e; } .bg-say.tip::after{ box-shadow: inset 0 0 0 3px var(--bg-star); }
+.bg-help{ flex: none; display: grid; gap: 6px; } .bg-help .ri-lightbulb-flash-line{ color: var(--bg-caret); }
 
 /* ───── блоки ───── */
-.k-go{ --k: var(--bk-go); --k2: var(--bk-go2); } .k-take{ --k: var(--bk-take); --k2: var(--bk-take2); } .k-paint{ --k: var(--bk-paint); --k2: var(--bk-paint2); } .k-loop{ --k: var(--bk-loop); --k2: var(--bk-loop2); } .k-if{ --k: var(--bk-if); --k2: var(--bk-if2); }
-.bg-block{ position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px; border: 0; border-radius: 12px; background: var(--k); color: #fff; font-size: 16px !important; font-weight: 700 !important; box-shadow: 0 3px 0 var(--k2); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; cursor: grab; text-align: left; }
-.bg-block > i{ font-size: 20px; } .bg-block em{ font-style: normal; }
-.bg-palette{ display: flex; flex-wrap: wrap; gap: 10px 8px; padding: 14px 14px 16px; background: var(--ws-head); border-radius: 18px 18px 0 0; border-bottom: 1px solid var(--ws-line); }
-.bg-palette .bg-block:hover{ filter: brightness(1.1); } .bg-palette .bg-block:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--k2); }
-.bg-bar{ display: flex; align-items: center; gap: 8px; padding: 10px 14px 6px; font-size: 16px; color: var(--text); }
-.bg-count{ flex: 1; font-size: 14px; color: var(--text-dim); } .bg-count b{ color: var(--ws-ok); font-size: 16px; } .bg-count b.over{ color: var(--ink-amber); }
-.bg-program{ flex: 1; min-height: 220px; overflow: auto; padding: 4px 14px 14px; outline-offset: -3px !important; }
-.bg-list{ display: grid; gap: 7px; justify-items: start; align-content: start; min-height: 44px; }
-.bg-program > .bg-list > .bg-box, .bg-box{ justify-self: stretch; }
-.bg-box{ border-radius: 14px; background: linear-gradient(var(--k), var(--k)) left / 14px 100% no-repeat, var(--bk-in); box-shadow: 0 3px 0 var(--k2); }
-.bg-box > .bg-block{ border-radius: 14px 14px 14px 0; box-shadow: none; }
-.bg-box > .bg-list{ padding: 8px 8px 8px 24px; }
-.bg-else{ width: max-content; padding: 6px 16px; background: var(--k); color: #fff; font-size: 15px; font-weight: 700; border-radius: 0 12px 12px 0; }
-.bg-foot{ height: 18px; background: var(--k); border-radius: 0 12px 12px 14px; cursor: pointer; } .bg-foot:hover{ filter: brightness(1.15); }
-.bg-empty{ display: grid; place-items: center; justify-self: stretch; min-height: 44px; padding: 6px 14px; border: 2px dashed var(--ws-line); border-radius: 12px; color: var(--text-dim); font-size: 15px; text-align: center; cursor: pointer; }
-.bg-list[data-list="root"] > .bg-empty{ min-height: 110px; }
-.bg-tail{ display: block; width: 100%; margin-top: 10px; min-height: 40px; border: 2px dashed var(--ws-line); border-radius: 12px; background: none; color: var(--text-dim); font-size: 14px !important; }
-.bg-tail:hover{ color: var(--text); border-color: var(--primary); }
-.bg-caret{ justify-self: stretch; height: 5px; border-radius: 5px; background: #f5a524; animation: bgBlink 1.1s ease-in-out infinite; } @keyframes bgBlink{ 50%{ opacity: .35; } }
-.bg-x{ width: 28px; height: 28px; margin-left: auto; padding: 0; border: 0; border-radius: 8px; background: rgb(0 0 0 / .2); color: #fff; font-size: 19px !important; line-height: 1; } .bg-x:hover{ background: rgb(0 0 0 / .42); }
-.bg-num{ display: inline-flex; align-items: center; border-radius: 9px; background: #fff; color: #1c1540; overflow: hidden; } .bg-num button{ width: 32px; height: 32px; border: 0; background: none; color: inherit; font-size: 20px !important; font-weight: 800 !important; line-height: 1; } .bg-num button:hover{ background: #e4dcfb; } .bg-num output{ min-width: 24px; text-align: center; font-size: 17px; font-weight: 800; }
-.bg-block select{ min-width: 0; height: 34px; padding: 0 8px; border: 0; border-radius: 9px; background: #fff; color: #10301f; font: inherit; font-size: 15px; font-weight: 700; }
-.bg-dot{ width: 32px; height: 32px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--c); }
-.bg-block.bg-now, .bg-box.bg-now > .bg-block{ outline: 4px solid #ffd23f; outline-offset: 0; filter: brightness(1.12); }
-.bg-block.bg-bad, .bg-box.bg-bad > .bg-block{ outline: 4px solid #ef4444; }
+.bg-right{ display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--ws-card); border: 1px solid var(--ws-line); border-radius: 20px; box-shadow: var(--ws-shadow); overflow: hidden; }
+.bg-palette{ position: relative; display: flex; flex-wrap: wrap; gap: 12px 9px; padding: 14px 14px 17px; background: var(--ws-head); border-bottom: 1px solid var(--ws-line); }
+.bg-block{ position: relative; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 5px 14px 5px 6px; border: 0; border-radius: 14px; background: var(--k); color: #fff; font-size: 16px !important; font-weight: 700 !important; line-height: 1.2; text-align: left; box-shadow: inset 0 2px 0 rgb(255 255 255 / .24), 0 4px 0 var(--k2); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; cursor: grab !important; }
+.bg-ico{ flex: none; display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: rgb(255 255 255 / .2); font-size: 21px; }
+.bg-palette .bg-block:hover{ filter: brightness(1.12); transform: translateY(-1px); } .bg-palette .bg-block:active{ transform: translateY(3px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .2), 0 1px 0 var(--k2); }
+.bg-fresh{ position: absolute; top: -9px; right: -5px; padding: 1px 9px 2px; border-radius: 99px; background: #ffd23f; color: #3b2a00; font-size: 12.5px; font-style: normal; font-weight: 800; box-shadow: 0 2px 6px rgb(0 0 0 / .25); }
+
+.bg-bar{ display: flex; align-items: center; gap: 8px; padding: 10px 14px 8px; color: var(--text); }
+.bg-bar h3{ margin: 0; font-size: 17px; font-weight: 800; }
+.bg-count{ flex: 1; display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 14.5px; color: var(--text-dim); white-space: nowrap; } .bg-count b{ color: var(--text); font-size: 16px; } .bg-count b.over{ color: var(--ink-amber); }
+.bg-stars3{ display: inline-flex; gap: 1px; margin-left: 4px; } .bg-stars3 i, .bm-node span i, .bm-sum i, .bm-total i{ width: 17px; height: 17px; background: var(--ws-line); clip-path: polygon(50% 2%, 63% 35%, 98% 37%, 71% 59%, 80% 94%, 50% 75%, 20% 94%, 29% 59%, 2% 37%, 37% 35%); }
+.bg-stars3 .on, .bm-node .on, .bm-sum i, .bm-total i{ background: var(--bg-star); }
+.bg-py{ display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 13px; border: 1px solid var(--ws-line); border-radius: 13px; background: none; color: var(--text); font-size: 14.5px !important; font-weight: 700 !important; } .bg-py i{ font-size: 18px; }
+.bg-py:hover{ background: var(--ws-soft); } .bg-py[aria-pressed="true"]{ background: var(--bg-codebg); border-color: var(--bg-codebg); color: #fff; } html[data-theme="dark"] .bg-py[aria-pressed="true"], html:not([data-theme="light"]) .bg-py[aria-pressed="true"]{ border-color: var(--ws-line); }
+
+.bg-program{ flex: 1; min-height: 240px; overflow: auto; outline-offset: -3px !important; border-top: 1px solid var(--ws-line); }
+.bg-flow{ position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100%; }
+.with-py .bg-flow{ grid-template-columns: minmax(0, 1fr) 194px; }
+.bg-blocks{ min-width: 0; padding: 14px 14px 18px; }
+.bg-list{ display: grid; gap: 9px; justify-items: start; align-content: start; }
+.bg-blocks .bg-block{ min-height: 42px; padding: 4px 6px 4px 5px; border-radius: 13px; } .bg-blocks .bg-ico{ width: 33px; height: 33px; font-size: 19px; }
+.bg-box{ justify-self: stretch; min-width: 0; border-radius: 15px 15px 14px 15px; background: linear-gradient(var(--k), var(--k)) left / 15px 100% no-repeat, var(--bk-in); box-shadow: 0 4px 0 var(--k2); }
+.bg-box > .bg-block{ flex-wrap: wrap; gap: 7px; padding-right: 38px; border-radius: 15px 15px 13px 0; box-shadow: inset 0 2px 0 rgb(255 255 255 / .24); }
+.bg-box > .bg-block .bg-x{ position: absolute; right: 6px; top: 6px; }
+.bg-box > .bg-list{ padding: 9px 9px 10px 25px; }
+.bg-else{ width: max-content; padding: 7px 18px 7px 16px; background: var(--k); color: #fff; font-size: 16px; font-weight: 700; border-radius: 0 13px 13px 0; }
+.bg-foot{ height: 17px; background: var(--k); border-radius: 0 13px 14px 15px; cursor: pointer; } .bg-foot:hover{ filter: brightness(1.18); }
+.bg-empty{ display: grid; place-content: center; justify-self: stretch; min-height: 42px; padding: 6px 12px; border: 2px dashed var(--ws-line); border-radius: 13px; color: var(--text-dim); font-size: 15px; text-align: center; cursor: pointer; }
+.bg-empty.on{ border-color: var(--bg-caret); color: var(--text); animation: bgBlink 1.3s ease-in-out infinite; }
+.bg-list[data-list="root"] > .bg-empty{ min-height: 130px; gap: 3px; font-size: 16px; line-height: 1.45; } .bg-list[data-list="root"] > .bg-empty.on{ animation: none; } .bg-empty b{ color: var(--text); } .bg-empty small{ display: block; margin-top: 10px; font-size: 14px; }
+.bg-tail{ display: block; width: 100%; min-height: 40px; margin-top: 11px; border: 2px dashed var(--ws-line); border-radius: 13px; background: none; color: var(--text-dim); font-size: 14.5px !important; } .bg-tail:hover{ color: var(--text); border-color: var(--bg-caret); }
+.bg-caret{ justify-self: stretch; height: 5px; margin-block: -1px; border-radius: 5px; background: var(--bg-caret); animation: bgBlink 1.3s ease-in-out infinite; }
+.bg-x{ flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 9px; background: none; color: #fff; font-size: 19px !important; opacity: .75; } .bg-x:hover{ background: rgb(0 0 0 / .3); opacity: 1; }
+.bg-val{ position: relative; display: inline-flex; align-items: center; gap: 2px; min-height: 33px; padding: 0 5px 0 11px; border: 0; border-radius: 10px; background: #fff; color: var(--k2); font-size: 15.5px !important; font-weight: 800 !important; white-space: nowrap; } .bg-val:hover:enabled{ box-shadow: 0 0 0 3px rgb(255 255 255 / .35); } .bg-val:disabled{ padding-right: 10px; } .bg-val i{ font-size: 18px; }
+.bg-dot{ position: relative; width: 33px; height: 33px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--c); } .bg-dot:hover:enabled{ box-shadow: 0 0 0 3px rgb(255 255 255 / .35); }
+.bg-block.hot, .bg-box.hot > .bg-block{ filter: brightness(1.12); }
+.bg-block.bg-now, .bg-box.bg-now > .bg-block{ outline: 4px solid #ffd23f; outline-offset: 1px; filter: brightness(1.12); }
+.bg-block.bg-bad, .bg-box.bg-bad > .bg-block{ outline: 4px solid #ef4444; outline-offset: 1px; }
+
+/* та сама програма мовою Python: рядок навпроти блока */
+.bg-code{ display: none; position: relative; min-width: 0; background: var(--bg-codebg); color: var(--bg-codeink); font-family: var(--mono); }
+.with-py .bg-code{ display: block; }
+.bg-code *, .bg-mine pre *{ font-family: inherit; }
+.bg-code code{ position: absolute; top: var(--y, 0); left: 0; right: 0; display: flex; align-items: center; height: var(--h, 28px); padding-left: calc(14px + var(--d, 0) * 17px); font-size: 14px; white-space: pre; transition: background .12s; }
+.bg-code code.none{ top: 14px; color: #97a6c4; }
+.bg-code b, .bg-mine b{ color: #cbb0ff; font-weight: 600; } .bg-code u, .bg-mine u{ color: #ffb37a; text-decoration: none; } .bg-code s, .bg-mine s{ color: #86efac; text-decoration: none; }
+.bg-code .hot{ background: rgb(255 255 255 / .1); } .bg-code .bg-now{ background: rgb(255 210 63 / .3); } .bg-code .bg-bad{ background: rgb(239 68 68 / .45); }
+
+.bg-controls{ display: flex; gap: 8px; padding: 12px 14px 15px; border-top: 1px solid var(--ws-line); }
+.bg-controls .bg-run{ flex: 1; min-width: 120px; } .bg-controls .bg-btn{ min-height: 54px; } .bg-sound{ padding: 0 15px; }
+
+/* вибір числа, умови, фарби */
+.bg-pop{ position: fixed; z-index: 110; display: grid; gap: 6px; padding: 9px; border: 1px solid var(--ws-line); border-radius: 18px; background: var(--ws-card); box-shadow: 0 16px 44px rgb(8 14 34 / .38); animation: bgPop .13s ease-out; }
+.bg-pop button{ position: relative; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px 0 12px; border: 0; border-radius: 12px; background: var(--ws-soft); color: var(--text); font-size: 16px; font-weight: 700; }
+.bg-pop button:hover{ background: var(--ws-line); } .bg-pop [aria-pressed="true"]{ background: var(--bk-loop) !important; color: #fff; }
+.bg-pop.p-n{ grid-template-columns: repeat(4, 50px); } .p-n button{ justify-content: center; padding: 0; font-size: 19px; font-weight: 800; }
+.p-c button i{ font-size: 20px; } .p-c [aria-pressed="true"]{ background: var(--bk-if) !important; }
+.p-color button i{ width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ws-card), 0 0 0 3px var(--ws-line); } .p-color [aria-pressed="true"]{ background: var(--bk-paint) !important; }
+
+/* рука-підказка */
+.bg-hand{ position: absolute; z-index: 6; right: -8px; bottom: -40px; width: 44px; pointer-events: none; animation: bgTap 1.05s ease-in-out infinite; filter: drop-shadow(0 4px 5px rgb(0 0 0 / .35)); } .bg-hand svg{ display: block; width: 100%; }
+.bg-val .bg-hand{ right: -26px; bottom: -44px; } .bg-dot .bg-hand{ right: -34px; bottom: -46px; } .bg-pop .bg-hand{ right: -14px; bottom: -34px; } .bg-controls .bg-hand{ right: 22%; bottom: -12px; }
 
 /* перетягування */
-.bg-ghost{ position: fixed !important; left: 0; top: 0; z-index: 200; margin: 0; pointer-events: none; opacity: .92; } .bg-ghost .bg-x{ visibility: hidden; }
-.bg-drop{ position: fixed; z-index: 199; height: 6px; border-radius: 6px; background: #f5a524; box-shadow: 0 0 0 3px rgb(245 165 36 / .3); pointer-events: none; }
-.bg-drop[hidden]{ display: none; }
+.bg-ghost{ position: fixed !important; left: 0; top: 0; z-index: 200; margin: 0; pointer-events: none; opacity: .95; filter: drop-shadow(0 12px 16px rgb(8 14 34 / .4)); } .bg-ghost .bg-x, .bg-ghost .bg-fresh{ visibility: hidden; }
+.bg-drop{ position: fixed; z-index: 199; height: 7px; border-radius: 7px; background: var(--bg-caret); box-shadow: 0 0 0 4px rgb(245 165 36 / .3); pointer-events: none; } .bg-drop[hidden]{ display: none; }
 .bg-lift{ opacity: .35; } .bg-palette .bg-lift{ opacity: 1; }
 .bg-dragging, .bg-dragging *{ cursor: grabbing !important; user-select: none; } .bg-dragging .bg-caret{ display: none; }
-.bg-trash .bg-lift{ outline: 3px dashed #ef4444; }
-
-/* той самий код мовою Python */
-.bg-python{ flex: none; border-top: 1px solid var(--ws-line); }
-.bg-python summary{ display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 700; color: var(--text); cursor: pointer; list-style: none; } .bg-python summary::-webkit-details-marker{ display: none; } .bg-python summary::after{ content: "показати"; margin-left: auto; font-weight: 600; color: var(--text-dim); } .bg-python[open] summary::after{ content: "сховати"; }
-.bg-python pre, .bg-mine pre{ margin: 0; background: var(--bg-codebg); color: var(--bg-codeink); font-family: var(--mono); font-size: 15px; line-height: 1.55; }
-.bg-python pre{ max-height: 24vh; overflow: auto; padding: 8px 0; border-radius: 0 0 17px 17px; } .bg-python pre span{ display: block; padding: 0 14px; white-space: pre; } .bg-python pre .none{ color: #97a6c4; }
-.bg-python pre *, .bg-mine pre *{ font-family: inherit; }
-.bg-python pre b, .bg-mine pre b{ color: #c9a9ff; font-weight: 600; } .bg-python pre u, .bg-mine pre u{ color: #ffb37a; text-decoration: none; } .bg-python pre s, .bg-mine pre s{ color: #86efac; text-decoration: none; }
-.bg-python pre .bg-now{ background: rgb(255 210 63 / .28); } .bg-python pre .bg-bad{ background: rgb(239 68 68 / .4); }
+.bg-palette::after{ content: "🗑 Відпусти тут, щоб прибрати"; position: absolute; inset: 0; z-index: 5; display: none; place-items: center; background: #a51d33; color: #fff; font-size: 18px; font-weight: 800; } .bg-moving .bg-palette::after{ display: grid; } .bg-trash .bg-palette::after{ background: #d02b46; }
 
 /* світ «Пишу на Python» */
-.bg-chip{ min-height: 40px; padding: 0 12px; border: 1px solid var(--ws-line); border-radius: 10px; background: var(--ws-card); color: var(--text); font-family: var(--mono) !important; font-size: 14.5px !important; } .bg-chip:hover{ border-color: var(--primary); }
-.bg-editor{ position: relative; flex: 1; min-height: 260px; overflow: hidden; border-radius: 0 0 17px 17px; border-top: 1px solid var(--ws-line); }
-.bg-editor .CodeMirror{ height: 100%; min-height: 260px; background: var(--ws-code) !important; font-family: var(--mono); font-size: 17px; line-height: 1.6; } .bg-editor .CodeMirror-gutters{ background: var(--ws-code) !important; border-right: 1px solid var(--ws-line) !important; }
-.bg-editor .CodeMirror *{ font-family: inherit; }
+.bg-chip{ display: grid; justify-items: start; gap: 1px; min-height: 50px; padding: 6px 13px; border: 1px solid var(--ws-line); border-bottom-width: 3px; border-radius: 13px; background: var(--ws-card); color: var(--text); text-align: left; } .bg-chip:hover{ border-color: var(--bk-go); } .bg-chip:active{ transform: translateY(2px); border-bottom-width: 1px; margin-bottom: 2px; }
+.bg-chip code{ font: 600 15px/1.3 var(--mono); } .bg-chip small{ font-size: 13px; font-weight: 600; color: var(--text-dim); }
+.bg-editor{ position: relative; flex: 1; min-height: 260px; overflow: hidden; border-top: 1px solid var(--ws-line); }
+.bg-editor .CodeMirror{ height: 100%; min-height: 260px; background: var(--ws-code) !important; font-family: var(--mono); font-size: 17px; line-height: 1.65; } .bg-editor .CodeMirror *{ font-family: inherit; }
+.bg-editor .CodeMirror-gutters{ background: var(--ws-code) !important; border-right: 1px solid var(--ws-line) !important; } .bg-editor .CodeMirror-lines{ padding: 10px 0; }
 .bg-line-now{ background: rgb(255 210 63 / .35) !important; } .bg-line-bad{ background: rgb(239 68 68 / .28) !important; }
 
 /* ───── перемога ───── */
-.bg-win{ position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; background: rgb(8 12 30 / .55); overflow: auto; } .bg-win[hidden]{ display: none; }
-.bg-card{ width: min(420px, 100%); padding: 24px; border-radius: 26px; background: var(--ws-card); color: var(--text); text-align: center; box-shadow: 0 30px 80px rgb(0 0 0 / .4); animation: bgCard .3s cubic-bezier(.2,1.4,.5,1); } @keyframes bgCard{ from{ transform: scale(.8); opacity: 0; } }
-.bg-stars{ display: flex; justify-content: center; align-items: flex-end; gap: 6px; } .bg-stars svg{ width: 74px; fill: var(--ws-line); } .bg-stars svg:nth-child(2){ width: 92px; margin-bottom: 8px; }
-.bg-stars .on{ fill: #fbb11f; animation: bgStar .45s cubic-bezier(.2,1.7,.4,1) var(--d) both; } @keyframes bgStar{ from{ transform: scale(0) rotate(-50deg); } }
-.bg-card h3{ margin: 8px 0 6px; font-size: 27px; font-weight: 800; } .bg-card p{ margin: 0 0 12px; font-size: 16px; line-height: 1.45; color: var(--text-dim); }
-.bg-xp{ display: inline-block; margin-bottom: 14px; padding: 6px 18px; border-radius: 99px; background: var(--ws-okbg); color: var(--ws-ok); font-size: 18px; font-weight: 800; }
-.bg-mine{ margin-bottom: 16px; border-radius: 14px; overflow: hidden; text-align: left; } .bg-mine small{ display: block; padding: 0 0 6px; font-size: 14px; color: var(--text-dim); } .bg-mine pre{ padding: 10px 14px; border-radius: 12px; overflow-x: auto; font-size: 14px; }
+.bg-win{ position: fixed; inset: 0; z-index: 120; display: grid; justify-items: center; align-items: safe center; padding: 84px 16px 16px; background: rgb(8 12 30 / .62); overflow: auto; } .bg-win[hidden]{ display: none; }
+.bg-card{ width: min(420px, 100%); padding: 0 24px 24px; border-radius: 28px; background: var(--ws-card); color: var(--text); text-align: center; box-shadow: 0 30px 80px rgb(0 0 0 / .45); animation: bgCard .32s cubic-bezier(.2,1.4,.5,1); }
+.bg-hero{ display: block; width: 132px; height: 132px; margin: -76px auto 2px; overflow: visible; animation: bgHop 1s ease-in-out infinite; }
+.bg-stars{ display: flex; justify-content: center; align-items: flex-end; gap: 6px; } .bg-stars svg{ width: 66px; fill: var(--ws-line); } .bg-stars svg:nth-child(2){ width: 82px; margin-bottom: 8px; }
+.bg-stars .on{ fill: var(--bg-star); animation: bgStar .45s cubic-bezier(.2,1.7,.4,1) var(--d) both; }
+.bg-card h3{ margin: 8px 0 4px; font-size: 27px; font-weight: 800; } .bg-card p{ margin: 0 0 12px; font-size: 16px; line-height: 1.45; color: var(--text-dim); }
+.bg-xp{ display: inline-block; margin-bottom: 14px; padding: 6px 20px; border-radius: 99px; background: var(--ws-okbg); color: var(--ws-ok); font-size: 18px; font-weight: 800; }
+.bg-medal{ margin: -4px 0 14px; font-size: 16px; font-weight: 700; } .bg-medal b{ color: var(--ws-ok); }
+.bg-open{ margin-bottom: 12px; padding: 10px 14px; border-radius: 14px; background: var(--bk-loop); color: #fff; font-size: 16px; font-weight: 800; } .bg-open i{ vertical-align: -3px; font-size: 20px; }
+.bg-mine{ margin-bottom: 16px; text-align: left; } .bg-mine small{ display: block; padding: 0 0 6px; font-size: 14px; color: var(--text-dim); } .bg-mine pre{ max-height: 168px; margin: 0; padding: 10px 14px; border-radius: 13px; overflow: auto; background: var(--bg-codebg); color: var(--bg-codeink); font: 14px/1.55 var(--mono); }
 .bg-card .bg-run{ width: 100%; margin-bottom: 12px; } .bg-card .bg-btn{ width: 100%; }
+
+/* ==========================
+   МАПА СВІТІВ
+========================== */
+.bm{ display: grid; gap: 16px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 16px 16px 40px; }
+.bm-hero{ display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 22px; padding: 18px 28px 18px 24px; border-radius: 26px; background: linear-gradient(100deg, #12306f, #3a34b4 55%, #7a2bbf); color: #fff; }
+.bm-hero > svg{ width: 116px; height: 118px; overflow: visible; }
+.bm-hero h1{ margin: 0 0 4px; font-size: 32px; font-weight: 800; line-height: 1.1; color: #fff; } .bm-hero p{ margin: 0; max-width: 52ch; font-size: 16px; line-height: 1.45; color: #e3e9ff; }
+.bm-go{ display: grid; justify-items: center; gap: 10px; } .bm-go .bg-run{ min-height: 60px; padding: 6px 26px 6px 18px; } .bm-go .bg-run > i{ font-size: 32px; } .bm-go .bg-run > span{ display: grid; justify-items: start; line-height: 1.2; } .bm-go small{ font-size: 14px; font-weight: 600; }
+.bm-total{ display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 700; } .bm-total i{ width: 22px; height: 22px; } .bm-total b{ font-size: 19px; } .bm-end{ font-size: 18px; font-weight: 800; }
+
+.bm-world{ position: relative; content-visibility: auto; height: 292px; border-radius: 26px; overflow: hidden; box-shadow: var(--ws-shadow); isolation: isolate; }
+.bm-sky{ position: absolute; inset: 0; } .bm-road{ position: absolute; inset: 0; width: 100%; height: 100%; } .bm-road.tall{ display: none; }
+.bm-road path{ fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.bm-road .base{ stroke: rgb(16 26 56 / .3); stroke-width: 22; } .bm-road .gone{ stroke: #ffc83a; stroke-width: 14; } .bm-road .dash{ stroke: #fff; stroke-width: 4; stroke-dasharray: 2 13; opacity: .95; }
+.bm-plate{ position: absolute; left: 14px; top: 14px; display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 2px 16px; max-width: min(600px, calc(100% - 28px)); padding: 10px 18px 11px 11px; border-radius: 19px; background: var(--ws-card); box-shadow: 0 6px 20px rgb(8 16 40 / .24); color: var(--text); }
+.bm-plate h2{ display: flex; align-items: center; gap: 11px; margin: 0; font-size: 20px; font-weight: 800; } .bm-plate h2 small{ display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--bk-go); color: #fff; font-size: 18px; }
+.bm-plate p{ grid-column: 1 / -1; margin: 0 0 0 45px; font-size: 14.5px; line-height: 1.4; color: var(--text-dim); }
+.bm-sum{ display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 800; white-space: nowrap; } .bm-sum em{ font-size: 20px; font-style: normal; }
+
+.bm-node{ position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0; border: 4px solid #fff; border-radius: 50%; background: var(--bk-go); color: #fff; box-shadow: 0 6px 0 rgb(10 20 50 / .32); transition: transform .14s; }
+.bm-node b{ font-size: 23px; font-weight: 800; line-height: 1; } .bm-node em{ font-style: normal; font-size: 22px; }
+.bm-node:hover:enabled{ transform: translateY(-3px) scale(1.06); z-index: 3; } .bm-node:active:enabled{ transform: translateY(2px); }
+.bm-node.bonus{ background: var(--bk-loop); } .bm-node.skipped{ background: #b4530a; } .bm-node.done{ background: #15803d; }
+.bm-node:disabled{ background: #64728f; border-color: #dbe3f1; color: #f1f5fb; }
+.bm-node.now{ background: #ffc83a; color: #2b2000; z-index: 2; } .bm-node.now::before{ content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 4px solid #ffc83a; animation: bmPulse 1.7s ease-out infinite; }
+.bm-node > span{ position: absolute; left: 50%; bottom: -16px; display: flex; gap: 1px; padding: 3px 6px; border-radius: 99px; background: rgb(8 14 34 / .82); transform: translateX(-50%); } .bm-node > span i{ width: 14px; height: 14px; background: rgb(255 255 255 / .3); }
+.bm-bit{ position: absolute; left: 50%; bottom: 44px; width: 74px; height: 78px; margin-left: -37px; overflow: visible; pointer-events: none; animation: bgHop 1.5s ease-in-out infinite; }
+/* під меню й верхньою смугою тут нічого не проїжджає, тож розмиття й мерехтіння логотипа лише гальмували б гру */
+body.game-map .sidebar, body.game-map .top-bar, body.game-mode .sidebar, body.game-mode .top-bar{ backdrop-filter: none; }
+body.game-map #btnGoHome, body.game-map #btnGoHome *, body.game-map #btnGoHome *::before{ animation-play-state: paused !important; }
+.bm-world.locked .bm-sky{ filter: grayscale(.85) brightness(.72); } .bm-world.locked *{ animation: none !important; } .bm-world.locked .bm-road{ opacity: .5; } .bm-world.locked .bm-node{ opacity: .8; }
+
+/* ==========================
+   ЖИВЕ ТЛО Й РУХ
+   Великі шари тла (хвилі, зорі, піна) рухаються кроками по пікселю, усі в один такт — п’ята частка
+   секунди: на око те саме, а старий комп’ютер перемальовує їх 5 разів на секунду, а не 60.
+   Дрібне (Біт, кристали, прапорець, човен) рухається плавно
+========================== */
+.bg-face{ fill: #5eead4; } .bg-face .ln{ fill: none; stroke: #5eead4; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.bg-eyes, .bg-bob, .bg-wave, .bg-ring, .bg-spark, .bg-flame, .bg-rock, .bg-idle{ transform-box: fill-box; transform-origin: center; }
+.bg-eyes{ animation: bgEyes 4.6s infinite; } .bg-idle{ transform-origin: 50% 100%; animation: bgBreath 2.6s ease-in-out infinite; }
+.bg-bob{ animation: bgBob 1.9s ease-in-out infinite; } .bg-spark{ animation: bgSpark 1.9s ease-in-out infinite; } .bg-ring{ animation: bgRing 1.8s ease-out infinite; } .bg-wave{ transform-origin: 0 50%; animation: bgWave 1.7s ease-in-out infinite; }
+.bg-drift{ animation: bgDrift 25s steps(60) infinite alternate; } .bg-drift.slow{ animation-duration: 37.5s; animation-timing-function: steps(90); } .bg-drift.back{ animation-direction: alternate-reverse; }
+.bg-tide{ animation: bgTide 5s steps(6) infinite alternate; } .bg-rock{ transform-origin: 50% 88%; animation: bgRock 4.4s ease-in-out infinite; }
+.bg-glow{ animation: bgGlow 5s steps(6) infinite; } .bg-foam{ opacity: .2; animation: bgFoam 5s steps(6) infinite; } .bg-tw{ animation: bgTwinkle 5s steps(6) infinite; }
+.bg-float{ animation: bgFloat 5s steps(12) infinite; } .bg-flame{ transform-origin: 50% 0; animation: bgFlame .22s ease-in-out infinite alternate; } .bg-comet{ opacity: 0; animation: bgComet 11s linear infinite; }
+.bg-look{ animation: bgFade .14s ease-out; }
+@keyframes bgEyes{ 0%, 94%, 100%{ transform: scaleY(1); } 97%{ transform: scaleY(.1); } }
+@keyframes bgBreath{ 50%{ transform: scaleY(1.018); } } @keyframes bgBob{ 50%{ transform: translateY(-7px); } } @keyframes bgSpark{ 0%, 100%{ transform: scale(.2); opacity: 0; } 50%{ transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@keyframes bgRing{ from{ transform: scale(.65); opacity: 1; } to{ transform: scale(1.12); opacity: 0; } } @keyframes bgWave{ 50%{ transform: skewY(-7deg); } }
+@keyframes bgDrift{ from{ transform: translateX(-34px); } to{ transform: translateX(34px); } } @keyframes bgTide{ 0%{ transform: translateX(-13px); } 25%{ transform: translateX(-9px); } 50%{ transform: none; } 75%{ transform: translateX(9px); } 100%{ transform: translateX(13px); } } @keyframes bgRock{ 0%, 100%{ transform: rotate(-3.5deg); } 50%{ transform: rotate(3.5deg); } }
+@keyframes bgGlow{ 50%{ opacity: .55; } } @keyframes bgFoam{ 50%{ opacity: .38; } } @keyframes bgTwinkle{ 50%{ opacity: .25; } } @keyframes bgFloat{ 50%{ transform: translateY(-12px); } } @keyframes bgFlame{ to{ transform: scaleY(.72); } }
+@keyframes bgComet{ 0%, 88%{ transform: translate(-120px, -40px); opacity: 0; } 90%{ opacity: 1; } 99%{ opacity: 1; } 100%{ transform: translate(420px, 130px); opacity: 0; } }
+@keyframes bgFade{ from{ opacity: 0; } } @keyframes bgPop{ from{ opacity: 0; transform: translateY(-6px) scale(.96); } } @keyframes bgBlink{ 50%{ opacity: .4; } } @keyframes bgTap{ 0%, 100%{ transform: translate(5px, 9px); } 50%{ transform: none; } }
+@keyframes bgCard{ from{ transform: scale(.8); opacity: 0; } } @keyframes bgStar{ from{ transform: scale(0) rotate(-50deg); } } @keyframes bgHop{ 50%{ transform: translateY(-9px); } } @keyframes bmPulse{ to{ transform: scale(1.5); opacity: 0; } }
 
 /* ───── комп’ютер: усе на одному екрані ───── */
 @media (min-width: 981px){
   body.game-mode .top-bar{ padding: 7px 14px; } body.game-mode .mobile-menu-btn{ display: flex; }
   body.game-mode .sidebar{ position: fixed; left: -320px; top: 0; height: 100%; transition: left .25s ease; z-index: 95; box-shadow: 0 0 40px rgb(0 0 0 / .4); background: var(--ws-card); }
   body.game-mode .sidebar.open{ left: 0; } body.game-mode .sidebar-overlay{ z-index: 94; }
-  #view-game.active{ flex: 1; min-height: 0; height: auto; display: flex; overflow: hidden; }
-  .bg-page{ flex: 1; min-width: 0; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(400px, 34vw, 540px); }
-  .bg-stage{ flex: 1; height: auto; min-height: 0; } .bg-right{ overflow: hidden; }
-  .bg-program{ min-height: 0; } .bg-editor, .bg-editor .CodeMirror{ min-height: 0; }
+  body.game-mode #view-game.active{ flex: 1; min-height: 0; height: auto; display: flex; overflow: hidden; }
+  .bg-page{ flex: 1; min-width: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(450px, 41vw, 700px); gap: 12px; padding: 12px; }
+  .bg-view{ position: absolute; inset: 0; height: auto; }
+  .bg-board{ height: calc(100% - 206px); }
+  .bg-say{ position: absolute; inset: auto 12px 12px; border-radius: 20px; box-shadow: 0 8px 26px rgb(8 16 40 / .28); }
+  .bg-program, .bg-editor, .bg-editor .CodeMirror{ min-height: 0; }
 }
-@media (min-width: 981px) and (max-height: 780px){ .bg-python pre{ max-height: 15vh; } .bg-say{ min-height: 64px; } }
+@media (min-width: 981px) and (max-width: 1240px){ .bg-levels button{ width: 31px; } .bg-top h2{ font-size: 17px; } .with-py .bg-flow{ grid-template-columns: minmax(0, 1fr) 172px; } .bg-blocks{ padding-inline: 11px; } .bg-code code{ font-size: 13.5px; padding-left: calc(10px + var(--d, 0) * 12px); } }
+@media (min-width: 981px) and (max-height: 700px){ .bg-palette{ padding-block: 10px 13px; } .bg-palette .bg-block{ min-height: 42px; } .bg-controls{ padding-block: 9px 12px; } .bg-bar{ padding-block: 6px; } .bm-world{ height: 270px; } }
 
-/* ───── телефон ───── */
+/* ───── планшет і телефон ───── */
 @media (max-width: 980px){
-  .bg-page{ padding: 10px 10px 90px; }
-  /* «Пуск» завжди під рукою, хоч як довго гортати програму */
-  .bg-controls{ position: fixed; inset: auto 0 0; z-index: 60; background: var(--ws-card); padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 24px rgb(10 20 50 / .16); }
+  .bg-page{ display: flex; flex-direction: column; gap: 10px; padding: 10px 10px 96px; }
   .bg-program{ overflow: visible; }
+  /* довга програма гортається, а блоки лишаються вгорі */
+  .bg-right{ overflow: clip; } .bg-palette{ position: sticky; top: 0; z-index: 4; }
+  /* «Пуск» завжди під рукою, хоч як довго гортати програму */
+  .bg-controls{ position: fixed; inset: auto 0 0; z-index: 60; padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--ws-card); box-shadow: 0 -8px 24px rgb(10 20 50 / .16); }
+}
+@media (max-width: 760px){
+  .bm{ padding: 12px 12px 32px; gap: 12px; } .bm-hero{ grid-template-columns: auto minmax(0, 1fr); padding: 14px 16px 18px; gap: 10px 14px; } .bm-hero > svg{ width: 78px; height: 80px; } .bm-hero h1{ font-size: 25px; } .bm-hero p{ font-size: 15px; } .bm-go{ grid-column: 1 / -1; } .bm-go .bg-run{ width: 100%; }
+  .bm-world{ height: 384px; } .bm-road.wide{ display: none; } .bm-road.tall{ display: block; } .bm-node{ left: var(--a); top: var(--b); }
 }
 @media (max-width: 620px){
-  .bg-head{ flex-wrap: wrap; padding: 10px; } .bg-head h2{ font-size: 19px; } .bg-levels{ width: 100%; } .bg-levels button{ flex: 1; width: auto; min-width: 0; }
-  .bg-stage{ height: 36vh; } .bg-say{ flex-wrap: wrap; padding: 10px; } .bg-say p{ font-size: 16px; flex: 1 1 60%; } .bg-hint{ min-height: 44px; margin-left: auto; }
-  .bg-run{ flex: 1; } .bg-controls .bg-btn{ padding: 0 12px; } .bg-palette{ padding: 12px 10px 14px; } .bg-block{ padding: 4px 10px; font-size: 15px !important; }
+  .bg-view{ height: 41vh; min-height: 290px; } .bg-levels{ display: none; } .bg-board{ top: 98px; height: calc(100% - 104px); left: 4px; width: calc(100% - 8px); }
+  .bg-top{ inset: 10px 10px auto; } .bg-hud{ inset: 64px 10px auto; } .bg-top h2{ font-size: 18px; } .bg-goals span, .bg-maps button{ height: 30px; font-size: 14px !important; padding-inline: 8px 11px; }
+  .bg-say{ min-height: 70px; padding: 9px 10px 9px 6px; gap: 8px; } .bg-say > svg{ width: 62px; height: 70px; } .bg-say p{ font-size: 16px; } .bg-help .bg-btn{ flex-direction: column; gap: 1px; min-height: 52px; padding: 5px 9px; font-size: 13px !important; } .bg-help .bg-btn i{ font-size: 21px; }
+  .bg-palette{ padding: 13px 10px 16px; gap: 11px 8px; } .bg-palette .bg-block{ min-height: 44px; padding-right: 11px; font-size: 15px !important; gap: 7px; } .bg-palette .bg-ico{ width: 32px; height: 32px; }
+  .bg-bar{ padding: 9px 10px 7px; gap: 6px; } .bg-page:not(.is-code) .bg-bar h3{ display: none; } .bg-stars3{ margin-left: 0; } .bg-py{ padding: 0 10px; } .bg-blocks{ padding: 12px 10px 16px; }
+  .with-py .bg-flow{ grid-template-columns: minmax(0, 1fr); min-height: 0; } .bg-code{ padding: 10px 0 12px; } .bg-code code, .bg-code code.none{ position: static; height: auto; min-height: 27px; }
+  .bg-controls .bg-btn{ padding: 0 12px; } .bg-controls .bg-run{ padding: 0 12px; }
 }
-@media (prefers-reduced-motion: reduce){ .bg-bob, .bg-caret, .bg-card, .bg-stars .on{ animation: none; } }
+/* слабкий комп’ютер (гра міряє сама): тло завмирає, Біт рухається */
+.bg-lite .bg-sky *, .bg-lite .bg-foam, .bg-lite .bg-bob, .bg-lite .bg-spark, .bg-lite .bg-ring, .bg-lite .bg-wave{ animation: none !important; } .bg-lite .bg-comet, .bg-lite .bg-spark{ display: none; }
+@media (prefers-reduced-motion: reduce){ #view-game *, .bg-ghost{ animation: none !important; } .bg-comet{ display: none; } }

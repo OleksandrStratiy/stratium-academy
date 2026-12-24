@@ -140,20 +140,24 @@ window.App.bitCore = (function () {
   /** Скільки блоків у програмі: за цим рахуємо зірки */
   const countBlocks = (list) => list.reduce((n, x) => n + 1 + countBlocks(x.b || []) + countBlocks(x.e || []), 0);
 
-  /** Блоки → рядки Python; src — id блока, щоб підсвічувати рядок разом із блоком */
+  /**
+   * Блоки → рядки Python. src — id блока, щоб підсвічувати рядок разом із блоком;
+   * at — біля чого рядок стоїть на екрані: 12h блок, 12x «інакше», 12b і 12e порожнє місце всередині
+   */
   function toLines(blocks) {
     const out = [];
-    const add = (deep, text, src) => out.push({ text: "    ".repeat(deep) + text, src });
-    const body = (list, deep, loops) => { if (list.length) go(list, deep, loops); else add(deep, "pass", null); };
+    const add = (deep, text, src, at) => out.push({ text: "    ".repeat(deep) + text, deep, src, at });
+    const body = (list, deep, loops, at) => { if (list.length) go(list, deep, loops); else add(deep, "pass", null, at); };
     const go = (list, deep, loops) => list.forEach((x) => {
-      if (x.t === "repeat") { add(deep, `for ${"ijkmn"[loops] || "i" + loops} in range(${x.n}):`, x.id); body(x.b, deep + 1, loops + 1); }
-      else if (x.t === "until") { add(deep, "while not finish():", x.id); body(x.b, deep + 1, loops); }
+      const h = `${x.id}h`;
+      if (x.t === "repeat") { add(deep, `for ${"ijkmn"[loops] || "i" + loops} in range(${x.n}):`, x.id, h); body(x.b, deep + 1, loops + 1, `${x.id}b`); }
+      else if (x.t === "until") { add(deep, "while not finish():", x.id, h); body(x.b, deep + 1, loops, `${x.id}b`); }
       else if (x.t === "if" || x.t === "ifelse") {
-        add(deep, `if ${x.c}():`, x.id); body(x.b, deep + 1, loops);
-        if (x.t === "ifelse") { add(deep, "else:", x.id); body(x.e, deep + 1, loops); }
+        add(deep, `if ${x.c}():`, x.id, h); body(x.b, deep + 1, loops, `${x.id}b`);
+        if (x.t === "ifelse") { add(deep, "else:", x.id, `${x.id}x`); body(x.e, deep + 1, loops, `${x.id}e`); }
       }
-      else if (x.t === "paint") add(deep, `paint("${x.c}")`, x.id);
-      else add(deep, `${x.t}()`, x.id);
+      else if (x.t === "paint") add(deep, `paint("${x.c}")`, x.id, h);
+      else add(deep, `${x.t}()`, x.id, h);
     });
     go(blocks, 0, 0);
     return out;
@@ -186,6 +190,26 @@ window.App.bitCore = (function () {
   /** Скільки команд у коді, набраному руками: без порожніх рядків, коментарів і else */
   const countLines = (code) => String(code || "").split("\n").filter((l) => { const s = l.trim(); return s && s[0] !== "#" && s !== "else:"; }).length;
 
+  /**
+   * Що зробити далі, щоб вийшла програма-зразок: для руки-підказки на перших рівнях.
+   * @returns {{add:string,list:Array,i:number}|{set:number,value:*}|{run:true}|null} null — учень пішов своєю дорогою
+   */
+  function nextStep(list, want) {
+    const go = (have, need) => {
+      for (let i = 0; i < need.length; i++) {
+        const a = have[i], w = need[i];
+        if (!a) return { add: w.t, list: have, i };
+        if (a.t !== w.t) return null;
+        for (const k of ["b", "e"]) if (w[k]) { const s = go(a[k], w[k]); if (s !== "ok") return s; }
+        if (w.t === "repeat" && a.n !== w.n) return { set: a.id, value: w.n };
+        if (a.c !== w.c) return { set: a.id, value: w.c };
+      }
+      return have.length > need.length ? null : "ok";
+    };
+    const s = go(list, want);
+    return s === "ok" ? { run: true } : s;
+  }
+
   const stars = (level, count) => count <= level.par ? 3 : count <= level.par + Math.max(2, Math.round(level.par * 0.4)) ? 2 : 1;
 
   /** Зірки за збереженим розв’язком */
@@ -195,5 +219,5 @@ window.App.bitCore = (function () {
     return stars(level, blocks ? countBlocks(blocks) : countLines(code));
   }
 
-  return { DIRS, COLORS, CONDS, SIMPLE, Stop, createWorld, parseMap, runBlocks, countBlocks, countLines, toLines, toPython, fromPython, stars, savedStars };
+  return { DIRS, COLORS, CONDS, SIMPLE, Stop, createWorld, parseMap, runBlocks, countBlocks, countLines, toLines, toPython, fromPython, nextStep, stars, savedStars };
 })();

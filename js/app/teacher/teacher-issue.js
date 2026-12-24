@@ -289,10 +289,13 @@ window.App.teacherIssue = (function () {
         .filter((m) => Number(m.circle || 1) === Number(courseCircle))
         .filter((m) => !q || String(m.title).toLowerCase().includes(q));
 
-      // Групуємо по розділах курсу
+      // Групуємо за курсом і розділом: «Цикли» є і в Python, і в C++
+      const place = (m) => (window.DB || []).findIndex((c) => c.id === m.courseId);
+      mods.sort((a, b) => place(a) - place(b));
+
       const units = [];
       mods.forEach((m) => {
-        const unit = m.unit || "Без розділу";
+        const unit = m.unit ? `${m.courseTitle} · ${m.unit}` : m.courseTitle;
         let bucket = units.find((u) => u.unit === unit);
         if (!bucket) { bucket = { unit, items: [] }; units.push(bucket); }
         bucket.items.push(m);

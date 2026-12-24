@@ -119,13 +119,44 @@ window.App.teacherClasses = (function () {
       return Math.floor(diff / 86400000);
     }
 
+    /**
+     * Курс, який клас проходить зараз: той, де учні виконали найбільше задач
+     * (якщо ще ніхто нічого не виконав — перший курс порталу).
+     * Відсотки рахуємо в його межах, інакше кожен новий курс зменшував би їх усім.
+     */
+    function courseOf(students) {
+      const count = {};
+      students.forEach((s) => Object.keys(progressOf(s).completed || {}).forEach((key) => {
+        const id = key.split("__")[0];
+        count[id] = (count[id] || 0) + 1;
+      }));
+
+      return (window.DB || [])
+        .filter((c) => c.status !== "draft" && (c.modules || []).length)
+        .sort((a, b) => (count[b.id] || 0) - (count[a.id] || 0))[0] || null;
+    }
+
+    /** Модулі для списку вибору, згруповані за курсами */
+    function moduleOptionsHtml(selectedId, mark = () => "") {
+      const groups = new Map();
+      allModules().forEach((m) => {
+        if (!groups.has(m.courseId)) groups.set(m.courseId, { title: m.courseTitle, items: [] });
+        groups.get(m.courseId).items.push(m);
+      });
+
+      return [...groups.values()].map((g) => `
+        <optgroup label="${escapeHtml(g.title)}">
+          ${g.items.map((m) => `<option value="${escapeHtml(m.id)}" ${m.id === selectedId ? "selected" : ""}>${mark(m)}${escapeHtml(m.title)}</option>`).join("")}
+        </optgroup>`).join("");
+    }
+
     /** Скільки обовʼязкових задач курсу закрито */
-    function coreProgressOf(student, classRow) {
+    function coreProgressOf(student, classRow, course) {
       const completed = progressOf(student).completed || {};
       let done = 0;
       let total = 0;
 
-      allModules().forEach((mod) => {
+      (course?.modules || []).map((m) => ({ ...m, courseId: course.id })).forEach((mod) => {
         const ids = coreIdsFor(mod.id, classRow);
         total += ids.length;
         ids.forEach((taskId) => {
@@ -517,8 +548,9 @@ window.App.teacherClasses = (function () {
       const list = rows.map((cls) => {
         const students = allStudents.filter((s) => s.class_code === cls.code);
         const debts = students.reduce((sum, s) => sum + activeDebtsOf(s).length, 0);
+        const course = courseOf(students);
         const prog = students.length
-          ? Math.round(students.reduce((sum, s) => sum + coreProgressOf(s, cls).pct, 0) / students.length)
+          ? Math.round(students.reduce((sum, s) => sum + coreProgressOf(s, cls, course).pct, 0) / students.length)
           : 0;
 
         const focusMod = cls.focus_module ? findModule(cls.focus_module) : null;
@@ -597,20 +629,17 @@ window.App.teacherClasses = (function () {
       const aheadCount = activeStudents.filter(isStudentAhead).length;
 
       // середній прогрес ядра по класу
+      const course = courseOf(activeStudents);
       const avgPct = activeStudents.length
         ? Math.round(
-            activeStudents.reduce((sum, s) => sum + coreProgressOf(s, cls).pct, 0) /
+            activeStudents.reduce((sum, s) => sum + coreProgressOf(s, cls, course).pct, 0) /
             activeStudents.length
           )
         : 0;
 
       const totalDebts = activeStudents.reduce((sum, s) => sum + activeDebtsOf(s).length, 0);
 
-      const moduleOptions = allModules().map((m) =>
-        `<option value="${escapeHtml(m.id)}" ${cls.focus_module === m.id ? "selected" : ""}>
-           ${escapeHtml(m.title)}
-         </option>`
-      ).join("");
+      const moduleOptions = moduleOptionsHtml(cls.focus_module);
 
       // =========== ШАПКА ЗІ ЗВЕДЕННЯМ ===========
 
@@ -707,7 +736,7 @@ window.App.teacherClasses = (function () {
             .slice()
             .sort((a, b) => activeDebtsOf(b).length - activeDebtsOf(a).length)
             .map((s) => {
-              const p = coreProgressOf(s, cls);
+              const p = coreProgressOf(s, cls, course);
               const d = activeDebtsOf(s).length;
               const days = lastSeenDays(s);
               const ahead = isStudentAhead(s);
@@ -766,7 +795,7 @@ window.App.teacherClasses = (function () {
             <thead>
               <tr>
                 <th>Учень</th>
-                <th>Ядро курсу</th>
+                <th title="Рахуємо курс, у якому клас виконав найбільше задач">Ядро: ${escapeHtml(course?.title || "курс")}</th>
                 <th style="text-align:center;">Борги</th>
                 <th style="text-align:right;">Активність</th>
               </tr>
@@ -1009,12 +1038,8 @@ window.App.teacherClasses = (function () {
       const currentId = modal.moduleId || mods[0]?.id;
       const mod = findModule(currentId);
 
-      const options = mods.map((m) => {
-        const has = Array.isArray(cls.core_override?.[m.id]) && cls.core_override[m.id].length;
-        return `<option value="${escapeHtml(m.id)}" ${m.id === currentId ? "selected" : ""}>
-                  ${has ? "● " : ""}${escapeHtml(m.title)}
-                </option>`;
-      }).join("");
+      const options = moduleOptionsHtml(currentId, (m) =>
+        Array.isArray(cls.core_override?.[m.id]) && cls.core_override[m.id].length ? "● " : "");
 
       const selected = modal.selected || coreIdsFor(currentId, cls);
 
@@ -1058,15 +1083,10 @@ window.App.teacherClasses = (function () {
     }
 
     function renderFocusModal() {
-      const mods = allModules();
       const picked = modal.moduleId || "";
       const codes = modal.codes || [];
 
-      const options = mods.map((m) =>
-        `<option value="${escapeHtml(m.id)}" ${m.id === picked ? "selected" : ""}>
-           ${escapeHtml(m.title)}
-         </option>`
-      ).join("");
+      const options = moduleOptionsHtml(picked);
 
       const classList = classes.map((c) => `
         <label class="tc-toggle">
@@ -1109,7 +1129,8 @@ window.App.teacherClasses = (function () {
       const cls = classes.find((c) => c.code === activeCode);
       if (!student) return "";
 
-      const p = coreProgressOf(student, cls);
+      const course = courseOf(activeStudents);
+      const p = coreProgressOf(student, cls, course);
       const debts = activeDebtsOf(student);
       const days = lastSeenDays(student);
       const isAhead = isStudentAhead(student);
@@ -1151,7 +1172,7 @@ window.App.teacherClasses = (function () {
 
           <div class="tc-stat-grid">
             <div class="tc-stat">
-              <div class="tc-stat__l">Ядро курсу</div>
+              <div class="tc-stat__l">Ядро: ${escapeHtml(course?.title || "курс")}</div>
               <div class="tc-stat__v">${p.done}/${p.total}</div>
             </div>
             <div class="tc-stat">

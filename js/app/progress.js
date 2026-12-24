@@ -657,7 +657,7 @@ window.App.progress = (function () {
     }
 
     function badgeTitle(key) {
-      return BADGE_TITLES[key] || BADGE_TITLES[badgeKind(key)] || "Новий значок";
+      return BADGE_TITLES[key] || BADGE_TITLES[badgeKind(key)] || "🏅 Новий значок";
     }
 
     /**
