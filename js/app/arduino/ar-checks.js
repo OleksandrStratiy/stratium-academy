@@ -183,7 +183,7 @@ window.App.arChecks = (function () {
     if (t.visit) { let i = 0; for (const p of T) if (t.visit[i] && dist(p, t.visit[i]) <= t.visit[i][2]) i++; if (i < t.visit.length) return { ...no(i ? `Пройдено точок: ${i} з ${t.visit.length}` : "Робот не доїхав до першої точки", "Підбери тривалість руху й повороту."), done: i / t.visit.length * 80 }; }
     if (t.reach) {
       const [x, y, r] = t.reach, end = T[T.length - 1], best = Math.min(...T.map((p) => dist(p, [x, y])));
-      if (best > r) return { ...no(`До мети не вистачило ${cm(best - r)}`, best < 45 ? "Підбери час руху трохи точніше." : "Пунктир на полі показує, де він їхав."), done: Math.max(0, 60 - best / 2) };
+      if (best > r) return { ...no(`До мети не вистачило ${cm(best - r)}`, best < 45 ? "Підбери час руху трохи точніше." : t.say || "Пунктир на полі показує, де він їхав."), done: Math.max(0, 60 - best / 2) };
       if (t.stop !== false && dist(end, [x, y]) > r) return { ...no("Робот проїхав повз мету", moving ? "Він досі їде: зупиняє його motors(0, 0);" : "Зменш час руху."), done: 50 };
     }
     if (t.gap) { const d = W.distance(); if (moving) return no("Робот не зупинився", "Спинити мотори — motors(0, 0);"); if (d < t.gap[0]) return { ...no(`Робот зупинився запізно: до стіни ${cm(d)}`), done: 50 }; if (d > t.gap[1]) return { ...no(`Робот зупинився зарано: до стіни ще ${cm(d)}`), done: 50 }; }

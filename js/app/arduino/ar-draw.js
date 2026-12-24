@@ -22,7 +22,7 @@ window.App.arDraw = (function () {
   };
   const WORD = { red: "червоний", yellow: "жовтий", green: "зелений", blue: "синій", white: "білий", orange: "помаранчевий", violet: "фіолетовий" };
   const SIGNAL = ["#f0a202", "#22a35a", "#8b5cf6", "#f07f22", "#2f7dff", "#e0559a"];
-  const ROW = { e: 84, f: 120, i: 156, j: 168, minus: 192, plus: 204 }, COL = (c) => 42 + c * P; let uid = 0;
+  const ROW = { d: 72, e: 84, f: 120, i: 156, j: 168, minus: 192, plus: 204 }, COL = (c) => 42 + c * P; let uid = 0;
 
   // =========================================================
   // СПІЛЬНІ ЗРАЗКИ ФАРБ
@@ -77,7 +77,7 @@ window.App.arDraw = (function () {
   const TOP = 248;
   const pinX = (bx, p) => p < 8 ? bx + 308 - p * P : p < 14 ? bx + 205 - (p - 8) * P : bx + 248 + (p - 14) * P;
   function uno(bx) {
-    const n = (p) => `<text x="${pinX(0, p)}" y="27">${p}</text>`, t = (x, s, y = 113) => `<text x="${x}" y="${y}">${s}</text>`;
+    const n = (p) => `<text x="${pinX(0, p)}" y="27">${p}</text>${ar.PWM.has(p) ? `<text x="${pinX(0, p)}" y="35" class="ar-wave">~</text>` : ""}`, t = (x, s, y = 113) => `<text x="${x}" y="${y}">${s}</text>`;
     return `<g transform="translate(${bx} ${TOP})">
       <path d="M8 4H306l14 10V134a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" fill="#000" opacity=".28" transform="translate(4 5)"/>
       <path d="M8 0H304l20 16V130a7 7 0 0 1-7 7H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="url(#arBoard)"/>
@@ -111,15 +111,15 @@ window.App.arDraw = (function () {
   const ON_BOARD = {
     led: { w: 4, make(p, x) {
       const c = PAINT[p.color || "red"], m = x + 12;
-      return { sig: [[p.pin, x, ROW.j, c[3]]], gnd: [[x + 24, 72]], under: resistor(x, R220),
-        body: `<path d="M${x} ${ROW.e}V56l5-8M${x + 24} 72V48" class="ar-leg"/><path d="${dome(m, 48)}" fill="${c[0]}"/><path d="M${m - 5} 45V34h-3l8-9 3 6v14z" fill="#000" opacity=".16"/><rect x="${m - 20}" y="45" width="40" height="7" rx="2.5" fill="${c[0]}"/><rect x="${m - 20}" y="45" width="40" height="3" rx="1.5" fill="#fff" opacity=".22"/><path d="M${m - 11} 40V28a11 11 0 0 1 5-9" class="ar-gloss"/>`,
+      return { sig: [[p.pin, x, ROW.j, c[3]]], gnd: [[x + 24, ROW.e]], under: resistor(x, R220),
+        body: `<path d="M${x} ${ROW.d}V56l5-8M${x + 24} ${ROW.d}V48" class="ar-leg"/><path d="${dome(m, 48)}" fill="${c[0]}"/><path d="M${m - 5} 45V34h-3l8-9 3 6v14z" fill="#000" opacity=".16"/><rect x="${m - 20}" y="45" width="40" height="7" rx="2.5" fill="${c[0]}"/><rect x="${m - 20}" y="45" width="40" height="3" rx="1.5" fill="#fff" opacity=".22"/><path d="M${m - 11} 40V28a11 11 0 0 1 5-9" class="ar-gloss"/>`,
         halo: `<circle data-lamp="${pinOf(p.pin)}" opacity="0" cx="${m}" cy="32" r="78" fill="url(#arGlow-${p.color || "red"})"/>`,
         light: `<g data-lamp="${pinOf(p.pin)}" opacity="0"><path d="${dome(m, 48)}" fill="url(#arCore-${p.color || "red"})"/><rect x="${m - 20}" y="45" width="40" height="7" rx="2.5" fill="${c[1]}"/></g>` };
     } },
     rgb: { w: 8, make(p, x) {
       const m = x + 36, legs = [x, x + 48, x + 72], cs = ["red", "green", "blue"], id = `arMix${++uid}`;
-      return { sig: p.pins.map((q, i) => [q, legs[i], ROW.j, PAINT[cs[i]][3]]), gnd: [[x + 24, 72]], under: legs.map((l) => resistor(l, R220)).join(""),
-        body: `<path d="M${x} ${ROW.e}V66L${m - 9} 48M${x + 24} 72V60L${m - 3} 48M${x + 48} ${ROW.e}V62L${m + 3} 48M${x + 72} ${ROW.e}V66L${m + 9} 48" class="ar-leg"/><path d="${dome(m, 50, 21, 18)}" fill="#dfe5f0" opacity=".92"/><rect x="${m - 25}" y="47" width="50" height="7" rx="2.5" fill="#c9d1e0"/><path d="M${m - 14} 42V31a14 14 0 0 1 6-11" class="ar-gloss"/>`,
+      return { sig: p.pins.map((q, i) => [q, legs[i], ROW.j, PAINT[cs[i]][3]]), gnd: [[x + 24, ROW.e]], under: legs.map((l) => resistor(l, R220)).join(""),
+        body: `<path d="M${x} ${ROW.d}V64L${m - 9} 48M${x + 24} ${ROW.d}V60L${m - 3} 48M${x + 48} ${ROW.d}V62L${m + 3} 48M${x + 72} ${ROW.d}V64L${m + 9} 48" class="ar-leg"/><path d="${dome(m, 50, 21, 18)}" fill="#dfe5f0" opacity=".92"/><rect x="${m - 25}" y="47" width="50" height="7" rx="2.5" fill="#c9d1e0"/><path d="M${m - 14} 42V31a14 14 0 0 1 6-11" class="ar-gloss"/>`,
         halo: `<g data-rgb="${p.pins.map(pinOf)}" opacity="0"><radialGradient id="${id}"><stop class="ar-mixstop" stop-opacity=".95"/><stop offset=".35" class="ar-mixstop" stop-opacity=".5"/><stop offset=".7" class="ar-mixstop" stop-opacity=".14"/><stop offset="1" class="ar-mixstop" stop-opacity="0"/></radialGradient><circle cx="${m}" cy="34" r="100" fill="url(#${id})"/></g>`,
         light: `<g data-rgb="${p.pins.map(pinOf)}" opacity="0"><path d="${dome(m, 50, 21, 18)}" class="ar-mix"/><circle cx="${m}" cy="32" r="13" fill="#fff" opacity=".55"/></g>` };
     } },
@@ -143,7 +143,7 @@ window.App.arDraw = (function () {
       const m = x + 12;
       return { sig: [[p.pin, x, ROW.j, "#f0a202"]], gnd: [[x + 24, ROW.j]],
         body: `<circle cx="${m + 2}" cy="141" r="24" fill="#000" opacity=".25"/><circle cx="${m}" cy="138" r="24" fill="#15181f"/><circle cx="${m}" cy="138" r="24" fill="url(#arCap)" opacity=".5"/><circle cx="${m}" cy="138" r="5" fill="#000"/><path d="M${m - 15} 126h8M${m - 11} 122v8" stroke="#dfe5f0" stroke-width="2"/>`,
-        light: `<g class="ar-waves" data-x="${m}" data-y="138" opacity="0"><circle cx="${m}" cy="138" r="32"/><circle cx="${m}" cy="138" r="42"/><circle cx="${m}" cy="138" r="52"/><g transform="translate(${m} 62)"><rect x="-44" y="-13" width="88" height="26" rx="10"/><text y="5"></text></g></g>` };
+        light: `<g class="ar-waves" data-x="${m}" data-y="138" opacity="0"><circle cx="${m}" cy="138" r="32"/><circle cx="${m}" cy="138" r="42"/><circle cx="${m}" cy="138" r="52"/><g transform="translate(${m} 62)"><rect x="-52" y="-13" width="104" height="26" rx="10"/><text y="5"></text></g></g>` };
     } }
   };
   const NOTE = ["до", "до♯", "ре", "ре♯", "мі", "фа", "фа♯", "соль", "соль♯", "ля", "ля♯", "сі"];
@@ -152,16 +152,16 @@ window.App.arDraw = (function () {
   // =========================================================
   // ВЕЛИКІ ДЕТАЛІ ПОРУЧ ІЗ ПЛАТОЮ
   // =========================================================
-  const RULE = { x: 412, k: 1.7, max: 100 }; // лінійка датчика відстані: 100 см
+  const RULE = { x: 412, max: 100 }; // лінійка датчика відстані: 100 см
   /** Доріжка датчика відстані: якщо внизу стоїть смітник, вона вища й вужча */
-  const lane = (circuit) => circuit.some((p) => p.arm === "lid") ? { Y: 266, H: 26 } : { Y: 296, H: 36 };
+  const lane = (circuit) => circuit.some((p) => p.arm === "lid") ? { Y: 266, H: 26, k: 1.5 } : { Y: 296, H: 36, k: 1.7 }; // k — скільки точок екрана в одному сантиметрі; біля смітника лінійка коротша, щоб кришка її не закривала
   /** Де стоїть вісь сервомотора: зі шкалою, шлагбаум, кришка */
   const SEAT = { dial: { X: 474, Y: 362 }, gate: { X: 400, Y: 362 }, lid: { X: 582, Y: 343 } };
   const ASIDE = {
     servo(p) {
       const kind = p.arm || "dial", { X, Y } = SEAT[kind], tick = (a, r1, r2) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `M${f1(X + c * r1)} ${f1(Y - s * r1)}L${f1(X + c * r2)} ${f1(Y - s * r2)}`; };
       const back = {
-        dial: () => `<path d="M${X - 88} ${Y}a88 88 0 0 1 176 0" fill="#fff" fill-opacity=".07"/><path d="${[...Array(19).keys()].map((i) => tick(i * 10, i % 3 ? 80 : 74, 88)).join("")}" stroke="#c7d3ee" stroke-width="2"/>${[0, 45, 90, 135, 180].map((a) => `<text x="${f1(X + Math.cos(a * Math.PI / 180) * 103)}" y="${f1(Y - Math.sin(a * Math.PI / 180) * 100 + 5)}" class="ar-deg">${a}°</text>`).join("")}`,
+        dial: () => `<path d="M${X - 88} ${Y}a88 88 0 0 1 176 0" fill="#fff" fill-opacity=".07"/><path d="${[...Array(19).keys()].map((i) => tick(i * 10, i % 3 ? 80 : 74, 88)).join("")}" stroke="#c7d3ee" stroke-width="2"/>${[0, 45, 90, 135, 180].map((a) => `<text x="${f1(X + Math.cos(a * Math.PI / 180) * (a % 180 ? 103 : 101))}" y="${f1(Y - Math.sin(a * Math.PI / 180) * 100 + 5)}" class="ar-deg">${a}°</text>`).join("")}`,
         gate: () => `<path d="M372 397H600" stroke="#45557c" stroke-width="7"/><path d="M${X + 136} 394V${Y + 8}m-9 0v-12m18 12v-12m-18 12h18" stroke="#97a5c4" stroke-width="5" fill="none"/>`,
         lid: () => `<path d="M452 351H578L569 400H461z" fill="#3f8f5b"/><path d="M452 351H578l-1.5 8H453.5z" fill="#000" opacity=".22"/><path d="M482 364l4 31M515 364v31M548 364l-4 31" stroke="#2f6e45" stroke-width="4"/>`
       }[kind]();
@@ -175,11 +175,11 @@ window.App.arDraw = (function () {
           <g class="ar-arm" data-servo="${pinOf(p.pin)}" data-x="${X}" data-y="${Y}" data-turn-to="${kind === "lid" ? 1 : -1}" transform="translate(${X} ${Y})">${arm}<circle r="9" fill="#dfe5f0"/><path d="M-4 0h8M0 -4v8" stroke="#7b879e" stroke-width="2"/></g>` };
     },
     sonar(p, circuit) {
-      const { x: X, k } = RULE, { Y, H } = lane(circuit), h = H * .72, y2 = Y + H + (H < 30 ? 4 : 8), tall = H < 30 ? 22 : 25;
+      const { x: X } = RULE, { Y, H, k } = lane(circuit), h = H * .72, y2 = Y + H + (H < 30 ? 4 : 8), tall = H < 30 ? 22 : 25;
       const can = (y) => `<rect x="394" y="${f1(y)}" width="15" height="${f1(h)}" rx="2" fill="url(#arMetal)"/><rect x="406.5" y="${f1(y)}" width="3.5" height="${f1(h)}" fill="#4c566b"/>`;
       return { v5: true, body: `<rect x="387" y="${Y - H}" width="7" height="${H * 2}" rx="1.5" fill="#1f7a9c"/>${can(Y - H + 4)}${can(Y + H - 4 - h)}
           <rect x="${X}" y="${y2}" width="${RULE.max * k + 8}" height="${tall}" rx="3" fill="#f3d27a"/><path d="${[...Array(21).keys()].map((i) => `M${f1(X + i * 5 * k)} ${y2}v${i % 2 ? 5 : 9}`).join("")}" stroke="#6b5518" stroke-width="1.6"/>${[20, 40, 60, 80, 100].map((c) => `<text x="${f1(X + c * k - (c === 100 ? 5 : 0))}" y="${y2 + tall - 4}" class="ar-cm">${c}</text>`).join("")}`, top: `<path class="ar-beam" d=""/>
-          <g class="ar-thing" data-turn="${esc(p.id || "sonar")}" data-scale="${f1(1 / k * 100) / 100}" data-mid="${Y}"><rect y="${Y - H + 1}" width="28" height="${H * 2 - 2}" rx="3" fill="#b9854c"/><rect y="${Y - H + 1}" width="7" height="${H * 2 - 2}" rx="2" fill="#d9a76c"/><path d="M17 ${Y - H + 1}v${H * 2 - 2}" stroke="#ead2ab" stroke-width="6" opacity=".75"/><g transform="translate(13 ${Y - H - 12})"><rect x="-31" y="-12" width="62" height="23" rx="8" fill="#0d1730" stroke="#33446f"/><text y="4.5" class="ar-dist"></text></g></g>` };
+          <g class="ar-thing" data-turn="${esc(p.id || "sonar")}" data-scale="${f1(1 / k * 100) / 100}" data-k="${k}" data-mid="${Y}"><rect y="${Y - H + 1}" width="28" height="${H * 2 - 2}" rx="3" fill="#b9854c"/><rect y="${Y - H + 1}" width="7" height="${H * 2 - 2}" rx="2" fill="#d9a76c"/><path d="M17 ${Y - H + 1}v${H * 2 - 2}" stroke="#ead2ab" stroke-width="6" opacity=".75"/><g transform="translate(13 ${Y - H - 12})"><rect x="-31" y="-12" width="62" height="23" rx="8" fill="#0d1730" stroke="#33446f"/><text y="4.5" class="ar-dist"></text></g></g>` };
     }
   };
 
@@ -288,20 +288,19 @@ window.App.arDraw = (function () {
       if (waves) { put(waves, "opacity", B.freq ? 1 : 0); if (B.freq) { const t = waves.querySelector("text"), s = `${B.freq} Гц · ${note(B.freq)}`; if (t.textContent !== s) t.textContent = s; } }
       arms.forEach((n) => { const s = B.servos.find((v) => v.pin === +n.dataset.servo); put(n, "transform", `translate(${n.dataset.x} ${n.dataset.y}) rotate(${f1((s ? s.angle() : 0) * n.dataset.turnTo)})`); });
       if (thing) {
-        const d = Math.round(B.inputs[thing.dataset.turn]), x = RULE.x + Math.min(RULE.max, d) * RULE.k; put(thing, "transform", `translate(${f1(x)} 0)`); const t = thing.querySelector(".ar-dist"); if (t.textContent !== `${d} см`) t.textContent = `${d} см`;
+        const d = Math.round(B.inputs[thing.dataset.turn]), x = RULE.x + Math.min(RULE.max, d) * thing.dataset.k; put(thing, "transform", `translate(${f1(x)} 0)`); const t = thing.querySelector(".ar-dist"); if (t.textContent !== `${d} см`) t.textContent = `${d} см`;
         put(beam, "d", B.us - (B.heard ?? -1e9) < 700000 ? `M410 ${+thing.dataset.mid - 10}L${f1(x)} ${f1(+thing.dataset.mid - 12 - (x - 410) * .1)}V${f1(+thing.dataset.mid + 12 + (x - 410) * .1)}L410 ${+thing.dataset.mid + 10}z` : "");
       }
       const W = B.world; if (!W) return;
       put(bot, "transform", `translate(${f1(W.x * S)} ${f1(W.y * S)}) rotate(${f1(W.a * 180 / Math.PI)})`);
       if (opp) put(opp, "transform", `translate(${f1(W.opp.x * S)} ${f1(W.opp.y * S)}) rotate(${f1(W.opp.a * 180 / Math.PI)})`);
       const dt = (B.us - last) / 1e6; last = B.us; [W.vl, W.vr].forEach((v, i) => { turn[i] = (turn[i] - v * dt * S) % 600; if (wheels[i]) put(wheels[i], "stroke-dashoffset", f1(turn[i])); });
-      if (!path.length || B.us < path.t) path = Object.assign([], { t: 0 });
-      const [px, py] = path[path.length - 1] || [-99, -99]; if (Math.hypot(W.x - px, W.y - py) > 1.5) { path.push([W.x, W.y]); if (path.length > 500) path.splice(0, 100); put(trail, "d", `M${path.map((p) => `${f1(p[0] * S)} ${f1(p[1] * S)}`).join("L")}`); } path.t = B.us;
+      const [px, py] = path[path.length - 1] || [-99, -99]; if (Math.hypot(W.x - px, W.y - py) > 1.5) { path.push([W.x, W.y]); if (path.length > 500) path.splice(0, 100); put(trail, "d", `M${path.map((p) => `${f1(p[0] * S)} ${f1(p[1] * S)}`).join("L")}`); }
       eyes.forEach((n, i) => put(n, "class", W.black(i ? 1 : -1) ? "ar-eye on" : "ar-eye"));
       if (B.us - (B.heard ?? -1e9) < 700000) { const d = Math.min(W.distance(), 200), a = W.a, ex = W.x + Math.cos(a) * ROBOT.eye, ey = W.y + Math.sin(a) * ROBOT.eye, q = (k) => `${f1((ex + Math.cos(a + k) * d) * S)} ${f1((ey + Math.sin(a + k) * d) * S)}`; put(beam, "d", `M${f1(ex * S)} ${f1(ey * S)}L${q(-W.cone)}A${f1(d * S)} ${f1(d * S)} 0 0 1 ${q(W.cone)}z`); } else put(beam, "d", "");
       goals.forEach((n) => { const [x, y, r] = world.goals[+n.dataset.goal]; if (Math.hypot(W.x - x, W.y - y) < r) put(n, "class", "ar-goal on"); });
     }
-    return { svg, update, reset() { path = []; last = 0; goals.forEach((n) => put(n, "class", "ar-goal")); } };
+    return { svg, update, reset() { path = []; last = 0; if (trail) put(trail, "d", ""); goals.forEach((n) => put(n, "class", "ar-goal")); } };
   }
 
   /** Що з чим з’єднати на справжній платі */
@@ -318,7 +317,7 @@ window.App.arDraw = (function () {
         case "buzzer": return [["П’єзопищалка", `плюс → ніжка ${n(p.pin)}, мінус → GND`]];
         case "servo": return [["Сервомотор", `помаранчевий → ${n(p.pin)}, червоний → 5V, коричневий → GND`]];
         case "sonar": return [["Датчик відстані HC-SR04", `VCC → 5V, TRIG → ${n(p.trig)}, ECHO → ${n(p.echo)}, GND → GND`]];
-        case "robot": return [["Драйвер моторів L298N", `ENA → ${p.ena}, IN1 → ${p.in1}, IN2 → ${p.in2}, IN3 → ${p.in3}, IN4 → ${p.in4}, ENB → ${p.enb}`], ...(p.trig !== undefined ? [["Датчик відстані HC-SR04", `TRIG → ${p.trig}, ECHO → ${p.echo}`]] : []), ...(p.lineL !== undefined ? [["Датчики лінії", `лівий → ${n(p.lineL)}, правий → ${n(p.lineR)}`]] : [])];
+        case "robot": return [["Драйвер моторів L298N", `ENA → ${p.ena}, IN1 → ${p.in1}, IN2 → ${p.in2}, IN3 → ${p.in3}, IN4 → ${p.in4}, ENB → ${p.enb}`], ...(p.trig !== undefined ? [["Датчик відстані HC-SR04", `TRIG → ${p.trig}, ECHO → ${p.echo}`]] : []), ...(p.lineL !== undefined ? [["Датчики лінії", `лівий → ${n(p.lineL)}, правий → ${n(p.lineR)}`]] : []), ["У твого робота інші ніжки?", "зміни їхні номери в setup() і в готових функціях"]];
       }
       return [];
     });

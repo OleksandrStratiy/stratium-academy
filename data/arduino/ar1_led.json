@@ -164,7 +164,7 @@
    "circuit": "led:7:red, led:6:yellow, led:5:green, led:4:blue, led:3:orange, led:2:white",
    "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ніжка — це теж число</h2><p>Лічильник циклу може бути номером ніжки. Тоді один рядок працює для всіх світлодіодів:</p><div class=\"ar-ex\" data-parts=\"led:4:red, led:3:yellow, led:2:green\">for (int pin = 2; pin &lt;= 4; pin++) {\n  digitalWrite(pin, HIGH);\n  delay(400);\n}\nfor (int pin = 2; pin &lt;= 4; pin++) {\n  digitalWrite(pin, LOW);\n}\ndelay(400);</div><p>Так само в <code style=\"color: #0ea5e9;\">setup()</code>: один цикл налаштує всі ніжки.</p>",
    "desc": "<div class=\"task-main\"><p>Шість світлодіодів сидять на ніжках від 2 до 7. Нехай вогник біжить гірляндою.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. У <code style=\"color: #0ea5e9;\">setup()</code> налаштуй усі шість ніжок одним циклом.<br>2. У <code style=\"color: #0ea5e9;\">loop()</code> кожен світлодіод по черзі світить <code style=\"color: #0ea5e9;\">150</code> мс і гасне. Першим — на ніжці 2.</div>",
-   "hint": "У циклі <code>for (int pin = 2; pin <= 7; pin++)</code> три команди: увімкни <code>pin</code>, зачекай, вимкни <code>pin</code>.",
+   "hint": "У циклі <code>for (int pin = 2; pin &lt;= 7; pin++)</code> три команди: увімкни <code>pin</code>, зачекай, вимкни <code>pin</code>.",
    "starter": "void setup() {\n  // Усі ніжки від 2 до 7\n  \n}\n\nvoid loop() {\n  // Вогник біжить\n  \n}\n",
    "solution": "void setup() {\n  for (int pin = 2; pin <= 7; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n}\n\nvoid loop() {\n  for (int pin = 2; pin <= 7; pin++) {\n    digitalWrite(pin, HIGH);\n    delay(150);\n    digitalWrite(pin, LOW);\n  }\n}\n",
    "tests": [

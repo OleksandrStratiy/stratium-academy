@@ -473,7 +473,8 @@ window.App.ar = (function () {
   // =========================================================
   // ПЛАТА
   // =========================================================
-  const COST = { read: 20, write: 20, loop: 30, analog: 112 }; // мкс: читання ніжки трохи дорожче, ніж насправді, щоб перевірка була швидкою
+  // мкс на команду: трохи дорожче, ніж насправді, щоб перевірка була швидкою (поле робота рухається кроками по 5 мс, тож там можна ще дорожче)
+  const COST = { read: 20, write: 20, loop: 30, analog: 112 }, SLOW = { read: 70, write: 70, loop: 60, analog: 112 };
   const TX = 1042; // мкс на один символ за 9600 бод
 
   class Board {
@@ -493,7 +494,7 @@ window.App.ar = (function () {
         else if (p.type === "robot") { if (p.lineL !== undefined) { this.pins[p.lineL] = { kind: "line", side: -1 }; this.pins[p.lineR] = { kind: "line", side: 1 }; } if (p.trig !== undefined) { this.pins[p.trig] = { kind: "trig" }; this.pins[p.echo] = { kind: "echo" }; } }
         else for (const q of p.pins || [p.pin]) if (q !== undefined) this.pins[pinOf(q)] = { kind: "out", type: p.type };
       });
-      const robot = circuit.find((p) => p.type === "robot");
+      const robot = circuit.find((p) => p.type === "robot"); this.cost = robot ? SLOW : COST;
       this.world = robot && o.world ? new World(o.world, this, robot) : null;
     }
     note(line, text, key = text) { if (this.seen.has(key)) return; this.seen.add(key); this.notes.push({ line, text }); }
@@ -528,9 +529,9 @@ window.App.ar = (function () {
     put(what, v) { if (!this.on.nolog) this.log.push([this.us, what, v]); }
     /** Середній рівень на ніжці від попереднього кадру: блимання, швидше за око, виглядає як тьмяне світло */
     glow(p) { const t = this.us - this.seenAt[p], v = t > 0 ? (this.acc[p] + this.vals[p] * (this.us - this.since[p])) / t : this.vals[p]; this.acc[p] = 0; this.since[p] = this.seenAt[p] = this.us; return v; }
-    pinMode(p, m, line) { this.pin(p, line); this.us += COST.write; this.modes[p] = m; if (m === 2) this.out[p] = 1; else if (m === 0) this.out[p] = 0; this.changed(p); }
+    pinMode(p, m, line) { this.pin(p, line); this.us += this.cost.write; this.modes[p] = m; if (m === 2) this.out[p] = 1; else if (m === 0) this.out[p] = 0; this.changed(p); }
     write(p, v, line) {
-      this.pin(p, line); this.us += COST.write; const at = this.pins[p];
+      this.pin(p, line); this.us += this.cost.write; const at = this.pins[p];
       if (at === null) { if (this.world) this.world.go(this.us); else if (v) this.empty(p, line, ["led"], "Світлодіод"); }
       this.duty[p] = -1; this.out[p] = v ? 1 : 0;
       if (this.modes[p] !== 1 && at?.kind === "out") this.note(line, `Ніжку ${pinName(p)} не налаштовано на вихід, тому деталь майже не світить. Додай у setup(): pinMode(${pinName(p)}, OUTPUT);`);
@@ -538,7 +539,7 @@ window.App.ar = (function () {
       this.changed(p);
     }
     pwm(p, v, line) {
-      this.pin(p, line); this.us += COST.write; this.world?.go(this.us); this.modes[p] = 1;
+      this.pin(p, line); this.us += this.cost.write; this.world?.go(this.us); this.modes[p] = 1;
       if (v < 0 || v > 255) this.note(line, `У рядку ${line} analogWrite отримав ${v}, а має бути від 0 до 255.`, "pwm" + line); this.empty(p, line, ["led", "rgb"], "Світлодіод");
       const servo = (p === 9 || p === 10) && this.servos.some((s) => s.pin >= 0);
       if (!PWM.has(p) || servo) { if (this.pins[p] && v > 0 && v < 255) this.note(line, servo ? `Поки працює Servo, ніжки 9 і 10 не вміють плавно міняти яскравість. Візьми 3, 5, 6 або 11.` : `Ніжка ${pinName(p)} вміє лише вмикати й вимикати. Плавно можуть 3, 5, 6, 9, 10, 11 — ті, що зі значком ~.`); this.duty[p] = -1; this.out[p] = v < 128 ? 0 : 1; }
@@ -547,7 +548,7 @@ window.App.ar = (function () {
       this.changed(p);
     }
     read(p, line) {
-      this.pin(p, line); this.us += COST.read; if (this.modes[p] === 1) return this.out[p];
+      this.pin(p, line); this.us += this.cost.read; if (this.modes[p] === 1) return this.out[p];
       const at = this.pins[p]; let v = null;
       if (at?.kind === "button") v = this.inputs[at.id] ? 0 : null; else if (at?.kind === "level") v = this.inputs[at.id] ? 1 : 0; else if (at?.kind === "line") { this.world.go(this.us); v = this.world.black(at.side) ? 1 : 0; }
       if (v !== null) return v; if (this.modes[p] === 2 || this.out[p]) return 1;
@@ -557,13 +558,13 @@ window.App.ar = (function () {
     noise(period) { let x = Math.floor(this.us / period) * 2654435761 + this.rng | 0; x ^= x >>> 15; x = Math.imul(x, 2246822519); return (x ^ x >>> 13) >>> 0; }
     analog(p, line) {
       if (p >= 0 && p < 6) p += 14; this.pin(p, line); if (p < 14) fail(line, `Ніжка ${p} не вміє міряти напругу`, "analogRead працює лише з ніжками A0–A5.", "Наприклад: analogRead(A0)");
-      this.us += COST.analog; const at = this.pins[p]; if (p !== 19) this.empty(p, line, ["pot", "light"], "Датчик"); return at?.kind === "analog" ? Math.max(0, Math.min(1023, Math.round(this.inputs[at.id]))) : 300 + this.noise(20000) % 200;
+      this.us += this.cost.analog; const at = this.pins[p]; if (p !== 19) this.empty(p, line, ["pot", "light"], "Датчик"); return at?.kind === "analog" ? Math.max(0, Math.min(1023, Math.round(this.inputs[at.id]))) : 300 + this.noise(20000) % 200;
     }
     tone(line, p, f, ms) {
-      this.pin(p, line); this.us += COST.write; this.settle(); this.modes[p] = 1; this.tonePin = p; this.empty(p, line, ["buzzer"], "П’єзопищалка"); this.toneEnd = ms === undefined || ms === 0 ? Infinity : this.us + ms * 1000;
+      this.pin(p, line); this.us += this.cost.write; this.settle(); this.modes[p] = 1; this.tonePin = p; this.empty(p, line, ["buzzer"], "П’єзопищалка"); this.toneEnd = ms === undefined || ms === 0 ? Infinity : this.us + ms * 1000;
       if (f !== this.freq) { this.freq = f; this.put("tone", f); this.on.onSound?.(f, p); }
     }
-    noTone(p, line) { this.pin(p, line); this.us += COST.write; this.settle(); this.toneEnd = Infinity; if (this.freq) { this.freq = 0; this.put("tone", 0); this.on.onSound?.(0); } }
+    noTone(p, line) { this.pin(p, line); this.us += this.cost.write; this.settle(); this.toneEnd = Infinity; if (this.freq) { this.freq = 0; this.put("tone", 0); this.on.onSound?.(0); } }
     /** Луна: датчик відстані відповідає імпульсом, довжина якого — час польоту звуку туди й назад */
     pulseIn(line, p, v, limit = 1000000) {
       this.pin(p, line); const at = this.pins[p];
@@ -641,7 +642,12 @@ window.App.ar = (function () {
       if (this.us % 40000 === 0) this.track.push([this.us, this.x, this.y, this.a, this.vl, this.vr, touch ? 1 : 0]);
     }
     spot(side) { const [f, s] = ROBOT.line, c = Math.cos(this.a), n = Math.sin(this.a); return [this.x + c * f - n * s * side, this.y + n * f + c * s * side]; }
-    off(x, y) { let m = 1e9; for (let i = 1; i < this.path.length; i++) { const d = toSeg(x, y, this.path[i - 1], this.path[i])[0]; if (d < m) m = d; } return m; }
+    /** Відстань до середини лінії: рахуємо тисячі разів за перевірку, тож без зайвих масивів */
+    off(x, y) {
+      const P = this.path; let m = 1e9, [ax, ay] = P[0];
+      for (let i = 1; i < P.length; i++) { const bx = P[i][0], by = P[i][1], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy; let t = l ? ((x - ax) * dx + (y - ay) * dy) / l : 0; if (t < 0) t = 0; else if (t > 1) t = 1; const ex = x - ax - t * dx, ey = y - ay - t * dy, d = ex * ex + ey * ey; if (d < m) m = d; ax = bx; ay = by; }
+      return Math.sqrt(m);
+    }
     /** Чи чорно під датчиком. Робот рухається кроками по 5 мс, тож між ними відповідь та сама */
     black(side) { if (this.sawAt !== this.us) { this.sawAt = this.us; this.saw = [null, null]; } const i = side < 0 ? 0 : 1; return this.saw[i] ??= this.dark(side); }
     /** Лінія на білому полі або чорний круг для сумо з білим краєм */
@@ -667,7 +673,7 @@ window.App.ar = (function () {
   // =========================================================
   // ЗАПУСК
   // =========================================================
-  function* main(make, B) { B.us += 100; const p = yield* make; yield* p.setup(); for (;;) { yield* p.loop(); if ((B.us += COST.loop) >= B.until) yield; } }
+  function* main(make, B) { B.us += 100; const p = yield* make; yield* p.setup(); for (;;) { yield* p.loop(); if ((B.us += B.cost.loop) >= B.until) yield; } }
   const start = (code, o) => {
     const t = translate(code), notes = t.notes.slice(), B = new Board(o.circuit, { ...o, notes, react: (o.react || []).map((r) => ({ ...r })) }), R = numbers(notes);
     B.on.plan = planOf(o.play, B.inputs); return { B, it: main(t.make(R, B), B), notes, uses: t.uses, plan: B.on.plan };

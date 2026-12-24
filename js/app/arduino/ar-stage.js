@@ -42,9 +42,11 @@ window.App.arLesson = (function () {
   function show(host, { code, circuit, world, play = [], ms, title = "", serial = false }) {
     const parts = ar.parts(circuit), noisy = parts.some((p) => p.type === "buzzer"), end = Math.max(0, ...play.map((p) => p[0] + (p[3] || 0)));
     host.innerHTML = `<div class="pg-win ar-win ${title ? "" : "mini"}"><div class="pg-title"><b>${esc(title)}</b>${noisy ? `<button type="button" class="ar-ear" aria-pressed="false" title="Увімкнути звук"><i class="ri-volume-mute-line"></i> Послухати</button>` : ""}</div><div class="pg-view"></div>${serial ? `<pre class="ar-out"></pre>` : ""}</div>`;
-    const scene = arDraw.scene(host.querySelector(".pg-view"), { circuit: parts, world, mini: true }), ear = host.querySelector(".ar-ear"), out = host.querySelector(".ar-out"); let loud = false, rows = [];
+    const scene = arDraw.scene(host.querySelector(".pg-view"), { circuit: parts, world, mini: true }), ear = host.querySelector(".ar-ear"), out = host.querySelector(".ar-out"); let loud = false, rows = [], looked = 0, seen = true;
+    // чи видно зразок на екрані: перевіряємо зрідка, щоб не змушувати браузер рахувати розміри щокадру
+    const visible = () => { const t = performance.now(); if (t - looked > 300) { looked = t; const r = host.offsetParent && !document.hidden ? host.getBoundingClientRect() : null; seen = !!r && r.bottom > 0 && r.top < innerHeight; } return seen || loud; };
     const me = ar.live(code, {
-      circuit: parts, world, play, loopMs: ms || (play.length ? end + 1500 : 0), visible: () => host.isConnected && host.offsetParent !== null && !document.hidden,
+      circuit: parts, world, play, loopMs: ms || (play.length ? end + 1500 : 0), visible,
       onFrame: scene.update, onReset: () => { scene.reset(); rows = []; if (out) out.textContent = ""; }, onSound: (f) => loud && beep(f),
       onSerial: (s) => { if (!out) return; rows = ((rows.join("\n")) + s).split("\n").slice(-3 - s.endsWith("\n")); out.textContent = rows.join("\n"); }
     });
@@ -189,7 +191,7 @@ window.App.arLesson = (function () {
 
   /** Скетч працює на платі, доки його не зупинять. Змінив код — кнопка знову «Запустити», як завантаження на справжню плату */
   function play(code, o) {
-    const id = ++turn, s = ensureStage(); stopLive(); busy = true; runBtn = o.btn;
+    const id = ++turn, s = ensureStage(); stopLive(); mini.forEach((m) => m.hush?.()); busy = true; runBtn = o.btn;
     const uses = ar.compile(code).uses, parts = s.parts.map((p) => (p.id || p.type) in s.values && p.type !== "button" ? { ...p, value: s.values[p.id || p.type] } : p); let text = "", fresh = false, last = 0;
     s.host.dataset.state = "run"; s.note(""); s.scene.reset(); if (s.$(".ar-mon").hidden && uses.has("Serial")) monitor(true); monitor(!s.$(".ar-mon").hidden, uses.has("ask"));
     label(true); o.status("Працює"); if (parts.some((p) => p.type === "button")) s.view.focus({ preventScroll: true });
