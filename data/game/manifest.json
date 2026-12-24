@@ -1,0 +1,41 @@
+{
+ "course": "bit_game",
+ "version": 1,
+ "modules": [
+  {
+   "id": "bit1_steps",
+   "circle": 1,
+   "order": 10,
+   "file": "bit1_steps.json",
+   "tasks": 8
+  },
+  {
+   "id": "bit2_repeat",
+   "circle": 1,
+   "order": 20,
+   "file": "bit2_repeat.json",
+   "tasks": 8
+  },
+  {
+   "id": "bit3_if",
+   "circle": 1,
+   "order": 30,
+   "file": "bit3_if.json",
+   "tasks": 8
+  },
+  {
+   "id": "bit4_paint",
+   "circle": 1,
+   "order": 40,
+   "file": "bit4_paint.json",
+   "tasks": 8
+  },
+  {
+   "id": "bit5_python",
+   "circle": 1,
+   "order": 50,
+   "file": "bit5_python.json",
+   "tasks": 8
+  }
+ ]
+}

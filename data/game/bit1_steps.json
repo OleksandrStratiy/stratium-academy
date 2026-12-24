@@ -1,0 +1,190 @@
+{
+ "id": "bit1_steps",
+ "circle": 1,
+ "order": 10,
+ "title": "Перші кроки",
+ "icon": "ri-footprint-line",
+ "color": "#22a55e",
+ "desc": "Збери з блоків шлях для робота Біта: іди, повертай, бери кристали.",
+ "theme": "meadow",
+ "tasks": [
+  {
+   "id": "bit_1_01",
+   "title": "Рушай!",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Допоможи мені дійти до прапорця! Натискай на блок «Крок уперед», а потім — «Пуск».",
+   "hint": "Порахуй клітинки від мене до прапорця. Скільки клітинок — стільки кроків.",
+   "maps": [
+    [
+     ">..F"
+    ]
+   ],
+   "blocks": [
+    "forward"
+   ],
+   "par": 3,
+   "solution": "forward()\nforward()\nforward()"
+  },
+  {
+   "id": "bit_1_02",
+   "title": "За ріг",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Тут стежка звертає. Блок «Праворуч» розвертає мене на місці, а йти треба окремо.",
+   "hint": "Два кроки, поворот праворуч, ще два кроки.",
+   "maps": [
+    [
+     ">..",
+     "  .",
+     "  F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "right"
+   ],
+   "par": 5,
+   "solution": "forward()\nforward()\nright()\nforward()\nforward()"
+  },
+  {
+   "id": "bit_1_03",
+   "title": "Ліворуч чи праворуч?",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Уяви, що стоїш на моєму місці. У який бік треба повернути?",
+   "hint": "Я йду праворуч, а прапорець угорі. Якщо стати, як я, верх буде ліворуч.",
+   "maps": [
+    [
+     "   F",
+     "   .",
+     ">..."
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right"
+   ],
+   "par": 6,
+   "solution": "forward()\nforward()\nforward()\nleft()\nforward()\nforward()"
+  },
+  {
+   "id": "bit_1_04",
+   "title": "Перший кристал",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Зупинись на кристалі й візьми його. Без кристала прапорець не зарахують.",
+   "hint": "Кристал лежить за два кроки. Стань на нього і вибери «Взяти».",
+   "maps": [
+    [
+     ">.*.F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take"
+   ],
+   "par": 5,
+   "solution": "forward()\nforward()\ntake()\nforward()\nforward()"
+  },
+  {
+   "id": "bit_1_05",
+   "title": "Сходинка",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Повороти чергуються: праворуч, ліворуч, праворуч… Веди мене пальцем по карті.",
+   "hint": "Після кожного кроку зупинись і подумай, куди я дивлюся.",
+   "maps": [
+    [
+     ">.  ",
+     " .* ",
+     "  .F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take"
+   ],
+   "par": 10,
+   "solution": "forward()\nright()\nforward()\nleft()\nforward()\ntake()\nright()\nforward()\nleft()\nforward()"
+  },
+  {
+   "id": "bit_1_06",
+   "title": "Обійди дерево",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Прямо не можна: там дерево. Обійди його згори.",
+   "hint": "Я дивлюся вгору. Крок, праворуч, крок — і я на кристалі.",
+   "maps": [
+    [
+     ".*.",
+     "^#F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take"
+   ],
+   "par": 7,
+   "solution": "forward()\nright()\nforward()\ntake()\nforward()\nright()\nforward()"
+  },
+  {
+   "id": "bit_1_07",
+   "title": "Глухий кут",
+   "xp": 30,
+   "kind": "practice",
+   "desc": "Кристал лежить у глухому куті. Сходи туди й повернися.",
+   "hint": "Щоб розвернутися назад, поверни двічі в один бік.",
+   "maps": [
+    [
+     " *  ",
+     ">..F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take"
+   ],
+   "par": 10,
+   "solution": "forward()\nleft()\nforward()\ntake()\nleft()\nleft()\nforward()\nleft()\nforward()\nforward()"
+  },
+  {
+   "id": "bit_1_08",
+   "title": "Довкола озера",
+   "xp": 30,
+   "kind": "practice",
+   "desc": "Два кристали, один прапорець. Вибери зручну дорогу.",
+   "hint": "Спершу вниз по лівому боці, потім праворуч. До верхнього кристала сходи й повернися.",
+   "maps": [
+    [
+     ">..",
+     ". *",
+     "*.F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take"
+   ],
+   "par": 13,
+   "solution": "right()\nforward()\nforward()\ntake()\nleft()\nforward()\nforward()\nleft()\nforward()\ntake()\nright()\nright()\nforward()"
+  }
+ ]
+}

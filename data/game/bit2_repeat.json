@@ -1,0 +1,205 @@
+{
+ "id": "bit2_repeat",
+ "circle": 1,
+ "order": 20,
+ "title": "Повтори",
+ "icon": "ri-repeat-2-line",
+ "color": "#0e8fc7",
+ "desc": "Навіщо сім однакових блоків, коли є «Повтори»? Перші цикли.",
+ "theme": "sea",
+ "tasks": [
+  {
+   "id": "bit_2_01",
+   "title": "Довгий місток",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Сім кроків підряд — нудно. Постав «Повтори», усередину поклади «Крок уперед» і зміни число.",
+   "hint": "«Повтори 7», а всередині один крок.",
+   "maps": [
+    [
+     ">......F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "repeat"
+   ],
+   "par": 2,
+   "solution": "for i in range(7):\n    forward()"
+  },
+  {
+   "id": "bit_2_02",
+   "title": "Намисто",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Крок — узяв, крок — узяв. Що тут повторюється?",
+   "hint": "Усередину «Повтори» поклади два блоки: крок і взяти. Останній крок — після повторення.",
+   "maps": [
+    [
+     ">****F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "take",
+    "repeat"
+   ],
+   "par": 4,
+   "solution": "for i in range(4):\n    forward()\n    take()\nforward()"
+  },
+  {
+   "id": "bit_2_03",
+   "title": "Два мости",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Повторень буде два, а поворот між ними — один.",
+   "hint": "«Повтори 4» → поворот → «Повтори 3».",
+   "maps": [
+    [
+     ">....",
+     "    .",
+     "    .",
+     "    F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "repeat"
+   ],
+   "par": 5,
+   "solution": "for i in range(4):\n    forward()\nright()\nfor i in range(3):\n    forward()"
+  },
+  {
+   "id": "bit_2_04",
+   "title": "Сходи до моря",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Одна сходинка — це крок, поворот, крок, поворот. А сходинок три.",
+   "hint": "Усередині: крок, праворуч, крок, ліворуч.",
+   "maps": [
+    [
+     ">.  ",
+     " .. ",
+     "  ..",
+     "   F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "repeat"
+   ],
+   "par": 5,
+   "solution": "for i in range(3):\n    forward()\n    right()\n    forward()\n    left()"
+  },
+  {
+   "id": "bit_2_05",
+   "title": "Навколо скелі",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Три боки квадрата однакові. Опиши один бік і повтори.",
+   "hint": "Один бік: крок, крок, взяти, праворуч.",
+   "maps": [
+    [
+     ">.*",
+     ".#.",
+     "*.*"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take",
+    "repeat"
+   ],
+   "par": 5,
+   "solution": "for i in range(3):\n    forward()\n    forward()\n    take()\n    right()"
+  },
+  {
+   "id": "bit_2_06",
+   "title": "Великий квадрат",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Повторення можна класти всередину повторення!",
+   "hint": "Один бік: «Повтори 4» крок, далі взяти й праворуч. І все це — тричі.",
+   "maps": [
+    [
+     ">...*",
+     ".   .",
+     ".   .",
+     ".   .",
+     "*...*"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take",
+    "repeat"
+   ],
+   "par": 5,
+   "solution": "for i in range(3):\n    for i in range(4):\n        forward()\n    take()\n    right()"
+  },
+  {
+   "id": "bit_2_07",
+   "title": "Три бухти",
+   "xp": 30,
+   "kind": "practice",
+   "desc": "Знайди шматок шляху, який повторюється тричі.",
+   "hint": "Крок, ліворуч у бухту, взяти, розвернутися, вийти, ліворуч, крок.",
+   "maps": [
+    [
+     " * * * ",
+     ">.....F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take",
+    "repeat"
+   ],
+   "par": 10,
+   "solution": "for i in range(3):\n    forward()\n    left()\n    forward()\n    take()\n    left()\n    left()\n    forward()\n    left()\n    forward()"
+  },
+  {
+   "id": "bit_2_08",
+   "title": "Велетенські сходи",
+   "xp": 30,
+   "kind": "practice",
+   "desc": "Сходинки тут по три клітинки. Скільки блоків тобі вистачить?",
+   "hint": "Усередині зовнішнього «Повтори» будуть ще два маленькі.",
+   "maps": [
+    [
+     ">...   ",
+     "   .   ",
+     "   .   ",
+     "   ....",
+     "      .",
+     "      .",
+     "      F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "repeat"
+   ],
+   "par": 7,
+   "solution": "for i in range(2):\n    for i in range(3):\n        forward()\n    right()\n    for i in range(3):\n        forward()\n    left()"
+  }
+ ]
+}

@@ -566,10 +566,11 @@ const viewLesson = $("view-lesson");
 const viewLeaderboard = $("view-leaderboard");
 const viewTeacher = $("viewTeacher");
 const viewReference = $("view-reference");
+const viewGame = $("view-game");
 
     function setActiveView(which) {
       // <-- Додали viewTeacher у масив для очищення
-      [viewHome, viewModules, viewLesson, viewLeaderboard, viewTeacher, viewReference]
+      [viewHome, viewModules, viewLesson, viewLeaderboard, viewTeacher, viewReference, viewGame]
   .forEach(v => v && v.classList.remove("active"));
       if (which) which.classList.add("active");
     }
@@ -2864,6 +2865,10 @@ try {
     currentModule = mod;
     currentTaskIndex = idx;
 
+    if (course.lang === "game") {
+      return renderGame({ course, mod, ref, refs, isTeacherPreview, assigned: isAssignedAutoTask ? activeAuto : null });
+    }
+
     setActiveView(viewLesson);
     // Нове завдання починається згори — з пояснення, а не з місця, де закінчилось попереднє
     const place = uid(course.id, mod.id, task.id);
@@ -3589,6 +3594,75 @@ document.querySelectorAll("[data-crumb-course]").forEach(el => {
   // ===========================
   // Routes
   // ===========================
+  /**
+   * Рівень гри «Пригоди Біта». Сама гра — у js/app/game/, тут лише прогрес, XP і переходи.
+   */
+  function renderGame({ course, mod, ref, refs, isTeacherPreview, assigned }) {
+    const id = ref.key, level = ref.task;
+    const link = (taskId) => `/lesson/${course.id}/${mod.id}/${taskId}`;
+    const home = () => goto(`/course/${course.id}`);
+    const passed = (key) => !!completionState(key) || hasActiveDebt(key);
+    const starsOf = (r) => completionState(r.key) ? window.App.bitCore.savedStars(r.task, progressApi.getSolution(r.key)) || 1 : 0;
+
+    setActiveView(viewGame);
+    $("breadcrumbs").innerHTML = `<span class="crumb" data-crumb-home style="cursor:pointer">Головна</span> / <span class="crumb" data-crumb-course style="cursor:pointer">${escapeHtml(course.title)}</span> / ${escapeHtml(mod.title)}`;
+    $("breadcrumbs").querySelector("[data-crumb-home]").onclick = () => goto("/home");
+    $("breadcrumbs").querySelector("[data-crumb-course]").onclick = home;
+    renderSidebarModuleTasks(course.id, mod.id, ref.taskId);
+
+    // Рівні йдуть по черзі: наступний відкривається, коли пройдено попередній
+    const teacher = state.user?.role === "teacher";
+    const open = refs.map((r, i) => canOpenTask(course.id, mod.id, r.taskId) && (teacher || !i || passed(r.key) || passed(refs[i - 1].key)));
+    if (!open[ref.index] && !assigned && !isTeacherPreview) return goto(link(refs[open.lastIndexOf(true)].taskId));
+
+    window.App.bitGame.open(viewGame, {
+      level, theme: mod.theme, world: Math.round((mod.order || 10) / 10),
+      levels: refs.map((r, i) => ({ id: r.taskId, title: r.task.title, stars: starsOf(r), done: !!completionState(r.key), locked: !open[i], now: r === ref })),
+      code: getDraft(id) || progressApi.getSolution(id),
+      sound: () => !!state.settings.sound,
+      explain: explainPythonError,
+      goTo: (taskId) => goto(link(taskId)),
+      back: home,
+      next: () => (refs[ref.index + 1] ? goto(link(refs[ref.index + 1].taskId)) : home()),
+      save: (code) => setDraft(id, code),
+      fail: () => { if (!completionState(id) && !isTeacherPreview) incAttempts(id); },
+      canSkip: () => !assigned && !passed(id) && getAttempts(id) >= DEBT_BUTTON_MIN_ATTEMPTS,
+      skip: () => { addDebt(id, "manual"); save(true); toast("📌 Рівень пропущено. Повернешся до нього, коли захочеш."); refs[ref.index + 1] ? goto(link(refs[ref.index + 1].taskId)) : home(); },
+      /** @returns {number} скільки XP нараховано */
+      win: (code, stars) => {
+        fireConfetti(); playSuccessSound(!!state.settings.sound);
+        if (isTeacherPreview) return 0;
+
+        const again = !!completionState(id);
+        // Зберігаємо найкоротшу з програм: за нею рахуються зірки
+        if (!again || stars >= starsOf(ref)) setSolution(id, code);
+        if (hasActiveDebt(id)) resolveDebt(id);
+        let xp = 0;
+        if (!again) {
+          setCompleted(id, assigned ? "no_xp" : "xp");
+          if (!assigned) {
+            xp = level.xp || 0;
+            addXp(course.id, xp);
+            const badges = progressApi.evaluateModuleBadges(course.id, mod.id);
+            const bonus = badges.reduce((n, k) => n + progressApi.badgeXp(k), 0);
+            if (bonus) addXp(course.id, bonus);
+            if (badges.length) setTimeout(() => toast(`🏅 ${badges.map((k) => progressApi.badgeTitle(k)).join(", ")}`), 1000);
+          }
+          updateStreak(state.user);
+        }
+        save(true);
+        updateUserUI();
+        renderSidebarModuleTasks(course.id, mod.id, ref.taskId);
+        if (assigned) {
+          finalizeActiveAutoAssignment(course.id, mod.id, ref.taskId, level.title)
+            .then((score) => score && toast("✅ Завдання вчителя виконано"))
+            .catch((e) => console.error("Auto assignment sync error:", e));
+        }
+        return xp;
+      }
+    });
+  }
+
   function renderTeacher() {
     // 1. Перевіряємо, чи це дійсно вчитель
     if (state?.user?.role !== "teacher") {
@@ -3676,7 +3750,10 @@ function renderByRoute() {
 
     // На сторінці теорії Біт живе в самому поясненні, тож плаваючий ховаємо
     document.body.classList.toggle("theory-mode", root === "reference");
-    document.body.classList.toggle("lesson-mode", root === "lesson");
+    const isGame = root === "lesson" && DB.find((c) => String(c.id) === parts[1])?.lang === "game";
+    document.body.classList.toggle("lesson-mode", root === "lesson" && !isGame);
+    document.body.classList.toggle("game-mode", isGame);
+    window.App.bitGame?.close();
     if (root !== "reference") uiReferenceApi.stop();
 
     setTeacherModeChrome(root === "teacher");

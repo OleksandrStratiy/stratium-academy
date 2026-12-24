@@ -1,0 +1,240 @@
+{
+ "id": "bit4_paint",
+ "circle": 1,
+ "order": 40,
+ "title": "Майстерня фарб",
+ "icon": "ri-palette-line",
+ "color": "#e0457b",
+ "desc": "Біт стає художником: малюй візерунки, прапори й вишиванку командами.",
+ "theme": "studio",
+ "tasks": [
+  {
+   "id": "bit_4_01",
+   "title": "Червона смужка",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Пофарбуй клітинки, на яких намальовано кружечок. Блок «Фарбуй» зафарбує ту, де я стою.",
+   "hint": "«Повтори 4»: крок, фарбуй.",
+   "maps": [
+    [
+     ">rrrr"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "paint",
+    "repeat"
+   ],
+   "par": 3,
+   "solution": "for i in range(4):\n    forward()\n    paint(\"red\")"
+  },
+  {
+   "id": "bit_4_02",
+   "title": "Жовто-блакитна стрічка",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Два кольори чергуються. Натисни на кружечок у блоці, щоб змінити фарбу.",
+   "hint": "Повторюється пара: крок, блакитна, крок, жовта.",
+   "maps": [
+    [
+     ">bybyby"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "paint",
+    "repeat"
+   ],
+   "par": 5,
+   "solution": "for i in range(3):\n    forward()\n    paint(\"blue\")\n    forward()\n    paint(\"yellow\")"
+  },
+  {
+   "id": "bit_4_03",
+   "title": "Рамка для картини",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Чотири боки — чотири повторення. Кут, з якого я почав, теж треба пофарбувати.",
+   "hint": "У кожному боці три рази «крок, фарбуй», потім поворот. На четвертому боці я повернуся в початковий кут.",
+   "maps": [
+    [
+     "gggg",
+     "g  g",
+     "g  g",
+     "gggg"
+    ]
+   ],
+   "start": [
+    0,
+    0,
+    ">"
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "paint",
+    "repeat"
+   ],
+   "par": 5,
+   "solution": "for i in range(4):\n    for i in range(3):\n        forward()\n        paint(\"green\")\n    right()"
+  },
+  {
+   "id": "bit_4_04",
+   "title": "Червона доріжка",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Пофарбуй доріжку навскоси. Ходити навскоси я не вмію, тільки сходинками.",
+   "hint": "Перша клітинка — до повторення. Далі сходинка: крок, праворуч, крок, ліворуч, фарбуй.",
+   "maps": [
+    [
+     "r....",
+     ".r...",
+     "..r..",
+     "...r.",
+     "....r"
+    ]
+   ],
+   "start": [
+    0,
+    0,
+    ">"
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "paint",
+    "repeat"
+   ],
+   "par": 7,
+   "solution": "paint(\"red\")\nfor i in range(4):\n    forward()\n    right()\n    forward()\n    left()\n    paint(\"red\")"
+  },
+  {
+   "id": "bit_4_05",
+   "title": "Прапор України",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Верхня смуга блакитна, нижня жовта. Пройди туди одним рядком, назад іншим.",
+   "hint": "Пофарбуй клітинку під собою, потім п’ять разів «крок, фарбуй». Два повороти праворуч — і назад.",
+   "maps": [
+    [
+     "bbbbbb",
+     "yyyyyy"
+    ]
+   ],
+   "start": [
+    0,
+    0,
+    ">"
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "paint",
+    "repeat"
+   ],
+   "par": 11,
+   "solution": "paint(\"blue\")\nfor i in range(5):\n    forward()\n    paint(\"blue\")\nright()\nforward()\nright()\npaint(\"yellow\")\nfor i in range(5):\n    forward()\n    paint(\"yellow\")"
+  },
+  {
+   "id": "bit_4_06",
+   "title": "Квітка",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Чорна серединка й чотири однакові червоні пелюстки.",
+   "hint": "Одна пелюстка: двічі «крок, фарбуй», розвернутися, два кроки назад, повернути.",
+   "maps": [
+    [
+     "  r  ",
+     "  r  ",
+     "rrkrr",
+     "  r  ",
+     "  r  "
+    ]
+   ],
+   "start": [
+    2,
+    2,
+    ">"
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "paint",
+    "repeat"
+   ],
+   "par": 10,
+   "solution": "paint(\"black\")\nfor i in range(4):\n    for i in range(2):\n        forward()\n        paint(\"red\")\n    left()\n    left()\n    for i in range(2):\n        forward()\n    left()"
+  },
+  {
+   "id": "bit_4_07",
+   "title": "Вишиванка",
+   "xp": 30,
+   "kind": "practice",
+   "desc": "Справжній орнамент: червоне й чорне хрестиком. Знайди шматочок, який повторюється.",
+   "hint": "Фарбуй червоним, перейди навскоси вниз, фарбуй чорним, перейди навскоси вгору.",
+   "maps": [
+    [
+     "r.r.r..",
+     ".k.k.k."
+    ]
+   ],
+   "start": [
+    0,
+    0,
+    ">"
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "paint",
+    "repeat"
+   ],
+   "par": 11,
+   "solution": "for i in range(3):\n    paint(\"red\")\n    forward()\n    right()\n    forward()\n    paint(\"black\")\n    left()\n    forward()\n    left()\n    forward()\n    right()"
+  },
+  {
+   "id": "bit_4_08",
+   "title": "Твоя картина",
+   "xp": 30,
+   "kind": "practice",
+   "desc": "Малюй що завгодно! Серце, ім’я, ракету… Рівень зарахують, коли пофарбуєш хоч 12 клітинок.",
+   "hint": "Почни з повторення: крок, фарбуй. Потім поверни й візьми іншу фарбу.",
+   "maps": [
+    [
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     "........."
+    ]
+   ],
+   "start": [
+    3,
+    0,
+    ">"
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "paint",
+    "repeat"
+   ],
+   "free": 12,
+   "par": 99,
+   "solution": "for i in range(8):\n    forward()\n    paint(\"red\")\nright()\nfor i in range(3):\n    forward()\n    paint(\"blue\")\nright()\nfor i in range(3):\n    forward()\n    paint(\"yellow\")"
+  }
+ ]
+}

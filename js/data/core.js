@@ -233,6 +233,17 @@
   });
 
   registerCourse({
+    id: "bit_game",
+    title: "Пригоди Біта",
+    icon: "🤖",
+    lang: "game",
+    desc: "Гра для тих, хто тільки починає: веди робота блоками, а потім пиши ті самі команди на Python. Від 5 класу.",
+    status: "active",
+    hasCircles: false,
+    modules: []
+  });
+
+  registerCourse({
     id: "pygame_intro",
     title: "Pygame",
     icon: "🎮",

@@ -1,0 +1,229 @@
+{
+ "id": "bit5_python",
+ "circle": 1,
+ "order": 50,
+ "title": "Пишу на Python",
+ "icon": "ri-code-s-slash-line",
+ "color": "#f59e0b",
+ "desc": "Ті самі команди, але тепер ти набираєш їх сам. Справжній код!",
+ "theme": "space",
+ "tasks": [
+  {
+   "id": "bit_5_01",
+   "title": "Перший рядок",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Блоків більше немає, але ти вже знаєш ці команди. Кожна з нового рядка, у кінці — дужки.",
+   "hint": "Напиши forward() ще двічі, кожну команду з нового рядка.",
+   "maps": [
+    [
+     ">..F"
+    ]
+   ],
+   "blocks": [
+    "forward"
+   ],
+   "code": true,
+   "starter": "forward()\n",
+   "par": 3,
+   "solution": "forward()\nforward()\nforward()"
+  },
+  {
+   "id": "bit_5_02",
+   "title": "Поворот у космосі",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "right() — праворуч, left() — ліворуч, take() — взяти.",
+   "hint": "forward(), forward(), take(), right() і ще два рази forward().",
+   "maps": [
+    [
+     ">.*",
+     "  .",
+     "  F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take"
+   ],
+   "code": true,
+   "par": 6,
+   "solution": "forward()\nforward()\ntake()\nright()\nforward()\nforward()"
+  },
+  {
+   "id": "bit_5_03",
+   "title": "Цикл for",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "«Повтори 9» на Python — це for i in range(9): а те, що повторюється, стоїть нижче з відступом.",
+   "hint": "for i in range(9):\n    forward()",
+   "maps": [
+    [
+     ">........F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "repeat"
+   ],
+   "code": true,
+   "starter": "for i in range(2):\n    forward()\n",
+   "par": 2,
+   "solution": "for i in range(9):\n    forward()"
+  },
+  {
+   "id": "bit_5_04",
+   "title": "Космічні сходи",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "Одна сходинка — п’ять команд. Усі вони мають стояти з однаковим відступом.",
+   "hint": "У циклі: forward(), right(), forward(), take(), left().",
+   "maps": [
+    [
+     ">.  ",
+     " *. ",
+     "  *.",
+     "   *"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take",
+    "repeat"
+   ],
+   "code": true,
+   "par": 6,
+   "solution": "for i in range(3):\n    forward()\n    right()\n    forward()\n    take()\n    left()"
+  },
+  {
+   "id": "bit_5_05",
+   "title": "Цикл while",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "while not finish(): повторює, поки не прапорець. А if crystal(): перевіряє, чи є кристал. Карти різні!",
+   "hint": "while not finish():\n    forward()\n    if crystal():\n        take()",
+   "maps": [
+    [
+     ">*.*F"
+    ],
+    [
+     ">.*..*F"
+    ],
+    [
+     ">*F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "take",
+    "until",
+    "if"
+   ],
+   "code": true,
+   "par": 4,
+   "solution": "while not finish():\n    forward()\n    if crystal():\n        take()"
+  },
+  {
+   "id": "bit_5_06",
+   "title": "Автопілот",
+   "xp": 20,
+   "kind": "practice",
+   "core": true,
+   "desc": "if path(): … else: … — якщо попереду вільно, інакше. Збери автопілот для корабля.",
+   "hint": "while not finish():\n    if path():\n        forward()\n    else:\n        right()",
+   "maps": [
+    [
+     ">...",
+     "   .",
+     "   F"
+    ],
+    [
+     ">...",
+     "F  .",
+     ".  .",
+     "...."
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "right",
+    "until",
+    "ifelse"
+   ],
+   "code": true,
+   "par": 4,
+   "solution": "while not finish():\n    if path():\n        forward()\n    else:\n        right()"
+  },
+  {
+   "id": "bit_5_07",
+   "title": "Своя команда",
+   "xp": 30,
+   "kind": "practice",
+   "desc": "Команду можна придумати самому! def go(): — її назва, нижче з відступом — що вона робить. Потім просто пиши go().",
+   "hint": "У go() поклади похід за кристалом: left, forward, take, left, left, forward, left.",
+   "maps": [
+    [
+     " *  * ",
+     ">....F"
+    ]
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "take",
+    "repeat",
+    "def"
+   ],
+   "code": true,
+   "starter": "def go():\n    left()\n    forward()\n    take()\n\nforward()\ngo()\n",
+   "par": 15,
+   "solution": "def go():\n    left()\n    forward()\n    take()\n    left()\n    left()\n    forward()\n    left()\nforward()\ngo()\nforward()\nforward()\nforward()\ngo()\nforward()"
+  },
+  {
+   "id": "bit_5_08",
+   "title": "Космічна картина",
+   "xp": 30,
+   "kind": "practice",
+   "desc": "Останній рівень — твій. Пофарбуй щонайменше 15 клітинок. Фарби: \"red\", \"yellow\", \"blue\", \"green\", \"black\".",
+   "hint": "for i in range(8):\n    forward()\n    paint(\"red\")",
+   "maps": [
+    [
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     "........."
+    ]
+   ],
+   "start": [
+    3,
+    0,
+    ">"
+   ],
+   "blocks": [
+    "forward",
+    "left",
+    "right",
+    "paint",
+    "repeat"
+   ],
+   "free": 15,
+   "code": true,
+   "starter": "paint(\"yellow\")\nforward()\n",
+   "par": 99,
+   "solution": "for i in range(8):\n    forward()\n    paint(\"red\")\nright()\nfor i in range(3):\n    forward()\n    paint(\"blue\")\nright()\nfor i in range(5):\n    forward()\n    paint(\"yellow\")"
+  }
+ ]
+}
