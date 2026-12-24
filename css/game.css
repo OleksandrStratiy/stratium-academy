@@ -142,7 +142,7 @@ body.game-mode .pk{ display: none; }
 }
 @media (max-width: 620px){
   .bg-head{ flex-wrap: wrap; padding: 10px; } .bg-head h2{ font-size: 19px; } .bg-levels{ width: 100%; } .bg-levels button{ flex: 1; width: auto; min-width: 0; }
-  .bg-stage{ height: 46vh; } .bg-say{ flex-wrap: wrap; padding: 10px; } .bg-say p{ font-size: 16px; flex: 1 1 60%; } .bg-hint{ min-height: 44px; margin-left: auto; }
+  .bg-stage{ height: 36vh; } .bg-say{ flex-wrap: wrap; padding: 10px; } .bg-say p{ font-size: 16px; flex: 1 1 60%; } .bg-hint{ min-height: 44px; margin-left: auto; }
   .bg-run{ flex: 1; } .bg-controls .bg-btn{ padding: 0 12px; } .bg-palette{ padding: 12px 10px 14px; } .bg-block{ padding: 4px 10px; font-size: 15px !important; }
 }
 @media (prefers-reduced-motion: reduce){ .bg-bob, .bg-caret, .bg-card, .bg-stars .on{ animation: none; } }
