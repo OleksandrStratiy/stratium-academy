@@ -50,6 +50,7 @@ window.App.arLesson = (function () {
       onFrame: scene.update, onReset: () => { scene.reset(); rows = []; if (out) out.textContent = ""; }, onSound: (f) => loud && beep(f),
       onSerial: (s) => { if (!out) return; rows = ((rows.join("\n")) + s).split("\n").slice(-3 - s.endsWith("\n")); out.textContent = rows.join("\n"); }
     });
+    scene.update(ar.simulate(EMPTY, { circuit: parts, world, ms: 1 }).board); // перший кадр: робот одразу на старті, а не в кутку поля
     if (me.failed) { console.error("[arduino] зразок не працює", me.error); return; }
     if (ear) ear.onclick = () => { loud = !loud; mini.forEach((m) => m.hush?.(m === me)); ear.setAttribute("aria-pressed", loud); ear.innerHTML = loud ? `<i class="ri-volume-up-line"></i> Тихіше` : `<i class="ri-volume-mute-line"></i> Послухати`; if (loud) me.restart(); else beep(0); };
     me.hush = (keep) => { if (!keep && loud) ear.click(); }; mini.push(me);
