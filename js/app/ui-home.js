@@ -1542,6 +1542,14 @@ mount.querySelectorAll("[data-open-module-assignment]").forEach(btn => {
       return;
     }
 
+    // Учитель видав увесь модуль — отже, він відкритий, навіть якщо попередні ще не пройдено
+    const access = (state.user.moduleAccess = state.user.moduleAccess || {});
+    access[cId] = access[cId] || {};
+    if (!access[cId][mId]) {
+      access[cId][mId] = "unlocked";
+      try { window.App.storage.save(state); } catch (err) { console.warn("Не вдалося зберегти доступ до модуля", err); }
+    }
+
     window.location.hash = `#/lesson/${cId}/${mId}/${next}`;
   });
 });

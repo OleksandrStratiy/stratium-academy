@@ -1,0 +1,78 @@
+/* ==========================
+   КУРС PYGAME
+   Вікно гри праворуч біля коду, живий зразок над умовою, приклади в теорії.
+   Поведінка — js/app/pygame/pg-stage.js, картки й лінії — токени --ws-* з css/lesson.css
+========================== */
+.pg-win{ --pg-bar: #dfe6f3; --pg-ink: #1b2540; border-radius: 13px; overflow: hidden; background: var(--pg-bar); box-shadow: 0 0 0 1px var(--ws-line), 0 8px 22px rgb(8 16 40 / .18); }
+html:not([data-theme="light"]) .pg-win{ --pg-bar: #24314f; --pg-ink: #e9effc; }
+.pg-title{ display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 5px 0 11px; background: var(--pg-bar); color: var(--pg-ink); }
+.pg-title b{ flex: 1; min-width: 0; font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pg-title i{ font-size: 17px; opacity: .8; }
+.pg-x{ width: 34px; height: 24px; border: 0; border-radius: 7px; background: none; color: inherit; font-size: 13px; font-weight: 700; cursor: pointer; opacity: .45; }
+[data-state="run"] .pg-x{ opacity: 1; } [data-state="run"] .pg-x:hover{ background: #d92d43; color: #fff; }
+.pg-view{ position: relative; width: 100%; aspect-ratio: var(--ar, 1.5); overflow: hidden; }
+.pg-view canvas{ display: block; width: 100%; height: 100%; }
+.pg-view:focus{ outline: none; } [data-state="run"] .pg-view:focus{ box-shadow: inset 0 0 0 3px #ffd23f; } [data-state="run"] .pg-view:focus::after{ content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px #ffd23f; pointer-events: none; }
+.pg-view.no-cursor{ cursor: none; }
+[data-state="run"] .pg-view.by-mouse{ touch-action: none; } /* палець малює, а не гортає сторінку */
+
+/* сітка координат: темна й світла лінії поруч, тож видно на будь-якому тлі */
+.pg-grid{ position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .15s; } .has-grid .pg-grid{ opacity: 1; }
+.pg-grid i{ position: absolute; } .pg-grid .v{ top: 0; bottom: 0; width: 0; border-left: 1px solid rgb(0 0 0 / .32); box-shadow: 1px 0 0 rgb(255 255 255 / .3); } .pg-grid .h{ left: 0; right: 0; height: 0; border-top: 1px solid rgb(0 0 0 / .32); box-shadow: 0 1px 0 rgb(255 255 255 / .3); }
+.pg-grid b{ position: absolute; padding: 0 4px; border-radius: 0 0 5px 0; background: rgb(11 18 36 / .78); color: #fff; font: 700 11.5px/16px var(--mono); }
+.pg-aim{ position: absolute; inset: 0; pointer-events: none; } .pg-aim[hidden]{ display: none; }
+.pg-aim > i{ position: absolute; background: #ff2d55; box-shadow: 0 0 0 .5px rgb(255 255 255 / .8); } .pg-aim > i:first-child{ top: 0; bottom: 0; width: 1px; } .pg-aim > i:nth-child(2){ left: 0; right: 0; height: 1px; }
+.pg-aim span{ position: absolute; display: flex; align-items: center; gap: 8px; padding: 4px 9px; border-radius: 9px; background: #0d1730; color: #fff; font: 700 13px/1.35 var(--mono); white-space: nowrap; box-shadow: 0 3px 10px rgb(0 0 0 / .35); }
+#pgSample .pg-aim span{ gap: 6px; padding: 3px 7px; font-size: 12px; }
+.pg-aim em{ display: inline-flex; align-items: center; gap: 5px; font-style: normal; font-family: inherit; color: #ffe08a; } .pg-aim em::before{ content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--dot); box-shadow: 0 0 0 1px #fff; }
+
+.pg-note{ position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; background: rgb(8 13 28 / .68); color: #fff; text-align: center; } .pg-note[hidden]{ display: none; }
+.pg-note p{ margin: 0; max-width: 34ch; font-size: 15px; line-height: 1.45; font-weight: 600; } .pg-note b{ display: block; font-size: 18px; }
+.pg-focus{ display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 13px; background: #ffd23f; color: #2b2000; font-family: inherit; font-size: 16px; font-weight: 800; line-height: 1; pointer-events: none; }
+.pg-view:has(.pg-focus){ cursor: pointer; }
+.pg-held{ position: absolute; inset: 0; pointer-events: none; } .pg-held[hidden]{ display: none; }
+.pg-keys{ display: flex; gap: 5px; margin-right: 4px; } .pg-keys:empty{ display: none; }
+.pg-keys kbd{ display: grid; place-items: center; min-width: 24px; height: 20px; padding: 0 6px; border-radius: 6px; background: #fff; color: #1b2540; font: 800 13px/1 var(--mono); box-shadow: 0 2px 0 rgb(0 0 0 / .32); } .pg-keys kbd.on{ background: #ffd23f; transform: translateY(1px); box-shadow: 0 1px 0 rgb(0 0 0 / .32); }
+#pgSample .pg-title i{ display: none; }
+.pg-cursor{ position: absolute; width: 20px; height: 26px; margin: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M2 1v19l5-4 3 8 4-2-3-7h7z' fill='%23fff' stroke='%23111' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; } .pg-cursor.hit::before{ content: ""; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #ffd23f; animation: pgHit .5s ease-out both; }
+@keyframes pgHit{ from{ transform: scale(.3); } to{ transform: scale(1.5); opacity: 0; } }
+
+/* ───── вікно учня ───── */
+#pgStage{ padding: 12px 12px 6px; } #pgStage[hidden]{ display: none; }
+.pg-slot{ width: min(100%, calc((100vh - 390px) * 1.5)); min-width: 270px; margin: 0 auto; }
+.pg-bar{ display: flex; align-items: center; gap: 4px; margin-top: 6px; } .pg-bar span{ flex: 1; }
+.pg-bar button, .pg-pad button{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--text-dim); font: inherit; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer; } .pg-bar button[hidden]{ display: none; }
+.pg-bar button:hover{ background: var(--ws-soft); color: var(--text); } .pg-bar i{ font-size: 17px; } .pg-bar [aria-pressed="true"]{ background: var(--ws-soft); color: var(--primary); }
+.pg-won{ display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 7px 8px 7px 14px; border-radius: 13px; background: var(--ws-okbg); color: var(--text); font-size: 15px; } .pg-won[hidden]{ display: none; }
+.pg-won span{ display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--ws-ok); white-space: nowrap; } .pg-won em{ flex: 1; font-style: normal; font-weight: 700; white-space: nowrap; }
+.pg-won button{ display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 11px; background: #15803d; color: #fff; font: inherit; font-weight: 800; cursor: pointer; } .pg-won button:hover{ background: #178a43; }
+.pg-pad{ display: grid; grid-template-columns: repeat(4, 1fr) 1.6fr; gap: 8px; margin-top: 10px; } .pg-pad[hidden]{ display: none; } .pg-pad button{ min-height: 54px; background: var(--ws-soft); color: var(--text); font-size: 20px; touch-action: none; user-select: none; -webkit-user-select: none; } .pg-pad button:last-child{ font-size: 15px; } .pg-pad .on{ background: #ffd23f; color: #2b2000; }
+.pg-win:fullscreen{ display: flex; flex-direction: column; border-radius: 0; } .pg-win:fullscreen .pg-view{ flex: 1; min-height: 0; aspect-ratio: auto; } .pg-win:fullscreen canvas{ object-fit: contain; } .pg-win:fullscreen .pg-grid, .pg-win:fullscreen .pg-aim, .pg-win:fullscreen .pg-view:focus::after{ display: none; } .pg-win:fullscreen .pg-view:focus{ box-shadow: none; }
+
+/* ───── сторінка завдання ───── */
+.is-pg [data-ws-pane="task"]:not([hidden]){ display: flex; flex-direction: column; }
+#view-lesson .is-pg .expected-box{ order: -1; margin: 0 0 16px; background: none; border: 0; box-shadow: none; } .is-pg .expected-head{ display: none; } #view-lesson .is-pg.has-free .expected-box{ display: none; }
+.pg-ex{ display: grid; gap: 8px; margin: 14px 0; } #view-lesson .is-pg .code-box{ padding: 10px 12px; font-size: 14px; white-space: normal; } #view-lesson .pg-ex .code-box{ margin: 0; }
+.pg-ln{ padding-left: calc((var(--in) + 2) * 1ch); text-indent: -2ch; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.5em; font-family: var(--mono); } .pg-ln *{ font-family: inherit; } .pg-win.mini .pg-title{ display: none; } .pg-ex__w{ max-width: 340px; }
+#view-lesson .is-pg .typography :not(.pg-ln) > code:not(.long), #view-lesson .is-pg .task-condition code{ white-space: nowrap; }
+.is-pg .typography ul{ margin: 10px 0 13px; }
+.is-pg .typography .pg-colors{ display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; } .pg-colors span{ display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 5px; border-radius: 10px; background: var(--ws-soft); font: 600 14px/1.4 var(--mono); color: var(--text); } .pg-colors span::before{ content: ""; width: 22px; height: 22px; border-radius: 6px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+
+@media (min-width: 981px){
+  .is-pg.ws{ grid-template-columns: var(--ws-left, clamp(330px, 28vw, 520px)) 12px minmax(0, 1fr); }
+  .is-pg #pgStage{ flex: none; } #view-lesson .is-pg .term-head{ min-height: 42px; border-top: 1px solid var(--ws-line); }
+}
+/* невисокий екран: зразок, завдання й умова мають бути видні разом */
+@media (min-width: 981px) and (max-height: 860px){
+  #view-lesson .is-pg .lesson-meta{ display: none; } .is-pg .ws-tabs{ margin-top: 8px; } .is-pg .ws-body{ padding-top: 12px; }
+  .is-pg #pgSample{ width: 86%; margin: 0 auto; } .pg-ex__w{ max-width: 270px; } .is-pg #pgSample .pg-title{ height: 26px; } #view-lesson .is-pg .expected-box{ margin-bottom: 10px; }
+  #view-lesson .is-pg .task-text .task-main{ margin-bottom: 10px; font-size: 17px; line-height: 1.35; } #view-lesson .is-pg .task-text .task-condition{ padding: 9px 13px; line-height: 1.5; }
+}
+@media (min-width: 1180px){ #view-lesson .is-pg .term-card{ flex-basis: var(--ws-page, 46%); } }
+/* код угорі, під ним вікно й поруч результат */
+@media (min-width: 981px) and (max-width: 1179px){
+  #view-lesson .is-pg .term-card{ flex-basis: var(--ws-term, 54%); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr); }
+  .is-pg #pgStage{ grid-row: 1 / 3; border-right: 1px solid var(--ws-line); overflow: auto; } .is-pg .pg-slot{ width: min(100%, calc((54vh - 130px) * 1.5)); } #view-lesson .is-pg .term-head{ border-top: 0; }
+  #view-lesson .is-pg .terminal, #view-lesson .is-pg #checkReport{ grid-column: 2; } .is-pg #termStatus{ display: none; } .pg-bar [data-pg="png"]{ font-size: 0; }
+}
+@media (max-width: 980px){ .pg-slot{ width: 100%; } }
+@media (prefers-reduced-motion: reduce){ .pg-cursor.hit::before{ animation: none; } }

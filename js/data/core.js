@@ -247,8 +247,9 @@
     id: "pygame_intro",
     title: "Pygame",
     icon: "🎮",
-    desc: "Перші кроки: вікно, цикл подій, рух і зіткнення.",
-    status: "draft",        // ще не видно учням
+    lang: "pygame",
+    desc: "Малюй кодом, оживляй малюнки й роби власні ігри на Python.",
+    status: "active",
     hasCircles: false,
     modules: []
   });

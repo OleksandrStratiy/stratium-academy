@@ -1,0 +1,41 @@
+{
+ "course": "pygame_intro",
+ "version": 1,
+ "modules": [
+  {
+   "id": "pg1_draw",
+   "circle": 1,
+   "order": 10,
+   "file": "pg1_draw.json",
+   "tasks": 8
+  },
+  {
+   "id": "pg2_patterns",
+   "circle": 1,
+   "order": 20,
+   "file": "pg2_patterns.json",
+   "tasks": 8
+  },
+  {
+   "id": "pg3_move",
+   "circle": 1,
+   "order": 30,
+   "file": "pg3_move.json",
+   "tasks": 8
+  },
+  {
+   "id": "pg4_keys",
+   "circle": 1,
+   "order": 40,
+   "file": "pg4_keys.json",
+   "tasks": 8
+  },
+  {
+   "id": "pg5_game",
+   "circle": 1,
+   "order": 50,
+   "file": "pg5_game.json",
+   "tasks": 8
+  }
+ ]
+}

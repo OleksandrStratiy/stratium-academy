@@ -24,7 +24,7 @@ window.App.content = (function () {
   "use strict";
 
   const BASE = "data/python/";
-  const EXTRA_COURSES = ["data/web/", "data/cpp/", "data/game/"];
+  const EXTRA_COURSES = ["data/web/", "data/cpp/", "data/game/", "data/pygame/"];
   const BANK_BASE = "data/";
   const PRACTICE_BASE = "data/practice/";
 

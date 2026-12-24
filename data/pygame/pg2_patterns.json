@@ -1,0 +1,230 @@
+{
+ "id": "pg2_patterns",
+ "circle": 1,
+ "order": 20,
+ "unit": "Малюнки",
+ "title": "Візерунки",
+ "icon": "ri-shapes-line",
+ "color": "#8b5cf6",
+ "desc": "Змінні й цикл for малюють за тебе: намисто, зоряне небо, захід сонця, веселка.",
+ "tasks": [
+  {
+   "id": "pg2_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "😀 Обличчя переїжджає",
+   "xp": 60,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Координати у змінних</h2><p>Якщо місце записати в <code style=\"color: #0ea5e9;\">x</code> та <code style=\"color: #0ea5e9;\">y</code>, а все інше рахувати від них, то фігуру можна пересунути <b>одним числом</b>.</p><div class=\"pg-ex\" data-bg=\"white\">x = 100\ny = 100\npygame.draw.circle(screen, \"gold\", (x, y), 50)\npygame.draw.circle(screen, \"black\", (x + 20, y), 8)</div><p>Зміни <code style=\"color: #0ea5e9;\">x</code> на 200 — і око поїде разом з обличчям.</p>",
+   "desc": "<div class=\"task-main\"><p>Обличчя стоїть ліворуч і не має рота. Домалюй рот і пересунь усе праворуч.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Рот — прямокутник <code style=\"color: #0ea5e9;\">\"black\"</code>: на 40 лівіше від <code style=\"color: #0ea5e9;\">x</code>, на 30 нижче від <code style=\"color: #0ea5e9;\">y</code>, ширина <code style=\"color: #0ea5e9;\">80</code>, висота <code style=\"color: #0ea5e9;\">12</code>.<br>2. Пересунь обличчя: <code style=\"color: #0ea5e9;\">x</code> має дорівнювати <code style=\"color: #0ea5e9;\">420</code>.</div><div class=\"task-note\">У координатах рота мають бути <code style=\"color: #0ea5e9;\">x</code> та <code style=\"color: #0ea5e9;\">y</code>, інакше він не поїде разом з обличчям.</div>",
+   "hint": "Рот: <code>(x - 40, y + 30, 80, 12)</code>. Число змінюємо лише в рядку <code>x = …</code>",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"lightcyan\")\n\nx = 150\ny = 200\n\npygame.draw.circle(screen, \"gold\", (x, y), 90)\npygame.draw.circle(screen, \"black\", (x - 35, y - 25), 12)\npygame.draw.circle(screen, \"black\", (x + 35, y - 25), 12)\n# Рот намалюй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"lightcyan\")\n\nx = 420\ny = 200\n\npygame.draw.circle(screen, \"gold\", (x, y), 90)\npygame.draw.circle(screen, \"black\", (x - 35, y - 25), 12)\npygame.draw.circle(screen, \"black\", (x + 35, y - 25), 12)\npygame.draw.rect(screen, \"black\", (x - 40, y + 30, 80, 12))\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Обличчя як у зразку"
+    },
+    {
+     "type": "pgPicture",
+     "name": "Рот їде разом з обличчям",
+     "set": {
+      "x": 200,
+      "y": 150
+     },
+     "only": true,
+     "say": "Перевірка поставила x = 200 та y = 150. Рот мав поїхати разом з обличчям: у його координатах мають бути x та y."
+    }
+   ]
+  },
+  {
+   "id": "pg2_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "📿 Намисто",
+   "xp": 60,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Цикл малює сам</h2><p>Шість однакових кіл — це не шість рядків, а один цикл. Змінна <code style=\"color: #0ea5e9;\">i</code> стає 0, 1, 2, 3…, а разом із нею зсувається <code style=\"color: #0ea5e9;\">x</code>.</p><div class=\"pg-ex\" data-bg=\"white\">for i in range(5):\n    pygame.draw.circle(screen, \"teal\", (40 + i * 55, 100), 22)</div><p>Коли <code style=\"color: #0ea5e9;\">i</code> = 0, маємо x = 40. Коли 1 — x = 95. Коли 2 — x = 150.</p>",
+   "desc": "<div class=\"task-main\"><p>Намалюй намисто із шести намистин одним циклом.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Колір <code style=\"color: #0ea5e9;\">\"crimson\"</code>, радіус <code style=\"color: #0ea5e9;\">40</code>, <code style=\"color: #0ea5e9;\">y</code> = <code style=\"color: #0ea5e9;\">200</code>.<br>2. Перша намистина має <code style=\"color: #0ea5e9;\">x</code> = <code style=\"color: #0ea5e9;\">50</code>, кожна наступна — на <code style=\"color: #0ea5e9;\">100</code> правіше.</div>",
+   "hint": "Повторів шість: <code>range(6)</code>. А x рахуємо так: <code>50 + i * 100</code>",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"mistyrose\")\n# Цикл напиши тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"mistyrose\")\nfor i in range(6):\n    pygame.draw.circle(screen, \"crimson\", (50 + i * 100, 200), 40)\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Намисто як у зразку"
+    },
+    {
+     "type": "codeRegex",
+     "name": "Є цикл for",
+     "pattern": "\\bfor\\b"
+    },
+    {
+     "type": "codeRegex",
+     "name": "Коло написано один раз",
+     "pattern": "draw\\.circle",
+     "flags": "g",
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "pg2_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "🪵 Паркан",
+   "xp": 70,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Крок = фігура + проміжок</h2><p>Щоб дошки не злипались, крок циклу має бути більший за ширину дошки: ширина плюс проміжок.</p><div class=\"pg-ex\" data-bg=\"white\">for i in range(4):\n    pygame.draw.rect(screen, \"gray\", (20 + i * 70, 60, 50, 120))</div><p>Дошка 50, проміжок 20, тому крок 70.</p>",
+   "desc": "<div class=\"task-main\"><p>Постав паркан з 10 дощок і прибий до них перекладину.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Дошка: <code style=\"color: #0ea5e9;\">\"peru\"</code>, ширина <code style=\"color: #0ea5e9;\">40</code>, висота <code style=\"color: #0ea5e9;\">180</code>, <code style=\"color: #0ea5e9;\">y</code> = <code style=\"color: #0ea5e9;\">200</code>. Перша — <code style=\"color: #0ea5e9;\">x</code> = <code style=\"color: #0ea5e9;\">10</code>.<br>2. Проміжок між дошками — <code style=\"color: #0ea5e9;\">20</code>. Який тоді крок?<br>3. Перекладина поверх дощок: <code style=\"color: #0ea5e9;\">\"sienna\"</code>, <code style=\"color: #0ea5e9;\">(0, 260, 600, 25)</code>.</div>",
+   "hint": "Крок 40 + 20 = 60. Перекладина — після циклу, без відступу, щоб намалювалась один раз і лягла зверху.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\npygame.draw.rect(screen, \"limegreen\", (0, 300, 600, 100))\n# Паркан збудуй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\npygame.draw.rect(screen, \"limegreen\", (0, 300, 600, 100))\nfor i in range(10):\n    pygame.draw.rect(screen, \"peru\", (10 + i * 60, 200, 40, 180))\npygame.draw.rect(screen, \"sienna\", (0, 260, 600, 25))\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Паркан як у зразку"
+    },
+    {
+     "type": "codeRegex",
+     "name": "Є цикл for",
+     "pattern": "\\bfor\\b"
+    }
+   ]
+  },
+  {
+   "id": "pg2_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎯 Мішень",
+   "xp": 80,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Менше поверх більшого</h2><p>Кола з одним центром і дедалі меншим радіусом складаються в мішень. Колір чергуємо через остачу: <code style=\"color: #0ea5e9;\">i % 2</code> дорівнює то 0, то 1.</p><div class=\"pg-ex\" data-bg=\"white\">for i in range(3):\n    color = \"navy\"\n    if i % 2 == 1:\n        color = \"white\"\n    pygame.draw.circle(screen, color, (150, 100), 90 - i * 30)</div>",
+   "desc": "<div class=\"task-main\"><p>Намалюй мішень із п’яти кілець.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Центр — <code style=\"color: #0ea5e9;\">(300, 200)</code>.<br>2. Радіуси: <code style=\"color: #0ea5e9;\">180</code>, <code style=\"color: #0ea5e9;\">144</code>, <code style=\"color: #0ea5e9;\">108</code>, <code style=\"color: #0ea5e9;\">72</code>, <code style=\"color: #0ea5e9;\">36</code>. На скільки щоразу менше?<br>3. Кольори чергуються: <code style=\"color: #0ea5e9;\">\"red\"</code>, <code style=\"color: #0ea5e9;\">\"white\"</code>, <code style=\"color: #0ea5e9;\">\"red\"</code>, <code style=\"color: #0ea5e9;\">\"white\"</code>, <code style=\"color: #0ea5e9;\">\"red\"</code>.</div>",
+   "hint": "Радіус щоразу менший на 36: <code>180 - i * 36</code>. Колір обирає if усередині циклу.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"lightgray\")\n# Мішень намалюй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"lightgray\")\nfor i in range(5):\n    color = \"red\"\n    if i % 2 == 1:\n        color = \"white\"\n    pygame.draw.circle(screen, color, (300, 200), 180 - i * 36)\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Мішень як у зразку"
+    },
+    {
+     "type": "codeRegex",
+     "name": "Є цикл for",
+     "pattern": "\\bfor\\b"
+    }
+   ]
+  },
+  {
+   "id": "pg2_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "✨ Зоряне небо",
+   "xp": 80,
+   "core": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Випадкове місце</h2><p><code style=\"color: #0ea5e9;\">randint(0, 600)</code> дає випадкове число від 0 до 600. Якщо брати нові <code style=\"color: #0ea5e9;\">x</code> та <code style=\"color: #0ea5e9;\">y</code> <b>усередині циклу</b>, зорі розлетяться по всьому небу.</p><div class=\"pg-ex\" data-bg=\"navy\" data-grid=\"0\">from random import randint\nfor i in range(40):\n    x = randint(0, 300)\n    y = randint(0, 200)\n    pygame.draw.circle(screen, \"white\", (x, y), 2)</div>",
+   "desc": "<div class=\"task-main\"><p>Місяць уже світить. Додай йому сотню зірок.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Щонайменше <code style=\"color: #0ea5e9;\">100</code> зірок кольору <code style=\"color: #0ea5e9;\">\"white\"</code>, радіус <code style=\"color: #0ea5e9;\">2</code>.<br>2. <code style=\"color: #0ea5e9;\">x</code> — від 0 до <code style=\"color: #0ea5e9;\">600</code>, <code style=\"color: #0ea5e9;\">y</code> — від 0 до <code style=\"color: #0ea5e9;\">400</code>.</div><div class=\"task-note\">Запусти двічі: зорі щоразу стають інакше.</div>",
+   "hint": "Два рядки з randint мають стояти всередині циклу. Якщо винести їх нагору, усі зорі впадуть в одну точку.",
+   "starter": "from random import randint\nimport pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"midnightblue\")\npygame.draw.circle(screen, \"lightyellow\", (500, 90), 45)\n# Зорі намалюй тут\n\npygame.display.flip()\n",
+   "solution": "from random import randint\nimport pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"midnightblue\")\npygame.draw.circle(screen, \"lightyellow\", (500, 90), 45)\nfor i in range(100):\n    x = randint(0, 600)\n    y = randint(0, 400)\n    pygame.draw.circle(screen, \"white\", (x, y), 2)\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgCount",
+     "name": "Щонайменше 100 зірок",
+     "who": {
+      "kind": "circle",
+      "color": "white"
+     },
+     "min": 95,
+     "spread": true,
+     "what": "зірок"
+    },
+    {
+     "type": "pgCount",
+     "name": "Місяць на місці",
+     "who": {
+      "kind": "circle",
+      "color": "lightyellow"
+     },
+     "min": 1,
+     "what": "місяців"
+    }
+   ]
+  },
+  {
+   "id": "pg2_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "🌅 Захід сонця",
+   "xp": 90,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Колір із трьох чисел</h2><p>Колір можна змішати самому: <code style=\"color: #0ea5e9;\">(червоний, зелений, синій)</code>, кожне від 0 до 255.</p><div class=\"pg-colors\"><span style=\"--c: #ff0000\">(255, 0, 0)</span><span style=\"--c: #ffff00\">(255, 255, 0)</span><span style=\"--c: #000000\">(0, 0, 0)</span><span style=\"--c: #ff8000\">(255, 128, 0)</span></div><p>Якщо число в кольорі залежить від <code style=\"color: #0ea5e9;\">i</code>, вийде плавний перехід:</p><div class=\"pg-ex\" data-grid=\"0\">for x in range(300):\n    color = (0, x // 2, 200)\n    pygame.draw.line(screen, color, (x, 0), (x, 200))</div><p>Триста тонких ліній поруч — і маємо градієнт.</p>",
+   "desc": "<div class=\"task-main\"><p>Розфарбуй вечірнє небо лініями.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Цикл для <code style=\"color: #0ea5e9;\">y</code> від 0 до 399: горизонтальна лінія від <code style=\"color: #0ea5e9;\">(0, y)</code> до <code style=\"color: #0ea5e9;\">(600, y)</code>.<br>2. Колір лінії: червоний завжди <code style=\"color: #0ea5e9;\">255</code>, зелений — <code style=\"color: #0ea5e9;\">y // 2</code>, синій завжди <code style=\"color: #0ea5e9;\">80</code>.<br>3. Сонце й море вже є: вони мають лишитись <b>поверх</b> неба.</div>",
+   "hint": "Колір — <code>(255, y // 2, 80)</code>, цикл — <code>for y in range(400):</code>. Він має стояти перед сонцем і морем.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\n# Небо намалюй тут\n\npygame.draw.circle(screen, \"lightyellow\", (300, 290), 70)\npygame.draw.rect(screen, \"midnightblue\", (0, 300, 600, 100))\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nfor y in range(400):\n    color = (255, y // 2, 80)\n    pygame.draw.line(screen, color, (0, y), (600, y))\n\npygame.draw.circle(screen, \"lightyellow\", (300, 290), 70)\npygame.draw.rect(screen, \"midnightblue\", (0, 300, 600, 100))\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Небо як у зразку"
+    }
+   ]
+  },
+  {
+   "id": "pg2_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "🌈 Веселка",
+   "xp": 100,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Цикл по списку кольорів</h2><p>Кольори можна скласти у список і пройти його циклом:</p><div class=\"pg-ex\" data-bg=\"white\">colors = [\"red\", \"gold\", \"teal\"]\nr = 90\nfor color in colors:\n    pygame.draw.circle(screen, color, (150, 150), r)\n    r = r - 20</div><p>Радіус зменшуємо самі, щоразу після кола.</p>",
+   "desc": "<div class=\"task-main\"><p>Намалюй веселку із семи кольорів.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Кольори згори вниз: <code style=\"color: #0ea5e9;\">\"red\"</code>, <code style=\"color: #0ea5e9;\">\"orange\"</code>, <code style=\"color: #0ea5e9;\">\"yellow\"</code>, <code style=\"color: #0ea5e9;\">\"limegreen\"</code>, <code style=\"color: #0ea5e9;\">\"deepskyblue\"</code>, <code style=\"color: #0ea5e9;\">\"blue\"</code>, <code style=\"color: #0ea5e9;\">\"purple\"</code>.<br>2. Усі кола мають центр <code style=\"color: #0ea5e9;\">(300, 400)</code>. Найбільший радіус <code style=\"color: #0ea5e9;\">340</code>, кожне наступне менше на <code style=\"color: #0ea5e9;\">25</code>.<br>3. Останнє коло — кольору неба <code style=\"color: #0ea5e9;\">\"skyblue\"</code>, щоб під веселкою було порожньо.</div>",
+   "hint": "Після семи кольорів радіус дорівнює 340 − 7 · 25 = 165. Таким і має бути останнє коло кольору неба.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\n# Веселку намалюй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\ncolors = [\"red\", \"orange\", \"yellow\", \"limegreen\", \"deepskyblue\", \"blue\", \"purple\", \"skyblue\"]\nr = 340\nfor color in colors:\n    pygame.draw.circle(screen, color, (300, 400), r)\n    r = r - 25\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Веселка як у зразку"
+    },
+    {
+     "type": "codeRegex",
+     "name": "Є цикл for",
+     "pattern": "\\bfor\\b"
+    }
+   ]
+  },
+  {
+   "id": "pg2_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "♟️ Шахівниця",
+   "xp": 110,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Цикл у циклі</h2><p>Зовнішній цикл обирає рядок, внутрішній малює всі клітинки в ньому:</p><div class=\"pg-ex\" data-bg=\"white\">for row in range(3):\n    for col in range(5):\n        pygame.draw.rect(screen, \"teal\", (20 + col * 55, 20 + row * 55, 45, 45))</div><p>На шахівниці клітинка темна тоді, коли <code style=\"color: #0ea5e9;\">row + col</code> непарне.</p>",
+   "desc": "<div class=\"task-main\"><p>Намалюй шахівницю 8 × 8. Вікно тут квадратне: 400 на 400.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Клітинка — <code style=\"color: #0ea5e9;\">50</code> на <code style=\"color: #0ea5e9;\">50</code>.<br>2. Світлі вже є: це фон <code style=\"color: #0ea5e9;\">\"wheat\"</code>. Домалюй темні кольору <code style=\"color: #0ea5e9;\">\"sienna\"</code>.<br>3. Лівий верхній кут — світлий.</div>",
+   "hint": "Умова всередині двох циклів: <code>if (row + col) % 2 == 1:</code>",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((400, 400))\n\nscreen.fill(\"wheat\")\n# Темні клітинки намалюй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((400, 400))\n\nscreen.fill(\"wheat\")\nfor row in range(8):\n    for col in range(8):\n        if (row + col) % 2 == 1:\n            pygame.draw.rect(screen, \"sienna\", (col * 50, row * 50, 50, 50))\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Шахівниця як у зразку"
+    },
+    {
+     "type": "codeRegex",
+     "name": "Два цикли for",
+     "pattern": "\\bfor\\b",
+     "flags": "g",
+     "min": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "id": "pg3_move",
+ "circle": 1,
+ "order": 30,
+ "unit": "Рух і гра",
+ "title": "Рух",
+ "icon": "ri-run-line",
+ "color": "#f97316",
+ "desc": "Ігровий цикл: кадр за кадром м’яч котиться, відбивається від стін і падає.",
+ "tasks": [
+  {
+   "id": "pg3_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎬 Кадр за кадром",
+   "xp": 60,
+   "core": true,
+   "demo": {
+    "frames": 200
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рух — це багато картинок</h2><p>Гра — як мультик: 60 разів на секунду вікно стирається й малюється заново, трохи зсунуте. Це робить <b>ігровий цикл</b>:</p><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">for event in pygame.event.get()</code> — чи не натиснули ✕?</li><li><code style=\"color: #0ea5e9;\">x = x + 1</code> — зсуваємо</li><li><code style=\"color: #0ea5e9;\">screen.fill(…)</code> — стираємо старий кадр і малюємо новий</li><li><code style=\"color: #0ea5e9;\">flip()</code> — показуємо, <code style=\"color: #0ea5e9;\">clock.tick(60)</code> — чекаємо до наступного кадру</li></ul><div class=\"pg-ex\" data-init=\"x = 30\" data-frames=\"240\" data-grid=\"0\">x = x + 1\nscreen.fill(\"white\")\npygame.draw.circle(screen, \"teal\", (x, 100), 25)</div>",
+   "desc": "<div class=\"task-main\"><p>М’яч стоїть на місці. Нехай котиться праворуч.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Знайди в циклі рядок <code style=\"color: #0ea5e9;\"># Рух</code>.<br>2. Під ним збільшуй <code style=\"color: #0ea5e9;\">x</code> на <code style=\"color: #0ea5e9;\">3</code> у кожному кадрі.</div><div class=\"task-note\">Відступ має бути такий самий, як у сусідніх рядків: чотири пробіли. Саме він каже, що рядок належить циклу.</div>",
+   "hint": "Під <code># Рух</code> напиши <code>x = x + 3</code> з відступом чотири пробіли.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 50\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.circle(screen, \"red\", (x, 200), 40)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 50\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    x = x + 3\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.circle(screen, \"red\", (x, 200), 40)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgPath",
+     "name": "М’яч котиться праворуч",
+     "who": {
+      "kind": "circle"
+     },
+     "frames": 80
+    },
+    {
+     "type": "pgQuit",
+     "name": "Вікно закривається хрестиком"
+    }
+   ]
+  },
+  {
+   "id": "pg3_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "🐌 Звідки слід?",
+   "xp": 60,
+   "core": true,
+   "format": "fix",
+   "demo": {
+    "frames": 200
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Кожен кадр — з чистого аркуша</h2><p>Якщо вікно не стирати, усі попередні малюнки лишаються, і за м’ячем тягнеться хвіст:</p><div class=\"pg-ex\" data-init=\"x = 30\nscreen.fill(&quot;white&quot;)\" data-frames=\"200\" data-grid=\"0\">x = x + 1\npygame.draw.circle(screen, \"teal\", (x, 100), 25)</div><p>Тут <code style=\"color: #0ea5e9;\">fill</code> стоїть <b>перед</b> циклом, тож виконався лише раз.</p>",
+   "desc": "<div class=\"task-main\"><p>За м’ячем тягнеться червона смуга. Прибери її.</p></div><div class=\"task-condition\"><b>Умова:</b><br>Нічого не дописуй: один рядок стоїть не там.</div>",
+   "hint": "Заливка <code>screen.fill</code> має бути всередині циклу, перед малюванням м’яча, з відступом.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 50\nscreen.fill(\"skyblue\")\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    x = x + 3\n\n    # Малювання\n    pygame.draw.circle(screen, \"red\", (x, 200), 40)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 50\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    x = x + 3\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.circle(screen, \"red\", (x, 200), 40)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgCount",
+     "name": "М’яч на екрані один",
+     "who": {
+      "kind": "circle"
+     },
+     "at": 40,
+     "max": 1,
+     "what": "м’ячів",
+     "say": "Старий кадр треба стирати щоразу: перенеси screen.fill усередину циклу."
+    },
+    {
+     "type": "pgPath",
+     "name": "М’яч і далі котиться",
+     "who": {
+      "kind": "circle"
+     },
+     "frames": 80
+    },
+    {
+     "type": "pgPicture",
+     "name": "Небо блакитне",
+     "at": 30
+    }
+   ]
+  },
+  {
+   "id": "pg3_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎈 Кулька летить",
+   "xp": 70,
+   "core": true,
+   "demo": {
+    "frames": 260
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Угору — це менше</h2><p>Вісь <code style=\"color: #0ea5e9;\">y</code> дивиться вниз: угорі <code style=\"color: #0ea5e9;\">y</code> = 0, унизу — 400. Тому, щоб летіти <b>вгору</b>, <code style=\"color: #0ea5e9;\">y</code> треба <b>зменшувати</b>.</p><div class=\"pg-ex\" data-init=\"y = 200\" data-frames=\"220\" data-grid=\"0\">y = y - 1\nscreen.fill(\"white\")\npygame.draw.rect(screen, \"purple\", (130, y, 40, 40))</div>",
+   "desc": "<div class=\"task-main\"><p>Кулька ховається під вікном. Відпусти її в небо й дай їй мотузку.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Щокадру зменшуй <code style=\"color: #0ea5e9;\">y</code> на <code style=\"color: #0ea5e9;\">2</code>.<br>2. Мотузка — лінія <code style=\"color: #0ea5e9;\">\"black\"</code> завтовшки <code style=\"color: #0ea5e9;\">3</code>: від <code style=\"color: #0ea5e9;\">(300, y + 50)</code> до <code style=\"color: #0ea5e9;\">(300, y + 130)</code>.</div><div class=\"task-note\">Мотузка прив’язана до <code style=\"color: #0ea5e9;\">y</code>, тож летітиме разом із кулькою.</div>",
+   "hint": "Рух: <code>y = y - 2</code>. Мотузку малюй після кульки: <code>pygame.draw.line(screen, \"black\", (300, y + 50), (300, y + 130), 3)</code>",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\ny = 450\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n\n    # Малювання\n    screen.fill(\"lightskyblue\")\n    pygame.draw.circle(screen, \"hotpink\", (300, y), 50)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\ny = 450\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    y = y - 2\n\n    # Малювання\n    screen.fill(\"lightskyblue\")\n    pygame.draw.circle(screen, \"hotpink\", (300, y), 50)\n    pygame.draw.line(screen, \"black\", (300, y + 50), (300, y + 130), 3)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgPath",
+     "name": "Кулька летить угору",
+     "who": {
+      "kind": "circle"
+     },
+     "frames": 150
+    },
+    {
+     "type": "pgPath",
+     "name": "Мотузка летить за нею",
+     "who": {
+      "kind": "line"
+     },
+     "frames": 150
+    }
+   ]
+  },
+  {
+   "id": "pg3_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "🚗 Машина кружляє",
+   "xp": 80,
+   "core": true,
+   "demo": {
+    "frames": 340
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Виїхав — повернись</h2><p>Коли фігура зникла за правим краєм, досить повернути її <code style=\"color: #0ea5e9;\">x</code> за лівий край — і вона виїде знову.</p><div class=\"pg-ex\" data-init=\"x = 0\" data-frames=\"175\" data-grid=\"0\">x = x + 2\nif x &gt; 300:\n    x = -50\nscreen.fill(\"white\")\npygame.draw.rect(screen, \"teal\", (x, 80, 50, 40))</div><p><code style=\"color: #0ea5e9;\">-50</code> тут тому, що фігура завширшки 50: так вона з’являється плавно, а не стрибком.</p>",
+   "desc": "<div class=\"task-main\"><p>Машина має їхати по колу: зникла праворуч — виїхала зліва.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Щокадру збільшуй <code style=\"color: #0ea5e9;\">x</code> на <code style=\"color: #0ea5e9;\">4</code>.<br>2. Якщо <code style=\"color: #0ea5e9;\">x</code> більший за <code style=\"color: #0ea5e9;\">600</code>, зроби його <code style=\"color: #0ea5e9;\">-130</code> (стільки завширшки машина).</div>",
+   "hint": "<code>if x > 600:</code>, а наступний рядок із додатковим відступом: <code>x = -130</code>",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 0\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n\n    # Малювання\n    screen.fill(\"lightblue\")\n    pygame.draw.rect(screen, \"dimgray\", (0, 300, 600, 100))\n    pygame.draw.rect(screen, \"lightcyan\", (x + 25, 205, 75, 45))\n    pygame.draw.rect(screen, \"tomato\", (x, 240, 130, 45))\n    pygame.draw.circle(screen, \"black\", (x + 30, 285), 20)\n    pygame.draw.circle(screen, \"black\", (x + 100, 285), 20)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 0\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    x = x + 4\n    if x > 600:\n        x = -130\n\n    # Малювання\n    screen.fill(\"lightblue\")\n    pygame.draw.rect(screen, \"dimgray\", (0, 300, 600, 100))\n    pygame.draw.rect(screen, \"lightcyan\", (x + 25, 205, 75, 45))\n    pygame.draw.rect(screen, \"tomato\", (x, 240, 130, 45))\n    pygame.draw.circle(screen, \"black\", (x + 30, 285), 20)\n    pygame.draw.circle(screen, \"black\", (x + 100, 285), 20)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgPath",
+     "name": "Їде праворуч",
+     "who": {
+      "kind": "rect",
+      "color": "tomato"
+     },
+     "frames": 100
+    },
+    {
+     "type": "pgPath",
+     "name": "Повертається зліва",
+     "who": {
+      "kind": "rect",
+      "color": "tomato"
+     },
+     "frames": 240,
+     "tol": 5
+    }
+   ]
+  },
+  {
+   "id": "pg3_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "🏓 Від стіни до стіни",
+   "xp": 90,
+   "core": true,
+   "demo": {
+    "frames": 390
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Швидкість теж змінна</h2><p>Нехай <code style=\"color: #0ea5e9;\">dx</code> — на скільки зсуваємось за кадр. Якщо <code style=\"color: #0ea5e9;\">dx</code> = 4, їдемо праворуч, якщо -4 — ліворуч. Щоб відбитись, міняємо знак: <code style=\"color: #0ea5e9;\">dx = -dx</code>.</p><div class=\"pg-ex\" data-init=\"x = 100\ndx = 3\" data-frames=\"168\" data-grid=\"0\">x = x + dx\nif x &gt; 275 or x &lt; 25:\n    dx = -dx\nscreen.fill(\"white\")\npygame.draw.circle(screen, \"teal\", (x, 100), 25)</div><p>Радіус 25, тому м’яч торкається стіни, коли центр на 25 від неї.</p>",
+   "desc": "<div class=\"task-main\"><p>М’яч тікає за край. Навчи його відбиватись від обох стін.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Радіус м’яча — <code style=\"color: #0ea5e9;\">40</code>, вікно — <code style=\"color: #0ea5e9;\">600</code>. За якого <code style=\"color: #0ea5e9;\">x</code> він торкнеться правої стіни? А лівої?<br>2. Якщо торкнувся — зміни знак <code style=\"color: #0ea5e9;\">dx</code>.</div>",
+   "hint": "Права стіна: x > 560, ліва: x < 40. Обидві умови разом поєднує <code>or</code>.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 300\ndx = 4\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    x = x + dx\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.circle(screen, \"red\", (x, 200), 40)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 300\ndx = 4\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    x = x + dx\n    if x > 560 or x < 40:\n        dx = -dx\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.circle(screen, \"red\", (x, 200), 40)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgBounce",
+     "name": "Відбивається від правої стіни",
+     "who": {
+      "kind": "circle"
+     },
+     "frames": 420,
+     "walls": "right"
+    },
+    {
+     "type": "pgBounce",
+     "name": "Відбивається від лівої стіни",
+     "who": {
+      "kind": "circle"
+     },
+     "frames": 420,
+     "walls": "left"
+    },
+    {
+     "type": "pgInside",
+     "name": "Не вилазить за край",
+     "who": {
+      "kind": "circle"
+     },
+     "frames": 420
+    }
+   ]
+  },
+  {
+   "id": "pg3_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "📺 Заставка",
+   "xp": 100,
+   "core": true,
+   "demo": {
+    "frames": 560
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Два напрямки одразу</h2><p>Для руху навскіс потрібні дві швидкості: <code style=\"color: #0ea5e9;\">dx</code> — убік, <code style=\"color: #0ea5e9;\">dy</code> — вгору-вниз. Кожну перевіряємо <b>окремо</b>: від бічних стін змінюється лише <code style=\"color: #0ea5e9;\">dx</code>, від підлоги й стелі — лише <code style=\"color: #0ea5e9;\">dy</code>.</p><p>Прямокутник починається з лівого верхнього кута, тож його правий край — це <code style=\"color: #0ea5e9;\">x + ширина</code>, а нижній — <code style=\"color: #0ea5e9;\">y + висота</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Напис із телевізора літає лише вліво-вправо. Нехай відбивається ще й від підлоги та стелі.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Прямокутник <code style=\"color: #0ea5e9;\">120</code> на <code style=\"color: #0ea5e9;\">60</code>, вікно <code style=\"color: #0ea5e9;\">600</code> на <code style=\"color: #0ea5e9;\">400</code>.<br>2. Щокадру зсувай <code style=\"color: #0ea5e9;\">y</code> на <code style=\"color: #0ea5e9;\">dy</code>.<br>3. Коли торкнувся підлоги чи стелі, зміни знак <code style=\"color: #0ea5e9;\">dy</code>. За якого <code style=\"color: #0ea5e9;\">y</code> це стається?</div>",
+   "hint": "Унизу прямокутник торкається краю, коли y + 60 = 400, тобто y = 340. Угорі — коли y = 0.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 100\ny = 50\ndx = 4\ndy = 3\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    x = x + dx\n    if x > 480 or x < 0:\n        dx = -dx\n\n    # Малювання\n    screen.fill(\"black\")\n    pygame.draw.rect(screen, \"mediumorchid\", (x, y, 120, 60))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nx = 100\ny = 50\ndx = 4\ndy = 3\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    x = x + dx\n    if x > 480 or x < 0:\n        dx = -dx\n    y = y + dy\n    if y > 340 or y < 0:\n        dy = -dy\n\n    # Малювання\n    screen.fill(\"black\")\n    pygame.draw.rect(screen, \"mediumorchid\", (x, y, 120, 60))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgPath",
+     "name": "Летить навскіс",
+     "who": {
+      "kind": "rect"
+     },
+     "frames": 60
+    },
+    {
+     "type": "pgBounce",
+     "name": "Відбивається від підлоги й стелі",
+     "who": {
+      "kind": "rect"
+     },
+     "frames": 500,
+     "walls": [
+      "bottom",
+      "top"
+     ]
+    },
+    {
+     "type": "pgBounce",
+     "name": "Відбивається від бічних стін",
+     "who": {
+      "kind": "rect"
+     },
+     "frames": 500,
+     "walls": [
+      "right",
+      "left"
+     ]
+    },
+    {
+     "type": "pgInside",
+     "name": "Не вилазить за край",
+     "who": {
+      "kind": "rect"
+     },
+     "frames": 500,
+     "slack": 8
+    }
+   ]
+  },
+  {
+   "id": "pg3_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "🏀 М’яч стрибає",
+   "xp": 110,
+   "demo": {
+    "frames": 330
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Сила тяжіння</h2><p>Предмет, що падає, летить щоразу швидше. Тому змінюємо не лише <code style=\"color: #0ea5e9;\">y</code>, а й саму швидкість: <code style=\"color: #0ea5e9;\">dy = dy + 0.5</code>.</p><div class=\"pg-ex\" data-init=\"y = 20\ndy = 0\" data-frames=\"40\" data-grid=\"0\">dy = dy + 0.2\ny = y + dy\nscreen.fill(\"white\")\npygame.draw.circle(screen, \"teal\", (150, y), 20)</div><p>А від підлоги м’яч відскакує трохи слабше, ніж упав: <code style=\"color: #0ea5e9;\">dy = -dy * 0.8</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Кинь м’яч: нехай падає, відскакує й поступово заспокоюється.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Щокадру: <code style=\"color: #0ea5e9;\">dy</code> більшає на <code style=\"color: #0ea5e9;\">0.5</code>, а <code style=\"color: #0ea5e9;\">y</code> — на <code style=\"color: #0ea5e9;\">dy</code>.<br>2. Якщо <code style=\"color: #0ea5e9;\">y</code> більший за <code style=\"color: #0ea5e9;\">330</code>: постав <code style=\"color: #0ea5e9;\">y</code> = <code style=\"color: #0ea5e9;\">330</code> і поверни швидкість угору, залишивши 0.8 від неї.</div>",
+   "hint": "Спершу два рядки: <code>dy = dy + 0.5</code> і <code>y = y + dy</code>. Далі <code>if y > 330:</code>, а під ним ще два: <code>y = 330</code> і <code>dy = -dy * 0.8</code>",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\ny = 60\ndy = 0\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n\n    # Малювання\n    screen.fill(\"lightcyan\")\n    pygame.draw.rect(screen, \"peru\", (0, 370, 600, 30))\n    pygame.draw.circle(screen, \"orangered\", (300, y), 40)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\ny = 60\ndy = 0\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    dy = dy + 0.5\n    y = y + dy\n    if y > 330:\n        y = 330\n        dy = -dy * 0.8\n\n    # Малювання\n    screen.fill(\"lightcyan\")\n    pygame.draw.rect(screen, \"peru\", (0, 370, 600, 30))\n    pygame.draw.circle(screen, \"orangered\", (300, y), 40)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgPath",
+     "name": "Падає щоразу швидше",
+     "who": {
+      "kind": "circle"
+     },
+     "frames": 30,
+     "tol": 6
+    },
+    {
+     "type": "pgHops",
+     "name": "Відскакує й заспокоюється",
+     "who": {
+      "kind": "circle"
+     },
+     "frames": 240,
+     "floor": 330
+    }
+   ]
+  },
+  {
+   "id": "pg3_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "❄️ Снігопад",
+   "xp": 120,
+   "demo": {
+    "frames": 300
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Сто сніжинок — один список</h2><p>Кожна сніжинка — це маленький список <code style=\"color: #0ea5e9;\">[x, y]</code>, а всі разом вони лежать у <code style=\"color: #0ea5e9;\">flakes</code>. Цикл проходить по них і зсуває кожну:</p><div class=\"pg-ex\" data-init=\"flakes = [[60, 20], [150, 70], [240, 0]]\" data-frames=\"130\" data-grid=\"0\">for f in flakes:\n    f[1] = f[1] + 1\nscreen.fill(\"navy\")\nfor f in flakes:\n    pygame.draw.circle(screen, \"white\", f, 4)</div><p><code style=\"color: #0ea5e9;\">f[0]</code> — це x, а <code style=\"color: #0ea5e9;\">f[1]</code> — y.</p>",
+   "desc": "<div class=\"task-main\"><p>Сніжинки вже розсипані, але висять у повітрі. Хай падають без кінця.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Щокадру кожна сніжинка опускається на <code style=\"color: #0ea5e9;\">2</code>.<br>2. Хто опустився нижче ніж <code style=\"color: #0ea5e9;\">400</code>, починає згори: <code style=\"color: #0ea5e9;\">y</code> = <code style=\"color: #0ea5e9;\">0</code>, а <code style=\"color: #0ea5e9;\">x</code> — новий випадковий.</div>",
+   "hint": "Усередині <code>for flake in flakes:</code> змінюй <code>flake[1]</code>, а тоді перевір його через if.",
+   "starter": "from random import randint\nimport pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nflakes = []\nfor i in range(100):\n    flakes.append([randint(0, 600), randint(0, 400)])\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n\n    # Малювання\n    screen.fill(\"midnightblue\")\n    for flake in flakes:\n        pygame.draw.circle(screen, \"white\", (flake[0], flake[1]), 3)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "from random import randint\nimport pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\nflakes = []\nfor i in range(100):\n    flakes.append([randint(0, 600), randint(0, 400)])\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n    for flake in flakes:\n        flake[1] = flake[1] + 2\n        if flake[1] > 400:\n            flake[0] = randint(0, 600)\n            flake[1] = 0\n\n    # Малювання\n    screen.fill(\"midnightblue\")\n    for flake in flakes:\n        pygame.draw.circle(screen, \"white\", (flake[0], flake[1]), 3)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgFlow",
+     "name": "Сніг падає",
+     "who": {
+      "kind": "circle"
+     },
+     "at": 20,
+     "dir": "down"
+    },
+    {
+     "type": "pgCount",
+     "name": "Сніг не закінчується",
+     "who": {
+      "kind": "circle"
+     },
+     "at": 420,
+     "min": 80,
+     "spread": true,
+     "what": "сніжинок"
+    }
+   ]
+  }
+ ]
+}

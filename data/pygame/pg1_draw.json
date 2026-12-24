@@ -1,0 +1,187 @@
+{
+ "id": "pg1_draw",
+ "circle": 1,
+ "order": 10,
+ "unit": "Малюнки",
+ "title": "Малюємо",
+ "icon": "ri-palette-line",
+ "color": "#0ea5e9",
+ "desc": "Вікно, кольори й фігури. Без циклів і умов: один рядок — одна фігура.",
+ "tasks": [
+  {
+   "id": "pg1_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "🪟 Перше вікно",
+   "xp": 40,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Що таке pygame</h2><p>Pygame — це набір команд, з якими Python малює й робить ігри. Програма складається з чотирьох кроків:</p><ul style=\"padding-left: 20px;\"><li><code style=\"color: #0ea5e9;\">import pygame</code> — беремо набір команд</li><li><code style=\"color: #0ea5e9;\">set_mode((600, 400))</code> — відкриваємо вікно: 600 точок завширшки, 400 заввишки</li><li><code style=\"color: #0ea5e9;\">screen.fill(\"tomato\")</code> — заливаємо його кольором</li><li><code style=\"color: #0ea5e9;\">pygame.display.flip()</code> — показуємо намальоване</li></ul><p>Колір — це англійське слово в лапках. Ось кілька:</p><div class=\"pg-colors\"><span style=\"--c: #87ceeb\">\"skyblue\"</span><span style=\"--c: #ffc0cb\">\"pink\"</span><span style=\"--c: #ffd700\">\"gold\"</span><span style=\"--c: #32cd32\">\"limegreen\"</span><span style=\"--c: #000080\">\"navy\"</span><span style=\"--c: #ff6347\">\"tomato\"</span></div>",
+   "desc": "<div class=\"task-main\"><p>Твоє перше вікно поки біле. Зроби з нього небо.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Знайди рядок <code style=\"color: #0ea5e9;\">screen.fill(\"white\")</code>.<br>2. Заміни <code style=\"color: #0ea5e9;\">\"white\"</code> на <code style=\"color: #0ea5e9;\">\"skyblue\"</code>.<br>3. Натисни «Запустити».</div>",
+   "hint": "Змінюється лише слово в лапках: <code>screen.fill(\"skyblue\")</code>. Самі лапки лишаються.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"white\")\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Небо блакитне"
+    }
+   ]
+  },
+  {
+   "id": "pg1_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "☀️ Сонце",
+   "xp": 40,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Коло</h2><p>Щоб намалювати коло, кажемо чотири речі: де малювати, яким кольором, де центр і який радіус.</p><div class=\"pg-ex\" data-bg=\"white\">pygame.draw.circle(screen, \"red\", (200, 100), 40)</div><p>Центр — це точка <code style=\"color: #0ea5e9;\">(x, y)</code>. Рахуємо від <b>лівого верхнього кута</b>: <code style=\"color: #0ea5e9;\">x</code> росте праворуч, а <code style=\"color: #0ea5e9;\">y</code> — <b>вниз</b>.</p><p>Наведи мишку на малюнок: побачиш координати.</p>",
+   "desc": "<div class=\"task-main\"><p>Додай на небо сонце.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Після заливки намалюй коло кольору <code style=\"color: #0ea5e9;\">\"yellow\"</code>.<br>2. Центр — <code style=\"color: #0ea5e9;\">(500, 80)</code>, радіус — <code style=\"color: #0ea5e9;\">50</code>.</div>",
+   "hint": "Візьми приклад із теорії й заміни колір, центр і радіус: <code>pygame.draw.circle(screen, \"yellow\", (500, 80), 50)</code>",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\n# Сонце намалюй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\npygame.draw.circle(screen, \"yellow\", (500, 80), 50)\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Сонце на місці"
+    }
+   ]
+  },
+  {
+   "id": "pg1_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "🌿 Трава",
+   "xp": 40,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Прямокутник</h2><p>Прямокутнику треба чотири числа в одних дужках: <code style=\"color: #0ea5e9;\">(x, y, ширина, висота)</code>.</p><p><code style=\"color: #0ea5e9;\">x</code> та <code style=\"color: #0ea5e9;\">y</code> — це його <b>лівий верхній кут</b>, а не середина.</p><div class=\"pg-ex\" data-bg=\"white\">pygame.draw.rect(screen, \"purple\", (100, 50, 150, 80))</div>",
+   "desc": "<div class=\"task-main\"><p>Унизу бракує землі. Намалюй смугу трави на всю ширину вікна.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Прямокутник кольору <code style=\"color: #0ea5e9;\">\"limegreen\"</code>.<br>2. Лівий верхній кут — <code style=\"color: #0ea5e9;\">(0, 300)</code>, ширина <code style=\"color: #0ea5e9;\">600</code>, висота <code style=\"color: #0ea5e9;\">100</code>.</div>",
+   "hint": "Чотири числа стоять в одних дужках: <code>(0, 300, 600, 100)</code>",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\npygame.draw.circle(screen, \"yellow\", (500, 80), 50)\n# Траву намалюй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\npygame.draw.circle(screen, \"yellow\", (500, 80), 50)\npygame.draw.rect(screen, \"limegreen\", (0, 300, 600, 100))\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Трава на місці"
+    }
+   ]
+  },
+  {
+   "id": "pg1_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎭 Хто кого закрив?",
+   "xp": 50,
+   "core": true,
+   "grid": true,
+   "format": "fix",
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Нове лягає зверху</h2><p>Програма малює рядок за рядком, як фарбою: те, що намальовано пізніше, закриває намальоване раніше.</p><div class=\"pg-ex\" data-bg=\"white\">pygame.draw.circle(screen, \"gold\", (150, 100), 70)\npygame.draw.rect(screen, \"navy\", (150, 60, 120, 80))</div><p>Тому спершу малюємо те, що далеко (небо), а потім те, що близько.</p>",
+   "desc": "<div class=\"task-main\"><p>Сонце й трава в коді є, а у вікні — лише небо. Знайди чому й виправ.</p></div><div class=\"task-condition\"><b>Умова:</b><br>Нічого не дописуй: лише перестав рядки.</div>",
+   "hint": "Останньою стоїть заливка <code>screen.fill</code>: вона закриває все. Постав її першою.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\npygame.draw.circle(screen, \"yellow\", (500, 80), 50)\npygame.draw.rect(screen, \"limegreen\", (0, 300, 600, 100))\nscreen.fill(\"skyblue\")\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\npygame.draw.circle(screen, \"yellow\", (500, 80), 50)\npygame.draw.rect(screen, \"limegreen\", (0, 300, 600, 100))\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Видно все"
+    }
+   ]
+  },
+  {
+   "id": "pg1_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "🚦 Світлофор",
+   "xp": 60,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Рахуємо координати</h2><p>Щоб фігури стали рівно одна під одною, їм потрібен <b>однаковий x</b>. Змінюється лише <code style=\"color: #0ea5e9;\">y</code>.</p><div class=\"pg-ex\" data-bg=\"white\">pygame.draw.circle(screen, \"teal\", (150, 50), 25)\npygame.draw.circle(screen, \"teal\", (150, 120), 25)</div><p>Друге коло на 70 точок нижче, бо 50 + 70 = 120.</p>",
+   "desc": "<div class=\"task-main\"><p>Корпус світлофора вже є. Засвіти всі три ліхтарі.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Радіус кожного — <code style=\"color: #0ea5e9;\">40</code>.<br>2. Верхній — <code style=\"color: #0ea5e9;\">\"red\"</code>, його центр <code style=\"color: #0ea5e9;\">(300, 100)</code>.<br>3. Далі <code style=\"color: #0ea5e9;\">\"gold\"</code> і <code style=\"color: #0ea5e9;\">\"limegreen\"</code>: кожен на <b>100 нижче</b> за попередній.</div>",
+   "hint": "x у всіх 300. Якщо перший y = 100, то другий — 200, а третій — порахуй.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"lightblue\")\npygame.draw.rect(screen, \"black\", (240, 40, 120, 320))\n# Ліхтарі намалюй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"lightblue\")\npygame.draw.rect(screen, \"black\", (240, 40, 120, 320))\npygame.draw.circle(screen, \"red\", (300, 100), 40)\npygame.draw.circle(screen, \"gold\", (300, 200), 40)\npygame.draw.circle(screen, \"limegreen\", (300, 300), 40)\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Усі ліхтарі на місці"
+    }
+   ]
+  },
+  {
+   "id": "pg1_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "🏠 Дім",
+   "xp": 70,
+   "core": true,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Багатокутник</h2><p><code style=\"color: #0ea5e9;\">polygon</code> з’єднує точки. Скільки точок — стільки й кутів. Точки пишемо <b>списком у квадратних дужках</b>.</p><div class=\"pg-ex\" data-bg=\"white\">pygame.draw.polygon(screen, \"crimson\", [(50, 150), (150, 40), (250, 150)])</div><p>Три точки — трикутник, чотири — чотирикутник.</p>",
+   "desc": "<div class=\"task-main\"><p>Побудуй дім із трьох фігур.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Стіни: прямокутник <code style=\"color: #0ea5e9;\">\"sandybrown\"</code>, <code style=\"color: #0ea5e9;\">(200, 200, 200, 150)</code>.<br>2. Дах: трикутник <code style=\"color: #0ea5e9;\">\"firebrick\"</code> з точками <code style=\"color: #0ea5e9;\">(180, 200)</code>, <code style=\"color: #0ea5e9;\">(300, 100)</code>, <code style=\"color: #0ea5e9;\">(420, 200)</code>.<br>3. Двері: прямокутник <code style=\"color: #0ea5e9;\">\"saddlebrown\"</code>, ширина <code style=\"color: #0ea5e9;\">60</code>, висота <code style=\"color: #0ea5e9;\">80</code>. Стоять на землі посередині стіни: де в них лівий верхній кут — порахуй.</div>",
+   "hint": "Стіни закінчуються на y = 350. Двері заввишки 80, тож починаються на y = 270. Середина дому x = 300, двері завширшки 60, тож ліворуч від середини — 30.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\npygame.draw.rect(screen, \"limegreen\", (0, 300, 600, 100))\n# Дім намалюй тут\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"skyblue\")\npygame.draw.rect(screen, \"limegreen\", (0, 300, 600, 100))\npygame.draw.rect(screen, \"sandybrown\", (200, 200, 200, 150))\npygame.draw.polygon(screen, \"firebrick\", [(180, 200), (300, 100), (420, 200)])\npygame.draw.rect(screen, \"saddlebrown\", (270, 270, 60, 80))\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Дім як у зразку"
+    }
+   ]
+  },
+  {
+   "id": "pg1_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "⛄ Сніговик з картинки",
+   "xp": 90,
+   "grid": true,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Читаємо малюнок</h2><p>Тут чисел немає. Наведи мишку на зразок: побачиш <code style=\"color: #0ea5e9;\">x</code>, <code style=\"color: #0ea5e9;\">y</code> і назву кольору під нею. Так справжні художники ігор і знімають розміри.</p><p>Радіус кола — це відстань від центра до краю. Наведи на центр, тоді на край і відніми.</p><p>Не влучиш точка в точку — нічого, трохи похибки можна.</p>",
+   "desc": "<div class=\"task-main\"><p>Намалюй сніговика як у зразку.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Ніч <code style=\"color: #0ea5e9;\">\"midnightblue\"</code>, сніг, три кулі, очі, два ґудзики й ніс-морквина.<br>2. Координати зніми зі зразка мишкою.</div><div class=\"task-note\">Почни з великого: небо, сніг, кулі. Дрібне — наприкінці.</div>",
+   "hint": "Кулі: (300, 270) радіус 80, (300, 160) радіус 55, (300, 80) радіус 40. Очі, ґудзики й ніс знайди сам.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"midnightblue\")\npygame.draw.rect(screen, \"white\", (0, 320, 600, 80))\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"midnightblue\")\npygame.draw.rect(screen, \"white\", (0, 320, 600, 80))\npygame.draw.circle(screen, \"white\", (300, 270), 80)\npygame.draw.circle(screen, \"white\", (300, 160), 55)\npygame.draw.circle(screen, \"white\", (300, 80), 40)\npygame.draw.circle(screen, \"black\", (285, 70), 5)\npygame.draw.circle(screen, \"black\", (315, 70), 5)\npygame.draw.polygon(screen, \"orange\", [(300, 80), (300, 92), (340, 88)])\npygame.draw.circle(screen, \"black\", (300, 150), 7)\npygame.draw.circle(screen, \"black\", (300, 180), 7)\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgPicture",
+     "name": "Сніговик схожий на зразок",
+     "tol": 0.42,
+     "reveal": false
+    }
+   ]
+  },
+  {
+   "id": "pg1_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "🎨 Твоя картина",
+   "xp": 100,
+   "grid": true,
+   "sample": false,
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Ще кілька фігур</h2><p>Овал вписуємо в прямокутник, лінію ведемо від точки до точки:</p><div class=\"pg-ex\" data-bg=\"white\">pygame.draw.ellipse(screen, \"orchid\", (30, 30, 160, 70))\npygame.draw.line(screen, \"black\", (30, 150), (270, 120), 6)\npygame.draw.circle(screen, \"red\", (240, 60), 35, 8)</div><p>Останнє число — товщина. Якщо додати її колу чи прямокутнику, вийде лише контур.</p>",
+   "desc": "<div class=\"task-main\"><p>Намалюй усе, що хочеш: робота, кота, ракету, рідне місто.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Щонайменше <b>8 фігур</b>.<br>2. Щонайменше <b>4 кольори</b>.<br>3. Щонайменше <b>3 різні види</b> фігур.</div><div class=\"task-note\">Кнопка «Картинка» під вікном збереже малюнок на комп’ютер.</div>",
+   "hint": "Не знаєш, що малювати? Кіт: овал — тіло, коло — голова, два трикутники — вуха, лінії — вуса.",
+   "starter": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"white\")\n# Твоя картина\n\npygame.display.flip()\n",
+   "solution": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\n\nscreen.fill(\"lightyellow\")\npygame.draw.ellipse(screen, \"orange\", (180, 190, 240, 170))\npygame.draw.circle(screen, \"orange\", (300, 150), 80)\npygame.draw.polygon(screen, \"chocolate\", [(230, 110), (240, 30), (290, 75)])\npygame.draw.polygon(screen, \"chocolate\", [(370, 110), (360, 30), (310, 75)])\npygame.draw.circle(screen, \"limegreen\", (270, 140), 14)\npygame.draw.circle(screen, \"limegreen\", (330, 140), 14)\npygame.draw.circle(screen, \"black\", (270, 140), 6)\npygame.draw.circle(screen, \"black\", (330, 140), 6)\npygame.draw.line(screen, \"black\", (300, 170), (230, 160), 2)\npygame.draw.line(screen, \"black\", (300, 170), (370, 160), 2)\n\npygame.display.flip()\n",
+   "tests": [
+    {
+     "type": "pgCount",
+     "name": "Щонайменше 8 фігур",
+     "min": 8
+    },
+    {
+     "type": "pgCount",
+     "name": "Щонайменше 4 кольори",
+     "min": 1,
+     "colors": 4
+    },
+    {
+     "type": "pgCount",
+     "name": "Щонайменше 3 види фігур",
+     "min": 1,
+     "kinds": 3
+    }
+   ]
+  }
+ ]
+}

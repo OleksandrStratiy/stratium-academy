@@ -1,0 +1,627 @@
+{
+ "id": "pg5_game",
+ "circle": 1,
+ "order": 50,
+ "unit": "Рух і гра",
+ "title": "Перша гра",
+ "icon": "ri-trophy-line",
+ "color": "#ef4444",
+ "desc": "Збираємо гру «Спіймай яблуко» крок за кроком: кожне завдання додає нове до твого ж коду.",
+ "tasks": [
+  {
+   "id": "pg5_01",
+   "kind": "practice",
+   "expected": "",
+   "title": "🧺 Кошик",
+   "xp": 90,
+   "core": true,
+   "demo": {
+    "frames": 250,
+    "play": [
+     [
+      15,
+      "down",
+      "right"
+     ],
+     [
+      70,
+      "up",
+      "right"
+     ],
+     [
+      85,
+      "down",
+      "left"
+     ],
+     [
+      180,
+      "up",
+      "left"
+     ],
+     [
+      195,
+      "down",
+      "right"
+     ],
+     [
+      230,
+      "up",
+      "right"
+     ]
+    ]
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Rect — прямокутник, який усе знає</h2><p>Досі ми самі пам’ятали x, y та розміри. <code style=\"color: #0ea5e9;\">pygame.Rect</code> пам’ятає їх сам і знає всі свої краї:</p><div class=\"code-box\">box = pygame.Rect(100, 50, 80, 40)<br>box.x = box.x + 5      # зсунути<br>box.left   # лівий край<br>box.right  # правий край<br>box.top    # верхній<br>box.bottom # нижній</div><p>А картинку на його місце ставить <code style=\"color: #0ea5e9;\">screen.blit(картинка, box)</code>.</p><p>Дві умови поєднує <code style=\"color: #0ea5e9;\">and</code>: рухаємось, якщо клавішу натиснуто <b>і</b> край ще далеко.</p>",
+   "desc": "<div class=\"task-main\"><p>Починаємо гру «Спіймай яблуко». Перше — кошик, яким керує гравець.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Стрілка ← зсуває <code style=\"color: #0ea5e9;\">basket.x</code> на <code style=\"color: #0ea5e9;\">7</code> ліворуч, але лише поки <code style=\"color: #0ea5e9;\">basket.left &gt; 0</code>.<br>2. Стрілка → зсуває його на <code style=\"color: #0ea5e9;\">7</code> праворуч, поки <code style=\"color: #0ea5e9;\">basket.right &lt; 600</code>.</div>",
+   "hint": "Перша умова така: <code>if keys[pygame.K_LEFT] and basket.left > 0:</code>. Друга — за зразком.",
+   "starter": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgPath",
+     "name": "Стрілка ← веде ліворуч",
+     "who": {
+      "src": "basket"
+     },
+     "frames": 60,
+     "mode": "dir",
+     "play": [
+      [
+       10,
+       "down",
+       "left"
+      ],
+      [
+       40,
+       "up",
+       "left"
+      ]
+     ],
+     "phases": [
+      [
+       0,
+       9
+      ],
+      [
+       10,
+       40
+      ]
+     ]
+    },
+    {
+     "type": "pgPath",
+     "name": "Стрілка → веде праворуч",
+     "who": {
+      "src": "basket"
+     },
+     "frames": 60,
+     "mode": "dir",
+     "play": [
+      [
+       10,
+       "down",
+       "right"
+      ],
+      [
+       40,
+       "up",
+       "right"
+      ]
+     ],
+     "phases": [
+      [
+       0,
+       9
+      ],
+      [
+       10,
+       40
+      ]
+     ]
+    },
+    {
+     "type": "pgInside",
+     "name": "Не тікає ліворуч",
+     "who": {
+      "src": "basket"
+     },
+     "frames": 110,
+     "play": [
+      [
+       5,
+       "down",
+       "left"
+      ],
+      [
+       105,
+       "up",
+       "left"
+      ]
+     ],
+     "slack": 8,
+     "min": 140
+    },
+    {
+     "type": "pgInside",
+     "name": "Не тікає праворуч",
+     "who": {
+      "src": "basket"
+     },
+     "frames": 110,
+     "play": [
+      [
+       5,
+       "down",
+       "right"
+      ],
+      [
+       105,
+       "up",
+       "right"
+      ]
+     ],
+     "slack": 8,
+     "min": 140
+    }
+   ]
+  },
+  {
+   "id": "pg5_02",
+   "kind": "practice",
+   "expected": "",
+   "title": "🍎 Яблуко падає",
+   "xp": 100,
+   "core": true,
+   "starterFrom": "pg5_game/pg5_01",
+   "demo": {
+    "frames": 420,
+    "play": [
+     [
+      5,
+      "down",
+      "left"
+     ],
+     [
+      50,
+      "up",
+      "left"
+     ]
+    ]
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Впало — знову вгору</h2><p>Яблуко — теж <code style=\"color: #0ea5e9;\">Rect</code>. Воно падає, а щойно опиниться нижче за вікно, переносимо його нагору в інше місце:</p><div class=\"code-box\">if star.top &gt; 400:<br>    star.x = randint(0, 550)<br>    star.y = -50</div><p>Чому 550? Предмет завширшки 50, тож так він не вилізе за правий край. А <code style=\"color: #0ea5e9;\">-50</code> ховає його над вікном.</p>",
+   "desc": "<div class=\"task-main\"><p>Додай яблуко, яке падає згори.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. До циклу: завантаж <code style=\"color: #0ea5e9;\">\"apple.png\"</code> в <code style=\"color: #0ea5e9;\">apple_img</code> і створи <code style=\"color: #0ea5e9;\">apple</code> = <code style=\"color: #0ea5e9;\">pygame.Rect(275, 0, 50, 50)</code>.<br>2. У циклі: щокадру опускай яблуко на <code style=\"color: #0ea5e9;\">4</code>.<br>3. Якщо <code style=\"color: #0ea5e9;\">apple.top &gt; 400</code> — нове випадкове <code style=\"color: #0ea5e9;\">x</code> і <code style=\"color: #0ea5e9;\">y</code> = <code style=\"color: #0ea5e9;\">-50</code>.<br>4. Намалюй його так само, як кошик.</div><div class=\"task-note\">Код продовжуємо з попереднього завдання: він уже в редакторі.</div>",
+   "hint": "Малювання: <code>screen.blit(apple_img, apple)</code> — після заливки, перед flip().",
+   "starter": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    apple.y = apple.y + 4\n    if apple.top > 400:\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgCycle",
+     "name": "Яблуко падає й починає знову",
+     "who": {
+      "src": "apple"
+     },
+     "frames": 340,
+     "moved": true,
+     "reachY": 390,
+     "what": "яблуко",
+     "play": [
+      [
+       0,
+       "down",
+       "left"
+      ],
+      [
+       60,
+       "up",
+       "left"
+      ]
+     ],
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ]
+    },
+    {
+     "type": "pgPath",
+     "name": "Кошик і далі слухається",
+     "who": {
+      "src": "basket"
+     },
+     "frames": 60,
+     "mode": "dir",
+     "play": [
+      [
+       10,
+       "down",
+       "right"
+      ],
+      [
+       40,
+       "up",
+       "right"
+      ]
+     ],
+     "phases": [
+      [
+       0,
+       9
+      ],
+      [
+       10,
+       40
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pg5_03",
+   "kind": "practice",
+   "expected": "",
+   "title": "🤝 Спіймав!",
+   "xp": 100,
+   "core": true,
+   "starterFrom": "pg5_game/pg5_02",
+   "demo": {
+    "frames": 520,
+    "pilot": {
+     "hero": "basket",
+     "to": "apple"
+    }
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Чи торкаються?</h2><p><code style=\"color: #0ea5e9;\">colliderect</code> відповідає, чи перетинаються два прямокутники: <code style=\"color: #0ea5e9;\">True</code> або <code style=\"color: #0ea5e9;\">False</code>.</p><div class=\"code-box\">if hero.colliderect(star):<br>    …</div><p>Саме так ігри перевіряють усе: чи зібрав монету, чи влучив, чи врізався.</p>",
+   "desc": "<div class=\"task-main\"><p>Поки яблуко пролітає крізь кошик. Навчи гру помічати, що його спіймано.</p></div><div class=\"task-condition\"><b>Умова:</b><br>Якщо яблуко торкнулось кошика, воно зникає й падає згори в новому місці — так само, як після падіння на землю.</div><div class=\"task-note\">Код продовжуємо з попереднього завдання: він уже в редакторі.</div>",
+   "hint": "Ще один if: <code>if apple.colliderect(basket):</code>, а під ним ті самі два рядки — нове x і y = -50.",
+   "starter": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    apple.y = apple.y + 4\n    if apple.top > 400:\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    apple.y = apple.y + 4\n    if apple.top > 400:\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgCycle",
+     "name": "Кошик ловить яблуко",
+     "who": {
+      "src": "apple"
+     },
+     "frames": 220,
+     "catchY": 355,
+     "what": "яблуко",
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ]
+    },
+    {
+     "type": "pgCycle",
+     "name": "Повз кошик — летить до землі",
+     "who": {
+      "src": "apple"
+     },
+     "frames": 220,
+     "reachY": 390,
+     "what": "яблуко",
+     "play": [
+      [
+       0,
+       "down",
+       "left"
+      ],
+      [
+       60,
+       "up",
+       "left"
+      ]
+     ],
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pg5_04",
+   "kind": "practice",
+   "expected": "",
+   "title": "🔢 Рахунок",
+   "xp": 110,
+   "core": true,
+   "starterFrom": "pg5_game/pg5_03",
+   "demo": {
+    "frames": 620,
+    "pilot": {
+     "hero": "basket",
+     "to": "apple"
+    }
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Текст на екрані</h2><p>Текст малюємо у три кроки: шрифт — один раз до циклу, а в кожному кадрі робимо з тексту картинку й ставимо її на місце.</p><div class=\"pg-ex\" data-bg=\"navy\">font = pygame.font.Font(None, 60)\nname = font.render(\"Привіт!\", True, \"gold\")\nscreen.blit(name, (70, 75))</div><p><code style=\"color: #0ea5e9;\">render</code> приймає лише текст, тож число перетворюємо: <code style=\"color: #0ea5e9;\">str(score)</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Рахуй спіймані яблука й показуй рахунок.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. До циклу: <code style=\"color: #0ea5e9;\">score = 0</code> і шрифт <code style=\"color: #0ea5e9;\">pygame.font.Font(None, 60)</code>.<br>2. Спіймав яблуко — <code style=\"color: #0ea5e9;\">score</code> більшає на 1.<br>3. У кожному кадрі виводь рахунок білим кольором у точці <code style=\"color: #0ea5e9;\">(20, 15)</code>.</div><div class=\"task-note\">Код продовжуємо з попереднього завдання: він уже в редакторі.</div>",
+   "hint": "Збільшення рахунку — під тим самим if, що й colliderect. А render і blit — там, де малювання, щоб текст щоразу був свіжий.",
+   "starter": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    apple.y = apple.y + 4\n    if apple.top > 400:\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\n\n# Рахунок\nscore = 0\nfont = pygame.font.Font(None, 60)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    apple.y = apple.y + 4\n    if apple.top > 400:\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        score = score + 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    text = font.render(str(score), True, \"white\")\n    screen.blit(text, (20, 15))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgText",
+     "name": "Спочатку рахунок 0",
+     "at": 5,
+     "has": "(^|\\D)0(\\D|$)"
+    },
+    {
+     "type": "pgText",
+     "name": "Спіймав — стало 1",
+     "at": 95,
+     "has": "(^|\\D)1(\\D|$)",
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ],
+     "say": "Перше яблуко саме падає в кошик. Перевір, чи більшає score під if із colliderect."
+    }
+   ]
+  },
+  {
+   "id": "pg5_05",
+   "kind": "practice",
+   "expected": "",
+   "title": "❤️ Три життя",
+   "xp": 120,
+   "core": true,
+   "starterFrom": "pg5_game/pg5_04",
+   "demo": {
+    "frames": 560,
+    "play": [
+     [
+      5,
+      "down",
+      "left"
+     ],
+     [
+      50,
+      "up",
+      "left"
+     ]
+    ]
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Коли гра закінчується</h2><p>Гравець має щось втрачати, інакше не цікаво. Серця малюємо циклом: скільки життів — стільки й картинок.</p><div class=\"pg-ex\" data-bg=\"white\">heart = pygame.image.load(\"heart.png\")\nlives = 3\nfor i in range(lives):\n    screen.blit(heart, (30 + i * 45, 80))</div><p>Коли життів 0, яблуко більше не падає (рух — під <code style=\"color: #0ea5e9;\">if lives &gt; 0:</code>), а на екрані з’являється напис.</p>",
+   "desc": "<div class=\"task-main\"><p>Дай гравцеві три життя.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. До циклу: <code style=\"color: #0ea5e9;\">lives = 3</code> і картинка <code style=\"color: #0ea5e9;\">\"heart.png\"</code>.<br>2. Яблуко впало на землю — мінус одне життя.<br>3. Угорі праворуч намалюй стільки сердець, скільки лишилось життів.<br>4. Коли <code style=\"color: #0ea5e9;\">lives == 0</code>, яблуко зупиняється, а посередині з’являється напис <b>«Кінець гри»</b>.</div><div class=\"task-note\">Код продовжуємо з попереднього завдання: він уже в редакторі.</div>",
+   "hint": "Серця праворуч: <code>(550 - i * 40, 15)</code>. Рух яблука заховай під <code>if lives > 0:</code>",
+   "starter": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\n\n# Рахунок\nscore = 0\nfont = pygame.font.Font(None, 60)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    apple.y = apple.y + 4\n    if apple.top > 400:\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        score = score + 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    text = font.render(str(score), True, \"white\")\n    screen.blit(text, (20, 15))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\n\n# Рахунок\nscore = 0\nfont = pygame.font.Font(None, 60)\n\n# Життя\nheart_img = pygame.image.load(\"heart.png\")\nlives = 3\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    if lives > 0:\n        apple.y = apple.y + 4\n    if apple.top > 400:\n        lives = lives - 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        score = score + 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    text = font.render(str(score), True, \"white\")\n    screen.blit(text, (20, 15))\n    for i in range(lives):\n        screen.blit(heart_img, (550 - i * 40, 15))\n    if lives == 0:\n        end = font.render(\"Кінець гри\", True, \"crimson\")\n        screen.blit(end, (190, 170))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgCount",
+     "name": "Спочатку три серця",
+     "who": {
+      "src": "heart"
+     },
+     "at": 5,
+     "min": 3,
+     "max": 3,
+     "what": "сердець"
+    },
+    {
+     "type": "pgCount",
+     "name": "Впало — на серце менше",
+     "who": {
+      "src": "heart"
+     },
+     "at": 125,
+     "min": 2,
+     "max": 2,
+     "what": "сердець",
+     "play": [
+      [
+       0,
+       "down",
+       "left"
+      ],
+      [
+       60,
+       "up",
+       "left"
+      ]
+     ],
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ]
+    },
+    {
+     "type": "pgText",
+     "name": "Немає життів — «Кінець гри»",
+     "at": 620,
+     "has": "кінець",
+     "play": [
+      [
+       0,
+       "down",
+       "left"
+      ],
+      [
+       60,
+       "up",
+       "left"
+      ]
+     ],
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ],
+     "say": "Перевірка пропустила три яблука й ще трохи почекала. Коли життів 0, яблуко має зупинитись, а напис — лишитись."
+    }
+   ]
+  },
+  {
+   "id": "pg5_06",
+   "kind": "practice",
+   "expected": "",
+   "title": "⚡ Швидше й гучніше",
+   "xp": 120,
+   "core": true,
+   "starterFrom": "pg5_game/pg5_05",
+   "demo": {
+    "frames": 900,
+    "pilot": {
+     "hero": "basket",
+     "to": "apple"
+    }
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Складніше з кожним кроком</h2><p>Щоб гра не набридала, вона має прискорюватись. Для цього швидкість потрібна у змінній, а не числом у коді.</p><p><code style=\"color: #0ea5e9;\">score % 3 == 0</code> — це «рахунок ділиться на 3»: 3, 6, 9…</p><h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Звук</h2><div class=\"code-box\">coin = pygame.mixer.Sound(\"coin.wav\")   # один раз, до циклу<br>coin.play()                             # коли треба</div><p>На порталі є звуки <code style=\"color: #0ea5e9;\">coin.wav</code>, <code style=\"color: #0ea5e9;\">boom.wav</code>, <code style=\"color: #0ea5e9;\">jump.wav</code>, <code style=\"color: #0ea5e9;\">win.wav</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Нехай кожні три яблука гра прискорюється, а спіймане яблуко дзвенить.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. До циклу: <code style=\"color: #0ea5e9;\">speed = 4</code>. Яблуко падає на <code style=\"color: #0ea5e9;\">speed</code>, а не на 4.<br>2. Після кожного <b>третього</b> яблука <code style=\"color: #0ea5e9;\">speed</code> більшає на 1.<br>3. Спіймав — зіграй <code style=\"color: #0ea5e9;\">\"coin.wav\"</code>.</div><div class=\"task-note\">Код продовжуємо з попереднього завдання: він уже в редакторі.</div>",
+   "hint": "Під if із colliderect, одразу після <code>score = score + 1</code>: <code>if score % 3 == 0:</code>",
+   "starter": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\n\n# Рахунок\nscore = 0\nfont = pygame.font.Font(None, 60)\n\n# Життя\nheart_img = pygame.image.load(\"heart.png\")\nlives = 3\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    if lives > 0:\n        apple.y = apple.y + 4\n    if apple.top > 400:\n        lives = lives - 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        score = score + 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    text = font.render(str(score), True, \"white\")\n    screen.blit(text, (20, 15))\n    for i in range(lives):\n        screen.blit(heart_img, (550 - i * 40, 15))\n    if lives == 0:\n        end = font.render(\"Кінець гри\", True, \"crimson\")\n        screen.blit(end, (190, 170))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\nspeed = 4\n\n# Рахунок\nscore = 0\nfont = pygame.font.Font(None, 60)\ncoin = pygame.mixer.Sound(\"coin.wav\")\n\n# Життя\nheart_img = pygame.image.load(\"heart.png\")\nlives = 3\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    if lives > 0:\n        apple.y = apple.y + speed\n    if apple.top > 400:\n        lives = lives - 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        score = score + 1\n        coin.play()\n        if score % 3 == 0:\n            speed = speed + 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    text = font.render(str(score), True, \"white\")\n    screen.blit(text, (20, 15))\n    for i in range(lives):\n        screen.blit(heart_img, (550 - i * 40, 15))\n    if lives == 0:\n        end = font.render(\"Кінець гри\", True, \"crimson\")\n        screen.blit(end, (190, 170))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgFaster",
+     "name": "Падає дедалі швидше",
+     "who": {
+      "src": "apple"
+     },
+     "frames": 1100,
+     "pilot": {
+      "hero": "basket",
+      "to": "apple"
+     },
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ],
+     "what": "яблуко"
+    },
+    {
+     "type": "pgSound",
+     "name": "Спіймане яблуко дзвенить",
+     "sound": "coin",
+     "frames": 200,
+     "pilot": {
+      "hero": "basket",
+      "to": "apple"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pg5_07",
+   "kind": "practice",
+   "expected": "",
+   "title": "💣 Обережно, бомба",
+   "xp": 130,
+   "starterFrom": "pg5_game/pg5_06",
+   "demo": {
+    "frames": 900,
+    "pilot": {
+     "hero": "basket",
+     "to": "apple"
+    }
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Не все треба ловити</h2><p>Нова загроза — це той самий набір: картинка, <code style=\"color: #0ea5e9;\">Rect</code>, рух, повернення нагору, зіткнення. Ти все це вже робив для яблука, тож тепер — сам.</p><p>Щоб бомба падала не разом із яблуком, почни вище: <code style=\"color: #0ea5e9;\">y</code> = <code style=\"color: #0ea5e9;\">-200</code>.</p>",
+   "desc": "<div class=\"task-main\"><p>Додай бомбу <code style=\"color: #0ea5e9;\">\"bomb.png\"</code>, яку ловити не можна.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. <code style=\"color: #0ea5e9;\">bomb</code> = <code style=\"color: #0ea5e9;\">pygame.Rect(100, -200, 50, 50)</code>, падає по <code style=\"color: #0ea5e9;\">5</code> за кадр.<br>2. Долетіла до землі — знову вгору, <code style=\"color: #0ea5e9;\">y</code> = <code style=\"color: #0ea5e9;\">-200</code>, у новому місці.<br>3. Потрапила в кошик — мінус життя, і бомба теж повертається вгору.</div><div class=\"task-note\">Код продовжуємо з попереднього завдання: він уже в редакторі.</div>",
+   "hint": "Скопіюй блок яблука, заміни apple на bomb. Під colliderect замість рахунку зменшуй lives, а під «впала на землю» життя не чіпай.",
+   "starter": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\nspeed = 4\n\n# Рахунок\nscore = 0\nfont = pygame.font.Font(None, 60)\ncoin = pygame.mixer.Sound(\"coin.wav\")\n\n# Життя\nheart_img = pygame.image.load(\"heart.png\")\nlives = 3\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    if lives > 0:\n        apple.y = apple.y + speed\n    if apple.top > 400:\n        lives = lives - 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        score = score + 1\n        coin.play()\n        if score % 3 == 0:\n            speed = speed + 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    text = font.render(str(score), True, \"white\")\n    screen.blit(text, (20, 15))\n    for i in range(lives):\n        screen.blit(heart_img, (550 - i * 40, 15))\n    if lives == 0:\n        end = font.render(\"Кінець гри\", True, \"crimson\")\n        screen.blit(end, (190, 170))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "import pygame\nfrom random import randint\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\npygame.display.set_caption(\"Спіймай яблуко\")\nclock = pygame.time.Clock()\n\n# Кошик\nbasket_img = pygame.image.load(\"basket.png\")\nbasket = pygame.Rect(250, 330, 100, 60)\n\n# Яблуко\napple_img = pygame.image.load(\"apple.png\")\napple = pygame.Rect(275, 0, 50, 50)\nspeed = 4\n\n# Бомба\nbomb_img = pygame.image.load(\"bomb.png\")\nbomb = pygame.Rect(100, -200, 50, 50)\n\n# Рахунок\nscore = 0\nfont = pygame.font.Font(None, 60)\ncoin = pygame.mixer.Sound(\"coin.wav\")\n\n# Життя\nheart_img = pygame.image.load(\"heart.png\")\nlives = 3\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Кошик\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and basket.left > 0:\n        basket.x = basket.x - 7\n    if keys[pygame.K_RIGHT] and basket.right < 600:\n        basket.x = basket.x + 7\n\n    # Яблуко\n    if lives > 0:\n        apple.y = apple.y + speed\n    if apple.top > 400:\n        lives = lives - 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n    if apple.colliderect(basket):\n        score = score + 1\n        coin.play()\n        if score % 3 == 0:\n            speed = speed + 1\n        apple.x = randint(0, 550)\n        apple.y = -50\n\n    # Бомба\n    if lives > 0:\n        bomb.y = bomb.y + 5\n    if bomb.top > 400:\n        bomb.x = randint(0, 550)\n        bomb.y = -200\n    if bomb.colliderect(basket):\n        lives = lives - 1\n        bomb.x = randint(0, 550)\n        bomb.y = -200\n\n    # Малювання\n    screen.fill(\"skyblue\")\n    pygame.draw.rect(screen, \"limegreen\", (0, 370, 600, 30))\n    screen.blit(basket_img, basket)\n    screen.blit(apple_img, apple)\n    screen.blit(bomb_img, bomb)\n    text = font.render(str(score), True, \"white\")\n    screen.blit(text, (20, 15))\n    for i in range(lives):\n        screen.blit(heart_img, (550 - i * 40, 15))\n    if lives == 0:\n        end = font.render(\"Кінець гри\", True, \"crimson\")\n        screen.blit(end, (190, 170))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgCycle",
+     "name": "Бомба падає й починає знову",
+     "who": {
+      "src": "bomb"
+     },
+     "frames": 330,
+     "reachY": 390,
+     "moved": true,
+     "what": "бомба",
+     "play": [
+      [
+       0,
+       "down",
+       "right"
+      ],
+      [
+       60,
+       "up",
+       "right"
+      ]
+     ],
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ]
+    },
+    {
+     "type": "pgCount",
+     "name": "Спіймав бомбу — мінус серце",
+     "who": {
+      "src": "heart"
+     },
+     "at": 125,
+     "max": 1,
+     "what": "сердець",
+     "pilot": {
+      "hero": "basket",
+      "to": "bomb"
+     },
+     "seeds": [
+      7,
+      11,
+      23,
+      5
+     ],
+     "say": "За цей час одне серце забирає яблуко, а друге має забрати бомба."
+    }
+   ]
+  },
+  {
+   "id": "pg5_08",
+   "kind": "practice",
+   "expected": "",
+   "title": "🏆 Твоя гра",
+   "xp": 200,
+   "demo": {
+    "frames": 900,
+    "pilot": {
+     "hero": "rocket",
+     "from": "meteor"
+    }
+   },
+   "theory": "<h2 style=\"color: #0ea5e9; font-size: 18px; margin-bottom: 10px;\">Усе, що є під рукою</h2><p>Картинки:</p><p style=\"display:flex; flex-wrap:wrap; align-items:end;\"><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/apple-2x.png\" alt=\"\" style=\"height:40px\">apple.png</span><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/basket-2x.png\" alt=\"\" style=\"height:40px\">basket.png</span><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/bit-2x.png\" alt=\"\" style=\"height:40px\">bit.png</span><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/bomb-2x.png\" alt=\"\" style=\"height:40px\">bomb.png</span><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/coin-2x.png\" alt=\"\" style=\"height:40px\">coin.png</span><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/heart-2x.png\" alt=\"\" style=\"height:40px\">heart.png</span><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/meteor-2x.png\" alt=\"\" style=\"height:40px\">meteor.png</span><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/rocket-2x.png\" alt=\"\" style=\"height:40px\">rocket.png</span><span style=\"display:inline-grid; justify-items:center; gap:3px; margin:0 12px 10px 0; font: 600 13px var(--mono);\"><img src=\"img/pygame/star-2x.png\" alt=\"\" style=\"height:40px\">star.png</span></p><p>Звуки: <code style=\"color: #0ea5e9;\">coin.wav</code>, <code style=\"color: #0ea5e9;\">boom.wav</code>, <code style=\"color: #0ea5e9;\">jump.wav</code>, <code style=\"color: #0ea5e9;\">win.wav</code>.</p><p>У завданні є приклад: ракета ухиляється від метеоритів. Можеш повторити її, а краще вигадай своє: пінг-понг, перегони, лабіринт, стрілялку, гру про Біта.</p>",
+   "desc": "<div class=\"task-main\"><p>Придумай і зроби власну гру.</p></div><div class=\"task-condition\"><b>Умова:</b><br>1. Є герой, яким керує гравець.<br>2. Щось на екрані рухається само.<br>3. Є рахунок, життя або інший напис.<br>4. Вікно закривається хрестиком.</div><div class=\"task-note\">Готову гру забери кнопкою «Забрати гру»: вона запускається на будь-якому комп’ютері, де є Python і pygame.</div>",
+   "hint": "Почни з малого: герой і стрілки. Працює? Додай те, що рухається. Потім — зіткнення й рахунок. Після кожного кроку запускай.",
+   "starter": "from random import randint\nimport pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\n# Що є у грі\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    # Рух\n\n    # Малювання\n    screen.fill(\"midnightblue\")\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "solution": "from random import randint\nimport pygame\n\npygame.init()\nscreen = pygame.display.set_mode((600, 400))\nclock = pygame.time.Clock()\n\n# Ракета\nrocket_img = pygame.image.load(\"rocket.png\")\nrocket = pygame.Rect(270, 300, 60, 90)\n\n# Метеорити\nmeteor_img = pygame.image.load(\"meteor.png\")\nmeteors = []\nfor i in range(4):\n    meteors.append(pygame.Rect(randint(0, 540), -60 - i * 120, 60, 60))\n\nscore = 0\nlives = 3\nfont = pygame.font.Font(None, 48)\n\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT] and rocket.left > 0:\n        rocket.x = rocket.x - 6\n    if keys[pygame.K_RIGHT] and rocket.right < 600:\n        rocket.x = rocket.x + 6\n\n    for meteor in meteors:\n        if lives > 0:\n            meteor.y = meteor.y + 5\n        if meteor.top > 400:\n            score = score + 1\n            meteor.x = randint(0, 540)\n            meteor.y = -60\n        if meteor.colliderect(rocket):\n            lives = lives - 1\n            meteor.x = randint(0, 540)\n            meteor.y = -60\n\n    screen.fill(\"midnightblue\")\n    screen.blit(rocket_img, rocket)\n    for meteor in meteors:\n        screen.blit(meteor_img, meteor)\n    text = font.render(\"Бали: \" + str(score) + \"   Життя: \" + str(lives), True, \"white\")\n    screen.blit(text, (20, 15))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()\n",
+   "tests": [
+    {
+     "type": "pgReact",
+     "name": "Герой слухається клавіш або мишки"
+    },
+    {
+     "type": "pgAlive",
+     "name": "Щось рухається само"
+    },
+    {
+     "type": "pgText",
+     "name": "Є напис на екрані",
+     "at": 30,
+     "has": "\\S"
+    },
+    {
+     "type": "pgQuit",
+     "name": "Вікно закривається хрестиком"
+    }
+   ]
+  }
+ ]
+}
