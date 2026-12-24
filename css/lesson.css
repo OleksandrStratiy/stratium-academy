@@ -114,7 +114,8 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
 #view-lesson .btn-run:hover{ box-shadow: 0 6px 16px rgb(22 145 74 / .35); }
 #view-lesson .btn-run i{ font-size: 19px; }
 @container (max-width: 440px){ #view-lesson .btn-chip span{ display: none; } } /* вузько — лишаємо самий значок */
-@container (min-width: 520px){ #view-lesson .btn-run::after{ content: "Ctrl + Enter"; margin: 0 -8px 0 4px; padding: 5px 8px; border-radius: 7px; background: rgb(0 0 0 / .24); font: 600 11.5px/1 var(--mono); letter-spacing: -.3px; } }
+/* клавіші показуємо там, де вони є: на планшеті без миші підказка зайва */
+@media (hover: hover){ @container (min-width: 520px){ #view-lesson .btn-run::after{ content: "Ctrl + Enter"; margin: 0 -8px 0 4px; padding: 5px 8px; border-radius: 7px; background: rgb(0 0 0 / .24); font: 600 11.5px/1 var(--mono); letter-spacing: -.3px; } } }
 #view-lesson .code-wrap{ background: var(--ws-code); }
 #view-lesson .io-row.is-parsons .code-wrap{ display: none; }
 
@@ -140,6 +141,7 @@ html[data-theme="light"] .ws-step.now::before{ background: var(--primary); }
 #view-lesson #checkReport{ background: var(--ws-screen); }
 html[data-theme="light"] #view-lesson .output-box, html[data-theme="light"] #view-lesson #lessonExpected{ background: var(--ws-head); color: var(--ws-out); border: 1px solid var(--ws-line); }
 html[data-theme="light"] #view-lesson .output-box{ border-left: 4px solid #5b9df0; }
+html[data-theme="light"] #view-lesson .theory-alert code{ padding: 1px 6px; border-radius: 6px; }
 #checkReport{ font-size: 15px; line-height: 1.5; }
 
 /* ───── «передбач» і «збери» ───── */
